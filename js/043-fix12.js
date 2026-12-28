@@ -41,7 +41,7 @@ for(const k of ['essf','ess','whet']){if(!INVORDER.includes(k))INVORDER.splice(I
   return c}}
 for(const k of ['essf','ess','whet'])try{const im=new Image();im.src=iconURL('mat:'+k);DROPIMG[k]=im}catch(e){}
 // ดรอปเศษแก่นเวท: มอนในเหมือง/ดันเจี้ยน/หอคอย 30% · บอส 4–6 ชิ้น · สไลม์ทุ่งหญ้า 6%
-{const _mk=mobKill;mobKill=function(m){const r=_mk(m);try{if(m.wb10)return r;const n=m.boss?4+Math.floor(Math.random()*3):m.elite?2:(Math.random()<.3?1:0);for(let i=0;i<n;i++)addDrop('essf',m.x,m.y)}catch(e){}return r}}
+/* essf drop consolidated into js/031-core.js */
 {const _dl=dropLoot;dropLoot=function(x,y,s){_dl(x,y,s);try{if(Math.random()<.06)addDrop('essf',x,y)}catch(e){}}}
 // หินลับคม: โจมตี +12% 10 นาที
 const WHET12={until:0};try{WHET12.until=+localStorage.getItem('fm_whet12')||0}catch(e){}

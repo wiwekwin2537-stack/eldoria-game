@@ -4,7 +4,7 @@
 const ST20=(()=>{let S={kills:0,boss:0,ore:0,tree:0,fish:0,maps:{},title:''};try{Object.assign(S,JSON.parse(localStorage.getItem('fm_stat20')||'{}')||{})}catch(e){}S.maps=S.maps||{};return S})();
 const st20Save=()=>{try{localStorage.setItem('fm_stat20',JSON.stringify(ST20))}catch(e){}};
 const st20Add=(k,n)=>{ST20[k]=(ST20[k]|0)+(n||1);st20Save();try{ttlCheck20()}catch(e){}};
-{const _mk=mobKill;mobKill=function(m){const was=m&&m.dead;const r=_mk(m);try{if(m&&!was&&!m.wb10&&!window.__IN_OTHER8){st20Add('kills');if(m.boss)st20Add('boss')}}catch(e){}return r}}
+/* ST20 mobKill stats consolidated into js/031-core.js */
 {const _h=hitOre;hitOre=function(o){const a=o&&o.alive!==false;const r=_h(o);try{if(a&&o&&o.alive===false)st20Add('ore')}catch(e){}return r}}
 {const _z=zMine;zMine=function(o){const a=o&&o.alive;const r=_z(o);try{if(a&&!o.alive)st20Add('ore')}catch(e){}return r}}
 {const _t=hitTree;hitTree=function(tr){const a=tr&&tr.alive!==false;const r=_t(tr);try{if(a&&tr&&tr.alive===false)st20Add('tree')}catch(e){}return r}}

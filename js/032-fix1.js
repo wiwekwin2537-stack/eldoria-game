@@ -44,8 +44,7 @@ BCD8.apply=function(key,kind){if(!D||!D.zone)return;const t=BCD8.get()[key];if(!
  setTimeout(()=>{try{say('🕒 บอสที่นี่เพิ่งถูกกำจัด — จะกลับมาในอีก '+Math.ceil(rem/60000)+' นาที'+(kind==='dg'?' (ไปชั้นถัดไปได้เลย)':''))}catch(e){}},50)};
 {const _ez=enterZone;enterZone=function(i){_ez(i);try{const Z=ZONES[i];if(Z&&!Z.dg)BCD8.apply('z'+i,'z')}catch(e){}}}
 {const _ed=enterDg;enterDg=function(f){_ed(f);try{BCD8.apply('dg'+f,'dg')}catch(e){}}}
-{const _mk=mobKill;mobKill=function(m){const isB=m&&m.boss&&D&&D.zone,key=isB?(D.dg?'dg'+D.dg:'z'+D.zone.zi):null;_mk(m);
-  if(key){const o=BCD8.get();o[key]=srvNow();BCD8.set(o);if(!D||!D.dg){try{if(D&&D.zone){D.bossT=BCD8.ms.z/1000;say('🏆 ปราบบอสสำเร็จ! บอสจะกลับมาอีกใน 10 นาที (ออกแล้วเข้าใหม่ก็ไม่รีเซ็ต)')}}catch(e){}}}}}
+/* mobKill boss cooldown consolidated into js/031-core.js */
 // ---------- 5) มอนติดแร่/กำแพงแล้วไม่ไล่ → เลี่ยงอ้อมไปอีกทาง ----------
 {const _mv=mvM;mvM=function(m,dx,dy){const len=Math.hypot(dx,dy);if(!m||!m.F||len<1e-3||m.st==='lunge'||m.kx||m.ky)return _mv(m,dx,dy);
   const x0=m.x,y0=m.y;

@@ -32,10 +32,10 @@ try{const _mi=matIcon;matIcon=function(key){const P2=PG(key);if(!P2&&key!=='dril
 {const _s=src7;src7=function(key){let S=[];try{S=_s(key)||[]}catch(e){}const k=String(key).replace(/^mat:/,'');const P2=PG(k);
  if(P2)S=[['⚔️','ขั้น 1: ดรอปจากมอนทุกแมพ 1.5% (สีสุ่ม)'],['👑','บอส 30% (ขั้นตามเลเวลบอส: ต่ำกว่า 60 = ขั้น 1 · 60–119 = ขั้น 2 · 120+ = ขั้น 3 · บอสนครวารีมีลุ้นขั้น 4)'],['💎','รวม 3 เม็ดขั้นเดียวกัน = ขั้นถัดไป (เมนู 💎 อัญมณี)']];
  else if(k==='drill117')S=[['👑','บอส 12%'],['🌀','มอนในดันเจี้ยนนครวารี 1.5%']];else if(k==='plier117')S=[['👑','บอส 10%'],['🌀','มอนในดันเจี้ยนนครวารี 1%']];return S};window.src7=src7}
-{const _mk=mobKill;mobKill=function(m){const was=!!(m&&m.dead);const r=_mk.apply(this,arguments);try{if(m&&!was&&m.dead&&!m.g117&&(typeof W33==='undefined'||W33.mode==='solo'||m.my33>0)){m.g117=1;
+window.mobKill117=(m,was)=>{try{if(m&&!was&&m.dead&&!m.g117&&(typeof W33==='undefined'||W33.mode==='solo'||m.my33>0)){m.g117=1;
  const dg=!!(window.dgOf96&&dgOf96()),lv=(m.lv|0)||P.lv,c=CK[Math.random()*5|0];
  if(m.boss){if(Math.random()<.3){let g=lv>=120?3:lv>=60?2:1;if(dg&&Math.random()<.25)g=4;addDrop(GK(c,g),m.x,m.y)}if(Math.random()<.12)addDrop('drill117',m.x+10,m.y);if(Math.random()<.1)addDrop('plier117',m.x-10,m.y)}
- else{if(Math.random()<.015)addDrop(GK(c,1),m.x,m.y);if(dg){if(Math.random()<.015)addDrop('drill117',m.x,m.y);if(Math.random()<.01)addDrop('plier117',m.x,m.y)}}}}catch(e){}return r};window.mobKill=mobKill}
+ else{if(Math.random()<.015)addDrop(GK(c,1),m.x,m.y);if(dg){if(Math.random()<.015)addDrop('drill117',m.x,m.y);if(Math.random()<.01)addDrop('plier117',m.x,m.y)}}}}catch(e){}};
 // ---------- ค่าพลังเข้า PTX ----------
 function want(){const W={};const ad=o=>{for(const k in o)W[k]=(W[k]||0)+o[k]};for(const s of SL){const id=P.armor&&P.armor[s];if(!id)continue;const L=(GS.s[id]||[]).filter(Boolean);for(const k of L){const q=PG(k);if(q)ad(GC[q.c].fx(q.g))}
  const n=GS.h[id]|0;if(n>=2&&L.length===n){const c0=PG(L[0]);if(c0&&L.every(k=>PG(k).c===c0.c))ad(GC[c0.c].set)}}return W}

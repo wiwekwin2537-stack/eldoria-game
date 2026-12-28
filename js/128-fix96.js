@@ -45,8 +45,8 @@ C2.portals.length=0;DG96.forEach((d,i)=>C2.portals.push({n:d.e+' '+d.n,lv:d.lv[0
 // ป้ายวงเวทออก
 {const _dl=window.dgExitLbl11;if(typeof _dl==='function')window.dgExitLbl11=function(){if(dgOf96())return '🏙️ กลับนครวารี (E)';return _dl.apply(this,arguments)}}
 // บอส: แก่นบอส ×3 + ชุดบอส 25%
-{const _mk=mobKill;mobKill=function(m){const was=!!(m&&m.dead);const r=_mk.apply(this,arguments);try{const d=dgOf96();if(d&&m&&!was&&m.dead&&m.boss&&!m.k96&&(W33.mode==='solo'||m.my33>0)){m.k96=1;
-   inv[d.ing]=(inv[d.ing]|0)+3;try{dmgTxt(P.x,P.y-60,'👑 '+d.inn+' ×3','#ffd84a',true)}catch(e){}if(Math.random()<.25&&typeof drop59==='function'){try{drop59(m)}catch(e){}}refreshInv()}}catch(e){console.warn('dg96 boss',e)}return r};window.mobKill=mobKill}
+window.mobKill96=(m,was)=>{try{const d=dgOf96();if(d&&m&&!was&&m.dead&&m.boss&&!m.k96&&(W33.mode==='solo'||m.my33>0)){m.k96=1;
+ inv[d.ing]=(inv[d.ing]|0)+3;try{dmgTxt(P.x,P.y-60,'👑 '+d.inn+' ×3','#ffd84a',true)}catch(e){}if(Math.random()<.25&&typeof drop59==='function'){try{drop59(m)}catch(e){}}refreshInv()}}catch(e){console.warn('dg96 boss',e)}};
 // ---------- วัตถุดิบ: ชื่อ คำอธิบาย น้ำหนัก ไอคอน ที่มา ----------
 const MATS96={};for(const d of DG96){MATS96[d.raw]={n:d.rn,col:d.col,core:0,d};MATS96[d.ing]={n:d.inn,col:d.col,core:1,d}}window.MATS96=MATS96;
 for(const k in MATS96){const M=MATS96[k];INVMETA[k]=[M.n,(M.core?'แก่นบอสของ':'วัตถุดิบจาก')+M.d.n+' (Lv.'+M.d.lv[0]+'–'+M.d.lv[1]+') · นำไปให้ช่างหลอมอัสตราในนครวารีแลกหินตีบวก/หินพร/อัญมณี'];

@@ -42,10 +42,9 @@ try{const _mi=matIcon;matIcon=function(key){let gi=PK.indexOf(key),pet=true;if(g
 try{for(const k of PK.concat(MK))if(window.IURL)delete IURL['mat:'+k]}catch(e){}
 {const _s=src7;src7=function(key){let S=[];try{S=_s(key)||[]}catch(e){}const k=String(key).replace(/^mat:/,'');let gi=PK.indexOf(k);if(gi<0)gi=MK.indexOf(k);if(gi>=0)S=[['⚔️','ดรอปจากมอน Lv.'+LVR[gi]+' (3%)'],['👑','บอสระดับเดียวกัน 50% ครั้งละ 2–4 ชิ้น'+(gi>0?' · บอสขั้นก่อนหน้ามีโอกาสดรอปขั้นนี้ 15%':'')]];return S};window.src7=src7}
 const grOf=m=>{try{if(window.dgOf96&&dgOf96())return 3}catch(e){}const lv=(m&&(m.lv||m.L))|0||P.lv;return lv>=150?3:lv>=100?2:lv>=50?1:0};
-{const _mk=mobKill;mobKill=function(m){const was=!!(m&&m.dead);if(m&&!was)m.s112=1;// ปิดดรอปชิ้นส่วนแบบเดิม (fix112 ทองแดงอย่างเดียว)
- const r=_mk.apply(this,arguments);try{if(m&&!was&&m.dead&&!m.s115&&(typeof W33==='undefined'||W33.mode==='solo'||m.my33>0)){m.s115=1;const gi=grOf(m),pick=g=>(Math.random()<.5?PK:MK)[g];
-  if(m.boss){if(Math.random()<.5){const n=2+(Math.random()*3|0);for(let i=0;i<n;i++)addDrop(pick(gi),m.x+(Math.random()-.5)*24,m.y)}if(gi<3&&Math.random()<.15)addDrop(pick(gi+1),m.x,m.y)}
-  else if(Math.random()<.03)addDrop(pick(gi),m.x,m.y)}}catch(e){}return r};window.mobKill=mobKill}
+window.mobKill115=(m,was)=>{try{if(m&&!was&&m.dead&&!m.s115&&(typeof W33==='undefined'||W33.mode==='solo'||m.my33>0)){m.s115=1;const gi=grOf(m),pick=g=>(Math.random()<.5?PK:MK)[g];
+ if(m.boss){if(Math.random()<.5){const n=2+(Math.random()*3|0);for(let i=0;i<n;i++)addDrop(pick(gi),m.x+(Math.random()-.5)*24,m.y)}if(gi<3&&Math.random()<.15)addDrop(pick(gi+1),m.x,m.y)}
+ else if(Math.random()<.03)addDrop(pick(gi),m.x,m.y)}}catch(e){}};
 // รายการสัตว์ทั้งหมด + ที่มีแล้ว
 const allP=()=>ANIMS.filter(a=>a.pet),allM=()=>ANIMS.filter(a=>a.mount);
 const ownP=k=>!!((window.E92&&E92.pets&&k in E92.pets)||HOME.pet===k);

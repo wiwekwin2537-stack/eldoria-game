@@ -53,10 +53,10 @@ function waveStart93(){RG93.wave=1;RG93.waveT=WAVE93;RG93.meter=RG93.need;try{E9
 // ---------- ฆ่ามอน: คอมโบ / สังหารหมู่ / ของ / เกจ ----------
 const comboMul93=()=>1+Math.min(.6,Math.floor(RG93.combo/5)*.02);
 const partyMul93=()=>1+Math.min(.8,RG93.partyN*.2);
-{const _mk=mobKill;mobKill=function(m){const was=!!(m&&m.dead);const r=_mk.apply(this,arguments);
-  try{if(!m||was||!m.dead||!inRage93())return r;
+window.mobKill93=(m,was)=>{
+  try{if(!m||was||!m.dead||!inRage93())return;
    if(W33.mode!=='mirror'&&!m.boss&&!RG93.wave){RG93.meter=Math.min(RG93.need,RG93.meter+1);if(RG93.meter>=RG93.need){waveStart93();send93(true)}}
-   const mine=W33.mode==='solo'||m.my33>0;if(!mine)return r;
+   const mine=W33.mode==='solo'||m.my33>0;if(!mine)return;
    const now=performance.now();RG93.combo=now-RG93.comboT<4000?RG93.combo+1:1;RG93.comboT=now;if(RG93.combo>RG93.best)RG93.best=RG93.combo;
    try{E92.f.kills=(E92.f.kills|0)+1;if(RG93.combo>(E92.f.best|0))E92.f.best=RG93.combo}catch(e){}
    if([50,100,200,300,500,1000].indexOf(RG93.combo)>=0){try{banner('🔥 คอมโบ '+RG93.combo+'!','XP +'+Math.round((comboMul93()-1)*100)+'% — อย่าให้ขาด!','green');sfx('lvl');if(RG93.combo>=200&&NET.on)netSend({t:'chat',ch:'gen',txt:'🔥 '+P.name+' คอมโบ '+RG93.combo+' ในทุ่งสังหาร!'})}catch(e){}}
@@ -66,7 +66,7 @@ const partyMul93=()=>1+Math.min(.8,RG93.partyN*.2);
    else{if(m.gold93){for(let i=0;i<10;i++)addDrop('coin',m.x+(Math.random()-.5)*30,m.y);add('star92',2,'🌟 +2','#ffd86a')}
     else if(Math.random()<(m.elite?.5:.06))add('star92',1,'🌟 +1','#ffd86a');
     if(Math.random()<.003)add('egg92',1,'🥚 ไข่สัตว์ลึกลับ!','#ffe08a')}
-   if(RG93.combo%25===0){try{refreshInv();save92()}catch(e){}}}catch(e){console.warn('rage93 kill',e)}return r};window.mobKill=mobKill}
+   if(RG93.combo%25===0){try{refreshInv();save92()}catch(e){}}}catch(e){console.warn('rage93 kill',e)}};
 /* ตัวคูณฉากทุ่งสังหารก่อนคิดเลเวลและดาวตำนาน */
 window.rageSceneXp = n => inRage93() && typeof n==='number' && n>0
   ? Math.round(n*.4*comboMul93()*partyMul93()) : n;

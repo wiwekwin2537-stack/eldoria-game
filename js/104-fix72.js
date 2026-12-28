@@ -136,11 +136,11 @@ window.pbSpawn72=pbSpawn72;
 {const _zh=zHit;zHit=function(x,y){try{if(D&&D.zone&&D.zone.K&&!D.dg&&!P.dead&&!window.INPT10&&Math.abs(x-P.x)<.5&&Math.abs(y-P.y)<.5){const N=NAT16[D.zone.Zd&&D.zone.Zd.id];if(N&&!N.lava){window.INPT10=1;try{return _zh.apply(this,arguments)}finally{window.INPT10=0}}}}catch(e){}return _zh.apply(this,arguments)};window.zHit=zHit}
 {const _ez=enterZone;enterZone=function(i){const r=_ez.apply(this,arguments);setTimeout(()=>{try{pbSpawn72()}catch(e){}},2600);return r};window.enterZone=enterZone}
 setInterval(()=>{try{if(pbZone72()&&!PAUSED)pbSpawn72()}catch(e){}},15000);
-{const _mk=mobKill;mobKill=function(m){const r=_mk.apply(this,arguments);try{if(m&&m.pb72&&!m.pbRew72){m.pbRew72=1;const T=PBT72[m.pbi|0],key=(m.pbz||'')+':'+(m.pbi|0),st=PB72.get(),now=srvNow();st.k[key]=now;
-   if(now-(st.c[key]||0)<PB72.ms){PB72.set(st);sysSay('👹 รับรางวัล '+T.n+' ไปแล้ว — รออีก '+Math.ceil((PB72.ms-(now-st.c[key]))/60000)+' นาที');return r}
-   st.c[key]=now;PB72.set(st);const W=T.rw,R=[];const add=(k,n,lab)=>{n=Math.round(n);if(n>0){inv[k]=(inv[k]|0)+n;R.push(lab+' ×'+n.toLocaleString())}};
-   add('coin',W.coin*(1+(m.L|0)/40),'🪙');add('estone',W.est,'💎 หินเสริมพลัง');add('gem',W.gem,'💎 อัญมณี');if(Math.random()<W.bl)add('bless',1,'✨ หินพร');
-   try{/* fix125: เดิมคิด % จากเลเวลผู้เล่น → Lv.150 ฟาร์มอสูรปาร์ตี้ป่าลำธาร (Lv.29) ได้ 1.8 เลเวลทุก 20 นาที · คิดจากเลเวลที่ต่ำกว่าระหว่างผู้เล่นกับอสูร */const x=Math.round(need(Math.min(P.lv,(m.L|0)||P.lv))*W.xp);gainXp(x);R.push('⭐ XP +'+x.toLocaleString())}catch(e){}
-   if(Math.random()<W.set){const nm=setPiece72(setIdx72());if(nm){R.push('👑 '+nm);try{chatAnn((P.name||'ผู้กล้า')+' ได้ชุดบอส '+nm+' จาก'+T.n+'!')}catch(e){}}}
-   try{refreshInv();saveGame(true)}catch(e){}banner('👹 ปราบ'+T.n+'!',R.slice(0,3).join(' · '),'');sysSay('👹 รางวัล'+T.n+': '+R.join(' · '))}}catch(e){console.warn('pb72',e)}return r};window.mobKill=mobKill}
+window.mobKill72=m=>{try{if(m&&m.pb72&&!m.pbRew72){m.pbRew72=1;const T=PBT72[m.pbi|0],key=(m.pbz||'')+':'+(m.pbi|0),st=PB72.get(),now=srvNow();st.k[key]=now;
+ if(now-(st.c[key]||0)<PB72.ms){PB72.set(st);sysSay('👹 รับรางวัล '+T.n+' ไปแล้ว — รออีก '+Math.ceil((PB72.ms-(now-st.c[key]))/60000)+' นาที');return}
+ st.c[key]=now;PB72.set(st);const W=T.rw,R=[];const add=(k,n,lab)=>{n=Math.round(n);if(n>0){inv[k]=(inv[k]|0)+n;R.push(lab+' ×'+n.toLocaleString())}};
+ add('coin',W.coin*(1+(m.L|0)/40),'🪙');add('estone',W.est,'💎 หินเสริมพลัง');add('gem',W.gem,'💎 อัญมณี');if(Math.random()<W.bl)add('bless',1,'✨ หินพร');
+ try{/* fix125: เดิมคิด % จากเลเวลผู้เล่น → Lv.150 ฟาร์มอสูรปาร์ตี้ป่าลำธาร (Lv.29) ได้ 1.8 เลเวลทุก 20 นาที · คิดจากเลเวลที่ต่ำกว่าระหว่างผู้เล่นกับอสูร */const x=Math.round(need(Math.min(P.lv,(m.L|0)||P.lv))*W.xp);gainXp(x);R.push('⭐ XP +'+x.toLocaleString())}catch(e){}
+ if(Math.random()<W.set){const nm=setPiece72(setIdx72());if(nm){R.push('👑 '+nm);try{chatAnn((P.name||'ผู้กล้า')+' ได้ชุดบอส '+nm+' จาก'+T.n+'!')}catch(e){}}}
+ try{refreshInv();saveGame(true)}catch(e){}banner('👹 ปราบ'+T.n+'!',R.slice(0,3).join(' · '),'');sysSay('👹 รางวัล'+T.n+': '+R.join(' · '))}}catch(e){console.warn('pb72',e)}};
 }catch(e){console.warn('fix72',e)}

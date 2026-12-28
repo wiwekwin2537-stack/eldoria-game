@@ -22,9 +22,7 @@ try{const _mi=matIcon;matIcon=function(key){if(key!=='pshard112'&&key!=='mshard1
  k.fillStyle='#ffe08a';k.font='bold 14px system-ui';k.fillText('★',30,44);return c};window.matIcon=matIcon}catch(e){}
 for(const k of ['pshard112','mshard112'])try{if(window.INVORDER&&!INVORDER.includes(k))INVORDER.push(k)}catch(e){}
 {const _s=src7;src7=function(key){let S=[];try{S=_s(key)||[]}catch(e){}const k=String(key).replace(/^mat:/,'');if(k==='pshard112'||k==='mshard112')S=[['⚔️','ดรอปจากมอนทุกแมพ 2.5% (ดันเจี้ยนนครวารี 5%)'],['👑','บอส 50% ครั้งละ 2–4 ชิ้น']];return S};window.src7=src7}
-{const _mk=mobKill;mobKill=function(m){const was=!!(m&&m.dead);const r=_mk.apply(this,arguments);try{if(m&&!was&&m.dead&&!m.s112&&(typeof W33==='undefined'||W33.mode==='solo'||m.my33>0)){m.s112=1;
-  const dg=!!(window.dgOf96&&dgOf96());if(m.boss){if(Math.random()<.5){const n=2+(Math.random()*3|0);for(let i=0;i<n;i++)addDrop(Math.random()<.5?'pshard112':'mshard112',m.x+(Math.random()-.5)*20,m.y)}}
-  else if(Math.random()<(dg?.05:.025))addDrop(Math.random()<.5?'pshard112':'mshard112',m.x,m.y)}}catch(e){}return r};window.mobKill=mobKill}
+/* old tier-0 shard drop disabled by fix115 and removed during mobKill consolidation */
 // ---------- ค่าพลังสัตว์ขี่ → PTX ----------
 const mfx112=s=>({hp:.02*s,spd:.01*s,dr:.006*s});
 {const _p=PTX;PTX=function(){const o=_p.apply(this,arguments);try{if(!o)return o;const s=HOME.mount?mStar(HOME.mount):0,key=(HOME.mount||'')+':'+s;if(o.__k112!==key){const old=o.__a112||{};for(const k in old)o[k]=(o[k]||0)-old[k];const W=s?mfx112(s):{};for(const k in W)o[k]=(o[k]||0)+W[k];o.__a112=W;o.__k112=key}}catch(e){}return o};window.PTX=PTX}

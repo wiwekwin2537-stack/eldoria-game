@@ -158,8 +158,8 @@ function drop101(si,m){const S=B101[si],kind=PCS101[Math.random()*PCS101.length|
  try{flash(S.r[1],.3);sfx('chest');banner('🌀 ดรอปของเซ็ตใหม่!',ITEMS[id].name+' ['+S.r[0]+']','')}catch(e){}try{sysSay('🌀 ได้ '+ITEMS[id].name+' ['+S.r[0]+'] — เปิดกระเป๋า 🎒 เพื่อสวมใส่ (ต้อง Lv.'+S.lv+')')}catch(e){}
  try{if(typeof chatAnn==='function')chatAnn((P.name||'ผู้กล้า')+' ได้ '+ITEMS[id].name+' ['+S.r[0]+'] ในดันเจี้ยนนครวารี!')}catch(e){}}
 window.drop101=drop101;
-{const _mk=mobKill;mobKill=function(m){const was=!!(m&&m.dead);const r=_mk.apply(this,arguments);try{const d=window.dgOf96&&dgOf96();if(d&&m&&!was&&m.dead&&!m.d101&&(W33.mode==='solo'||m.my33>0)){m.d101=1;const si=B101.findIndex(S=>S.dg===d.id);
-   if(si>=0){const ch=m.boss?.4:m.elite?.04:.005;if(Math.random()<ch)drop101(si,m)}}}catch(e){console.warn('drop101',e)}return r};window.mobKill=mobKill}
+window.mobKill101=(m,was)=>{try{const d=window.dgOf96&&dgOf96();if(d&&m&&!was&&m.dead&&!m.d101&&(W33.mode==='solo'||m.my33>0)){m.d101=1;const si=B101.findIndex(S=>S.dg===d.id);
+ if(si>=0){const ch=m.boss?.4:m.elite?.04:.005;if(Math.random()<ch)drop101(si,m)}}}catch(e){console.warn('drop101',e)}};
 // ที่มาของไอเท็ม
 {const _s=src7;src7=function(key){let S=[];try{S=_s(key)}catch(e){}try{const id=String(key).replace(/^item:/,''),it=ITEMS[id];if(it&&it.c2101){const B=B101[it.tier-T0_101],d=(window.DG96||[]).find(q=>q.id===B.dg);
    S=S.filter(q=>!/บอส|ยังไม่มีข้อมูล|โต๊ะคราฟ/.test(q[1]));S.unshift(['🌀',(d?d.e+' '+d.n:'ดันเจี้ยน')+' (นครวารี) — บอส 40% · มอนหัวหน้า 4% · มอนทั่วไป 0.5% · ต้อง Lv.'+B.lv])}}catch(e){}return S};window.src7=src7}

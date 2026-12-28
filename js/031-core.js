@@ -1013,20 +1013,112 @@ function zHurt(src,dmg,kbm,msg){if(P.iframe>0||P.hp<=0)return;noteBossFight(src)
  P.hp=Math.max(0,P.hp-dmg);P.iframe=BAL.iframe;P.stun=BAL.stun*.8;const kb=BAL.kb*(kbm||1);P.kx=nx*kb;P.ky=ny*kb;P.red=.28;P.sinceHit=0;
  for(let i=0;i<10;i++)fx.push({x:P.x,y:P.y-20,vx:(Math.random()-.5)*160,vy:-50-Math.random()*90,l:.6,c:'200,30,40'});
  dmgTxt(P.x,P.y-44,'-'+dmg,'#ff5a5a');gid('msg').textContent=(msg||'โดนโจมตี')+' เลือด -'+dmg;if(P.hp<=0)die()}
-function mobKill(m){const Zm=D.zone,Zd=Zm.Zd;sfx('splat');m.dead=true;try{if(window.BOOK65)BOOK65.onKill(m)}catch(e){}/* v5.71 สมุดมอนสเตอร์ นับตอนตาย (มอนถูกลบจากรายการภายใน ~50ms) */
- for(let i=0;i<(m.boss?40:12);i++)fx.push({x:m.x,y:m.y-12*m.sc,vx:(Math.random()-.5)*(m.boss?260:140),vy:-40-Math.random()*(m.boss?160:90),l:.7,c:m.boss?'255,216,74':'220,200,180'});
- const coin=Math.round((3+m.L*1.2)*(m.elite?3:1)*(m.boss?30:1));inv.coin+=coin;dmgTxt(m.x,m.y-34*m.sc,'+'+coin+' 🪙','#ffd84a',m.boss);
- for(let i=0;i<Math.min(6,2+(m.L>>4));i++)addDrop('coin',m.x,m.y);
- if(m.boss){for(let i=0;i<rndi(3,6);i++)addDrop(Zd.ing,m.x,m.y);for(let i=0;i<rndi(3,6);i++)addDrop(Zd.raw,m.x,m.y);if(Zd.id==='diamond')for(let i=0;i<4;i++)addDrop('gem',m.x,m.y);
-  say('🏆 ปราบ '+m.nm+' สำเร็จ! บอสจะกลับมาอีกใน 3 นาที');sfx('chest');D.boss=null;D.bossT=180}
- else{if(Math.random()<(m.elite?1:.3))for(let i=0;i<(m.elite?2:1);i++)addDrop(Zd.raw,m.x,m.y);if(m.elite&&Math.random()<.4)addDrop(Zd.ing,m.x,m.y)}
- refreshInv();
- const quota = window.RN153?.kill;
- const reward = quota?.mob === m ? quota : null;
- setTimeout(() => {
-   const xp = mobXp(m.L)*(m.elite?3:1)*(m.boss?15:1);
-   gainXp(reward?.earned && window.rageKillXp153 ? rageKillXp153(xp, reward.f) : xp);
- }, 30)}
+function mobKill(m){
+ const wasDead=!!(m&&m.dead);
+ const rage153=window.rageKillStart153?rageKillStart153(m):null;
+ try{
+  if(m&&!wasDead)m.s112=1;/* fix115 ปิดดรอปชิ้นส่วนแบบเดิม (fix112) */
+  try{if(m&&m.uid&&window.M83&&M83.cur===m&&typeof W33!=='undefined'&&W33.mode==='host'&&typeof atkId!=='undefined'&&M83.l0!==atkId&&m.last===atkId&&!(m.my33>0))m.my33=Math.max(1,M83.h0)}catch(e){}
+  const inWb=!!(m&&m.wb10&&typeof inWb10==='function'&&inWb10());
+  if(inWb){
+   if(!WB10.killed){m.dead=false;m.hp=Math.max(0,m.hp);return}
+   m.ok33=1;m.my33=m.my33>0?m.my33:1;
+  }
+  let hostNoHitFx82=false;
+  if(!inWb){try{hostNoHitFx82=!!(m&&!m.dead&&m.uid&&typeof W33!=='undefined'&&W33.mode==='host'&&typeof NET!=='undefined'&&NET.others&&NET.others.size>0&&!(m.my33>0))}catch(e){}}
+  let lb78=null,pb78=false;
+  try{if(m&&m.lb62&&typeof in62==='function'&&in62()&&!D.won)lb78=D.lb62;pb78=!!(m&&m.pb72&&!m.pbRew72)}catch(e){}
+  const wasWon69=!!(typeof D!=='undefined'&&D&&D.won);
+  const lbPre64=!!(m&&m.lb62&&typeof D!=='undefined'&&D&&D.lb62!=null&&!D.won),lbIdx64=typeof D!=='undefined'&&D?D.lb62:null;
+  if(m&&m.boss&&typeof D!=='undefined'&&D&&D.dg&&!m.lb62&&typeof DG!=='undefined'){D.rep64=D.dg<(DG.max|0)}
+  const isLb62=!!(m&&m.lb62&&typeof in62==='function'&&in62()),lbIdx62=isLb62&&D?D.lb62:null;
+  const preAlive59=!!(m&&!m.dead),isBoss59=!!(m&&m.boss);
+  let runInner=true;
+  if(m&&m.uid&&typeof W33!=='undefined'&&W33.mode!=='solo'){
+   if(W33.mode==='mirror'){
+    if(!m.ok33){m.hp=1;m.dead=false;m.pend33=m.pend33||performance.now();runInner=false}
+   }else{
+    if(typeof NET!=='undefined'&&NET.others&&NET.others.size)netSend({t:'sx',k:'mk',uid:m.uid});
+    if(!(m.my33>0)&&typeof NET!=='undefined'&&NET.others&&NET.others.size){
+     m.dead=true;if(m.boss&&D){D.boss=null;D.bossT=180}if(typeof partyXp33==='function')partyXp33(m);
+     runInner=false;
+    }
+   }
+  }
+  if(runInner){
+   const c0_31=inv.coin;
+   if(window.mobKill31Step)mobKill31Step(1);
+   try{
+    const wasDead20=!!(m&&m.dead);
+    const dg11=typeof D!=='undefined'&&D&&D.dg,dgMax11=typeof DG!=='undefined'?DG.max:0,dgSel11=typeof DG!=='undefined'?DG.sel:0;
+    const c0_10=inv.coin;
+    let runCore=true;
+    if(m&&m.wb10&&typeof WB10!=='undefined'&&!WB10.killed){m.dead=false;m.hp=Math.max(1,m.hp);runCore=false}
+    else if(m&&m.wb10&&typeof D!=='undefined'&&D){D.boss=null;D.bossT=1e9}
+    if(runCore){
+     const c0_hard=inv.coin;
+     const isTower10=!!(typeof D!=='undefined'&&D&&D.tower10&&m&&m.tower10);
+     if(isTower10){D.boss=null;D.bossT=1e9}
+     const bcdKey=m&&m.boss&&typeof D!=='undefined'&&D&&D.zone&&typeof BCD8!=='undefined'?(D.dg?'dg'+D.dg:'z'+D.zone.zi):null;
+     const c0_hooks=inv.coin,wasDeadHooks=!!(m&&m.dead);
+     const Zm=D.zone,Zd=Zm.Zd;sfx('splat');m.dead=true;try{if(window.BOOK65)BOOK65.onKill(m)}catch(e){}/* v5.71 สมุดมอนสเตอร์ นับตอนตาย (มอนถูกลบจากรายการภายใน ~50ms) */
+     for(let i=0;i<(m.boss?40:12);i++)fx.push({x:m.x,y:m.y-12*m.sc,vx:(Math.random()-.5)*(m.boss?260:140),vy:-40-Math.random()*(m.boss?160:90),l:.7,c:m.boss?'255,216,74':'220,200,180'});
+     const coin=Math.round((3+m.L*1.2)*(m.elite?3:1)*(m.boss?30:1));inv.coin+=coin;dmgTxt(m.x,m.y-34*m.sc,'+'+coin+' 🪙','#ffd84a',m.boss);
+     for(let i=0;i<Math.min(6,2+(m.L>>4));i++)addDrop('coin',m.x,m.y);
+     if(m.boss){for(let i=0;i<rndi(3,6);i++)addDrop(Zd.ing,m.x,m.y);for(let i=0;i<rndi(3,6);i++)addDrop(Zd.raw,m.x,m.y);if(Zd.id==='diamond')for(let i=0;i<4;i++)addDrop('gem',m.x,m.y);
+      say('🏆 ปราบ '+m.nm+' สำเร็จ! บอสจะกลับมาอีกใน 3 นาที');sfx('chest');D.boss=null;D.bossT=180}
+     else{if(Math.random()<(m.elite?1:.3))for(let i=0;i<(m.elite?2:1);i++)addDrop(Zd.raw,m.x,m.y);if(m.elite&&Math.random()<.4)addDrop(Zd.ing,m.x,m.y)}
+     refreshInv();
+     const quota=window.RN153?.kill;
+     const reward=quota?.mob===m?quota:null;
+     setTimeout(()=>{
+      const xp=mobXp(m.L)*(m.elite?3:1)*(m.boss?15:1);
+      gainXp(reward?.earned&&window.rageKillXp153?rageKillXp153(xp,reward.f):xp);
+     },30);
+     if(typeof SD!=='undefined'&&Math.random()<(m.boss?.35:m.elite?.03:0))addDrop('phoenix',m.x,m.y);
+     if(m.boss&&typeof chatAnn==='function'&&typeof GUILD!=='undefined'){chatAnn((P.name||'ผู้กล้า')+' ปราบ '+m.nm+' Lv.'+m.L+' สำเร็จ!');const g=GUILD.mem[Math.random()*GUILD.mem.length|0];setTimeout(()=>chatSay('guild',g[0],'โหดมาก! ล้มบอสได้แล้ว 🔥',g[1]),1500);if(typeof saveGame==='function')saveGame()}
+     if(typeof JFAM!=='undefined'){const j=JFAM[m.f];if(j&&Math.random()<(m.boss?1:m.elite?.9:.45))for(let i=0;i<(m.boss?4:1);i++)addDrop(j,m.x,m.y);if(D&&D.dg&&!m.boss&&Math.random()<.08+D.dg/600)addDrop('estone',m.x,m.y)}
+     if(typeof questEv==='function'){questEv('kill',m.f,m);if(m.boss)questEv('boss')}
+     if(D&&D.dg&&m.boss&&typeof DG!=='undefined'){D.bossT=0;D.chest={x:D.zone.arena.x*T+16,y:D.zone.arena.y*T+16,open:false};const f=D.dg;if(typeof dgUseKey11!=='function'&&DG.max<=f&&f<DGMAX7()){DG.max=f+1;DG.sel=f+1}if(typeof saveX==='function')saveX();if(typeof chatAnn==='function')chatAnn((P.name||'ผู้กล้า')+' พิชิตดันเจี้ยนชั้น '+f+'!');say('🏆 ชนะบอส! กล่องสมบัติปรากฏกลางห้อง — เดินไปกด E เปิด')}
+     if(typeof RUNE_EL!=='undefined'){const dg=D&&D.dg?D.dg:0,p=m.boss?.45:m.elite?.07:.012+dg/2500;if(Math.random()<p){const els=Object.keys(RUNE_EL),g=m.boss&&Math.random()<.25?2:1;addDrop('r_'+pick(els)+g,m.x,m.y)}}
+     if(m.boss&&D&&D.zone&&typeof STORY!=='undefined'){if(D.dg){if(D.dg>=100)STORY.f100=1}else{const id=D.zone.Zd.id;if(id&&typeof ZBN!=='undefined'&&ZBN[id])STORY.boss[id]=1}if(typeof saveStory==='function')saveStory()}
+     if(typeof PAK!=='undefined'){const dg=D&&D.dg?D.dg:0,p=m.boss?.3:m.elite?.05:.006+dg/12000;if(Math.random()<p){const ks=Object.keys(PAK),k=ks[Math.random()*3|0],t=(m.boss&&dg>=50&&Math.random()<.3)||(m.boss&&m.abyss)?2:1;addDrop('pa_'+k+'_'+t,m.x,m.y)}}
+     if(typeof ultGain==='function')ultGain(m.boss?25:m.elite?6:2.2);
+     if(!wasDeadHooks&&typeof Hooks!=='undefined'&&typeof EventBus!=='undefined'&&typeof EV!=='undefined'){try{const d=inv.coin-c0_hooks;if(d>0){const nd=Math.round(Hooks.apply('coin',d,{m}));if(nd>d){inv.coin+=nd-d;refreshInv()}}
+      const info={m,id:m.mid||null,x:m.x,y:m.y,level:m.L,boss:!!m.boss,elite:!!m.elite,floor:D&&D.dg||0,zone:D&&D.zone&&D.zone.Zd&&D.zone.Zd.id||null};EventBus.emit(EV.MONSTER_DIED,info);if(m.boss)EventBus.emit(EV.BOSS_DIED,info)}catch(e){console.warn('[monsters] kill',e)}}
+     if(bcdKey){const o=BCD8.get();o[bcdKey]=srvNow();BCD8.set(o);if(!D||!D.dg){try{if(D&&D.zone){D.bossT=BCD8.ms.z/1000;say('🏆 ปราบบอสสำเร็จ! บอสจะกลับมาอีกใน 10 นาที (ออกแล้วเข้าใหม่ก็ไม่รีเซ็ต)')}}catch(e){}}}
+     if(isTower10&&typeof towerBossWin10==='function')towerBossWin10(m);
+     if(typeof HARD10!=='undefined'){try{if(!(D&&(D.tower10||D.wb10))&&inv.coin>c0_hard){inv.coin+=Math.round((inv.coin-c0_hard)*.3);const Zd2=D&&D.zone&&D.zone.Zd;if(Zd2&&Math.random()<(m.boss?1:.25))addDrop(m.boss?Zd2.ing:Zd2.raw,m.x,m.y);if(Math.random()<(m.boss?1:.03))addDrop('estone',m.x,m.y)}}catch(e){}}
+    }
+    if(typeof EV11!=='undefined'){try{const e=EV11.cur;if(e&&!(D&&(D.tower10||D.wb10))){if(e.k==='gold'&&inv.coin>c0_10)inv.coin+=inv.coin-c0_10;if(e.k==='drop'){const Zd3=D&&D.zone&&D.zone.Zd;if(Zd3&&Zd3.raw){addDrop(Zd3.raw,m.x,m.y);if(m.boss||m.elite)addDrop(Zd3.ing,m.x,m.y)}}}}catch(_){}}
+    if(typeof dgUseKey11==='function'){try{if(dg11&&m.boss){DG.max=dgMax11;DG.sel=dgSel11;saveX();if(dg11<DGMAX7()){addDrop('dgkey',m.x,m.y);setTimeout(()=>{try{say('🗝️ บอสดรอปกุญแจดันเจี้ยน! เปิดกล่องแล้วใช้กุญแจลงชั้น '+(dg11+1))}catch(_){}},1200)}}}catch(_){}}
+    if(typeof recipe12==='function'){try{if(!m.wb10){const n=m.boss?4+Math.floor(Math.random()*3):m.elite?2:(Math.random()<.3?1:0);for(let i=0;i<n;i++)addDrop('essf',m.x,m.y)}}catch(e){}}
+    if(typeof NZ15!=='undefined'){try{const Zd4=D&&D.zone&&D.zone.Zd,nz=Zd4&&NZ15.find(q=>q.id===Zd4.id);if(nz&&!m.wb10){if(Math.random()<(m.boss?1:.25))for(let i=0;i<(m.boss?4:1);i++)addDrop(nz.raw,m.x,m.y);if(Math.random()<(m.boss?1:m.elite?.6:.15))for(let i=0;i<(m.boss?5:1);i++)addDrop(nz.ing,m.x,m.y);if(Math.random()<(m.boss?.5:.02)){const zl=((nz.lv&&nz.lv[0])|0),ct=[1,2,3,4,5].filter(n=>SMQ[n]&&zl>=(SMQ[n].lv|0)).length,t=Math.max(1,Math.min(5,ct+(m.boss?1:0))),id=(Math.random()<.5?'axe':'pick')+t;if(window.toolDrop152)toolDrop152(m,id);else{GEAR[id]=(GEAR[id]|0)+1;try{refreshInv()}catch(_){}say('🎁 '+m.nm+' ทิ้ง '+ITEMS[id].name+'!');sfx('chest')}}}}catch(e){}}
+    if(typeof st20Add==='function'){try{if(m&&!wasDead20&&!m.wb10&&!window.__IN_OTHER8){st20Add('kills');if(m.boss)st20Add('boss')}}catch(e){}}
+   }finally{if(window.mobKill31Step)mobKill31Step(-1)}
+   if(window.mobKill31Post)mobKill31Post(m,c0_31);
+  }
+  if(window.mobKill59)mobKill59(m,preAlive59,isBoss59);
+  if(isLb62&&window.mobKill62)mobKill62(m,lbIdx62);
+  try{if(lbPre64&&typeof D!=='undefined'&&D&&D.won===1&&window.mobKill64)mobKill64(lbIdx64)}catch(e){}
+  try{if(m&&m.lb62&&typeof D!=='undefined'&&D&&D.won&&!wasWon69&&typeof gemEarn69==='function')gemEarn69('lboss')}catch(e){}
+  if(window.mobKill72)mobKill72(m);
+  try{if(lb78!=null&&D&&D.won===1){STORY.lbn77=(STORY.lbn77|0)+1;(STORY.lb77||(STORY.lb77={}))[lb78]=1;saveStory()}if(pb78&&m&&m.pbRew72){STORY.pbn77=(STORY.pbn77|0)+1;saveStory()}}catch(e){}
+  if(inWb){try{if(D){D.boss=null;D.bossT=1e9}}catch(e){}}
+  else if(hostNoHitFx82&&m&&m.dead&&typeof window.deathFx82==='function')deathFx82(m);
+  if(window.mobKill92)mobKill92(m);
+  if(window.mobKill93)mobKill93(m,wasDead);
+  if(window.mobKill96)mobKill96(m,wasDead);
+  if(window.mobKill101)mobKill101(m,wasDead);
+  if(window.mobKill103)mobKill103(m,wasDead);
+  if(window.mobKill111)mobKill111(m,wasDead);
+  if(window.mobKill115)mobKill115(m,wasDead);
+  if(window.mobKill117)mobKill117(m,wasDead);
+  if(window.mobKill131)mobKill131(m,wasDead);
+ }finally{if(rage153&&window.RN153)RN153.kill=rage153.previous}
+ if(rage153&&window.rageKillPost153)rageKillPost153(m,rage153);
+}
+window.mobKill=mobKill;
 function bossSkill(b){const n=b.hp/b.max,enr=n<.3;
  if(n<.5&&!b.summoned||(b.summoned&&n<.25&&b.summoned<2)){b.summoned=(b.summoned||0)+1;for(let i=0;i<2;i++){const Zd=D.zone.Zd,[f,nm,col]=Zd.mobs[i%Zd.mobs.length];const mm=mkMob(f,nm,col,Zd.lv[1],b.x+(i?40:-40),b.y+20,{});mm.aggro=1;mm.st='chase';D.mobs.push(mm)}
   say('⚠️ '+b.nm+' เรียกลูกน้องมาช่วย!');sfx('warp');return}
@@ -1406,7 +1498,7 @@ if(!INVORDER.includes('phoenix'))INVORDER.splice(2,0,'phoenix');
 DROPIMG.phoenix=new Image();DROPIMG.phoenix.src=iconURL('mat:phoenix');
 SD.potion.buy.push({id:'phoenix',name:'ขนนกฟีนิกซ์',mat:'phoenix',emoji:'🪶',price:250,give:'phoenix',note:'ตายแล้วฟื้นได้ทันทีตรงที่ล้ม'});
 // บอส/อีลีทมีโอกาสดรอปขนนก
-{const _mk=mobKill;mobKill=function(m){_mk(m);if(Math.random()<(m.boss?.35:m.elite?.03:0))addDrop('phoenix',m.x,m.y)}}
+/* phoenix feather mobKill drop consolidated into mobKill */
 
 // ---- เลือดบนพื้น ----
 const BLOOD=[];
@@ -1889,7 +1981,7 @@ gid('chatSend').onclick=chatSend;
 setTimeout(()=>{chatSay('guild',GUILD.mem[0][0],'ยินดีต้อนรับสู่'+GUILD.name+' '+(P.name||'')+'! มีอะไรถามในแชทกิลด์ได้เลย (สมาชิกกิลด์เป็น NPC)',GUILD.mem[0][1])},4000);
 // ฉลองเลเวลอัป/ล้มบอส
 function announceGuildLevel(l0){if(P.lv>l0){const m=GUILD.mem[Math.random()*GUILD.mem.length|0];setTimeout(()=>chatSay('guild',m[0],'ยินดีด้วย Lv.'+P.lv+' แล้ว! 🎉',m[1]),1200);saveGame()}}
-{const _mk=mobKill;mobKill=function(m){_mk(m);if(m.boss){chatAnn((P.name||'ผู้กล้า')+' ปราบ '+m.nm+' Lv.'+m.L+' สำเร็จ!');const g=GUILD.mem[Math.random()*GUILD.mem.length|0];setTimeout(()=>chatSay('guild',g[0],'โหดมาก! ล้มบอสได้แล้ว 🔥',g[1]),1500);saveGame()}}}
+/* boss guild announcement mobKill consolidated into mobKill */
 
 // ---------- F) เซฟอัตโนมัติ (บันทึกลงเครื่อง) ----------
 const SAVEK='fm_save_v1';let _lastSave=0;const SAVE_STATE={localError:''};window.SAVE_STATE=SAVE_STATE;
@@ -2336,8 +2428,7 @@ for(const k of ['estone','bless']){if(!INVORDER.includes(k))INVORDER.splice(INVO
   k.strokeStyle='rgba(255,255,255,.6)';k.beginPath();k.moveTo(24,4);k.lineTo(24,42);k.moveTo(8,18);k.lineTo(40,18);k.stroke();if(b){k.fillStyle='#fff';k.font='bold 14px serif';k.textAlign='center';k.fillText('✦',24,32)}}
  return c}}
 for(const k of [...Object.keys(JUNK),'estone','bless','hpp','mpp']){const im=new Image();im.src=iconURL('mat:'+k);DROPIMG[k]=im}
-{const _mk=mobKill;mobKill=function(m){_mk(m);const j=JFAM[m.f];if(j&&Math.random()<(m.boss?1:m.elite?.9:.45))for(let i=0;i<(m.boss?4:1);i++)addDrop(j,m.x,m.y);
- if(D&&D.dg&&!m.boss&&Math.random()<.08+D.dg/600)addDrop('estone',m.x,m.y);questEv('kill',m.f,m);if(m.boss)questEv('boss')}}
+/* junk/estone/questEv mobKill consolidated into mobKill */
 {const _dl=dropLoot;dropLoot=function(x,y,s){_dl(x,y,s);if(s)questEv('kill','slime',s)}}
 // ตีบวกต้องใช้หินเสริมพลัง · หินอวยพรกันลดระดับ
 {const _en=enhItem;enhItem=function(id){const it=ITEMS[id],l=ENH[id]||0;if(l>=MAXP)return _en(id);const need=l+1,mk=MATKEY[it.tier];
@@ -2398,7 +2489,7 @@ function openChest_(){const c=D.chest,f=D.dg;c.open=true;sfx('chest');sfx('gem')
  for(const k of dgReward(f))addDrop(k,c.x,c.y-6);const coins=Math.round(40*Math.min(f,120)*(.8+Math.random()*.4));inv.coin+=coins;dmgTxt(c.x,c.y-30,'+'+coins+' 🪙','#ffd84a',true);
  if(Math.random()<.25+f/300){const t=Math.min(5,Math.floor(f/17)),ks=['sword','staff','bow','helm','chest','pants','arm','neck','ring'],id=ks[Math.random()*ks.length|0]+t;GEAR[id]=(GEAR[id]||0)+1;say('🎁 ได้อุปกรณ์: '+ITEMS[id].name+'!');chatAnn((P.name||'ผู้กล้า')+' ได้ '+ITEMS[id].name+' จากกล่องดันเจี้ยนชั้น '+f)}
  for(let i=0;i<30;i++)fx.push({x:c.x,y:c.y-10,vx:(Math.random()-.5)*180,vy:-60-Math.random()*130,l:.9,c:'255,216,74'});refreshInv();say('🎁 เปิดกล่องสมบัติชั้น '+f+'! '+(f<DGMAX7()?'ยืนที่กล่องแล้วกด E อีกครั้งเพื่อลงชั้น '+(f+1):'🏆 พิชิตดันเจี้ยนครบ 100 ชั้นแล้ว!'));saveX()}
-{const _mk=mobKill;mobKill=function(m){_mk(m);if(D&&D.dg&&m.boss){D.bossT=0;D.chest={x:D.zone.arena.x*T+16,y:D.zone.arena.y*T+16,open:false};const f=D.dg;if(DG.max<=f&&f<DGMAX7()){DG.max=f+1;DG.sel=f+1}saveX();chatAnn((P.name||'ผู้กล้า')+' พิชิตดันเจี้ยนชั้น '+f+'!');say('🏆 ชนะบอส! กล่องสมบัติปรากฏกลางห้อง — เดินไปกด E เปิด')}}}
+/* dungeon boss chest mobKill consolidated into mobKill */
 {const _sd=skDraw;skDraw=function(){_sd();if(D&&D.dg&&D.chest){const c=D.chest,t=performance.now()/1000,x=c.x,y=c.y;ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(x,y+10,20,6,0,0,7);ctx.fill();
  if(!c.open){const g=ctx.createRadialGradient(x,y,2,x,y,40);g.addColorStop(0,'rgba(255,220,120,'+(.35+.15*Math.sin(t*4))+')');g.addColorStop(1,'rgba(255,220,120,0)');ctx.fillStyle=g;ctx.fillRect(x-40,y-40,80,80)}
  ctx.fillStyle='#7a4a22';ctx.fillRect(x-16,y-8,32,18);ctx.fillStyle='#e8c14a';ctx.fillRect(x-16,y-3,32,3);ctx.fillRect(x-2,y-5,4,7);ctx.strokeStyle='#2b1808';ctx.strokeRect(x-15.5,y-7.5,31,17);
@@ -3006,7 +3097,7 @@ function unsocketRune(id){const old=RUNES[id];if(!old)return;if(inv.coin<50){say
 function fuseRune(k){const r=runeOf(k);if(!r||r.g>=3)return;const cost=150*r.g;if((inv[k]|0)<3){say('ต้องมี '+MN(k)+' 3 ชิ้น');sfx('thud');return}if(inv.coin<cost){say('ต้องใช้ '+cost+' เหรียญ');sfx('thud');return}
  inv[k]-=3;inv.coin-=cost;const nk='r_'+r.el+(r.g+1);inv[nk]=(inv[nk]|0)+1;refreshInv();sfx('chest');say('💠 หลอมรวมสำเร็จ! ได้ '+MN(nk));for(let i=0;i<30;i++)rfxP(P.x,P.y-30,(Math.random()-.5)*200,-40-Math.random()*150,.9,RUNE_EL[r.el].rgb,2.5,'spark');icShow('mat',(inv[k]>0)?k:nk)}
 // ดรอปรูน
-{const _mk=mobKill;mobKill=function(m){_mk(m);const dg=D&&D.dg?D.dg:0,p=m.boss?.45:m.elite?.07:.012+dg/2500;if(Math.random()<p){const els=Object.keys(RUNE_EL),g=m.boss&&Math.random()<.25?2:1;addDrop('r_'+pick(els)+g,m.x,m.y)}}}
+/* rune mobKill drop consolidated into mobKill */
 for(const k of RKEYS){const im=new Image();im.src=iconURL('mat:'+k);if(typeof DROPIMG!=='undefined')DROPIMG[k]=im}
 // ร้านกิลด์ขายรูนขั้น I
 {const d=Object.getOwnPropertyDescriptor(SHOP_DATA.guild,'buy');if(d&&d.get){const g0=d.get;Object.defineProperty(SHOP_DATA.guild,'buy',{configurable:true,get(){return g0.call(this).concat(Object.keys(RUNE_EL).map(el=>({id:'rn_'+el,name:'รูน'+RUNE_EL[el].n+' I',mat:'r_'+el+'1',price:400,note:RUNE_EL[el].e+' '+RUNE_EL[el].d+' (ใส่อาวุธ) · ใส่ชุดเกราะ '+RUNE_EL[el].st.toUpperCase()+' +2'})))}})}}
@@ -3694,7 +3785,7 @@ function kingTalk(){const o=D.owner,c=STCH[STORY.ch];
  const n=chNeed();talk(o,'ภารกิจ “'+c.t.replace(/^บทที่ \d+: /,'')+'” — '+c.d+(n?' ('+Math.min(n[0],n[1])+'/'+n[1]+')':'')+' · '+pick(['ข้าเชื่อมั่นในตัวเจ้า','อย่าประมาทนะ ผู้กล้า','กลับมาเมื่อสำเร็จแล้ว']),[{t:'📜 ฟังภารกิจอีกครั้ง',stay:true,f:()=>talk(o,c.intro||c.d,[BYE])},{t:'💬 คุยเล่น',stay:true,f:()=>talk(o,pick(SHOP_DATA.hall.owner.lines),[BYE])},BYE])}
 // นับเหตุการณ์
 {const _dl=dropLoot;dropLoot=function(x,y,s){_dl(x,y,s);if(s){STORY.k.slime=(STORY.k.slime|0)+1}}}
-{const _mk=mobKill;mobKill=function(m){_mk(m);if(m.boss&&D&&D.zone){if(D.dg){if(D.dg>=100)STORY.f100=1}else{const id=D.zone.Zd.id;if(id&&ZBN[id])STORY.boss[id]=1}saveStory()}}}
+/* story boss mobKill counter consolidated into mobKill */
 // ติดตามภารกิจ
 const qtEl=document.createElement('div');qtEl.id='qtrack';qtEl.hidden=true;gid('wrap').appendChild(qtEl);qtEl.onclick=()=>openJournal();
 function updTrack(){const c=STCH[STORY.ch];if(!c||!STORY.intro){qtEl.hidden=true;return}qtEl.hidden=false;
@@ -4708,7 +4799,7 @@ const paIcon=(k,t)=>{const key='pau'+k+t;return ICN6[key]||(ICN6[key]=paIconCv(k
 {const _mi=matIcon;matIcon=function(key){const m=/^pa_(\w+)_(\d)$/.exec(key);if(m&&PAK[m[1]]){const c=document.createElement('canvas');c.width=c.height=48;c.getContext('2d').drawImage(paIconCv(m[1],+m[2]),0,0,48,48);return c}return _mi(key)}}
 {const _ri=refreshInv;refreshInv=function(){for(const k in PAK)for(const t of [1,2]){const id='pa_'+k+'_'+t;while(inv[id]>0){inv[id]--;const it=paNew(k,t);setTimeout(()=>{sysSay('🐾 ได้'+PAK[k].n+' '+PAT[t].n+' — '+it.l.map(paLineTxt).join(' · '));try{banner('🐾 เครื่องประดับสัตว์เลี้ยง!',PAK[k].n+' '+PAT[t].n,'')}catch(e){}},300)}}return _ri.apply(this,arguments)}}
 // ดรอปจากมอน
-{const _mk=mobKill;mobKill=function(m){_mk(m);const dg=D&&D.dg?D.dg:0,p=m.boss?.3:m.elite?.05:.006+dg/12000;if(Math.random()<p){const ks=Object.keys(PAK),k=ks[Math.random()*3|0],t=(m.boss&&dg>=50&&Math.random()<.3)||(m.boss&&m.abyss)?2:1;addDrop('pa_'+k+'_'+t,m.x,m.y)}}}
+/* pet accessory mobKill drop consolidated into mobKill */
 {const _dl=dropLoot;dropLoot=function(x,y,s){_dl(x,y,s);if(Math.random()<.002){const ks=Object.keys(PAK);addDrop('pa_'+ks[Math.random()*3|0]+'_1',x,y)}}}
 try{for(const k in PAK)for(const t of [1,2]){DROPIMG&&(DROPIMG['pa_'+k+'_'+t]=DROPIMG['pa_'+k+'_'+t]||null)}}catch(e){}
 function paLineTxt(l){return PAS[l.s].n+' +'+l.v+PAS[l.s].u}
@@ -4951,7 +5042,7 @@ setInterval(()=>{const d=ULTD[ultK()],rdy=ULT.v>=100;ult6.style.setProperty('--u
  if(rdy&&!ultWasRdy){sfx('gem');tone(440,880,.5,'sawtooth',.03);tone(660,1320,.6,'triangle',.04,.1);sysSay('🔥 อัลติเมทพร้อมแล้ว! — '+d.n+(COARSE?'':' (กด U)'))}ultWasRdy=rdy;if(!ult6.style.width)placeUlt6()},150);
 const ultGain=v=>{if(ULT.cast)return;ULT.v=Math.min(100,ULT.v+v)};
 {const _h=hurtE;hurtE=function(e,mult,o){const r=_h(e,mult,o);if(r&&!(o&&o.ult))ultGain(e&&e.boss?1.6:.9);return r}}
-{const _mk=mobKill;mobKill=function(m){_mk(m);ultGain(m.boss?25:m.elite?6:2.2)}}
+/* ultGain mobKill consolidated into mobKill */
 {const _dl=dropLoot;dropLoot=function(x,y,s){_dl(x,y,s);if(s)ultGain(2)}}
 {const _z=zHurt;zHurt=function(src,d,k,m){const h0=P.hp;_z(src,d,k,m);if(P.hp<h0)ultGain(1.5)}}
 addEventListener('keydown',e=>{if((e.key==='u'||e.key==='U')&&document.activeElement.tagName!=='INPUT')castUlt()});
@@ -6808,8 +6899,7 @@ Object.defineProperty(GAME_DATABASE,'ZonesData',{get(){return ZONES.filter((z,i)
  // ค่าป้องกันมอน (def) ลดดาเมจที่ได้รับ
  {const _h=hurtE;hurtE=function(e,mult,o){if(e&&e.def>0&&isFinite(mult))mult*=1-e.def;return _h(e,mult,o)}}
  // ตาย → ส่งเหตุการณ์ · เหรียญผ่าน Hooks('coin')
- {const _k=mobKill;mobKill=function(m){const c0=inv.coin,wasDead=m&&m.dead;_k(m);if(wasDead)return;try{const d=inv.coin-c0;if(d>0){const nd=Math.round(Hooks.apply('coin',d,{m}));if(nd>d){inv.coin+=nd-d;refreshInv()}}
-   const info={m,id:m.mid||null,x:m.x,y:m.y,level:m.L,boss:!!m.boss,elite:!!m.elite,floor:D&&D.dg||0,zone:D&&D.zone&&D.zone.Zd&&D.zone.Zd.id||null};EventBus.emit(EV.MONSTER_DIED,info);if(m.boss)EventBus.emit(EV.BOSS_DIED,info)}catch(e){console.warn('[monsters] kill',e)}}}
+ /* Hooks('coin') and MONSTER_DIED/BOSS_DIED events consolidated into mobKill */
  {const _dl=dropLoot;dropLoot=function(x,y,s){_dl(x,y,s);if(s)EventBus.emit(EV.MONSTER_DIED,{m:null,id:'field_slime',x,y,level:1,field:true})}}
  // ตารางดรอป (เฉพาะมอนที่ระบุ dropTableId นอกจาก legacy)
  const ensureImg=k=>{try{if(!DROPIMG[k]){const im=new Image();im.src=iconURL('mat:'+k);DROPIMG[k]=im}}catch(e){}};

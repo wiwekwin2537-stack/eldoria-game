@@ -21,19 +21,21 @@ function fill153(){const n=performance.now();RN153.tok=Math.min(T153,RN153.tok+(
 function peek153(){fill153();return RN153.tok>=1?1:LOW153}
 window.fill153=fill153;window.peek153=peek153;
 /* ฆ่ามอนในทุ่งสังหาร: ตัดสินรางวัลของตัวนี้ก่อน แล้วให้ระบบเดิมทำงานตามปกติ (บอสไม่ติดโควตา แต่ XP ก็คูณ KXP) */
-{const _mk=mobKill;mobKill=function(m){
-  if(!(m&&!m.dead&&inR153()))return _mk.apply(this,arguments);
+window.rageKillStart153=m=>{
+  if(!(m&&!m.dead&&inR153()))return null;
   const boss=!!m.boss,f=boss?1:peek153(),keep=boss||Math.random()<f,c0=inv.coin,s0=inv.star92|0,e0=inv.egg92|0;
   const quota={mob:m,f,keep,earned:false},previous=RN153.kill;
-  RN153.kill=quota;let r;
-  try{r=_mk.apply(this,arguments)}finally{RN153.kill=previous}
+  RN153.kill=quota;
+  return {quota,previous,boss,f,keep,c0,s0,e0};
+};
+window.rageKillPost153=(m,st)=>{
   try{/* ได้รางวัลจริงในรอบนี้ไหม: ระบบเดิมให้เงินทุกครั้งที่ให้รางวัลการฆ่า (โฮสต์ที่ไม่ได้ช่วยตี = ไม่ได้ ใช้ XP แบ่งปาร์ตี้แทน) */
-   const mine=inv.coin>c0;
-   if(m.dead&&mine){quota.earned=true;
-    if(!boss){if(f>=1)RN153.tok-=1;else RN153.over++;RN153.n++;RN153.ema=RN153.ema*.85+f*.15;
-     const dc=inv.coin-c0;if(dc>0)inv.coin=c0+Math.round(dc*f*KC153);
-     if(!keep){if((inv.star92|0)>s0)inv.star92=s0;if((inv.egg92|0)>e0)inv.egg92=e0}}}}catch(e){}
-  return r};window.mobKill=mobKill}
+   const mine=inv.coin>st.c0;
+   if(m.dead&&mine){st.quota.earned=true;
+    if(!st.boss){if(st.f>=1)RN153.tok-=1;else RN153.over++;RN153.n++;RN153.ema=RN153.ema*.85+st.f*.15;
+     const dc=inv.coin-st.c0;if(dc>0)inv.coin=st.c0+Math.round(dc*st.f*KC153);
+     if(!st.keep){if((inv.star92|0)>st.s0)inv.star92=st.s0;if((inv.egg92|0)>st.e0)inv.egg92=st.e0}}}}catch(e){}
+};
 /* ของดรอปพื้น (วัตถุดิบ/เหรียญ) ของตัวที่เกินโควตา: ออกตามสัดส่วน */
 {const _ad=addDrop;addDrop=function(type){const k=RN153.kill;if(k&&type!=='dgkey'&&Math.random()>=k.f)return;return _ad.apply(this,arguments)};window.addDrop=addDrop}
 /* ตัวเลขลอย ดาว/ไข่ ที่ไม่ได้จริง — ไม่โชว์ */

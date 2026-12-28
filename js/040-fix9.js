@@ -89,7 +89,7 @@ function wbMsg10(d){const was=WB10.on;Object.assign(WB10,{on:!!d.on,hp:d.hp|0,ma
 // ส่งดาเมจที่ทำกับบอสขึ้นเซิร์ฟเวอร์ (รวมทุก 250ms)
 setInterval(()=>{try{if(!inWb10())return;const b=D.boss;if(!b||!b.wb10||b.dead)return;const dl=(b.lh||b.hp)-b.hp;if(dl>0){ws10({t:'wbhit',dmg:Math.round(dl)});b.lh=b.hp}}catch(e){}},250);
 // บอสโลกไม่ตายฝั่งเครื่องเราเอง — รอเซิร์ฟเวอร์ยืนยัน
-{const _mk=mobKill;mobKill=function(m){if(m&&m.wb10&&!WB10.killed){m.dead=false;m.hp=Math.max(1,m.hp);return}if(m&&m.wb10){D.boss=null;D.bossT=1e9}return _mk(m)}}
+/* world boss mobKill guard consolidated into js/031-core.js */
 function wbReward10(d){const r=d.rank|0,top=r===1?3:r<=3?2:r<=10?1.4:1,R=[];const add=(k,n,lab)=>{n=Math.round(n);if(n>0){inv[k]=(inv[k]|0)+n;R.push(lab+' ×'+fmt10(n))}};
  add('coin',Math.min(250000,(4000+(d.d|0)*.25)*top),'🪙');add('estone',(5+Math.min(15,(d.share||0)*50))*top,'💠');add('bless',r===1?5:r<=3?3:r<=10?1:0,'✨');add('gem',r<=10?6-Math.min(5,r>>1):1,'💎');
  try{const x=Math.round(need(P.lv)*.4*top);gainXp(x);R.push('⭐ XP +'+fmt10(x))}catch(e){}

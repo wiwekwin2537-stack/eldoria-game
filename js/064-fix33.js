@@ -75,12 +75,7 @@ function pickTarget33(m){let best=null,bd=(P.dead||P.hp<=0)?1e9:Math.hypot(P.x-m
 // ---------- ตีมอน: บันทึกดาเมจของเรา · คนดูส่งดาเมจไปให้โฮสต์ ----------
 {const _h=hurtE;hurtE=function(e,mult,o){if(!e||e.pvp7||!e.F)return _h(e,mult,o);const hp0=e.hp;const r=_h(e,mult,o);const dmg=typeof r==='number'&&r>0?r:Math.max(0,hp0-e.hp);
   if(dmg>0&&e.uid){e.my33=(e.my33||0)+dmg;if(W33.mode==='mirror')netSend({t:'sx',k:'md',to:W33.host,uid:e.uid,dmg:Math.round(dmg),cr:r>0&&dmg>0&&o&&o.crit?1:0,stun:o&&o.stun||0})}return r}}
-{const _mk=mobKill;mobKill=function(m){if(!m||!m.uid||W33.mode==='solo')return _mk(m);
-  if(W33.mode==='mirror'){if(!m.ok33){m.hp=1;m.dead=false;m.pend33=m.pend33||performance.now();return}return _mk(m)}
-  // โฮสต์: แจ้งทุกคน · ได้รางวัลเฉพาะถ้าเราช่วยตี
-  if(NET.others.size)netSend({t:'sx',k:'mk',uid:m.uid});
-  if(m.my33>0||!NET.others.size)return _mk(m);
-  m.dead=true;if(m.boss&&D){D.boss=null;D.bossT=180}partyXp33(m)}}
+/* W33 mobKill authority gate consolidated into js/031-core.js */
 // รางวัล XP ให้สมาชิกปาร์ตี้ที่อยู่ใกล้ แม้ไม่ได้ตี (ครึ่งหนึ่ง)
 function partyXp33(m){try{if(!window.PTY35||!PTY35.mem||PTY35.mem.length<2)return;if(Math.hypot(P.x-m.x,P.y-m.y)>700||P.dead)return;
   const ids=new Set(PTY35.mem.map(x=>x.id));let near=false;for(const o of NET.others.values())if(ids.has(o.id)){near=true;break}if(!near)return;

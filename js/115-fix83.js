@@ -29,9 +29,7 @@ function swing83(m){ // เงื่อนไขและสูตรเดี�
    M83.cur=sv;M83.l0=svl;M83.h0=svh}
   return r};window.updMob=updMob}
 // โฮสต์ฟันทีเดียวตาย: mobKill ถูกเรียกจากใน updMob ก่อนเราจะได้บันทึก → บันทึกตรงนี้ (เฉพาะเมื่อดาบเพิ่งโดนตัวนี้ในเฟรมนี้จริง)
-{const _mk=mobKill;mobKill=function(m){
-  try{if(m&&m.uid&&M83.cur===m&&W33.mode==='host'&&M83.l0!==atkId&&m.last===atkId&&!(m.my33>0))m.my33=Math.max(1,M83.h0)}catch(e){}
-  return _mk.apply(this,arguments)};window.mobKill=mobKill}
+/* M83 host one-shot attribution consolidated into js/031-core.js */
 
 // ---------- B) รูปตัวอย่างในร้านสัตว์ ----------
 {const _t=thumbCv;thumbCv=function(k,v){

@@ -75,11 +75,5 @@ window.deathFx82=deathFx82;
   return r};window.onSx33=onSx33}
 // บอสโลกตาย = เซิร์ฟเวอร์ยืนยัน (WB10.killed) → ทุกจอได้ฉากตาย+รางวัลเต็มเหมือนเดิม ไม่ว่าจะเป็นโฮสต์หรือคนดู
 // มอนอื่น: โฮสต์ที่ไม่ได้ตีก็เห็นเอฟเฟกต์ตาย
-{const _mk=mobKill;mobKill=function(m){
-  if(m&&m.wb10&&typeof inWb10==='function'&&inWb10()){
-   // แก้บั๊กเดิม: ตัวเดิมดันเลือดกลับเป็น 1 → ดาเมจที่ส่งขึ้นเซิร์ฟเวอร์ขาดไป 1 เสมอ บอสค้างที่ 1 HP (ตายได้ก็ต่อเมื่อหลายคนตีพร้อมกัน) → ปล่อยเป็น 0 ให้ส่งดาเมจครบ
-   if(!WB10.killed){m.dead=false;m.hp=Math.max(0,m.hp);return}
-   m.ok33=1;m.my33=m.my33>0?m.my33:1;const r=_mk.apply(this,arguments);try{if(D){D.boss=null;D.bossT=1e9}}catch(e){}return r}
-  let pre=false;try{pre=!!(m&&!m.dead&&m.uid&&W33.mode==='host'&&NET.others.size>0&&!(m.my33>0))}catch(e){}
-  const r=_mk.apply(this,arguments);if(pre&&m.dead)deathFx82(m);return r};window.mobKill=mobKill}
+/* wb10 and host deathFx82 mobKill handling consolidated into js/031-core.js */
 }catch(e){console.warn('fix82',e)}

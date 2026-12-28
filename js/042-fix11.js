@@ -11,8 +11,7 @@ if(!INVORDER.includes('dgkey'))INVORDER.splice(INVORDER.indexOf('scroll')+1,0,'d
   k.fillStyle='rgba(180,140,255,.6)';k.beginPath();k.arc(16,18,1.6,0,7);k.fill();return c}}
 try{const im=new Image();im.src=iconURL('mat:dgkey');DROPIMG.dgkey=im}catch(e){}
 // บอสดันเจี้ยน: ดรอปกุญแจแทนการปลดชั้นทันที
-{const _mk=mobKill;mobKill=function(m){const dg=D&&D.dg,mx=DG.max,sl=DG.sel;const r=_mk(m);
-  try{if(dg&&m.boss){DG.max=mx;DG.sel=sl;saveX();if(dg<DGMAX7()){addDrop('dgkey',m.x,m.y);setTimeout(()=>{try{say('🗝️ บอสดรอปกุญแจดันเจี้ยน! เปิดกล่องแล้วใช้กุญแจลงชั้น '+(dg+1))}catch(_){}},1200)}}}catch(_){}return r}}
+/* dungeon boss key drop consolidated into js/031-core.js */
 function dgUseKey11(next){if((inv.dgkey|0)<=0){say('🔒 ต้องมีกุญแจดันเจี้ยน (ได้จากบอสชั้นนี้)');sfx('thud');return false}
  inv.dgkey--;if(DG.max<next){DG.max=next;DG.sel=next}saveX();try{refreshInv();saveGame(true)}catch(_){}sfx('gem');return true}
 // ---------- ทางออก/ทางลง ในดันเจี้ยน ----------

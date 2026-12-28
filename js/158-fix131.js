@@ -12,7 +12,7 @@ try{const _mi=matIcon;matIcon=function(key){if(key!=='lock130')return _mi.apply(
  k.fillStyle='#2a1a06';k.fillRect(16,22,16,13);k.strokeStyle='#2a1a06';k.lineWidth=3;k.beginPath();k.arc(24,22,6,Math.PI,0);k.stroke();k.fillStyle='#ffd86a';k.fillRect(22,26,4,5);return c};window.matIcon=matIcon}catch(e){}
 try{if(window.IURL)delete IURL['mat:lock130']}catch(e){}
 {const _s=src7;src7=function(key){let S=[];try{S=_s(key)||[]}catch(e){}if(String(key).replace(/^mat:/,'')==='lock130')S=[['⚔️','ดรอปจากมอนทุกแมพ 0.4% · บอส 12%'],['🏪','ซื้อจากผู้เล่นในตลาดกลาง']];return S};window.src7=src7}
-{const _mk=mobKill;mobKill=function(m){const was=!!(m&&m.dead);const r=_mk.apply(this,arguments);try{if(m&&!was&&m.dead&&!m.l131&&(typeof W33==='undefined'||W33.mode==='solo'||m.my33>0)){m.l131=1;if(Math.random()<(m.boss?.12:.004))addDrop('lock130',m.x,m.y)}}catch(e){}return r};window.mobKill=mobKill}
+window.mobKill131=(m,was)=>{try{if(m&&!was&&m.dead&&!m.l131&&(typeof W33==='undefined'||W33.mode==='solo'||m.my33>0)){m.l131=1;if(Math.random()<(m.boss?.12:.004))addDrop('lock130',m.x,m.y)}}catch(e){}};
 const LK={id:null,s:new Set()};window.LK131=LK;
 {const _r=window.opRoll111;window.opRoll111=function(id){const S=window.OPT111,L=(S&&S.o[id])||[],keep=LK.id===id?[...LK.s].filter(i=>L[i]):[];
   if(keep.length&&(inv.lock130|0)<keep.length){say('🔒 หินล็อกออปไม่พอ (ต้องใช้ '+keep.length+' ก้อน)');sfx('thud');return}

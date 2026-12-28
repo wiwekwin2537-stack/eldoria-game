@@ -49,15 +49,15 @@ TW10.reward=function(f,first){const R=[],add=(k,n,lab)=>{n=Math.round(n);if(n<=0
  add(MATKEY[Math.min(5,f>>1)],(3+f/2)*m+1,'🧱 '+MATN[Math.min(5,f>>1)]);if(f>=6)add('gem',(f-4)*m+1,'💎 อัญมณี');add('hpp',3+f,'❤️ ยาเลือด');
  try{const x=Math.round(need(P.lv)*(first?.35:.12));gainXp(x);R.push('⭐ XP +'+x)}catch(e){}
  try{refreshInv();saveGame(true)}catch(e){}return R};
-{const _mk=mobKill;mobKill=function(m){if(!(D&&D.tower10&&m.tower10))return _mk(m);
-  const f=D.tower10;D.boss=null;D.bossT=1e9;_mk(m);D.boss=null;D.bossT=1e9;if(D.won)return;D.won=1;
+function towerBossWin10(m){
+  const f=D.tower10;D.boss=null;D.bossT=1e9;if(D.won)return;D.won=1;
   for(const q of D.mobs)if(!q.dead&&q!==m){q.dead=true}D.mobs=D.mobs.filter(q=>!q.dead||q===m);
   const sec=Math.round(D.el||0),first=!TW10.data.clr[f];TW10.data.clr[f]=TW10.data.clr[f]&&TW10.data.clr[f]<sec?TW10.data.clr[f]:sec;if(f>TW10.data.max)TW10.data.max=f;TW10.save(TW10.data);
   const R=TW10.reward(f,first);flash('#ffd84a',.4);sfx('chest');
   try{sysSay('🏆 พิชิตหอคอยชั้น '+f+' ใน '+sec+' วินาที'+(first?' (ครั้งแรก!)':''))}catch(e){}
   try{if(NET.on)netSend({t:'chat',ch:'gen',txt:'🗼 พิชิตหอคอยชั้น '+f+' ใน '+sec+' วิ!'})}catch(e){}
   setTimeout(()=>{try{talk({name:'วิญญาณผู้เฝ้าหอคอย',c:'#8a6aff'},'🏆 พิชิตชั้น '+f+' แล้ว'+(first?' — รางวัลพิชิตครั้งแรก!':'')+'\n'+R.join(' · ')+(f>=TW10.MAXF?'\n👑 เจ้าคือผู้พิชิตหอคอยทั้ง 12 ชั้น!':''),
-   (f<TW10.MAXF?[{t:'⬆️ ขึ้นชั้น '+(f+1),c:'go',f:()=>enterTower10(f+1)}]:[]).concat([{t:'🔁 สู้ชั้นนี้อีกครั้ง',f:()=>enterTower10(f)},{t:'🏰 ออกจากหอคอย',f:()=>leaveTower10()},BYE]),'🗼 หอคอย')}catch(e){}},1600)}}
+   (f<TW10.MAXF?[{t:'⬆️ ขึ้นชั้น '+(f+1),c:'go',f:()=>enterTower10(f+1)}]:[]).concat([{t:'🔁 สู้ชั้นนี้อีกครั้ง',f:()=>enterTower10(f)},{t:'🏰 ออกจากหอคอย',f:()=>leaveTower10()},BYE]),'🗼 หอคอย')}catch(e){}},1600)}
 // บอสหอคอย: เรียกลูกน้อง + จับเวลา
 setInterval(()=>{try{if(!inTower10()||P.dead)return;if(!PAUSED&&D.won<=0)D.el=(D.el||0)+.5;if(PAUSED)return;const b=D.boss;
   const left=TW10.LIM-(D.el||0);
@@ -82,7 +82,7 @@ window.openTower10=openTower10;
 // ---------- 🔥 เกมออนไลน์ = โหมดยากสำหรับทุกคน (ไม่มีปุ่มเปิด/ปิด) ----------
 const HARD10={on:true};window.HARD10=HARD10;try{localStorage.removeItem('fm_hard10')}catch(e){}
 {const _ms=mobStats;mobStats=function(L,f,elite,boss){const s=_ms(L,f,elite,boss);if(!(D&&(D.tower10||D.wb10))){s.hp=Math.round(s.hp*1.7);s.atk=Math.round(s.atk*1.35)}return s}}
-{const _mk=mobKill;mobKill=function(m){const c0=inv.coin;const r=_mk(m);try{if(!(D&&(D.tower10||D.wb10))&&inv.coin>c0){inv.coin+=Math.round((inv.coin-c0)*.3);const Zd=D&&D.zone&&D.zone.Zd;if(Zd&&Math.random()<(m.boss?1:.25))addDrop(m.boss?Zd.ing:Zd.raw,m.x,m.y);if(Math.random()<(m.boss?1:.03))addDrop('estone',m.x,m.y)}}catch(e){}return r}}
+/* HARD10 mobKill bonus consolidated into js/031-core.js */
 try{const at=PM7.findIndex(m=>m[1]==='ตั้งค่า');PM7.splice(at<0?PM7.length-1:at,0,['🗼','หอคอย',()=>openTower10()]);pmRender7()}catch(e){console.warn('[tower] pm',e)}
 
 // =====================================================================

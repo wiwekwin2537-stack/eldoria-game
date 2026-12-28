@@ -17,7 +17,7 @@ async function gemRefresh69(){const r=await gemApi69('bal');take69(r);try{gemHud
 // เหรียญเข้าจากการเล่น
 async function gemEarn69(src){const r=await gemApi69('earn',{src});if(r&&r.ok){take69(r);if(r.got>0){sysSay('💠 ได้เหรียญแฟชั่น +'+r.got+' (วันนี้ '+G69.earn+'/'+G69.cap+') · มี '+G69.gem);try{banner('💠 +'+r.got+' เหรียญแฟชั่น','ใช้ซื้อชุดที่บูติกมาดามโรส','')}catch(e){}}}return r}
 window.gemEarn69=gemEarn69;
-{const _mk=mobKill;mobKill=function(m){const was=!!(typeof D!=='undefined'&&D&&D.won);const r=_mk.apply(this,arguments);try{if(m&&m.lb62&&D&&D.won&&!was)gemEarn69('lboss')}catch(e){}return r};window.mobKill=mobKill}
+/* lboss gemEarn69 consolidated into js/031-core.js */
 {const _w=wbReward10;wbReward10=function(){const r=_w.apply(this,arguments);try{gemEarn69('wboss')}catch(e){}return r};window.wbReward10=wbReward10}
 // ตรวจยอด + โบนัสเข้าเกมรายวัน (เมื่อออนไลน์)
 let lastDay69='';setInterval(()=>{try{if(!on69())return;const d=new Date(Date.now()+7*3600e3).toISOString().slice(0,10);if(d!==lastDay69){lastDay69=d;const g0=G69.gem;gemRefresh69().then(r=>{if(r&&r.ok&&g0!=null&&r.gem>g0)sysSay('💠 โบนัสเข้าเกมวันนี้ +'+(r.gem-g0)+' เหรียญแฟชั่น')})}}catch(e){}},8000);

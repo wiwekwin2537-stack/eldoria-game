@@ -32,7 +32,7 @@ const L103=[
 try{const free=STCH.findIndex(c=>c.free&&!c.ch103);if(free>0&&!STCH.some(c=>c.c2q)){STCH.splice(free,0,...L103);try{updTrack()}catch(e){}}}catch(e){console.warn('story103',e)}
 // ตัวนับ: เข้าเมือง 2 / ล้มบอสดันเจี้ยนนครวารี
 setInterval(()=>{try{if(window.inC2&&inC2()&&!STORY.c2v){STORY.c2v=1;saveStory()}}catch(e){}},1000);
-{const _mk=mobKill;mobKill=function(m){const was=!!(m&&m.dead);const r=_mk.apply(this,arguments);try{const d=window.dgOf96&&dgOf96();if(d&&m&&m.boss&&!was&&m.dead&&!m.s103&&(W33.mode==='solo'||m.my33>0)){m.s103=1;C2B()[d.id]=(C2B()[d.id]|0)+1;saveStory()}}catch(e){}return r};window.mobKill=mobKill}
+window.mobKill103=(m,was)=>{try{const d=window.dgOf96&&dgOf96();if(d&&m&&m.boss&&!was&&m.dead&&!m.s103&&(W33.mode==='solo'||m.my33>0)){m.s103=1;C2B()[d.id]=(C2B()[d.id]|0)+1;saveStory()}}catch(e){}};
 // ฉายาเมื่อจบบท 34
 setInterval(()=>{try{const i=STCH.findIndex(c=>c.id==='c2lv');if(i>0&&STORY.ch>i&&!STORY.t103){STORY.t103=1;saveStory();P.title='ตำนานแห่งนครวารี';try{chatAnn((P.name||'ผู้กล้า')+' กลายเป็นตำนานแห่งนครวารี (Lv.200)!')}catch(e){}}}catch(e){}},3000);
 // ผู้บัญชาการไลอ้อส (กลางลานนครวารี) รับรายงานบทภาค 4

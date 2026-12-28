@@ -91,12 +91,12 @@ const COL62={hit:'255,80,60',thorn:'150,255,100',pool:'80,255,190',ice:'170,230,
    else{a.fade-=dt;if(a.fade<=0){AOE62.splice(j,1);continue}ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba('+c+','+a.fade+')';ctx.beginPath();ctx.ellipse(a.x,a.y,a.r,a.r*.55,0,0,7);ctx.fill();ctx.globalCompositeOperation='source-over'}}ctx.restore()}
  return _h()};window.hero=hero}
 // ---------- ชนะ / รางวัล ----------
-{const _mk=mobKill;mobKill=function(m){if(!(m&&m.lb62&&in62()))return _mk.apply(this,arguments);const i=D.lb62,B=LB62[i],r=_mk.apply(this,arguments);if(D.won)return r;D.won=1;AOE62.length=0;
+window.mobKill62=(m,i)=>{const B=LB62[i];if(D.won)return;D.won=1;AOE62.length=0;
   for(const q of D.mobs)if(q!==m&&!q.dead)q.dead=true;const k='lbm'+i,n=1+(Math.random()<.25?1:0);inv[k]=(inv[k]|0)+n;const R=['🔱 ตราอสูร ×'+n+' (มี '+inv[k]+'/10)'];
   if(Math.random()<.12&&window.drop59){try{const piece=['sword','staff','bow','helm','chest','pants','arm','neck','ring'][Math.random()*9|0],id=piece+B59[i].t;GEAR[id]=(GEAR[id]|0)+1;R.push('👑 '+ITEMS[id].name)}catch(e){}}
   const coin=Math.round(B.cost*1.2);inv.coin+=coin;R.push('🪙 '+coin.toLocaleString());try{/* fix125: บอสตำนานตัวเลเวลต่ำให้ XP ครึ่งเลเวลของผู้เล่นเลเวลสูง → คิดจากเลเวลบอส */const x=Math.round(need(Math.min(P.lv,(m.L|0)||B.lv+3))*.5);gainXp(x);R.push('⭐ XP +'+x.toLocaleString())}catch(e){}
   try{refreshInv();saveGame(true)}catch(e){}flash('#ffd84a',.4);sfx('chest');try{chatAnn((P.name||'ผู้กล้า')+' ปราบ'+B.n+' สำเร็จ!')}catch(e){}
-  setTimeout(()=>{try{talk({name:'แท่นผนึกอสูร',c:'#8a4aff'},'🏆 ปราบ '+B.n+' สำเร็จ!\n'+R.join(' · '),[{t:'🔱 แลกตราอสูร',f:()=>openAltar62()},{t:'🏰 ออกจากลาน',f:()=>leave62()},BYE],'🐲 บอสตำนาน')}catch(e){}},900);return r};window.mobKill=mobKill}
+  setTimeout(()=>{try{talk({name:'แท่นผนึกอสูร',c:'#8a4aff'},'🏆 ปราบ '+B.n+' สำเร็จ!\n'+R.join(' · '),[{t:'🔱 แลกตราอสูร',f:()=>openAltar62()},{t:'🏰 ออกจากลาน',f:()=>leave62()},BYE],'🐲 บอสตำนาน')}catch(e){}},900)};
 // ---------- แท่นผนึกอสูร (เมนู) ----------
 function openAltar62(){if(in62()){talk({name:'แท่นผนึกอสูร',c:'#8a4aff'},'จะยอมแพ้หรือ? ออกตอนนี้ไม่ได้รางวัล',[{t:'🏰 ออกจากลาน',c:'go',f:()=>leave62()},BYE],'🐲 บอสตำนาน');return}
  const txt='🐲 บอสตำนาน 6 ตัว — เลือดมหาศาล มีท่าไม้ตาย (หลบวงแดง) · เวลา 8 นาที\nชนะได้ตราอสูร 1–2 อัน · 10 อัน = แลกชิ้นเซ็ตตามใจ · มีโอกาสดรอปชิ้นเซ็ตทันที';

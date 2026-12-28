@@ -9,7 +9,7 @@ const XPM64=5; /* ช่วงทดสอบ (2026-10-17): เดิม .65 · 
 const RARE64=new Set(['estone','bless','gem','scale','core','phoenix']);
 {const _ad=addDrop;addDrop=function(type,x,y){if(RARE64.has(type)&&Math.random()>.7)return;return _ad.apply(this,arguments)};window.addDrop=addDrop}
 // ---------- 2) ดันเจี้ยนชั้นเก่า ----------
-{const _mk=mobKill;mobKill=function(m){if(m&&m.boss&&D&&D.dg&&!m.lb62){D.rep64=D.dg<(DG.max|0)}return _mk.apply(this,arguments)};window.mobKill=mobKill}
+/* D.rep64 mobKill check consolidated into js/031-core.js */
 {const _ad=addDrop;addDrop=function(type,x,y){if(type==='dgkey'&&D&&D.dg&&D.rep64){return}return _ad.apply(this,arguments)};window.addDrop=addDrop}
 {const _dr=dgReward;dgReward=function(f){const R=_dr.apply(this,arguments);try{if(D&&D.rep64){const c=R.filter(k=>k==='coin').slice(0,3);setTimeout(()=>{try{say('📦 ชั้นนี้เคยผ่านแล้ว — กล่องให้แค่ของเล็กน้อย (ลงชั้นใหม่เพื่อรับของดี)')}catch(e){}},300);return c.length?c:['coin']}}catch(e){}return R};window.dgReward=dgReward}
 // ---------- 3) หอคอย: ไม่ให้เข้าชั้นที่เคลียร์แล้ว ----------
@@ -19,7 +19,7 @@ const RARE64=new Set(['estone','bless','gem','scale','core','phoenix']);
 // ---------- 4) บอสตำนาน: รอ 30 นาทีหลังชนะ ----------
 const LBCD64={get(){try{return JSON.parse(localStorage.getItem('fm_lbcd64')||'{}')}catch(e){return{}}},set(o){try{localStorage.setItem('fm_lbcd64',JSON.stringify(o))}catch(e){}},ms:30*60e3};
 {const _en=enter62;enter62=function(i){const t=LBCD64.get()[i],rem=t?t+LBCD64.ms-srvNow():0;if(rem>0){say('🕒 '+LB62[i].n+' เพิ่งถูกผนึก — กลับมาได้ในอีก '+Math.ceil(rem/60000)+' นาที');sfx('thud');return}return _en.apply(this,arguments)};window.enter62=enter62}
-{const _mk=mobKill;mobKill=function(m){const w=m&&m.lb62&&D&&D.lb62!=null&&!D.won,i=D&&D.lb62;const r=_mk.apply(this,arguments);try{if(w&&D.won===1){const o=LBCD64.get();o[i]=srvNow();LBCD64.set(o)}}catch(e){}return r};window.mobKill=mobKill}
+window.mobKill64=i=>{const o=LBCD64.get();o[i]=srvNow();LBCD64.set(o)};
 {const _oa=openAltar62;openAltar62=function(){const r=_oa.apply(this,arguments);try{const o=LBCD64.get();if(DLG.open)for(const c of DLG.ch){const m=/^(\S+) (.+?) \(Lv/.exec(c.t||'');if(!m)continue;const i=LB62.findIndex(B=>B.n===m[2]);const rem=i>=0&&o[i]?o[i]+LBCD64.ms-srvNow():0;if(rem>0){c.t+=' 🕒'+Math.ceil(rem/60000)+'น.';c.c=''}}if(DLG.open)dlgShowChoices()}catch(e){}return r};window.openAltar62=openAltar62}
 // ---------- 5) เมนูหลัก: เอาวาปออก ----------
 try{for(const nm of ['หอคอย','บอสโลก','บอสตำนาน']){const i=PM7.findIndex(m=>m[1]===nm);if(i>=0)PM7.splice(i,1)}pmRender7()}catch(e){}

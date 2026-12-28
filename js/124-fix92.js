@@ -74,7 +74,7 @@ function endReward92(n){const R=[],add=(k,c,lab)=>{c=Math.round(c);if(c<=0)retur
  if(n%5===0||Math.random()<.12)add('egg92',1,'🥚 ไข่สัตว์ลึกลับ');
  const x=Math.round(need(150)*.3);pgAdd92(x);R.push('🌠 XP ดาวตำนาน +'+fmt92(x));
  try{refreshInv();saveGame(true)}catch(e){}return R}
-{const _mk=mobKill;mobKill=function(m){const r=_mk.apply(this,arguments);
+window.mobKill92=m=>{
   try{if(m&&m.end92&&D&&D.end92&&!D.won){D.won=1;D.boss=null;D.bossT=1e9;const n=D.end92,f=EF0+n,sec=Math.round(D.el||0);
    for(const q of D.mobs)if(!q.dead&&q!==m)q.dead=true;D.mobs=D.mobs.filter(q=>!q.dead||q===m);
    wkFix92();if(n>(E92.e.cur|0))E92.e.cur=n;if(n>(E92.e.best|0))E92.e.best=n;save92();
@@ -82,8 +82,7 @@ function endReward92(n){const R=[],add=(k,c,lab)=>{c=Math.round(c);if(c<=0)retur
    try{sysSay('♾️ พิชิตหอคอยนิรันดร์ชั้น '+f+' ใน '+sec+' วินาที')}catch(e){}
    try{if(NET.on)netSend({t:'chat',ch:'gen',txt:'♾️ พิชิตหอคอยนิรันดร์ชั้น '+f+' ใน '+sec+' วิ!'})}catch(e){}
    setTimeout(()=>{try{talk({name:'วิญญาณผู้เฝ้าหอคอย',c:'#c8a8ff'},'🏆 พิชิตชั้นนิรันดร์ '+f+' แล้ว!\n'+R.join(' · '),
-     [{t:'⬆️ ขึ้นชั้น '+(f+1),c:'go',f:()=>enterEnd92()},{t:'🏰 ออกจากหอคอย',f:()=>leaveTower10()},BYE],'♾️ หอคอยนิรันดร์')}catch(e){}},1600)}}catch(e){console.warn('fix92 end',e)}
-  return r};window.mobKill=mobKill}
+     [{t:'⬆️ ขึ้นชั้น '+(f+1),c:'go',f:()=>enterEnd92()},{t:'🏰 ออกจากหอคอย',f:()=>leaveTower10()},BYE],'♾️ หอคอยนิรันดร์')}catch(e){}},1600)}}catch(e){console.warn('fix92 end',e)}};
 // อันดับทั้งเซิร์ฟ: ส่งชั้นสูงสุดสัปดาห์นี้ไปกับเซฟ (accounts.js เก็บ rf/rw)
 {const _c=CLOUD.call;CLOUD.call=function(p,body,to){try{if(p==='/api/save'&&body){wkFix92();body.stat=Object.assign({},body.stat||{},{rift:E92.e.cur?EF0+E92.e.cur:0,rw:wk92()})}}catch(e){}return _c.call(this,p,body,to)}}
 const LB92={data:null,t:-1e9,busy:0};

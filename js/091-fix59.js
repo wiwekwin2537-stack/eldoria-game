@@ -122,5 +122,5 @@ window.drop59=drop59;
 // คราฟไม่ได้: สูตรว่าง (กันโค้ดเดิมที่เรียก recipe12 กับ tier ใหม่แล้วพัง)
 {const _rc=recipe12;recipe12=function(id){const it=ITEMS[id];if(it&&it.boss59)return {coin:999999999};return _rc.apply(this,arguments)};window.recipe12=recipe12}
 {const _cs=craftSet12;craftSet12=function(id){const it=ITEMS[id];if(it&&it.boss59){say('👑 '+it.name+' คราฟไม่ได้ — ดรอปจากบอสเท่านั้น');sfx('thud');return}return _cs.apply(this,arguments)};window.craftSet12=craftSet12}
-{const _mk=mobKill;mobKill=function(m){const was=m&&!m.dead,boss=m&&m.boss;const r=_mk.apply(this,arguments);try{if(was&&boss&&m.dead&&!m.d59&&!(m.pvp7)){m.d59=1;const ch=m.lb62?0:m.wb10?.5:D&&D.tower10?.05:D&&D.dg?.02:.03;if(Math.random()<ch)drop59(m)}}catch(e){}return r};window.mobKill=mobKill}
+window.mobKill59=(m,was,boss)=>{try{if(was&&boss&&m.dead&&!m.d59&&!(m.pvp7)){m.d59=1;const ch=m.lb62?0:m.wb10?.5:D&&D.tower10?.05:D&&D.dg?.02:.03;if(Math.random()<ch)drop59(m)}}catch(e){}};
 }catch(e){console.warn('fix59',e)}

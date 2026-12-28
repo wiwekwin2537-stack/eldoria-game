@@ -8,11 +8,10 @@ const NOMOB31=new Set(['stone','iron','copper','silver','gold','gem','ore','ingS
 let MK31=0;
 {const _ad=addDrop;addDrop=function(type,x,y){if(MK31>0&&NOMOB31.has(type))return;return _ad(type,x,y)};window.addDrop=addDrop}
 // เหรียญจากการล้มมอน (ส่วนที่บวกตรง ๆ) เหลือ 45% · โอกาสดรอปของเฉพาะตัวมอนสูงขึ้นเล็กน้อย
-{const _mk=mobKill;mobKill=function(m){MK31++;const c0=inv.coin;let r;try{r=_mk(m)}finally{MK31--}
-  try{const g=inv.coin-c0;if(g>0)inv.coin=c0+Math.round(g*.45);
-   const j=JFAM[m.f];if(j&&!m.wb10&&!m.boss&&Math.random()<.15)addDrop(j,m.x,m.y);
-   // บอสเหมือง: แทนแร่ด้วยของเฉพาะตัว ×3 + หินตีบวก
-   if(m.boss&&D&&D.zone&&!D.dg&&!m.wb10){if(j)for(let i=0;i<3;i++)addDrop(j,m.x,m.y);addDrop('estone',m.x,m.y)}}catch(e){}return r}}
+window.mobKill31Step=d=>{MK31+=d};
+window.mobKill31Post=(m,c0)=>{try{const g=inv.coin-c0;if(g>0)inv.coin=c0+Math.round(g*.45);
+ const j=JFAM[m.f];if(j&&!m.wb10&&!m.boss&&Math.random()<.15)addDrop(j,m.x,m.y);
+ if(m.boss&&D&&D.zone&&!D.dg&&!m.wb10){if(j)for(let i=0;i<3;i++)addDrop(j,m.x,m.y);addDrop('estone',m.x,m.y)}}catch(e){}};
 // ---------- 2) เศรษฐกิจ ----------
 // ราคาขายของให้ร้าน ×0.6
 try{for(const k in SD2){const S=SD2[k];if(S&&Array.isArray(S.sell))for(const e of S.sell)if(typeof e[2]==='number')e[2]=Math.max(1,Math.round(e[2]*.6))}}catch(e){}

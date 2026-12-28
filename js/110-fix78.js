@@ -208,8 +208,7 @@ try{if(ZCACHE[300]){for(const key in HOME.tiles){const [x,y]=key.split(',').map(
 // B) เนื้อเรื่องภาค 3: “ผนึกจักรพรรดิเงา” (บท 18–26)
 // =====================================================================
 // ตัวนับเหตุการณ์
-{const _mk=mobKill;mobKill=function(m){let lb=null,pb=false;try{if(m&&m.lb62&&typeof in62==='function'&&in62()&&!D.won)lb=D.lb62;pb=!!(m&&m.pb72&&!m.pbRew72)}catch(e){}const r=_mk.apply(this,arguments);
-  try{if(lb!=null&&D&&D.won===1){STORY.lbn77=(STORY.lbn77|0)+1;(STORY.lb77||(STORY.lb77={}))[lb]=1;saveStory()}if(pb&&m.pbRew72){STORY.pbn77=(STORY.pbn77|0)+1;saveStory()}}catch(e){}return r};window.mobKill=mobKill}
+/* lb77/pb77 story kill counters consolidated into js/031-core.js */
 {const _ww=wbWin10;wbWin10=function(d){const r=_ww.apply(this,arguments);try{const now=Date.now();if(now-(STORY.wbt77|0)>10*60000){STORY.wbt77=now;STORY.wbn77=(STORY.wbn77|0)+1;saveStory()}}catch(e){}return r};window.wbWin10=wbWin10}
 const B77=(id,cur)=>{const b=STORY.b77||(STORY.b77={});if(b[id]===undefined){b[id]=cur;saveStory()}return b[id]};
 const enh77=()=>{try{const id=P.armor&&P.armor.sword;return id?(ENH[id]|0):0}catch(e){return 0}};
