@@ -42,7 +42,7 @@ BCD8.apply=function(key,kind){if(!D||!D.zone)return;const t=BCD8.get()[key];if(!
  D.bossT=Math.max(1,rem/1000);D.boss=null;D.mobs=D.mobs.filter(m=>!m.boss);
  if(kind==='dg'){D.chest={x:D.zone.arena.x*T+16,y:D.zone.arena.y*T+16,open:true}}
  setTimeout(()=>{try{say('🕒 บอสที่นี่เพิ่งถูกกำจัด — จะกลับมาในอีก '+Math.ceil(rem/60000)+' นาที'+(kind==='dg'?' (ไปชั้นถัดไปได้เลย)':''))}catch(e){}},50)};
-{const _ez=enterZone;enterZone=function(i){_ez(i);try{const Z=ZONES[i];if(Z&&!Z.dg)BCD8.apply('z'+i,'z')}catch(e){}}}
+/* enterZone BCD8 apply consolidated into js/031-core.js */
 {const _ed=enterDg;enterDg=function(f){_ed(f);try{BCD8.apply('dg'+f,'dg')}catch(e){}}}
 /* mobKill boss cooldown consolidated into js/031-core.js */
 // ---------- 5) มอนติดแร่/กำแพงแล้วไม่ไล่ → เลี่ยงอ้อมไปอีกทาง ----------

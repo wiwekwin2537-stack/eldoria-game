@@ -30,9 +30,9 @@
 | aimDir | 0 | js/031-core.js:1968 | js/031-core.js:1968 (เจ้าของเดียว) |
 | exitD | 0 | js/023-core.js:26 | js/023-core.js:26 |
 | enemies | 3 | js/031-core.js:1956 | js/064-fix33.js:112 |
-| enterZone | 6 | js/031-core.js:1102 | js/161-fix134.js:18 |
-| enterTown | 3 | js/020-core.js:20 | js/161-fix134.js:49 |
-| leave62 | 1 | js/094-fix62.js:59 | js/161-fix134.js:13 |
+| enterZone | 0 | js/031-core.js:1202 | js/031-core.js:1202 (เจ้าของเดียว) |
+| enterTown | 0 | js/020-core.js:20 | js/020-core.js:20 (เจ้าของเดียว) |
+| leave62 | 0 | js/094-fix62.js:68 | js/094-fix62.js:68 (เจ้าของเดียว) |
 | canTake | 0 | js/015-core.js:234 | js/015-core.js:234 |
 | drink | 1 | js/030-core.js:18 | js/031-core.js:1783 |
 | equipItem | 8 | js/031-core.js:66 | js/153-fix123.js:50 |

@@ -13,8 +13,8 @@ const left=i=>{chk();return Math.max(0,LIM-(Q.n[i]|0))};window.seal118left=left;
 // fix122: เดิมยกเว้นตอนอยู่ในห้องบอส (in62) + นับเฉพาะตอน "ข้างนอก → เข้าห้อง" → กดท้าซ้ำจากในห้องบอสได้ไม่จำกัด (ไม่ถูกนับ)
 //  → ตรวจโควตาทุกครั้งไม่ว่าอยู่ที่ไหน · นับทันทีตอนจ่ายค่าท้าสำเร็จ · ตัวตรวจสำรองดูจาก "ห้องบอสใหม่" (D ใหม่) ไม่ใช่แค่ null→เข้า
 let pend=null;
-{const _e=enter62;enter62=function(i){if(!SRV.ok){say('⏳ กำลังเทียบเวลากับเซิร์ฟเวอร์ ลองใหม่อีกครั้ง');sfx('thud');return}if(left(i)<=0){say('🎟️ วันนี้ลง'+(LB62[i]?LB62[i].n:'บอสตัวนี้')+'ครบ '+LIM+' ครั้งแล้ว — พรุ่งนี้มาใหม่ (รีเซ็ตเที่ยงคืน)');sfx('thud');return}
- const c0=inv.coin|0;const r=_e.apply(this,arguments);if((inv.coin|0)<c0){chk();Q.n[i]=(Q.n[i]|0)+1;sv();pend=i}return r};window.enter62=enter62}
+window.seal118Check=i=>{if(!SRV.ok){say('⏳ กำลังเทียบเวลากับเซิร์ฟเวอร์ ลองใหม่อีกครั้ง');sfx('thud');return false}if(left(i)<=0){say('🎟️ วันนี้ลง'+(LB62[i]?LB62[i].n:'บอสตัวนี้')+'ครบ '+LIM+' ครั้งแล้ว — พรุ่งนี้มาใหม่ (รีเซ็ตเที่ยงคืน)');sfx('thud');return false}return true};
+window.seal118Commit=i=>{chk();Q.n[i]=(Q.n[i]|0)+1;sv();pend=i};
 let wasD=null;
 setInterval(()=>{try{const now=(typeof in62==='function'&&in62())?D.lb62:null;if(now!=null&&D!==wasD){try{const B=LB62[now];if(B)say(B.e+' ลานผนึก'+B.n+' — ปราบให้ได้ภายใน 8 นาที หลบวงแดง!')}catch(e){}if(pend===now){pend=null}else{chk();const n=(Q.n[now]|0)+1;if(n>LIM){const B=LB62[now];inv.coin=(inv.coin|0)+((B&&B.cost)|0);try{refreshInv()}catch(e){}say('🎟️ วันนี้ลง'+(B?B.n:'')+'ครบ '+LIM+' ครั้งแล้ว — คืนค่าท้าให้แล้ว');try{leave62()}catch(e){}}else{Q.n[now]=n;sv()}}}wasD=now!=null?D:null}catch(e){}},300);
 // แสดงในหน้าต่างหอผนึก

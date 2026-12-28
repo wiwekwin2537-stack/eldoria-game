@@ -131,14 +131,15 @@ function rec81(key){try{if(D&&(D.zone||D.shop||D.dg))return;RET81[key]={town:!!(
 function back81(key,title,orig){const R=RET81[key];if(!R||Date.now()-R.t>6*3600e3)return orig();delete RET81[key];
  LoadingScreenManager.cover({icon:'🚪',title},()=>{try{exitD()}catch(e){}if(R.town){try{enterTown(1)}catch(e){}}
   P.x=R.x;P.y=R.y+(R.town?18:10);P.dir='d';P.kx=P.ky=0;try{unstick()}catch(e){}try{say(R.town?'ออกมาที่หน้าประตูแล้ว':'กลับมาที่หน้าประตูมิติแล้ว')}catch(e){}})}
-for(const [en,lv,key,tt] of [['enterTower10','leaveTower10','tw','ออกจากหอคอย'],['enterWb10','leaveWb10','wb','ออกจากลานบอสโลก'],['enter62','leave62','lb','ออกจากลานผนึก'],['enterArena8','leaveArena8','ar','ออกจากสนามประลอง']]){
+W81.rec81=rec81;W81.back81=back81;
+for(const [en,lv,key,tt] of [['enterTower10','leaveTower10','tw','ออกจากหอคอย'],['enterWb10','leaveWb10','wb','ออกจากลานบอสโลก'],['enterArena8','leaveArena8','ar','ออกจากสนามประลอง']]){
  try{if(typeof W81[en]!=='function'||typeof W81[lv]!=='function')continue;const _e=W81[en],_l=W81[lv];
   const ne=function(){rec81(key);return _e.apply(this,arguments)};const nl=function(){const a=arguments,me=this;
-   const inIt=key==='tw'?inTower10():key==='wb'?inWb10():key==='lb'?in62():inArena8();if(!inIt)return _l.apply(me,a);if(key==='lb'){try{AOE62.length=0}catch(e){}}return back81(key,tt,()=>_l.apply(me,a))};
+   const inIt=key==='tw'?inTower10():key==='wb'?inWb10():inArena8();if(!inIt)return _l.apply(me,a);return back81(key,tt,()=>_l.apply(me,a))};
   W81[en]=ne;W81[lv]=nl;
   // อัปเดตชื่อในขอบเขตสคริปต์ (ฟังก์ชันที่ประกาศแบบ function ใช้ชื่อ global เดียวกัน)
   if(en==='enterTower10')enterTower10=ne;if(lv==='leaveTower10')leaveTower10=nl;if(en==='enterWb10')enterWb10=ne;if(lv==='leaveWb10')leaveWb10=nl;
-  if(en==='enter62')enter62=ne;if(lv==='leave62')leave62=nl;if(en==='enterArena8')enterArena8=ne;if(lv==='leaveArena8')leaveArena8=nl}catch(e){console.warn('[ret81]',en,e)}}
+  if(en==='enterArena8')enterArena8=ne;if(lv==='leaveArena8')leaveArena8=nl}catch(e){console.warn('[ret81]',en,e)}}
 
 // ===================================================================== N3a: ที่ดินผู้กล้า — เดินไปทางขวาจากเมือง → โผล่ฝั่งซ้ายของที่ดิน · เดินออกซ้าย → กลับขอบขวาของเมือง
 const HG81={y0:19,y1:20};

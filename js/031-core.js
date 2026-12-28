@@ -199,7 +199,7 @@ function paintPad(k){const x=PAD.x,y=PAD.y;k.save();
  k.restore()}
 {const _b=buildTown;buildTown=function(){_b();paintPad(dcv.getContext('2d'))}}
 {const _p=placeAtSpawn;placeAtSpawn=function(){_p();ARR.t=ARR.max;for(let i=0;i<30;i++)fx.push({x:PAD.x+(Math.random()-.5)*64,y:PAD.y-Math.random()*30,vx:(Math.random()-.5)*70,vy:-70-Math.random()*130,l:1.1,c:'190,235,255'})}}
-{const _e=enterTown;enterTown=function(g){_e(g);if(g)ARR.t=0}}
+/* enterTown ARR.t reset consolidated into js/020-core.js */
 {const _w=updWorld;updWorld=function(dt){_w(dt);if(ARR.t>0)ARR.t-=dt}}
 function padLight(){const t=performance.now()/1000,x=PAD.x,y=PAD.y,u=Math.max(0,ARR.t/ARR.max),e=1-u,s=Z*RES;
  view(Math.round(CAMS.x*s)/s,Math.round(CAMS.y*s)/s);
@@ -1199,12 +1199,24 @@ function openZMenu(){ZM.open=true;SHOPK=null;STN.open=null;FORGEK=null;sfx('ui')
  shopEl.innerHTML=h;shopEl.hidden=false}
 function closeZMenu(){ZM.open=false;shopEl.hidden=true;sfx('ui')}
 setInterval(()=>{if(ZM.open&&!zgNear()&&!(typeof dgNear!=='undefined'&&dgNear()))closeZMenu()},300);
-function enterZone(i){closeZMenu();const Zm=genZone(i);fade('#2a0a4a');sfx('warp');setScene('cave');flushDrops();
- dsav=slimes.splice(0);ZPROJ.length=0;
- D={zone:Zm,mobs:[],spT:2,bossT:.1,boss:null,ret:[ZG.x,ZG.y+40],ban:3.5};
- dm=Zm.m;dcv=Zm.cv;mkMini(Zm.cv,ZW,ZH,4);P.x=Zm.ent.x*T+16;P.y=(Zm.ent.y-1)*T+16;P.dir='u';P.kx=P.ky=0;
- for(let k=0;k<(ZW*ZH>2000?18:12);k++)spawnMob(false);
- say(Zm.Zd.e+' '+Zm.Zd.n+' (Lv.'+Zm.Zd.lv[0]+'-'+Zm.Zd.lv[1]+') · บอสรออยู่ทางเหนือ · ออกได้ที่วงเวทด้านล่าง')}
+function enterZone(i){
+ const run=()=>{
+  closeZMenu();const Zm=genZone(i);fade('#2a0a4a');sfx('warp');setScene('cave');flushDrops();
+  dsav=slimes.splice(0);ZPROJ.length=0;
+  D={zone:Zm,mobs:[],spT:2,bossT:.1,boss:null,ret:[ZG.x,ZG.y+40],ban:3.5};
+  dm=Zm.m;dcv=Zm.cv;mkMini(Zm.cv,ZW,ZH,4);P.x=Zm.ent.x*T+16;P.y=(Zm.ent.y-1)*T+16;P.dir='u';P.kx=P.ky=0;
+  for(let k=0;k<(ZW*ZH>2000?18:12);k++)spawnMob(false);
+  say(Zm.Zd.e+' '+Zm.Zd.n+' (Lv.'+Zm.Zd.lv[0]+'-'+Zm.Zd.lv[1]+') · บอสรออยู่ทางเหนือ · ออกได้ที่วงเวทด้านล่าง');
+  try{const Z=ZONES[i];if(Z&&!Z.dg&&typeof BCD8!=='undefined')BCD8.apply('z'+i,'z')}catch(e){}
+  try{const z=ZONES[i];if(z&&['mist','volcano','shadow'].includes(z.id)&&typeof ST20!=='undefined'&&!ST20.maps[z.id]){ST20.maps[z.id]=1;st20Save();ttlCheck20()}}catch(e){}
+  try{if(ZONES[i]&&ZONES[i].big42&&D&&D.zone){P.dir='l';for(let k=0;k<12;k++)spawnMob(false)}}catch(e){}
+  if(typeof window.pbSpawn72==='function')setTimeout(()=>{try{pbSpawn72()}catch(e){}},2600);
+  try{const Z=ZONES[i];if(Z&&!Z.dg&&i<200&&D&&D.zone&&!D.dg&&typeof window.visit134==='function')visit134('z:'+i)}catch(e){}
+ };
+ if(typeof window.enterZoneDefer106==='function'&&enterZoneDefer106(i,run))return;
+ return run();
+}
+window.enterZone=enterZone;
 const zExitNear=()=>D&&D.zone&&Math.hypot(P.x-(D.zone.ent.x*T+16),P.y-((D.zone.ent.y+2)*T+16))<40;
 {const _it=interact;interact=function(){
  if(!D){if(zgNear()){openZMenu();return true}let bi=-1,bd=30;GPK.forEach((p,i)=>{const d=Math.hypot(p.x-P.x,p.y-P.y);if(d<bd){bd=d;bi=i}});if(bi>=0){takeGpk(bi);return true}}

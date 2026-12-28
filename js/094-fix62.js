@@ -47,16 +47,32 @@ function build62(i){if(ZM62[i])return ZM62[i];const B=LB62[i],M=B.map,W=36,H=28,
 const in62=()=>!!(D&&D.lb62!=null);window.in62=in62;
 {const _ns=netScene;netScene=function(){if(D&&D.lb62!=null)return 'towerlb'+D.lb62;return _ns()};window.netScene=netScene}
 const AOE62=[];window.AOE62=AOE62;
-function enter62(i){const B=LB62[i];if(!B)return;if(D&&(D.zone||D.shop)&&!in62()){say('เข้าลานบอสได้จากเมืองหรือทุ่งหญ้า');sfx('thud');return}
- if(P.lv<B.lv){say('🔒 '+B.n+' ต้อง Lv.'+B.lv+' ขึ้นไป');sfx('thud');return}if((inv.coin|0)<B.cost){say('🪙 ค่าท้าไม่พอ (ต้อง '+B.cost.toLocaleString()+')');sfx('thud');return}
- inv.coin-=B.cost;try{refreshInv();saveGame(true)}catch(e){}const Zm=build62(i);AOE62.length=0;
+function enter62(i){
+ const B=LB62[i];if(!B)return;
+ const fromSeal=D&&D.shop==='seal113'?{x:P.x,y:P.y,t:Date.now()}:null;
+ if(typeof window.seal118Check==='function'&&!seal118Check(i))return;
+ if(typeof window.lbCheck64==='function'&&!lbCheck64(i))return;
+ if(D&&(D.zone||D.shop)&&!in62()&&!fromSeal){say('เข้าลานบอสได้จากเมืองหรือทุ่งหญ้า');sfx('thud');return}
+ if(P.lv<B.lv){say('🔒 '+B.n+' ต้อง Lv.'+B.lv+' ขึ้นไป');sfx('thud');return}
+ if((inv.coin|0)<B.cost){say('🪙 ค่าท้าไม่พอ (ต้อง '+B.cost.toLocaleString()+')');sfx('thud');return}
+ if(fromSeal){
+  if(window.RT134)RT134.lb=fromSeal;
+  try{if(typeof leaveShop==='function')leaveShop(true)}catch(e){console.warn('fix121',e)}
+ }else if(typeof window.rec81==='function'){rec81('lb')}
+ inv.coin-=B.cost;if(typeof window.seal118Commit==='function')seal118Commit(i);
+ try{refreshInv();saveGame(true)}catch(e){}const Zm=build62(i);AOE62.length=0;
  LoadingScreenManager.cover({icon:B.e,title:'ลานผนึก'+B.n,tip:B.tip+' · เวลา 8 นาที'},()=>{if(D&&D.town){try{exitD()}catch(e){}}try{closeZMenu()}catch(e){}
   ZW=Zm.W;ZH=Zm.H;sfx('warp');setScene('cave');flushDrops();if(!(dsav&&dsav.length))dsav=slimes.splice(0);else slimes.length=0;ZPROJ.length=0;
   D={zone:Zm,mobs:[],spT:1e9,bossT:1e9,boss:null,ret:[ZG.x,ZG.y+40],ban:0,lb62:i,t0:performance.now(),el:0,won:0,cyc:6,sumT:12};dm=Zm.m;dcv=Zm.cv;mkMini(Zm.cv,ZW,ZH,4);
   P.x=Zm.ent.x*T;P.y=(Zm.ent.y-1)*T+16;P.dir='u';P.kx=P.ky=0;MOUNT.on=false;try{mountB.classList.remove('on')}catch(e){}
   const b=mkMob(B.f,B.n,B.c,B.lv+3,Zm.arena.x*T,Zm.arena.y*T+16,{boss:1});b.hp=b.max=Math.round(b.hp*B.hp);b.atk=Math.round(b.atk*B.atk);b.lb62=1;b.boss=1;b.sc*=B.sc/1.4;b.phase=0;b.sk=3;
   D.boss=b;D.bossT=1e9;D.mobs.push(b);setTimeout(()=>{try{banner(B.e+' '+B.n,'เลือด '+b.max.toLocaleString()+' · '+B.tip,'')}catch(e){}},700)})}
-function leave62(){/* fix147: ฟังก์ชันนี้อยู่ในบล็อก try → ทางออกในลาน (หมดเวลา/ชนะ/ยอมแพ้) เรียกตัวนี้ตรง ๆ ไม่ผ่านตัวที่แก้ภายหลัง (fix81/fix134 กลับหอผนึก) → ส่งต่อให้ตัวล่าสุดก่อน */if(!leave62.__d&&typeof window.leave62==='function'&&window.leave62!==leave62){leave62.__d=1;try{return window.leave62.apply(this,arguments)}finally{leave62.__d=0}}if(!in62())return;AOE62.length=0;LoadingScreenManager.cover({icon:'🏰',title:'ออกจากลานผนึก'},()=>{exitD();enterTown(1)})}
+function leave62(){
+ if(!in62())return;
+ AOE62.length=0;
+ if(typeof window.leave62ToSeal134==='function'&&leave62ToSeal134())return;
+ if(typeof window.back81==='function')return back81('lb','ออกจากลานผนึก',()=>{LoadingScreenManager.cover({icon:'🏰',title:'ออกจากลานผนึก'},()=>{exitD();enterTown(1)})});
+ LoadingScreenManager.cover({icon:'🏰',title:'ออกจากลานผนึก'},()=>{exitD();enterTown(1)})}
 window.enter62=enter62;window.leave62=leave62;
 // ---------- ท่าไม้ตาย (วงเตือนแดง → ลง) ----------
 function aoe62(x,y,r,l,mult,kind){AOE62.push({x,y,r,l,t:0,mult,kind:kind||'hit'})}
@@ -96,9 +112,9 @@ window.mobKill62=(m,i)=>{const B=LB62[i];if(D.won)return;D.won=1;AOE62.length=0;
   if(Math.random()<.12&&window.drop59){try{const piece=['sword','staff','bow','helm','chest','pants','arm','neck','ring'][Math.random()*9|0],id=piece+B59[i].t;GEAR[id]=(GEAR[id]|0)+1;R.push('👑 '+ITEMS[id].name)}catch(e){}}
   const coin=Math.round(B.cost*1.2);inv.coin+=coin;R.push('🪙 '+coin.toLocaleString());try{/* fix125: บอสตำนานตัวเลเวลต่ำให้ XP ครึ่งเลเวลของผู้เล่นเลเวลสูง → คิดจากเลเวลบอส */const x=Math.round(need(Math.min(P.lv,(m.L|0)||B.lv+3))*.5);gainXp(x);R.push('⭐ XP +'+x.toLocaleString())}catch(e){}
   try{refreshInv();saveGame(true)}catch(e){}flash('#ffd84a',.4);sfx('chest');try{chatAnn((P.name||'ผู้กล้า')+' ปราบ'+B.n+' สำเร็จ!')}catch(e){}
-  setTimeout(()=>{try{talk({name:'แท่นผนึกอสูร',c:'#8a4aff'},'🏆 ปราบ '+B.n+' สำเร็จ!\n'+R.join(' · '),[{t:'🔱 แลกตราอสูร',f:()=>openAltar62()},{t:'🏰 ออกจากลาน',f:()=>leave62()},BYE],'🐲 บอสตำนาน')}catch(e){}},900)};
+  setTimeout(()=>{try{talk({name:'แท่นผนึกอสูร',c:'#8a4aff'},'🏆 ปราบ '+B.n+' สำเร็จ!\n'+R.join(' · '),[{t:'🔱 แลกตราอสูร',f:()=>openAltar62()},{t:'🏰 ออกจากลาน',f:()=>window.leave62()},BYE],'🐲 บอสตำนาน')}catch(e){}},900)};
 // ---------- แท่นผนึกอสูร (เมนู) ----------
-function openAltar62(){if(in62()){talk({name:'แท่นผนึกอสูร',c:'#8a4aff'},'จะยอมแพ้หรือ? ออกตอนนี้ไม่ได้รางวัล',[{t:'🏰 ออกจากลาน',c:'go',f:()=>leave62()},BYE],'🐲 บอสตำนาน');return}
+function openAltar62(){if(in62()){talk({name:'แท่นผนึกอสูร',c:'#8a4aff'},'จะยอมแพ้หรือ? ออกตอนนี้ไม่ได้รางวัล',[{t:'🏰 ออกจากลาน',c:'go',f:()=>window.leave62()},BYE],'🐲 บอสตำนาน');return}
  const txt='🐲 บอสตำนาน 6 ตัว — เลือดมหาศาล มีท่าไม้ตาย (หลบวงแดง) · เวลา 8 นาที\nชนะได้ตราอสูร 1–2 อัน · 10 อัน = แลกชิ้นเซ็ตตามใจ · มีโอกาสดรอปชิ้นเซ็ตทันที';
  const ch=LB62.map((B,i)=>({t:B.e+' '+B.n+' (Lv.'+B.lv+' · '+B.cost.toLocaleString()+'🪙 · ตรา '+(inv['lbm'+i]|0)+'/10)',c:P.lv>=B.lv?'go':'',f:()=>window.enter62(i)}));
  ch.push({t:'🔱 แลกตราอสูร → ชิ้นเซ็ต',stay:true,f:()=>pickSet62()},BYE);talk({name:'แท่นผนึกอสูร',c:'#8a4aff'},txt,ch,'🐲 บอสตำนาน')}

@@ -243,7 +243,7 @@ function drawOver95(){
 // ---------- ทางไปเมือง 2 ----------
 // กัปตันเรือในเมือง 1 (ข้างน้ำพุ)
 function capt95(){try{if(D&&D.town&&D.npcs&&!D.npcs.some(n=>n.c2warp)){const n=mkNPC({name:'กัปตันเรือวารี',c:'#2a4a7a',h:'#e8e0d0',x:24.5,y:18.5,fixed:1,hat:1,beard:1,lines:['เรือของข้าล่องไปนครวารีอัสตรา เมืองที่ 2']});n.c2warp=1;try{npcRescue(n)}catch(e){}D.npcs.push(n)}}catch(e){console.warn('c2 npc',e)}}
-{const _et=enterTown;enterTown=function(){const r=_et.apply(this,arguments);capt95();setTimeout(capt95,50);setTimeout(capt95,600);return r};window.enterTown=enterTown}
+window.capt95=capt95;/* enterTown capt95 consolidated into js/020-core.js */
 setInterval(capt95,2000)
 {const _nt=npcTalk;npcTalk=function(n){if(n&&n.c2warp&&!inC2()){talk(n,'⛵ นครวารีอัสตรา — เมืองที่ 2 ของผู้กล้า Lv.'+C2.LV+' ขึ้นไป\nเมืองท่าใหญ่กลางทะเล มีดันเจี้ยนหลายแห่งให้ลงหาวัตถุดิบ'+(P.lv<C2.LV?'\n🔒 เจ้ายังเลเวลไม่ถึง (Lv.'+P.lv+')':''),
    [{t:'⛵ ล่องเรือไปนครวารี',c:'go',f:()=>enterCity2()},BYE],'⛵ กัปตันเรือ');return}return _nt.apply(this,arguments)};window.npcTalk=npcTalk}

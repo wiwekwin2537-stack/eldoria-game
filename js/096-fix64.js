@@ -18,7 +18,7 @@ const RARE64=new Set(['estone','bless','gem','scale','core','phoenix']);window.R
 {const _tk=talk;talk=function(n,txt,ch,name){try{if(Array.isArray(ch)&&ch.some(c=>/สู้ชั้นนี้อีกครั้ง/.test(c&&c.t||'')))ch=ch.filter(c=>!/สู้ชั้นนี้อีกครั้ง/.test(c&&c.t||''))}catch(e){}return _tk.call(this,n,txt,ch,name)};window.talk=talk}
 // ---------- 4) บอสตำนาน: รอ 30 นาทีหลังชนะ ----------
 const LBCD64={get(){try{return JSON.parse(localStorage.getItem('fm_lbcd64')||'{}')}catch(e){return{}}},set(o){try{localStorage.setItem('fm_lbcd64',JSON.stringify(o))}catch(e){}},ms:30*60e3};
-{const _en=enter62;enter62=function(i){const t=LBCD64.get()[i],rem=t?t+LBCD64.ms-srvNow():0;if(rem>0){say('🕒 '+LB62[i].n+' เพิ่งถูกผนึก — กลับมาได้ในอีก '+Math.ceil(rem/60000)+' นาที');sfx('thud');return}return _en.apply(this,arguments)};window.enter62=enter62}
+window.lbCheck64=i=>{const t=LBCD64.get()[i],rem=t?t+LBCD64.ms-srvNow():0;if(rem>0){say('🕒 '+LB62[i].n+' เพิ่งถูกผนึก — กลับมาได้ในอีก '+Math.ceil(rem/60000)+' นาที');sfx('thud');return false}return true};
 window.mobKill64=i=>{const o=LBCD64.get();o[i]=srvNow();LBCD64.set(o)};
 {const _oa=openAltar62;openAltar62=function(){const r=_oa.apply(this,arguments);try{const o=LBCD64.get();if(DLG.open)for(const c of DLG.ch){const m=/^(\S+) (.+?) \(Lv/.exec(c.t||'');if(!m)continue;const i=LB62.findIndex(B=>B.n===m[2]);const rem=i>=0&&o[i]?o[i]+LBCD64.ms-srvNow():0;if(rem>0){c.t+=' 🕒'+Math.ceil(rem/60000)+'น.';c.c=''}}if(DLG.open)dlgShowChoices()}catch(e){}return r};window.openAltar62=openAltar62}
 // ---------- 5) เมนูหลัก: เอาวาปออก ----------

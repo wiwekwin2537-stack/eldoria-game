@@ -150,7 +150,7 @@ function go42(id,at){const zi=NZI15[id],Zd=ZONES[zi];if(!Zd)return;
         say(Zd.e+' '+Zd.n+' (Lv.'+Zd.lv[0]+'-'+Zd.lv[1]+') · ตัดต้นไม้ด้วยขวาน'+(D.zone.gate42?' · ⬅ ทางไปต่ออยู่ฝั่งตะวันตก':'')+' · วงเวทข้างทางเข้า = ย้อนกลับ')}}catch(_){console.warn('[go42]',_)}
   EX42.busy=false;EX42.cd=performance.now()+2500})}
 window.go42=go42;
-{const _ez=enterZone;enterZone=function(i){const r=_ez.apply(this,arguments);try{if(ZONES[i]&&ZONES[i].big42&&D&&D.zone){P.dir='l';for(let k=0;k<12;k++)spawnMob(false)}}catch(e){}return r}}
+/* enterZone big42 spawn consolidated into js/031-core.js */
 const gateNear42=r=>{const Z=D&&D.zone;if(!Z||!Z.gate42)return false;return Math.hypot(P.x-Z.gate42.x,P.y-Z.gate42.y)<(r||46)};
 const backNear42=()=>{const Z=D&&D.zone;if(!Z||D.dg)return false;const i=chIdx42(Z.Zd.id);if(i<1)return false;return Math.hypot(P.x-(Z.ent.x*T+16),P.y-((Z.ent.y+2)*T+16))<40};
 {const _it=interact;interact=function(){try{const Z=D&&D.zone;if(Z&&!D.dg){const i=chIdx42(Z.Zd.id);

@@ -17,7 +17,14 @@ function buildTown(){
  k.fillStyle='rgba(110,190,255,.5)';k.fillRect(0,19*T,T,2*T);k.fillStyle='#fff';k.font='bold 10px system-ui,sans-serif';k.fillText('ทางออก',0,19*T-4);box(0,19,1,2,GATE);
 for(const f of FORGE)box(f.x,f.y,1,1,1);D={town:true,ret:[(W-3)*T+16,WC.y],road:rd,npcs:NPC_DATA.map(mkNPC),carts:CART_DATA.map(mkCart),stalls:STALL_DATA,doors:townDoors()};for(const s of STALL_DATA)box(s.x,s.y,2,1,1);for(const [lx,ly] of LAMP_DATA){box(lx,ly,1,1,1);const px=lx*T+16,py=ly*T+30;prop(k=>{k.fillStyle='rgba(0,0,0,.25)';k.beginPath();k.ellipse(px+4,py,9,3,0,0,7);k.fill();k.fillStyle='#2b2b32';k.fillRect(px-2,py-46,4,46);k.fillRect(px-6,py-4,12,4);k.fillStyle='#ffcf5a';k.fillRect(px-5,py-58,10,12);k.fillStyle='#2b2b32';k.fillRect(px-7,py-60,14,3)},py,px-12,py-62,28,68)}}
 function placeAtSpawn(){P.x=TOWN_SPAWN.x*T;P.y=TOWN_SPAWN.y*T;P.dir='d';P.kx=P.ky=0;P.dash=0;unstick()}
-function enterTown(gate){fade('#fff');sfx('warp');setScene('town');flushDrops();dsav=slimes.splice(0);buildTown();mkMini(dcv,TW,TH,2.6);placeAtSpawn();if(gate){P.x=1.5*T;P.y=17*T;P.dir='r';unstick()}say('ถึงเมืองเอลโดเรียแล้ว! ยืนหน้าประตูร้านแล้วกด E/⚔️ เพื่อเปิดประตูเข้าไป')}
+function enterTown(gate){
+ fade('#fff');sfx('warp');setScene('town');flushDrops();dsav=slimes.splice(0);buildTown();mkMini(dcv,TW,TH,2.6);placeAtSpawn();
+ if(gate){P.x=1.5*T;P.y=17*T;P.dir='r';unstick();if(typeof ARR!=='undefined')ARR.t=0}
+ say('ถึงเมืองเอลโดเรียแล้ว! ยืนหน้าประตูร้านแล้วกด E/⚔️ เพื่อเปิดประตูเข้าไป');
+ if(typeof window.capt95==='function'){capt95();setTimeout(capt95,50);setTimeout(capt95,600)}
+ if(typeof window.enterTown134==='function'){try{enterTown134()}catch(e){}}
+}
+window.enterTown=enterTown;
 // จุดเกิด = เมือง: ใช้ตอนตาย / ใช้ม้วนวาป (ออกจากถ้ำก่อนถ้าอยู่ในถ้ำ)
 function toTown(){if(D&&D.shop)leaveShop(true);if(D&&!D.town)exitD();if(!D)enterTown();else{placeAtSpawn();fade('#fff');sfx('warp')}}
 // เริ่มเกมที่เมือง (รอรูปอาคารโหลดก่อน เพราะฉากเมืองวาดลงแคนวาสครั้งเดียว)
