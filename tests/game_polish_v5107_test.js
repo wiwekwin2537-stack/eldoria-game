@@ -1,0 +1,53 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..');
+const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+
+const html = read('index.html');
+const sw = read('sw.js');
+const f011 = read('js/011-core.js');
+const f070 = read('js/070-core.js');
+const f089 = read('js/089-fix57.js');
+const f094 = read('js/094-fix62.js');
+const f200 = read('js/200-ui-hud-craft.js');
+const f201 = read('js/201-combat-feel-vfx.js');
+const f202 = read('js/202-monster-boss-craft.js');
+
+let passed = 0;
+function check(name, cond) {
+  assert.ok(cond, 'FAILED: ' + name);
+  passed++;
+}
+
+// 1. Version & script registration consistency
+check('index.html title is v5.107', html.includes('<title>ตำนานเอลโดเรีย v5.107</title>'));
+check('sw.js cache is eldoria-v5107', sw.includes("const C='eldoria-v5107'"));
+check('No stale ?v=5106 query strings left in index.html', !html.includes('?v=5106'));
+for (const s of ['js/200-ui-hud-craft.js?v=5107', 'js/201-combat-feel-vfx.js?v=5107', 'js/202-monster-boss-craft.js?v=5107']) {
+  check('index.html loads ' + s, html.includes(s));
+}
+
+// 2. Pillar 1: HUD, ghost bars, radial cooldowns, 128px medallions
+check('UI200 defines ghost bars & radial cooldown CSS', f200.includes('hpGhost200') && f200.includes('mpGhost200') && f200.includes('conic-gradient'));
+check('UI200 upgrades skill medallions to 128px', f200.includes('const S=128') && f200.includes('window.UI200=UI200'));
+check('UI200 does not touch #gm117w button height', !f200.replace(/\/\*[\s\S]*?\*\//g, '').includes('gm117w'));
+
+// 3. Pillar 2: WebAudio compressor, MusicDuck, 3-layer SFX keys
+check('011-core uses DynamicsCompressorNode + duckMusic', f011.includes('createDynamicsCompressor') && f011.includes('function duckMusic'));
+for (const k of ['crit:', 'ult:', 'magic:', 'fire:', 'ice:', 'thunder:', 'slashHeavy:', 'bossWarn:', 'bossSlam:', 'bossPhase:', 'levelup:']) {
+  check('011-core defines SFX ' + k, f011.includes(k));
+}
+
+// 4. Pillar 3: Hit-Stop, Trauma Shake, Popping Damage Numbers, 3-Layer VFX
+check('070-core has capped real-time HITSTOP201 guard', f070.includes('window.HITSTOP201'));
+check('089-fix57 preserves ik57 arm segment 9.5', f089.includes('9.5*9.5'));
+check('201-combat-feel-vfx exports FEEDBACK, feedback, hitStop', f201.includes('window.FEEDBACK') && f201.includes('window.feedback=feedback') && f201.includes('window.hitStop=hitStop201'));
+
+// 5. Pillar 4: Monster & Boss Craft, Multi-phase, Punish, Ornate Boss Bar, zero MONSTERART
+check('202-monster-boss-craft exports BOSSHUD202 & bossbar202', f202.includes('window.BOSSHUD202') && f202.includes("el.id='bossbar202'"));
+check('202-monster-boss-craft never defines MONSTERART', !f202.includes('MONSTERART'));
+check('094-fix62 has Phase 2 (ph2_202) & Punish (punish202) & bossSlam', f094.includes('ph2_202') && f094.includes('punish202') && f094.includes("sfx('bossSlam')"));
+
+console.log(`ALL ${passed} v5.107 4-pillar polish checks PASSED!`);

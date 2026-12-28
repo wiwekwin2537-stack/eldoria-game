@@ -188,3 +188,9 @@ REG136.push(['ค่าเหนื่อยสบายขึ้น: ฟัน�
 /* v5.77 เกมหน่วง: มอนบนจอเกิน 40 ตัว → ป้ายชื่อวาดเฉพาะ 40 ตัวใกล้สุด + มอนเด่น · ≤40 ตัวครบทุกตัว (เทสเต็ม tests/mob_label_perf_browser_test.js) */
 REG136.push(['เกมหน่วง: ป้ายชื่อมอนมีเพดาน 40 ตัว ไม่วาดทุกตัวทุกเฟรม (v577)',()=>{const L=window.MOBLBL;if(!L||!(L.max>0&&L.max<=60))return 'ไม่มีเพดานป้ายชื่อมอน (MOBLBL.max)';
  const src=String(drawZone);if(!/MOBLBL\.max/.test(src))return 'drawZone ไม่ใช้เพดานป้ายชื่อ';return null}]);
+REG136.push(['อัปเกรด 4 เสาหลัก v5.107: HUD/เสียง/VFX/บอส ครบและไม่ค้าง (v5107)',()=>{const bad=[];
+ if(!window.UI200||!document.getElementById('hpGhost200')||!document.getElementById('mpGhost200'))bad.push('UI200/GhostBar หาย');
+ if(typeof duckMusic!=='function'||!SFX.crit||!SFX.ult||!SFX.bossSlam||!SFX.bossPhase)bad.push('เสียง 3 เลเยอร์/duckMusic หาย');
+ if(!window.FEEDBACK||typeof feedback!=='function'||typeof hitStop!=='function')bad.push('ระบบ Game Feel/HitStop หาย');
+ if(!window.BOSSHUD202||!document.getElementById('bossbar202'))bad.push('หลอดเลือดบอส BOSSHUD202 หาย');
+ return bad.length?bad.join(' · '):null}]);
