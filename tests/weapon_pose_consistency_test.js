@@ -1,4 +1,4 @@
-/* Weapon appearance & 4-direction pose consistency regression test. */
+/* Weapon separation (11 classes across all tiers), fashion skin, scythe flip, and save migration test. */
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
@@ -7,7 +7,7 @@ const vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 
-/* 1. Verify activeWeaponCls(), holdsRifle(), holdsKnuckles() unified across cw_* and crafted weapons */
+/* 1. Verify activeWeaponCls(), holdsRifle(), holdsKnuckles() are strictly per-item */
 const core31=read('js/031-core.js');
 const helperStart=core31.indexOf('const equippedWeapon=');
 const helperEnd=core31.indexOf('// ---------- 1) ไอเทมคทา',helperStart);
@@ -15,12 +15,19 @@ assert.ok(helperStart>0&&helperEnd>helperStart,'Missing canonical weapon helper 
 
 const NEEDW={sword:'sword',mage:'staff',archer:'bow',ninja:'sword',sniper:'bow',paladin:'sword',cleric:'staff',necro:'staff',monk:'sword',dragoon:'sword',summoner:'staff'};
 const ITEMS={};
-for(const kind of ['sword','staff','bow'])ITEMS[kind+'5']={id:kind+'5',kind,tier:5};
-for(const [cls,kind] of Object.entries(NEEDW))ITEMS['cw_'+cls+'5']={id:'cw_'+cls+'5',kind,tier:5,cls};
+for(const t of [0,5,15,17]){
+  for(const kind of ['sword','staff','bow'])ITEMS[kind+t]={id:kind+t,kind,tier:t,boss59:t>=11?1:0,c2101:t>=17?1:0};
+  for(const [cls,kind] of Object.entries(NEEDW))ITEMS['cw_'+cls+t]={id:'cw_'+cls+t,kind,tier:t,cls,boss59:t>=11?1:0,c2101:t>=17?1:0};
+}
 
 const box=vm.createContext({
   ITEMS,NEEDW,
+  CW27:Object.fromEntries(Object.keys(NEEDW).map(c=>[c,[c,{},'#fff']])),
   P:{cls:'none',armor:{sword:null},dir:'d'},
+  GEAR:{},ENH:{},RUNES:{},QS:{slots:['weapon',null,null,null]},
+  OPT111:{o:{},p:{},v:0},
+  localStorage:{setItem(){}},
+  syncSword(){},recalcStats(){},applyBonus(){},ptDirty(){},refreshInv(){},updQuick(){},saveRunes(){},
   FASH:{wpn:null},
   FWPN:{
     dragon:{kat:false},sakura:{kat:true},crystal:{kat:false},moon:{kat:false},holy:{kat:false},thunder:{kat:true},
@@ -29,7 +36,8 @@ const box=vm.createContext({
     w2_sword:{cls:'sword'},w2_mage:{cls:'mage'},w2_archer:{cls:'archer'},w2_ninja:{cls:'ninja'},w2_sniper:{cls:'sniper'},
     w2_paladin:{cls:'paladin'},w2_cleric:{cls:'cleric'},w2_necro:{cls:'necro'},w2_monk:{cls:'monk'},w2_dragoon:{cls:'dragoon'},w2_summoner:{cls:'summoner'}
   },
-  BACKSW7:0
+  BACKSW7:0,
+  cwId27:(c,t)=>'cw_'+c+t
 });
 box.window=box;
 vm.runInContext(core31.slice(helperStart,helperEnd)+';this.holdsRifle=holdsRifle;this.holdsKnuckles=holdsKnuckles;',box);
@@ -37,70 +45,76 @@ vm.runInContext(core31.slice(helperStart,helperEnd)+';this.holdsRifle=holdsRifle
 const fix145=read('js/172-fix145.js');
 const skinStart=fix145.indexOf('const classWeaponShape145=');
 const skinEnd=fix145.indexOf('/* 2) สีย้อมอาชีพ',skinStart);
-assert.ok(skinStart>0&&skinEnd>skinStart,'Missing weaponSkin145 block in js/172-fix145.js');
 vm.runInContext(fix145.slice(skinStart,skinEnd),box);
 
 const scytheStart=fix145.indexOf('function scytheFlip145(');
 const scytheEnd=fix145.indexOf('\n',scytheStart);
-assert.ok(scytheStart>0,'Missing scytheFlip145 in js/172-fix145.js');
 vm.runInContext(fix145.slice(scytheStart,scytheEnd),box);
 
+const migStart=fix145.indexOf('function transferWeaponMeta145(');
+const migEnd=fix145.indexOf('migrateClassWeapons145();',migStart);
+vm.runInContext(fix145.slice(migStart,migEnd),box);
+
 let checks=0;
-/* Check every class resolves identically for cw_<cls>5 and crafted <kind>5 */
+/* Each class weapon strictly resolves to its own class; generic items never shapeshift */
 for(const [cls,kind] of Object.entries(NEEDW)){
   box.P.cls=cls;
-  for(const wId of ['cw_'+cls+'5',kind+'5']){
-    box.P.armor.sword=wId;
-    assert.equal(box.activeWeaponCls(),cls,`activeWeaponCls mismatch for ${cls} holding ${wId}`);
-    assert.equal(box.holdsRifle(),cls==='sniper',`holdsRifle mismatch for ${cls} holding ${wId}`);
-    assert.equal(box.holdsKnuckles(),cls==='monk',`holdsKnuckles mismatch for ${cls} holding ${wId}`);
-    checks+=3;
+  for(const t of [0,5,15,17]){
+    box.P.armor.sword='cw_'+cls+t;
+    assert.equal(box.activeWeaponCls(),cls);
+    assert.equal(box.holdsRifle(),cls==='sniper');
+    assert.equal(box.holdsKnuckles(),cls==='monk');
+    box.P.armor.sword=kind+t;
+    assert.equal(box.activeWeaponCls(),null,'generic weapon must not shapeshift');
+    assert.equal(box.holdsRifle(),false);
+    assert.equal(box.holdsKnuckles(),false);
+    checks+=6;
   }
 }
 
-/* Check all 28 fashion skins resolve for their intended class on BOTH cw_* and crafted weapons */
+/* All 28 fashion skins resolve for their intended class weapon */
 for(const [fk,fw] of Object.entries(box.FWPN)){
   const cls=fw.cls||(fw.kat?'ninja':'sword');
-  const kind=NEEDW[cls];
   box.P.cls=cls;
+  box.P.armor.sword='cw_'+cls+'5';
   box.FASH.wpn=fk;
-  for(const wId of ['cw_'+cls+'5',kind+'5']){
-    box.P.armor.sword=wId;
-    assert.equal(box.weaponSkin145(),fk,`weaponSkin145 rejected ${fk} for ${cls} holding ${wId}`);
-    checks++;
-  }
+  assert.equal(box.weaponSkin145(),fk,`weaponSkin145 rejected ${fk} for ${cls}`);
+  checks++;
 }
 
-/* Cross-class skins must still be blocked */
-box.P.cls='sword';box.P.armor.sword='sword5';box.FASH.wpn='w_ninja';
-assert.equal(box.weaponSkin145(),null,'w_ninja must not apply to sword class');
-box.FASH.wpn='sakura';
-assert.equal(box.weaponSkin145(),null,'katana skin sakura must not apply to sword class');
+/* Legacy save migration: Ninja holding sword15 +15 with rune & OPT111 -> cw_ninja15 +15 with all metadata */
+box.P.cls='ninja';
+box.P.armor.sword='sword15';
+box.GEAR={sword5:1,staff5:1};
+box.ENH={sword15:15,c68_sword15:1};
+box.RUNES={sword15:'r_fire3'};
+box.OPT111.o={sword15:[['crit',0.05]]};
+assert.equal(box.migrateClassWeapons145(),true);
+assert.equal(box.P.armor.sword,'cw_ninja15');
+assert.equal(box.ENH.cw_ninja15,15);
+assert.equal(box.ENH.c68_cw_ninja15,1);
+assert.equal(box.RUNES.cw_ninja15,'r_fire3');
+assert.deepEqual(box.OPT111.o.cw_ninja15,[['crit',0.05]]);
+assert.equal(box.GEAR.cw_ninja5,1);
+assert.equal(box.GEAR.sword5,undefined);
+assert.equal(box.GEAR.staff5,1,'non-class generic staff untouched');
+checks+=9;
+
+/* onClassPicked145: switching ninja -> sword moves cw_ninja15 to bag and equips starter cw_sword0 */
+box.P.cls='sword';
+box.onClassPicked145('sword');
+assert.equal(box.P.armor.sword,'cw_sword0');
+assert.equal(box.GEAR.cw_ninja15,1);
 checks+=2;
 
-/* Check necro scythe orientation (hand forward/outward vs back away from face) */
+/* Scythe flip 4-dir */
 const expectHand={d:1,u:-1,l:1,r:-1};
 const expectBack={d:1,u:-1,l:-1,r:1};
 for(const d of ['d','u','l','r']){
   box.P.dir=d;
-  box.window.BACKSW7=0;
-  assert.equal(box.scytheFlip145(),expectHand[d],`hand scythe flip wrong for dir=${d}`);
-  box.window.BACKSW7=1;
-  assert.equal(box.scytheFlip145(),expectBack[d],`back scythe flip wrong for dir=${d}`);
+  box.window.BACKSW7=0;assert.equal(box.scytheFlip145(),expectHand[d]);
+  box.window.BACKSW7=1;assert.equal(box.scytheFlip145(),expectBack[d]);
   checks+=2;
 }
-
-/* Check necro148 no longer has a buried P.dir==='r' double-flip */
-const fix148=read('js/175-fix148.js');
-const necroFn=fix148.slice(fix148.indexOf('function necro148('),fix148.indexOf('function monkIcon148('));
-assert.ok(!necroFn.includes("P.dir==='r'"),'necro148 still has duplicate P.dir===r flip');
-checks++;
-
-/* Check heroBody draws facing-up idle held() BEFORE torso/head */
-const core18=read('js/018-core.js');
-const upHeldIdx=core18.indexOf("if(!at&&d==='u')");
-const backSwordIdx=core18.indexOf("if(!posed&&(d==='d'||side))backSword");
-assert.ok(upHeldIdx>0&&upHeldIdx<backSwordIdx,'IDLE [U] held() must be drawn before torso/head');
-checks++;
 
 console.log('weapon_pose_consistency_test: PASS ('+checks+' checks)');

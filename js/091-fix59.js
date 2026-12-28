@@ -22,7 +22,8 @@ B59.forEach((S,i)=>{const t=T0_59+i;S.t=t;
  BOWT.push(S.bow);ARMC.push(S.arm);GEMC.push(S.pal.gl);GEMC6.push(S.pal.gl);SETB.push(S.sb);GWT[t]=1;
  for(const k in KINDS){if(k==='axe'||k==='pick')continue;const id=k+t;if(ITEMS[id])continue;
   ITEMS[id]={id,kind:k,tier:t,tool:k==='sword'||k==='staff'||k==='bow',boss59:1,name:KINDS[k]+S.n,
-   stat:(k==='sword'?'โจมตี +'+SWATK[t]:k==='staff'?'โจมตีเวท +'+SWATK[t]+' · ยิงลูกเวท (INT)':k==='bow'?'โจมตีธนู +'+SWATK[t]+' · ยิงธนู (AGI)':k==='neck'?'เลือดสูงสุด +'+NECKHP[t]:k==='ring'?'โจมตี +'+RINGATK[t]:'ป้องกัน +'+ADEF[k][t])+' · 👑 ดรอปจากบอส · ต้อง Lv.'+S.lv}}});
+   stat:(k==='sword'?'โจมตี +'+SWATK[t]:k==='staff'?'โจมตีเวท +'+SWATK[t]+' · ยิงลูกเวท (INT)':k==='bow'?'โจมตีธนู +'+SWATK[t]+' · ยิงธนู (AGI)':k==='neck'?'เลือดสูงสุด +'+NECKHP[t]:k==='ring'?'โจมตี +'+RINGATK[t]:'ป้องกัน +'+ADEF[k][t])+' · 👑 ดรอปจากบอส · ต้อง Lv.'+S.lv}}
+ if(typeof window.registerCwTier27==='function')window.registerCwTier27(t)});
 // ---------- หน้าตา ----------
 const sc59=(k,body,fn)=>{k.save();k.beginPath();body.forEach((p,i)=>i?k.lineTo(p[0],p[1]):k.moveTo(p[0],p[1]));k.closePath();k.clip();fn();k.restore()};
 const thorn59=(k,x,y,dx,dy,c)=>{k.fillStyle=c||'#2a1a0a';k.beginPath();k.moveTo(x-2*dy,y+2*dx);k.lineTo(x+dx*6,y+dy*6);k.lineTo(x+2*dy,y-2*dx);k.closePath();k.fill()};
@@ -112,8 +113,8 @@ for(const k in SPRC)delete SPRC[k];for(const k in TICON)if(!/^(axe|pick)/.test(k
 window.boss59ReqLv=it=>{const S=it&&B59[it.tier-T0_59];return S?(S.lv|0):0};
 // ---------- ดรอปจากบอส ----------
 function pick59(m){if(m&&m.wb10)return 5;let L=m&&(m.L||m.lv)||P.lv;if(D&&D.dg)L=Math.max(L,Math.min(150,D.dg));return L<20?0:L<40?1:L<60?2:L<80?3:L<100?4:5}
-const PIECES59=['sword','staff','bow','helm','chest','pants','arm','neck','ring'];
-function drop59(m){const si=pick59(m),S=B59[si],kind=PIECES59[Math.random()*PIECES59.length|0],id=kind+S.t;if(!ITEMS[id])return;
+const PIECES59=['sword','helm','chest','pants','arm','neck','ring'];
+function drop59(m){const si=pick59(m),S=B59[si],kind=PIECES59[Math.random()*PIECES59.length|0],id=typeof window.classDropId==='function'?window.classDropId(kind,S.t):kind+S.t;if(!ITEMS[id])return;
  GEAR[id]=(GEAR[id]|0)+1;try{refreshInv();saveGame(true)}catch(e){}
  try{flash(S.r[1],.3);sfx('chest');banner('👑 ดรอปจากบอส!',ITEMS[id].name+' ['+S.r[0]+']','')}catch(e){try{say('👑 ได้ '+ITEMS[id].name+' ['+S.r[0]+'] จากบอส!')}catch(_){}}
  try{sysSay('👑 บอสดรอป '+ITEMS[id].name+' ['+S.r[0]+'] — เปิดกระเป๋า 🎒 เพื่อสวมใส่ (ต้อง Lv.'+S.lv+')')}catch(e){}

@@ -18,5 +18,6 @@ window.craftCls88=function(cls,t){t|=0;if(!CW27[cls]||!NEEDW[cls])return;const b
    const em=document.createElement('em');em.className='cl';em.textContent=(c===P.cls?'⭐ อาชีพของคุณ · ':'')+'อาวุธเฉพาะ'+CLS[c].n;const tt=n.querySelector('.tt');if(tt)tt.insertBefore(em,sm||null);
    const own=owned(id),ft=n.querySelector('.ft');if(ft){const o=ft.querySelector('.own');if(o)o.remove();if(own){const s=document.createElement('span');s.className='own';s.textContent='มีแล้ว ×'+own;ft.appendChild(s)}}
    grid.insertBefore(n,first)}
+  for(const k in gen)gen[k].b.remove();
   return T.innerHTML}catch(e){console.warn('fix88 forge',e);return h}};window.anvilHTML=anvilHTML}
 }catch(e){console.warn('fix88',e)}

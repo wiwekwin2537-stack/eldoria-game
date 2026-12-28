@@ -18,8 +18,18 @@ const CW27={sword:['ดาบราชันย์',{hp:.06,dmg:.04},'#ffd23a'],
  cleric:['คทาแสงสวรรค์',{hpr:.004,mpr:.2},'#bff0ff'],necro:['เคียวมรณะ',{mdmg:.15,hpr:.002},'#7affb0'],monk:['สนับมือวัชระ',{aspd:.08},'#ffb46a'],
  dragoon:['ทวนมังกร',{dmg:.06},'#ff6a5a'],summoner:['ไม้เท้าเขาสัตว์',{mdmg:.15,mdur:.2},'#9adf6a']};
 const cwId27=(c,t)=>'cw_'+c+t;
-for(const c in CW27){if(!CLS[c]||!NEEDW[c])continue;const W=CW27[c],kind=NEEDW[c];for(let t=0;t<TNAMES.length;t++){const B=ITEMS[kind+t];if(!B)continue;const id=cwId27(c,t);
- ITEMS[id]=Object.assign({},B,{id,kind,tier:t,cls:c,name:W[0]+TNAMES[t],stat:B.stat+' · ✨ '+desc26(W[1])+' (เฉพาะ'+CLS[c].n+')'})}}
+window.cwId27=cwId27;
+function registerCwTier27(t){
+ for(const c in CW27){if(!CLS[c]||!NEEDW[c])continue;const W=CW27[c],kind=NEEDW[c],B=ITEMS[kind+t];if(!B)continue;const id=cwId27(c,t);if(ITEMS[id])continue;
+  ITEMS[id]=Object.assign({},B,{id,kind,tier:t,cls:c,name:W[0]+TNAMES[t],stat:B.stat+' · ✨ '+desc26(W[1])+' (เฉพาะ'+CLS[c].n+')'})}
+}
+window.registerCwTier27=registerCwTier27;
+function classDropId(kind,t){
+ if((kind==='sword'||kind==='staff'||kind==='bow')&&P.cls&&P.cls!=='none'&&CW27[P.cls]){const cid=cwId27(P.cls,t);if(ITEMS[cid])return cid}
+ return kind+t;
+}
+window.classDropId=classDropId;
+for(let t=0;t<TNAMES.length;t++)registerCwTier27(t);
 const cwOf27=()=>{const it=ITEMS[P.armor.sword];return it&&it.cls?it:null};
 window.cwOk25=()=>{const it=cwOf27();return !!(it&&it.cls===P.cls)};
 // perk เข้า PTX (คิดเฉพาะอาชีพที่ตรง)

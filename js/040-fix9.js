@@ -35,7 +35,7 @@ try{if(netOk10()&&!ON10.auth)setTimeout(auth10,300)}catch(e){}
 // ---------- ของที่ได้รับ (จดหมาย/ประมูล/บอสโลก) ----------
 function give10(it){if(!it)return;
  if(it.k==='mat'){inv[it.id]=(inv[it.id]|0)+(it.n|0||1)}
- else if(it.k==='gear'&&ITEMS[it.id]){GEAR[it.id]=(GEAR[it.id]|0)+1;if(it.e)ENH[it.id]=Math.max(ENH[it.id]|0,it.e|0)}
+ else if(it.k==='gear'&&ITEMS[it.id]){const raw=ITEMS[it.id],gid=(!raw.cls&&typeof window.classDropId==='function')?window.classDropId(raw.kind,raw.tier):it.id;const tid=ITEMS[gid]?gid:it.id;GEAR[tid]=(GEAR[tid]|0)+1;if(it.e)ENH[tid]=Math.max(ENH[tid]|0,it.e|0)}
  else if(it.k==='mount'&&typeof MOUNTS!=='undefined'&&MOUNTS[it.id]){const own=HOME.mounts||(HOME.mounts=[]);if(!own.includes(it.id))own.push(it.id);if(!HOME.mount)HOME.mount=it.id;try{mountB.hidden=false}catch(e){}saveHome()}
  else if(it.k==='fash'){if(!FASH.own.includes(it.id))FASH.own.push(it.id);saveFash()}}
 function mail10(list){const L=[];for(const m of list){try{

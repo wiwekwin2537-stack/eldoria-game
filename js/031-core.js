@@ -71,6 +71,7 @@ function equipItem(id){
   if(it.c2101){const req=typeof window.c2101ReqLv==='function'?window.c2101ReqLv(it):0;if(req&&P.lv<req){say('🔒 '+it.name+' ต้อง Lv.'+req+' ขึ้นไป');sfx('thud');return}}
   else if(it.boss59){const req=typeof window.boss59ReqLv==='function'?window.boss59ReqLv(it):0;if(req&&P.lv<req){say('🔒 '+it.name+' ต้อง Lv.'+req+' ขึ้นไป');sfx('thud');return}}
   if(it.cls&&it.cls!==P.cls){say('🔒 '+it.name+' ใช้ได้เฉพาะ'+CLS[it.cls].n+'เท่านั้น');sfx('thud');return}
+  if(!it.cls&&(it.kind==='sword'||it.kind==='staff'||it.kind==='bow')&&P.cls&&P.cls!=='none'&&typeof CW27!=='undefined'&&CW27[P.cls]){say('🔒 '+CLS[P.cls].n+'ต้องใช้'+CW27[P.cls][0]+' (คราฟได้ที่โต๊ะคราฟ ⚒️)');sfx('thud');return}
   if(!it.boss59&&!it.c2101&&it.tier>=9){const need=it.tier===9?105:128;if(P.lv<need){say('🔒 '+it.name+' ต้อง Lv.'+need+' ขึ้นไป');sfx('thud');return}}
  }
  const run=()=>{
@@ -2316,7 +2317,7 @@ function openClassMenu(){ZM.open=false;SHOPK=null;STN.open=null;hideBag();sfx('u
  shopEl.innerHTML=h;shopEl.hidden=false;CM.open=true}
 const CM={open:false};function closeClassMenu(){CM.open=false;shopEl.hidden=true;sfx('ui')}
 function pickClass(k){if(P.cls===k){say('เป็น'+CLS[k].n+'อยู่แล้ว');return}const cost=P.cls==='none'?0:500;if(inv.coin<cost){say('เหรียญไม่พอ (ต้องใช้ '+cost+')');sfx('thud');return}
- inv.coin-=cost;P.cls=k;CS.step=0;CS.cd=[0,0,0];saveCls();applyBonus();refreshInv();sfx('chest');sfx('warp');for(let i=0;i<30;i++){const a=Math.random()*6.28;fx.push({x:P.x+Math.cos(a)*20,y:P.y-10,vx:Math.cos(a)*80,vy:-80-Math.random()*90,l:.9,c:'255,230,140'})}
+ inv.coin-=cost;P.cls=k;CS.step=0;CS.cd=[0,0,0];saveCls();try{if(typeof window.onClassPicked145==='function')window.onClassPicked145(k)}catch(e){}applyBonus();refreshInv();sfx('chest');sfx('warp');for(let i=0;i<30;i++){const a=Math.random()*6.28;fx.push({x:P.x+Math.cos(a)*20,y:P.y-10,vx:Math.cos(a)*80,vy:-80-Math.random()*90,l:.9,c:'255,230,140'})}
  say('🎓 คุณกลายเป็น'+CLS[k].e+' '+CLS[k].n+' แล้ว! ไปเรียนสกิลได้ที่ร้านสกิล');chatAnn((P.name||'ผู้กล้า')+' เลือกเส้นทาง'+CLS[k].n);openClassMenu();if(typeof saveGame==='function')saveGame()}
 setInterval(()=>{if(CM.open){const n=D&&D.town&&D.npcs.find(q=>q.name==='ปรมาจารย์อาชีพ');if(!n||Math.hypot(n.x-P.x,n.y-P.y)>90)closeClassMenu()}},300);
 {const _ta=townAct;townAct=function(){const n=D.npcs.find(q=>q.name==='ปรมาจารย์อาชีพ');if(n&&Math.hypot(n.x-P.x,n.y-8-P.y)<48){n.bub={txt:'เลือกเส้นทางของเจ้าเถิด',t:3};openClassMenu();return true}return _ta()}}
@@ -2389,7 +2390,7 @@ const NPCNAME={'แม่ค้าผัก':'แม่ค้ามาลี','�
 const equippedWeapon=()=>ITEMS[P.armor.sword]||null;
 const wKind=()=>equippedWeapon()?.kind||'none';
 const weaponTier=()=>equippedWeapon()?.tier??0;
-const activeWeaponCls=()=>{const it=equippedWeapon();if(!it)return null;if(it.cls)return it.cls;return (P.cls&&P.cls!=='none'&&typeof NEEDW!=='undefined'&&NEEDW[P.cls]===it.kind)?P.cls:null};
+const activeWeaponCls=()=>equippedWeapon()?.cls||null;
 window.activeWeaponCls=activeWeaponCls;
 const holdsRifle=()=>activeWeaponCls()==='sniper'&&wKind()==='bow';
 const holdsKnuckles=()=>activeWeaponCls()==='monk'&&wKind()==='sword';
@@ -2548,7 +2549,7 @@ function dgReward(f){const R=[],add=(k,n)=>{for(let i=0;i<n;i++)R.push(k)};add('
  if(Math.random()<.12+f/400)add('bless',1);if(Math.random()<.15)add('phoenix',1);if(Math.random()<.4)add('hpp',2);if(Math.random()<.3)add('mpp',2);return R}
 function openChest_(){const c=D.chest,f=D.dg;c.open=true;sfx('chest');sfx('gem');flash('#ffe9a0',.4);shake(3,.2);
  for(const k of dgReward(f))addDrop(k,c.x,c.y-6);const coins=Math.round(40*Math.min(f,120)*(.8+Math.random()*.4));inv.coin+=coins;dmgTxt(c.x,c.y-30,'+'+coins+' 🪙','#ffd84a',true);
- if(Math.random()<.25+f/300){const t=Math.min(5,Math.floor(f/17)),ks=['sword','staff','bow','helm','chest','pants','arm','neck','ring'],id=ks[Math.random()*ks.length|0]+t;GEAR[id]=(GEAR[id]||0)+1;say('🎁 ได้อุปกรณ์: '+ITEMS[id].name+'!');chatAnn((P.name||'ผู้กล้า')+' ได้ '+ITEMS[id].name+' จากกล่องดันเจี้ยนชั้น '+f)}
+ if(Math.random()<.25+f/300){const t=Math.min(5,Math.floor(f/17)),ks=['sword','helm','chest','pants','arm','neck','ring'],k=ks[Math.random()*ks.length|0],id=typeof window.classDropId==='function'?window.classDropId(k,t):k+t;if(ITEMS[id]){GEAR[id]=(GEAR[id]|0)+1;say('🎁 ได้อุปกรณ์: '+ITEMS[id].name+'!');chatAnn((P.name||'ผู้กล้า')+' ได้ '+ITEMS[id].name+' จากกล่องดันเจี้ยนชั้น '+f)}}
  for(let i=0;i<30;i++)fx.push({x:c.x,y:c.y-10,vx:(Math.random()-.5)*180,vy:-60-Math.random()*130,l:.9,c:'255,216,74'});refreshInv();say('🎁 เปิดกล่องสมบัติชั้น '+f+'! '+(f<DGMAX7()?'ยืนที่กล่องแล้วกด E อีกครั้งเพื่อลงชั้น '+(f+1):'🏆 พิชิตดันเจี้ยนครบ 100 ชั้นแล้ว!'));saveX()}
 /* dungeon boss chest mobKill consolidated into mobKill */
 {const _sd=skDraw;skDraw=function(){_sd();if(D&&D.dg&&D.chest){const c=D.chest,t=performance.now()/1000,x=c.x,y=c.y;ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(x,y+10,20,6,0,0,7);ctx.fill();

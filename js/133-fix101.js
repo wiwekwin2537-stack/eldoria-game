@@ -23,7 +23,8 @@ B101.forEach((S,i)=>{const t=T0_101+i;S.t=t;
  BOWT.push(S.bow);ARMC.push(S.arm);GEMC.push(S.pal.gl);GEMC6.push(S.pal.gl);SETB.push(S.sb);GWT[t]=1;
  for(const k in KINDS){if(k==='axe'||k==='pick')continue;const id=k+t;if(ITEMS[id])continue;
   ITEMS[id]={id,kind:k,tier:t,tool:k==='sword'||k==='staff'||k==='bow',boss59:1,c2101:1,name:KINDS[k]+S.n,
-   stat:(k==='sword'?'โจมตี +'+SWATK[t]:k==='staff'?'โจมตีเวท +'+SWATK[t]+' · ยิงลูกเวท (INT)':k==='bow'?'โจมตีธนู +'+SWATK[t]+' · ยิงธนู (AGI)':k==='neck'?'เลือดสูงสุด +'+NECKHP[t]:k==='ring'?'โจมตี +'+RINGATK[t]:'ป้องกัน +'+ADEF[k][t])+' · 🌀 ดรอปในดันเจี้ยนนครวารี · ต้อง Lv.'+S.lv+' · ครบ 4 ชิ้น: '+S.fxd}}});
+   stat:(k==='sword'?'โจมตี +'+SWATK[t]:k==='staff'?'โจมตีเวท +'+SWATK[t]+' · ยิงลูกเวท (INT)':k==='bow'?'โจมตีธนู +'+SWATK[t]+' · ยิงธนู (AGI)':k==='neck'?'เลือดสูงสุด +'+NECKHP[t]:k==='ring'?'โจมตี +'+RINGATK[t]:'ป้องกัน +'+ADEF[k][t])+' · 🌀 ดรอปในดันเจี้ยนนครวารี · ต้อง Lv.'+S.lv+' · ครบ 4 ชิ้น: '+S.fxd}}
+ if(typeof window.registerCwTier27==='function')window.registerCwTier27(t)});
 // ---------- ตัวช่วยวาด ----------
 const helmB=side=>side?[[14,56],[14,28],[22,10],[42,10],[52,24],[54,46],[40,58]]:[[11,56],[11,28],[20,10],[44,10],[53,28],[53,56],[40,60],[24,60]];
 const chestB=side=>side?[[23,12],[41,12],[42,30],[40,57],[24,57],[22,30]]:[[15,12],[25,10],[32,16],[39,10],[49,12],[52,30],[46,57],[18,57],[12,30]];
@@ -141,7 +142,7 @@ const CW101={
    ()=>{horn(k,-2,-30,.8,-1);horn(k,2,-30,.8,1);flame(k,0,-32,.6)},()=>{k.strokeStyle='#ff8a7a';k.lineWidth=2.2;for(const s of [-1,1]){k.beginPath();k.moveTo(0,-30);k.lineTo(s*6,-38);k.lineTo(s*4,-46);k.moveTo(s*6,-38);k.lineTo(s*12,-42);k.stroke()}pearl(k,0,-32,2.6)},
    ()=>{for(const s of [-1,1]){k.strokeStyle='#ffd86a';k.lineWidth=2;k.beginPath();k.moveTo(0,-30);k.quadraticCurveTo(s*10,-34,s*12,-46);k.stroke();star(k,s*12,-46,2.6,'#ffffff')}star(k,0,-34,3.4,'#9ad8ff')}][th]()}};
 // แทนรูปอาวุธอาชีพเดิมเมื่อถือของเซ็ตใหม่
-{const _w=wpn25;wpn25=function(cls,k){const th=th101();if(th>=0&&CW101[cls]){try{k.lineCap='round';k.lineJoin='round';CW101[cls](k,TIERS[P.tier.sword|0],th);return}catch(e){}}return _w.apply(this,arguments)};window.wpn25=wpn25}
+{const _w=wpn25;wpn25=function(cls,k,tier){const t=tier!=null?(tier|0):(P.tier&&P.tier.sword|0);const th=t>=T0_101&&t<T0_101+5?t-T0_101:-1;if(th>=0&&CW101[cls]){try{k.lineCap='round';k.lineJoin='round';CW101[cls](k,TIERS[t],th);return}catch(e){}}return _w.apply(this,arguments)};window.wpn25=wpn25}
 // สไนเปอร์: ปืนเดิม + ของประดับตามธีม
 {const _db=drawBow6;drawBow6=function(x,y,aim,tier,pull,arrow,sc){const r=_db.apply(this,arguments);try{const th=(tier|0)-T0_101;if(holdsRifle()&&th>=0&&th<5&&!window.weaponSkin145?.()){ctx.save();ctx.translate(x,y);ctx.rotate(aim);ctx.scale(sc||1,sc||1);
    [()=>{crystal(ctx,10,-8,1.8,5,0);crystal(ctx,20,-6,1.4,4,.4)},()=>{cap(ctx,10,-7,5,3,'#a03ac8')},()=>{flame(ctx,30,1,.5,.6);crack(ctx,[[2,0],[24,0]])},()=>{shell(ctx,8,-4,3.4);pearl(ctx,16,-5,1.6)},()=>{wing(ctx,4,-3,-1,.4);star(ctx,22,-6,2.4,'#ffe88a')}][th]();ctx.restore()}}catch(e){}return r};window.drawBow6=drawBow6}
@@ -153,8 +154,8 @@ function bonus101(){let c={};try{c=setCount()}catch(e){}for(let i=0;i<5;i++)if((
 {const _p=PTX;PTX=function(){const o=_p.apply(this,arguments);try{const i=bonus101(),key=String(i);if(o&&o.__k101!==key){const old=o.__a101||{};for(const k in old)o[k]=(o[k]||0)-old[k];const add=i>=0?B101[i].fx:{};for(const k in add)o[k]=(o[k]||0)+add[k];o.__a101=add;o.__k101=key}}catch(e){}return o};window.PTX=PTX}
 setInterval(()=>{try{const k=String(bonus101());if(k!==key101){key101=k;try{ptDirty()}catch(e){}try{recalcStats()}catch(e){}}}catch(e){}},700);
 // ---------- ดรอปในดันเจี้ยนนครวารี ----------
-const PCS101=['sword','staff','bow','helm','chest','pants','arm','neck','ring'];
-function drop101(si,m){const S=B101[si],kind=PCS101[Math.random()*PCS101.length|0],id=kind+S.t;if(!ITEMS[id])return;GEAR[id]=(GEAR[id]|0)+1;try{refreshInv();saveGame(true)}catch(e){}
+const PCS101=['sword','helm','chest','pants','arm','neck','ring'];
+function drop101(si,m){const S=B101[si],kind=PCS101[Math.random()*PCS101.length|0],id=typeof window.classDropId==='function'?window.classDropId(kind,S.t):kind+S.t;if(!ITEMS[id])return;GEAR[id]=(GEAR[id]|0)+1;try{refreshInv();saveGame(true)}catch(e){}
  try{flash(S.r[1],.3);sfx('chest');banner('🌀 ดรอปของเซ็ตใหม่!',ITEMS[id].name+' ['+S.r[0]+']','')}catch(e){}try{sysSay('🌀 ได้ '+ITEMS[id].name+' ['+S.r[0]+'] — เปิดกระเป๋า 🎒 เพื่อสวมใส่ (ต้อง Lv.'+S.lv+')')}catch(e){}
  try{if(typeof chatAnn==='function')chatAnn((P.name||'ผู้กล้า')+' ได้ '+ITEMS[id].name+' ['+S.r[0]+'] ในดันเจี้ยนนครวารี!')}catch(e){}}
 window.drop101=drop101;

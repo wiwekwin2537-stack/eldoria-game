@@ -62,6 +62,58 @@ function idlePose145(d,s=0){const f=d==='l'?-1:1,side=d==='l'||d==='r';return{g:
 function canIdle145(){return P.cls==='archer'&&wKind()==='bow'&&P.draw&&P.tool==='sword'&&!!P.armor.sword&&!P.dead}
 function idle145(x,by,d,top){const q=idlePose145(d,P.mv?Math.sin(P.t):0),S=bowSh7(x,by,d,d==='l'?-1:1),gx=x+q.g[0],gy=by+q.g[1];drawBow6(gx,gy,q.a,weaponTier(),0,false,.78);bowGlow145(gx,gy,q.a,.78);for(const [shoulder,hand,bend] of [[S.bow,q.g,d==='d'?1:-1],[S.dr,q.h,d==='d'?-1:1]]){swArm6(shoulder[0],shoulder[1],x+hand[0],by+hand[1],top,bend);if(!WORLDART.part(7,x+hand[0]-2.5,by+hand[1]-2.5,5,5,d)){ctx.fillStyle='#f1d2b0';ctx.fillRect(x+hand[0]-2.5,by+hand[1]-2.5,5,5)}}P.tip={x:gx,y:gy,t:performance.now()}}
 window.Grip145={back:back145,glow:glow145,bowGlow:bowGlow145,idlePose:idlePose145,canIdle:canIdle145,idle:idle145};
+function transferWeaponMeta145(oldId,newId){
+ if(!oldId||!newId||oldId===newId)return;
+ try{if((ENH[oldId]|0)>(ENH[newId]|0))ENH[newId]=ENH[oldId]|0}catch(e){}
+ try{for(const pf of ['c68_','b68_'])if(ENH[pf+oldId]!=null&&ENH[pf+newId]==null)ENH[pf+newId]=ENH[pf+oldId]}catch(e){}
+ try{if(typeof RUNES!=='undefined'&&RUNES[oldId]&&!RUNES[newId]){RUNES[newId]=RUNES[oldId];if(typeof saveRunes==='function')saveRunes()}}catch(e){}
+ try{if(window.OPT111){let ch=0;if(OPT111.o&&OPT111.o[oldId]&&!OPT111.o[newId]){OPT111.o[newId]=OPT111.o[oldId];ch=1}if(OPT111.p&&OPT111.p[oldId]&&!OPT111.p[newId]){OPT111.p[newId]=OPT111.p[oldId];ch=1}if(ch)localStorage.setItem('fm_opt111',JSON.stringify({o:OPT111.o,p:OPT111.p,v:(OPT111.v|0)+1}))}}catch(e){}
+ try{if(typeof QS!=='undefined'&&QS&&Array.isArray(QS.slots))for(let i=0;i<QS.slots.length;i++)if(QS.slots[i]===oldId)QS.slots[i]=newId}catch(e){}
+}
+function migrateClassWeapons145(){
+ try{
+  if(!P.cls||P.cls==='none'||typeof CW27==='undefined'||!CW27[P.cls]||typeof cwId27!=='function')return false;
+  let ch=0;const need=NEEDW[P.cls];
+  const curId=P.armor&&P.armor.sword,curIt=curId&&ITEMS[curId];
+  if(curIt&&!curIt.cls&&(curIt.kind==='sword'||curIt.kind==='staff'||curIt.kind==='bow')){
+   const nid=cwId27(P.cls,curIt.tier|0);
+   if(ITEMS[nid]){transferWeaponMeta145(curId,nid);P.armor.sword=nid;ch=1}
+  }
+  for(const gid of Object.keys(GEAR)){
+   const n=GEAR[gid]|0,it=ITEMS[gid];
+   if(!n||!it||it.cls||it.kind!==need)continue;
+   const nid=cwId27(P.cls,it.tier|0);
+   if(!ITEMS[nid])continue;
+   transferWeaponMeta145(gid,nid);delete GEAR[gid];GEAR[nid]=(GEAR[nid]|0)+n;ch=1;
+  }
+  if(ch){try{syncSword()}catch(e){}try{recalcStats()}catch(e){}try{applyBonus()}catch(e){}try{ptDirty()}catch(e){}try{refreshInv()}catch(e){}try{updQuick()}catch(e){}}
+  return !!ch;
+ }catch(e){console.warn('[migrate145]',e);return false}
+}
+window.migrateClassWeapons145=migrateClassWeapons145;
+function onClassPicked145(newCls){
+ try{
+  if(!newCls||newCls==='none'||typeof CW27==='undefined'||!CW27[newCls]||typeof cwId27!=='function')return;
+  const curId=P.armor&&P.armor.sword,curIt=curId&&ITEMS[curId];
+  if(curIt&&!curIt.cls&&(curIt.kind==='sword'||curIt.kind==='staff'||curIt.kind==='bow')){
+   const nid=cwId27(newCls,curIt.tier|0);
+   if(ITEMS[nid]){transferWeaponMeta145(curId,nid);P.armor.sword=nid;syncSword();recalcStats();ptDirty();updQuick();return}
+  }
+  if(curIt&&curIt.cls&&curIt.cls!==newCls){
+   GEAR[curId]=(GEAR[curId]|0)+1;P.armor.sword=null;
+  }
+  if(!P.armor.sword){
+   const ownedCls=Object.keys(GEAR).filter(id=>(GEAR[id]|0)>0&&ITEMS[id]&&ITEMS[id].cls===newCls).sort((a,b)=>(ITEMS[b].tier|0)-(ITEMS[a].tier|0));
+   if(ownedCls.length){const best=ownedCls[0];GEAR[best]--;if(GEAR[best]<=0)delete GEAR[best];P.armor.sword=best}
+   else{const starter=cwId27(newCls,0);if(ITEMS[starter])P.armor.sword=starter}
+  }
+  syncSword();recalcStats();ptDirty();updQuick();
+ }catch(e){console.warn('[pickClass145]',e)}
+}
+window.onClassPicked145=onClassPicked145;
+migrateClassWeapons145();
+if(window.FM_LOADING)addEventListener('eldoria:ready',migrateClassWeapons145,{once:true});
+else if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',migrateClassWeapons145,{once:true});
 /* REG136 */
 try{if(window.REG136)REG136.push(
  ['อาวุธตอนยิงเวท = อาวุธที่ถือ (แฟชั่น/อาชีพ/สีย้อม)',async()=>{const sv={cls:P.cls,w:P.armor.sword,fw:FASH.wpn},s0=ctx,c=document.createElement('canvas');c.width=c.height=64;document.body.appendChild(c);const k=c.getContext('2d');let bad=null;
@@ -70,9 +122,10 @@ try{if(window.REG136)REG136.push(
     if(!bad){FASH.wpn=null;let f=null;const di=k.drawImage;k.drawImage=function(img){if(f==null)f=k.filter;return di.apply(this,arguments)};staffAt7(32,40,0,1);k.drawImage=di;if(cwOld27()&&(!f||f==='none'))bad='ยิงเวทไม่ย้อมสีคทาอาชีพ'}
     if(!bad&&FWPN.w_sword){P.cls='sword';P.armor.sword=['cw_sword5','cw_sword1'].find(i=>ITEMS[i])||P.armor.sword;FASH.wpn='w_sword';let f='x';withFlt27(()=>{f=k.filter},null,[]);if(f!=='none')bad='สีย้อมอาชีพทับดาบแฟชั่น'}}
    catch(e){bad='error '+e.message}finally{ctx=s0;P.cls=sv.cls;P.armor.sword=sv.w;FASH.wpn=sv.fw;c.remove()}return bad}],
- ['อาวุธถือ=สะพายหลังทุกอาชีพ + แฟชั่น 28 ชิ้น + เคียว 4 ทิศ (v5105)',()=>{const sv={cls:P.cls,w:P.armor.sword,fw:FASH.wpn,dir:P.dir,bk:window.BACKSW7};
-   try{for(const cl of Object.keys(CW27)){const kd=NEEDW[cl];if(!kd||!ITEMS[kd+'5'])continue;P.cls=cl;P.armor.sword=kd+'5';if(activeWeaponCls()!==cl)return 'คราฟ '+cl+' ไม่ตรงอาชีพ';if(cl==='sniper'&&!holdsRifle())return 'สไนถือธนูคราฟไม่เป็นปืน';if(cl==='monk'&&!holdsKnuckles())return 'มังค์ถือดาบคราฟไม่เป็นสนับมือ'}
-    for(const fk of Object.keys(FWPN)){const fw=FWPN[fk],cl=fw.cls||(fw.kat?'ninja':'sword'),kd=NEEDW[cl];P.cls=cl;P.armor.sword=kd+'5';FASH.wpn=fk;if(weaponSkin145()!==fk)return 'สกินแฟชั่นไม่ขึ้น: '+fk}
+ ['แยกอาวุธ 11 อาชีพครบทุกเทียร์บอส + แฟชั่น 28 ชิ้น + เคียว 4 ทิศ (v5106)',()=>{const sv={cls:P.cls,w:P.armor.sword,fw:FASH.wpn,dir:P.dir,bk:window.BACKSW7};
+   try{for(const cl of Object.keys(CW27)){for(const t of [0,5,15,17]){const cid='cw_'+cl+t;if(!ITEMS[cid])return 'ขาดไอเท็มอาวุธอาชีพ '+cid;P.cls=cl;P.armor.sword=cid;if(activeWeaponCls()!==cl)return cid+' activeWeaponCls ไม่ตรง';if(classDropId('sword',t)!==cid)return 'บอสดรอปไม่ตรงอาชีพ '+cl}}
+    for(const fk of Object.keys(FWPN)){const fw=FWPN[fk],cl=fw.cls||(fw.kat?'ninja':'sword');P.cls=cl;P.armor.sword='cw_'+cl+'5';FASH.wpn=fk;if(weaponSkin145()!==fk)return 'สกินแฟชั่นไม่ขึ้น: '+fk}
+    P.cls='ninja';P.armor.sword='sword15';if(activeWeaponCls()!==null)return 'ดาบธรรมดาต้องไม่กลายร่างเป็นคาตานะ';
     P.dir='r';window.BACKSW7=0;if(scytheFlip145()!==-1)return 'เคียวหันขวาไม่พลิกไปหน้า';
     P.dir='l';window.BACKSW7=1;if(scytheFlip145()!==-1)return 'เคียวสะพายหลังหันซ้ายไม่หันออกหลัง';
     return null}catch(e){return 'error '+e.message}finally{P.cls=sv.cls;P.armor.sword=sv.w;FASH.wpn=sv.fw;P.dir=sv.dir;window.BACKSW7=sv.bk}}]);}catch(e){}

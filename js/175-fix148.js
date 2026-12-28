@@ -20,8 +20,10 @@ const PAL148=[
  {m:'#cfc6e0',d:'#3a2e4e',h:'#120c1a',a:'#7affd0',g:'120,255,200'},
  {m:'#ffffff',d:'#e0c050',h:'#f0e0b0',a:'#fff6a0',g:'255,246,170'},
  {m:'#ffe6f6',d:'#c83a9a',h:'#3a0a2a',a:'#ff7ad8',g:'255,120,216'}];
-const T148=t=>Math.max(0,Math.min(10,(t|0)%11));
-const pal148=t=>PAL148[T148(t)];
+const BOSS_SHAPE148=[1,6,3,5,2,8];
+const T148=t=>{t|=0;if(t>=11&&t<17)return BOSS_SHAPE148[t-11];return Math.max(0,Math.min(10,t%11))};
+const hexRgb148=hex=>{const m=/^#?([0-9a-f]{6})$/i.exec(String(hex||''));if(!m)return '255,140,80';const n=parseInt(m[1],16);return ((n>>16)&255)+','+((n>>8)&255)+','+(n&255)};
+const pal148=t=>{t|=0;if(t>=11&&typeof TIERS!=='undefined'&&TIERS[t]){const Q=TIERS[t];return{m:Q.hi||'#fff',d:Q.mid||'#aaa',h:Q.lo||Q.dk||'#222',a:Q.gl||Q.gd||Q.hi||'#fff',g:hexRgb148(Q.gl||Q.mid)}}return PAL148[T148(t)]};
 const tNow148=()=>performance.now()/1000;
 /* วาดเรืองแสง */
 function gl148(k,x,y,r,rgb,a){k.save();k.globalCompositeOperation='lighter';const g=k.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+rgb+','+(a==null?.55:a)+')');g.addColorStop(1,'rgba('+rgb+',0)');k.fillStyle=g;k.fillRect(x-r,y-r,r*2,r*2);k.restore()}
@@ -300,7 +302,11 @@ window.DRAW148=DRAW148;
 const FIT148={ninja:[.62,1.05,0,-11],paladin:[.62,1.1,0,-14],cleric:[.62,1.06,0,-18],necro:[.5,1.0,-8,-17],dragoon:[.62,.8,0,-18],summoner:[.55,1.04,0,-19],sniper:[-.72,.92,9,0]};
 {const _ci=cwIcon27;cwIcon27=function(it){try{const F=FIT148[it.cls];if(!F||!CW27[it.cls])return _ci(it);const key=it.id;if(CWI27[key])return CWI27[key];
   const c=document.createElement('canvas');c.width=c.height=64;const k=c.getContext('2d'),W=CW27[it.cls];
-  k.save();k.translate(32,32);k.rotate(F[0]);k.scale(F[1],F[1]);k.translate(-F[2],-F[3]);if(it.cls==='sniper')sniper148(k,it.tier|0,0);else DRAW148[it.cls](k,it.tier|0);k.restore();
+  k.save();k.translate(32,32);k.rotate(F[0]);k.scale(F[1],F[1]);k.translate(-F[2],-F[3]);
+  if(it.cls==='sniper')sniper148(k,it.tier|0,0);
+  else if(it.c2101&&typeof wpn25==='function')wpn25(it.cls,k,it.tier|0);
+  else DRAW148[it.cls](k,it.tier|0);
+  k.restore();
   k.save();k.globalCompositeOperation='destination-over';const g=k.createRadialGradient(32,32,4,32,32,34);g.addColorStop(0,W[2]+'55');g.addColorStop(1,W[2]+'00');k.fillStyle=g;k.fillRect(0,0,64,64);k.restore();
   k.font='14px "Noto Color Emoji","Apple Color Emoji",sans-serif';k.textAlign='right';k.textBaseline='bottom';k.fillText(CLS[it.cls].e,63,64);return CWI27[key]=c}catch(e){console.warn('[fix148 icon]',e);return _ci(it)}};window.cwIcon27=cwIcon27}
 /* ไรเฟิลในมือ (ท่ายืน/ท่ายิง) */

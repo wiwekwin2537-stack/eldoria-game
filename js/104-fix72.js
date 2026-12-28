@@ -109,7 +109,7 @@ HERO_PIPE.add('fix72_portal',{when:()=>{try{return !D&&!window.__IN_OTHER8&&type
 {const _it=interact;interact=function(){try{if(!D&&typeof WBG64!=='undefined'&&Math.hypot(P.x-WBG64.x,P.y-WBG64.y)<48&&!(WB10&&WB10.on)){say('🐉 ประตูมิติยังปิดอยู่ — จะเปิดเมื่อบอสโลกเกิด (12:00 / 20:00 น.)');sfx('thud');try{openWb10()}catch(e){}return true}}catch(e){}return _it.apply(this,arguments)};window.interact=interact}
 // รางวัลบอสโลกเพิ่ม: ชิ้นชุดบอส (โอกาสต่ำ) + แสดง 💠 ที่เซิร์ฟเวอร์แจก
 const setIdx72=()=>{let k=0;try{for(let i=0;i<B59.length;i++)if(P.lv>=B59[i].lv)k=i}catch(e){}return k};
-function setPiece72(i){const piece=['sword','staff','bow','helm','chest','pants','arm','neck','ring'][Math.random()*9|0],id=piece+B59[i].t;if(!ITEMS[id])return null;GEAR[id]=(GEAR[id]|0)+1;return ITEMS[id].name}
+function setPiece72(i){const piece=['sword','helm','chest','pants','arm','neck','ring'][Math.random()*7|0],id=typeof window.classDropId==='function'?window.classDropId(piece,B59[i].t):piece+B59[i].t;if(!ITEMS[id])return null;GEAR[id]=(GEAR[id]|0)+1;return ITEMS[id].name}
 window.setPiece72=setPiece72;window.setIdx72=setIdx72;
 {const _w=wbWin10;wbWin10=function(d){const r=_w.apply(this,arguments);try{const rk=d.rank|0,ch=rk===1?.08:rk<=3?.05:.025;
   if(Math.random()<ch){const nm=setPiece72(setIdx72());if(nm){sysSay('👑 บอสโลกดรอปชุดบอส: '+nm+'!');banner('👑 ได้ชุดบอส!',nm,'');try{refreshInv();saveGame(true)}catch(e){}}}
