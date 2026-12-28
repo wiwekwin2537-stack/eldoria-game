@@ -60,20 +60,25 @@ const hasAll12=R=>Object.entries(R).every(([k,v])=>(inv[k]|0)>=v);
 function craftSet12(id,outputId=id,extra={}){
  const it=ITEMS[id],output=ITEMS[outputId];
  if(!it||!output)return;
+ if(it.boss59){say('👑 '+it.name+' คราฟไม่ได้ — ดรอปจากบอสเท่านั้น');sfx('thud');return}
+ const fee=typeof window.craftFee146==='function'?window.craftFee146(id):0;
+ if(fee>0&&(inv.coin|0)<fee){if(typeof window.noMoney146==='function')window.noMoney146('ค่าแรงช่างคราฟ'+output.name,fee);else{say('🪙 เหรียญไม่พอ — ค่าแรงช่างคราฟ'+output.name+' ต้องใช้ '+(fee|0).toLocaleString()+' เหรียญ');sfx('thud')}return}
  if(it.tier>SMITH.u){say('🔒 ยังตีเซ็ต'+SETN12[it.tier]+'ไม่เป็น — รับตำราจากช่างหนวดเหล็ก (Lv.'+SMQ[it.tier].lv+')');sfx('thud');return}
  const recipe=recipe12(id);
  for(const [k,n] of Object.entries(extra))recipe[k]=(recipe[k]||0)+n;
  if(!hasAll12(recipe)){say('วัตถุดิบไม่พอ: '+Object.entries(recipe).map(([k,v])=>MN(k)+' '+(inv[k]|0)+'/'+v).join(' · '));sfx('thud');return}
+ if(fee>0&&(inv.coin|0)<(recipe.coin|0)+fee){if(typeof window.noMoney146==='function')window.noMoney146('ค่าแรงช่างคราฟ'+output.name,(recipe.coin|0)+fee);else{say('🪙 เหรียญไม่พอ');sfx('thud')}return}
  if(bagCells().length>=bagSlotsMax()){noRoom('slot');return}
  const consumedWeight=Object.entries(recipe).reduce((w,[k,n])=>w+(WT[k]||0)*n,0);
  if(bagWeight()-consumedWeight+gearW(outputId)>bagCapMax()){noRoom('weight');return}
  for(const [k,n] of Object.entries(recipe))inv[k]-=n;
+ if(fee>0){if(typeof window.pay146==='function')window.pay146(fee);else inv.coin=Math.max(0,(inv.coin|0)-fee)}
  GEAR[outputId]=(GEAR[outputId]||0)+1;
  try{questEv('craft',id)}catch(e){}
  try{refreshInv()}catch(e){}
  try{saveGame(true)}catch(e){}
  sfx('chest');try{anvilFx()}catch(e){}
- say('⚒️ คราฟ '+output.name+' ['+RARE12[it.tier][0]+'] สำเร็จ! เปิดกระเป๋า 🎒 เพื่อสวมใส่');
+ say('⚒️ คราฟ '+output.name+' ['+RARE12[it.tier][0]+'] สำเร็จ!'+(fee>0?' · ค่าแรงช่าง 🪙'+(fee|0).toLocaleString():'')+' · เปิดกระเป๋า 🎒 เพื่อสวมใส่');
  openForge('anvil');
  return true;
 }

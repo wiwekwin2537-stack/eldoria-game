@@ -63,10 +63,65 @@ setInterval(()=>{if(PK.length&&performance.now()-PK[0].t>2600)PK.length=0;if(pic
 let BINFO='';
 function redrawHotbar(){}
 selectTool=function(i){quickUse(i)};
-function equipItem(id){const it=ITEMS[id];if(!it||!GEAR[id]||it.kind==='axe'||it.kind==='pick')return;
- GEAR[id]--;if(GEAR[id]<=0)delete GEAR[id];
- {const cur=P.armor[it.kind];if(cur)GEAR[cur]=(GEAR[cur]||0)+1;P.armor[it.kind]=id}
- syncSword();recalcStats();P.hp=Math.min(P.hp,BAL.hp);sfx('ui');refreshInv();say('สวมใส่'+it.name+' — '+it.stat)}
+function equipItem(id){
+ const it=ITEMS[id];
+ if(it){
+  const req125Lv=typeof window.req125==='function'?window.req125(it):0;
+  if(req125Lv&&P.lv<req125Lv){say('🔒 '+it.name+' ต้อง Lv.'+req125Lv+' ขึ้นไป');sfx('thud');return}
+  if(it.c2101){const req=typeof window.c2101ReqLv==='function'?window.c2101ReqLv(it):0;if(req&&P.lv<req){say('🔒 '+it.name+' ต้อง Lv.'+req+' ขึ้นไป');sfx('thud');return}}
+  else if(it.boss59){const req=typeof window.boss59ReqLv==='function'?window.boss59ReqLv(it):0;if(req&&P.lv<req){say('🔒 '+it.name+' ต้อง Lv.'+req+' ขึ้นไป');sfx('thud');return}}
+  if(it.cls&&it.cls!==P.cls){say('🔒 '+it.name+' ใช้ได้เฉพาะ'+CLS[it.cls].n+'เท่านั้น');sfx('thud');return}
+  if(!it.boss59&&!it.c2101&&it.tier>=9){const need=it.tier===9?105:128;if(P.lv<need){say('🔒 '+it.name+' ต้อง Lv.'+need+' ขึ้นไป');sfx('thud');return}}
+ }
+ const run=()=>{
+  if(window.broken68?.(id)){say('ต้องซ่อมอุปกรณ์ก่อนสวมใส่');sfx('thud');return}
+  const beforeArmor=JSON.stringify(P.armor);
+  let done=false;
+  try{
+   if(!it)return;
+   if(it.kind==='axe'||it.kind==='pick'){
+    if(!(GEAR[id]>0)){say('ไม่มี'+it.name+'ในกระเป๋า');return}
+    let j=QS.slots.indexOf(id);
+    if(j<0){j=QS.slots.findIndex(s=>s&&ITEMS[s]&&ITEMS[s].kind===it.kind)}
+    if(j<0)j=QS.slots.indexOf(null);
+    if(j<0)j=QS.slots.length-1;
+    for(let q=0;q<QS.slots.length;q++)if(q!==j&&QS.slots[q]===id)QS.slots[q]=null;
+    QS.slots[j]=id;
+    try{updQuick()}catch(e){}
+    sfx('ui');
+    say('🧰 ใส่'+it.name+'ในช่องลัด '+(j+1)+' แล้ว');
+    done=true;
+   }else if(GEAR[id]){
+    const isRanged=it.kind==='staff'||it.kind==='bow';
+    const slot=isRanged?'sword':it.kind;
+    GEAR[id]--;if(GEAR[id]<=0)delete GEAR[id];
+    const cur=P.armor[slot];if(cur)GEAR[cur]=(GEAR[cur]||0)+1;
+    P.armor[slot]=id;
+    syncSword();recalcStats();P.hp=Math.min(P.hp,BAL.hp);sfx('ui');refreshInv();
+    if(isRanged&&typeof chp!=='undefined'&&!chp.hidden)renderChar();
+    say((isRanged?'ถือ':'สวมใส่')+it.name+' — '+it.stat);
+    done=JSON.stringify(P.armor)!==beforeArmor;
+   }
+  }catch(e){console.warn('[v478] equip',e)}
+  finally{
+   if(done){
+    try{CHS.sel=null}catch(e){}
+    try{hideBag()}catch(e){}
+    try{icClose()}catch(e){}
+    try{if(typeof chp!=='undefined'&&!chp.hidden)renderChar()}catch(e){}
+    try{refreshInv()}catch(e){}
+    try{updQuick()}catch(e){}
+   }
+  }
+  if((JSON.stringify(P.armor)!==beforeArmor||(typeof QS!=='undefined'&&QS&&QS.slots.includes(id)))&&typeof EventBus!=='undefined'&&typeof EV!=='undefined'){
+   EventBus.emit(EV.ITEM_EQUIPPED,{id,armor:Object.assign({},P.armor)});
+  }
+ };
+ const res=typeof Guard!=='undefined'?Guard.run('equipItem',run,'isEquipping',()=>{try{hideBag();CHS.sel=null;refreshInv()}catch(_){}}):run();
+ try{if(typeof ptDirty==='function')ptDirty()}catch(e){}
+ return res;
+}
+window.equipItem=equipItem;
 function unequip(kind){const id=P.armor[kind];if(!id)return;P.armor[kind]=null;GEAR[id]=(GEAR[id]||0)+1;if(kind==='sword'&&P.draw&&P.tool==='sword')P.draw=false;syncSword();recalcStats();P.hp=Math.min(P.hp,BAL.hp);sfx('ui');refreshInv();say('ถอด'+ITEMS[id].name+'เก็บเข้ากระเป๋าแล้ว')}
 function bagTap(t,id){
  if(t==='gear'){const k=ITEMS[id].kind;if(k==='axe'||k==='pick'){say(ITEMS[id].name+' — เปิดกระเป๋าค้างไว้แล้วแตะช่องลัดด้านล่างเพื่อใส่');return}openChar(k);return}
@@ -175,13 +230,8 @@ function craftGear(id){const it=ITEMS[id],r=RECIPE[it.kind],mk=MATKEY[it.tier],n
  {if(bagCells().length>=bagSlotsMax()){noRoom('slot');return}}
  inv[mk]-=nm;inv.wood-=r.wood;GEAR[id]=(GEAR[id]||0)+1;refreshInv();sfx('chest');anvilFx();
  say('⚒️ คราฟ'+it.name+'สำเร็จ! เปิดกระเป๋า 🎒 เพื่อสวมใส่');openForge('anvil')}
-function enhItem(id){const it=ITEMS[id],l=ENH[id]||0;if(l>=MAXP)return;const mk=MATKEY[it.tier],ci=l+1,cc=20*(l+1);
- if(inv[mk]<ci||inv.coin<cc){say('ต้องใช้'+MN(mk)+' '+ci+' + '+cc+' เหรียญ');sfx('thud');return}
- inv[mk]-=ci;inv.coin-=cc;anvilFx();
- if(Math.random()*100<RATE[l]){ENH[id]=l+1;sfx('chest');say('✨ ตีบวกสำเร็จ! '+it.name+' +'+ENH[id])}
- else if(l>=3){ENH[id]=l-1;sfx('thud');say('💥 พลาด! '+it.name+' ลดเหลือ +'+ENH[id])}
- else{sfx('thud');say('💥 พลาด… วัตถุดิบหายไป (ยังไม่ลดเลเวล)')}
- refreshInv();openForge('anvil')}
+function enhItem(id){if(typeof openEnh7==='function')openEnh7(id)}
+window.enhItem=enhItem;
 
 // ---------- ✨ จุดรับผู้เล่นในเมือง + แสงตอนวาปมาถึง ----------
 const PAD={x:TOWN_SPAWN.x*T,y:TOWN_SPAWN.y*T-8},ARR={t:0,max:2.6};
@@ -2354,8 +2404,7 @@ function paintBowIcon(k,t){const Q=TIERS[t];k.save();k.translate(32,32);k.rotate
  k.strokeStyle=Q.mid;k.lineWidth=5;k.beginPath();k.arc(-14,0,26,-.18,.18);k.stroke();const ex=-14+26*Math.cos(1.1),ey=26*Math.sin(1.1);k.strokeStyle='#f0e8d8';k.lineWidth=1.2;k.beginPath();k.moveTo(ex,-ey);k.lineTo(ex,ey);k.stroke();
  k.fillStyle=Q.gl;k.beginPath();k.arc(12,0,2.5,0,7);k.fill();k.restore()}
 {const _ti=toolIcon;toolIcon=function(type,tier,sz){if(type!=='staff'&&type!=='bow')return _ti(type,tier,sz);sz=sz||64;const key=type+tier+'_'+sz;if(TICON[key])return TICON[key];const c=document.createElement('canvas');c.width=c.height=sz;const k=c.getContext('2d');k.scale(sz/64,sz/64);(type==='staff'?paintStaffIcon:paintBowIcon)(k,tier);return TICON[key]=c}}
-{const _eq=equipItem;equipItem=function(id){const it=ITEMS[id];if(!it||(it.kind!=='staff'&&it.kind!=='bow'))return _eq(id);if(!GEAR[id])return;
- GEAR[id]--;if(GEAR[id]<=0)delete GEAR[id];const cur=P.armor.sword;if(cur)GEAR[cur]=(GEAR[cur]||0)+1;P.armor.sword=id;syncSword();recalcStats();P.hp=Math.min(P.hp,BAL.hp);sfx('ui');refreshInv();if(!chp.hidden)renderChar();say('ถือ'+it.name+' — '+it.stat)}}
+/* staff/bow equipItem handling consolidated into canonical equipItem */
 {const _bt=bagTap;bagTap=function(t,id){if(t==='gear'&&ITEMS[id]&&(ITEMS[id].kind==='staff'||ITEMS[id].kind==='bow')){equipItem(id);return}_bt(t,id)}}
 // ---------- 2) อาชีพปลดล็อก Lv.10 · สกิลอาชีพปลดล็อกเองตามเลเวล · สกิลพื้นฐานจากร้าน ----------
 const CLASS_LV=10,NEEDW={sword:'sword',mage:'staff',archer:'bow'},WNAME={sword:'ดาบ',staff:'คทา',bow:'ธนู'};
@@ -2442,10 +2491,7 @@ for(const k of ['estone','bless']){if(!INVORDER.includes(k))INVORDER.splice(INVO
 for(const k of [...Object.keys(JUNK),'estone','bless','hpp','mpp']){const im=new Image();im.src=iconURL('mat:'+k);DROPIMG[k]=im}
 /* junk/estone/questEv mobKill consolidated into mobKill */
 /* dropLoot questEv consolidated into js/016-core.js */
-// ตีบวกต้องใช้หินเสริมพลัง · หินอวยพรกันลดระดับ
-{const _en=enhItem;enhItem=function(id){const it=ITEMS[id],l=ENH[id]||0;if(l>=MAXP)return _en(id);const need=l+1,mk=MATKEY[it.tier];
- if(inv.estone<need){say('ต้องใช้หินเสริมพลัง ×'+need+' (มี '+inv.estone+') — หาได้จากดันเจี้ยน/เควส/แลกที่กิลด์');sfx('thud');return}
- if(inv[mk]<need||inv.coin<20*need)return _en(id);inv.estone-=need;const b=l>=3&&inv.bless>0;_en(id);if(b&&(ENH[id]||0)<l){ENH[id]=l;inv.bless--;say('✦ หินอวยพรคุ้มครอง! ระดับไม่ลดลง (+'+l+')');refreshInv()}}}
+/* legacy enhItem estone wrapper removed (canonical enhItem opens openEnh7) */
 {const _ah=anvilHTML;anvilHTML=function(){let h=_ah();if(FUI.tab==='enh')h=h.replace('<small>ตีบวกของที่สวมใส่อยู่','<small>💎 หินเสริมพลัง มี '+inv.estone+' · ✦ หินอวยพร มี '+inv.bless+' (ใช้หินเท่ากับระดับที่จะขึ้น)<br>ตีบวกของที่สวมใส่อยู่');return h}}
 
 // ---------- 6) มอนใหม่: โครงกระดูก ซอมบี้ มังกรเล็ก ----------
@@ -3053,16 +3099,7 @@ function enhAtk(l){return Math.min(l,5)+Math.max(0,Math.min(l,10)-5)*2+Math.max(
 function enhDef(l){return Math.ceil(enhAtk(l)/2)}
 const ENH_EST=l=>1+(l>>1),ENH_MAT=l=>Math.min(10,l+1),ENH_COIN=l=>20*(l+1);
 const enhCol=l=>l>=15?'#ff5ad8':l>=12?'#ff8a3a':l>=9?'#ffd84a':l>=6?'#7fd0ff':l>=3?'#8fe08a':'#ddd';
-enhItem=function(id){const it=ITEMS[id];if(!it)return;const l=ENH[id]||0;if(l>=MAXP){say(it.name+' +'+l+' สูงสุดแล้ว');return}
- const mk=MATKEY[it.tier],ne=ENH_EST(l),nm=ENH_MAT(l),nc=ENH_COIN(l);
- if((inv.estone|0)<ne){say('ต้องใช้หินเสริมพลัง ×'+ne+' (มี '+(inv.estone|0)+') — หาได้จากดันเจี้ยน/เควส/แลกที่กิลด์');sfx('thud');return}
- if((inv[mk]|0)<nm||inv.coin<nc){say('ต้องใช้'+MN(mk)+' '+nm+' + '+nc+' เหรียญ');sfx('thud');return}
- inv.estone-=ne;inv[mk]-=nm;inv.coin-=nc;anvilFx();
- if(Math.random()*100<RATE[l]){ENH[id]=l+1;sfx('chest');say('✨ ตีบวกสำเร็จ! '+it.name+' +'+ENH[id]);if(ENH[id]>=10){sfx('gem');for(let i=0;i<30;i++)fx.push({x:P.x,y:P.y-30,vx:(Math.random()-.5)*260,vy:-80-Math.random()*160,l:.9,c:ENH[id]>=15?'255,90,216':'255,216,74'})}
-  if(ENH[id]>=12&&typeof chatAnn==='function')chatAnn((P.name||'ผู้กล้า')+' ตีบวก '+it.name+' สำเร็จถึง +'+ENH[id]+'!')}
- else if(l>=5){if(inv.bless>0){inv.bless--;sfx('thud');say('💥 พลาด… แต่ ✦ หินอวยพรคุ้มครอง ระดับไม่ลด (+'+l+')')}else{ENH[id]=l-1;sfx('thud');say('💥 พลาด! '+it.name+' ลดเหลือ +'+ENH[id])}}
- else{sfx('thud');say('💥 พลาด… วัตถุดิบหายไป (ยังไม่ลดเลเวล)')}
- recalcStats();refreshInv();if(STN.open==='anvil'||FORGEK==='anvil')openForge('anvil');if(!icEl.hidden&&IC.k===id)icShow(IC.t,IC.k)};
+/* legacy enhItem override removed (canonical enhItem opens openEnh7) */
 {const _ah=anvilHTML;anvilHTML=function(){let h=_ah();if(FUI.tab!=='enh')return h;
   h=h.replace(/(ใช้หินเท่ากับระดับที่จะขึ้น)/,'หิน = 1 + ระดับ÷2 · พลาดตั้งแต่ +5 ลดระดับ (หินอวยพรกันได้) · สูงสุด +15');
   return h.replace(/onclick="enhItem\('([a-z]+\d)'\)">([\s\S]*?)<small>[^<]*<\/small>/g,(m,id,pre)=>{const l=ENH[id]||0,it=ITEMS[id],mk=MATKEY[it.tier];
@@ -5966,8 +6003,7 @@ addEventListener('keydown',e=>{if(!ENHS.open&&!ENHS.busy)return;if(e.key==='Esca
 // กด E ที่ทั่ง = เปิดหน้าตีบวก (ทั่งเดิมยังคราฟได้ผ่านปุ่ม 🛠️ คราฟ)
 {const _sa=shopAct;shopAct=function(){const s=typeof stnNear==='function'?stnNear():null;if(s&&s.k==='anvil'&&!P.sit){if(!ENHS.busy&&!ENHS.open)openEnh7();return true}return _sa()}}
 try{const s=SHOP_STN.gear.find(s=>s.k==='anvil');if(s)s.n='🔨 ทั่งตีเหล็ก · ตีบวก'}catch(e){}
-// ระบบตีบวกเดิม (สุ่มพลาด) → ใช้หน้าใหม่แทน (ไม่ให้มีสองระบบ)
-enhItem=function(id){openEnh7(id)};
+/* enhItem delegates directly to openEnh7 at canonical owner */
 {const _of=openForge;openForge=function(k){if(k==='anvil'&&FUI.tab==='enh'){FUI.tab='craft';return openEnh7()}return _of(k)}}
 
 // ---------- กดตีบวก: ตัดของ + บันทึกผลทันที (กันกดรัว/ของหาย) → เล่นแอนิเมชันตีเหล็ก → แสดงผล ----------
@@ -6219,7 +6255,7 @@ window.enhSet7=id=>{if(ENHS.busy)return;ENHS.sel=id;ENHS.pick=null;ENHS.msg='';E
 window.enhUnset7=()=>{if(ENHS.busy)return;ENHS.sel=null;ENHS.srcK=null;sfx('ui');enhRender7()};
 window.enhSrc7=k=>{ENHS.srcK=ENHS.srcK===k?null:k;sfx('ui');enhRender7()};
 {const _o=openEnh7;openEnh7=function(id){ENHS.pick=null;ENHS.srcK=null;const keep=id||null;_o(id);if(!keep&&ENHS.open){ENHS.sel=null;enhRender7()}}}
-window.openEnh7=openEnh7;enhItem=function(id){openEnh7(id)};
+window.openEnh7=openEnh7;
 
 // ---------- 8) ทั่งตีเหล็กตั้งพื้น (ตีได้จริง): ตัวละครเดินไปยืนข้างทั่ง ค้อนลงบนหน้าทั่งพอดี ----------
 const ANV7={x:OX+17.5*T,y:6.6*T};window.ANV7y=ANV7.y;
@@ -6249,7 +6285,7 @@ function drawAnvil7(){const x=ANV7.x,y=ANV7.y;ctx.save();
    talk({name:nm,c:'#c87a3a'},'อ้อ เจ้าสนใจตีบวกงั้นรึ? อาวุธดีต้องผ่านไฟผ่านค้อน… วางของบนทั่ง ใช้หินเสริมพลังจากดันเจี้ยนกับแท่งแร่จากเตาหลอม ตีให้ถึงเนื้อเหล็ก! ข้าให้ของติดมือไปลองก่อน',
     [{t:'⚒️ รับของแล้วลองตีเลย',c:'go',f:()=>{inv.estone=(inv.estone|0)+3;inv.ingSt=(inv.ingSt|0)+2;inv.ingot=(inv.ingot|0)+2;refreshInv();say('🎁 ได้ 💎หินเสริมพลัง ×3 · แท่งหิน ×2 · แท่งเหล็ก ×2');setTimeout(()=>_o(id),200)}}],'⚒️ บทเรียนตีบวก');return}
   return _o(id)}}
-window.openEnh7=openEnh7;enhItem=function(id){openEnh7(id)};
+window.openEnh7=openEnh7;
 
 // ---------- 10) ชำนาญสกิล: พาสซีฟผูกกับสกิลจริง — ใช้สกิลบ่อย = ชำนาญขึ้น (ดาเมจ↑ คูลดาวน์↓ มานา↓) ----------
 const MSK7={need:[0,10,30,70,150,300],dmg:.06,cd:.04,mp:.04};
@@ -6402,16 +6438,7 @@ function menuHead7(){safe7('menuHead',()=>{if(!menuEl||menuEl.querySelector('.sm
  const b=menuEl.querySelector(':scope > b');if(b&&/ตั้งค่าเกม/.test(b.textContent))b.style.display='none'})}
 menuHead7();setInterval(()=>{if(menuEl&&!menuEl.hidden)menuHead7()},400);
 
-// สวมใส่: ใส่ช่องที่ถูกต้องอัตโนมัติ (เครื่องมือ→ช่องลัด) · ปิดหน้าต่างเลือก/กระเป๋า · รีเฟรช UI
-{const _eq=equipItem;equipItem=function(id){let done=false;
- try{const it=ITEMS[id];if(!it)return;
-  if(it.kind==='axe'||it.kind==='pick'){if(!(GEAR[id]>0)){say('ไม่มี'+it.name+'ในกระเป๋า');return}
-   let j=QS.slots.indexOf(id);if(j<0){j=QS.slots.findIndex(s=>s&&ITEMS[s]&&ITEMS[s].kind===it.kind)}if(j<0)j=QS.slots.indexOf(null);if(j<0)j=QS.slots.length-1;
-   for(let q=0;q<QS.slots.length;q++)if(q!==j&&QS.slots[q]===id)QS.slots[q]=null;QS.slots[j]=id;try{updQuick()}catch(e){}sfx('ui');say('🧰 ใส่'+it.name+'ในช่องลัด '+(j+1)+' แล้ว');done=true;return}
-  const before=JSON.stringify(P.armor);_eq(id);done=JSON.stringify(P.armor)!==before}
- catch(e){console.warn('[v478] equip',e)}
- finally{if(done){try{CHS.sel=null}catch(e){}try{hideBag()}catch(e){}try{icClose()}catch(e){}try{if(typeof chp!=='undefined'&&!chp.hidden)renderChar()}catch(e){}try{refreshInv()}catch(e){}try{updQuick()}catch(e){}}}}}
-window.equipItem=equipItem;
+/* equipItem tool quick-slot + UI cleanup consolidated into canonical equipItem */
 
 // เลือกอาชีพ: การ์ด 3 ใบ (สกิล + พาสซีฟอยู่ในการ์ด)
 openClassMenu=function(){try{ZM.open=false;SHOPK=null;STN.open=null;hideBag();sfx('ui');const cur=P.cls;
@@ -6958,9 +6985,7 @@ window.DGMAX7=DGMAX7;window.dgMobs7=dgMobs7;window.dgLv7=dgLv7;window.dgBossOf7=
 // =====================================================================
 (()=>{
  window.gainXp=gainXp;
- const _eq=equipItem;equipItem=function(id){return Guard.run('equipItem',()=>{ if(window.broken68?.(id)){say('ต้องซ่อมอุปกรณ์ก่อนสวมใส่');sfx('thud');return}
-const before=JSON.stringify(P.armor);const r=_eq(id);if(JSON.stringify(P.armor)!==before||(QS&&QS.slots.includes(id)))EventBus.emit(EV.ITEM_EQUIPPED,{id,armor:Object.assign({},P.armor)});return r},'isEquipping',()=>{try{hideBag();CHS.sel=null;refreshInv()}catch(_){}})};
- window.equipItem=equipItem;
+ /* equipItem Guard + broken68 + ITEM_EQUIPPED consolidated into canonical equipItem */
  const _ue=unequip;unequip=function(k){return Guard.run('unequip',()=>_ue(k),'isEquipping')};window.unequip=unequip;
  Eldoria.register('player',{state:()=>({lv:P.lv,hp:P.hp,mp:P.mp,cls:P.cls,armor:Object.assign({},P.armor),flags:Object.assign({},PSTATE)})});
 })();

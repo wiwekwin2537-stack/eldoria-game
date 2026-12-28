@@ -108,8 +108,8 @@ const D59=[
   bowdeco(c,s){c.fillStyle='#b07aff';c.beginPath();c.moveTo(-5,s*18);c.lineTo(-10,s*28);c.lineTo(-3,s*24);c.closePath();c.fill()},bowshape:[10,3.4,2]}];
 D59.forEach((d,i)=>{const t=T0_59+i;S13[t]={helm:d.helm,chest:d.chest,pants:d.pants,arm:d.arm};SW13.push(d.sword);STAFF14.push(d.staff);BOWDECO14.push(d.bowdeco);BOWSHAPE14.push(d.bowshape)});
 for(const k in SPRC)delete SPRC[k];for(const k in TICON)if(!/^(axe|pick)/.test(k))delete TICON[k];for(const k in IURL)if(/^item:/.test(k)&&!/^item:(axe|pick)/.test(k))delete IURL[k];
-// ---------- ใส่ได้ตามเลเวลของเซ็ต (ข้ามเงื่อนไข Lv.105/128 ของ tier>=9 เดิม) ----------
-{const _eq=equipItem;equipItem=function(id){const it=ITEMS[id];if(it&&it.boss59){const S=B59[it.tier-T0_59];if(P.lv<S.lv){say('🔒 '+it.name+' ต้อง Lv.'+S.lv+' ขึ้นไป');sfx('thud');return}const lv=P.lv;P.lv=150;try{return _eq.apply(this,arguments)}finally{P.lv=lv;try{recalcStats()}catch(e){}}}return _eq.apply(this,arguments)};window.equipItem=equipItem}
+/* boss59 level requirement helper used by canonical equipItem in js/031-core.js */
+window.boss59ReqLv=it=>{const S=it&&B59[it.tier-T0_59];return S?(S.lv|0):0};
 // ---------- ดรอปจากบอส ----------
 function pick59(m){if(m&&m.wb10)return 5;let L=m&&(m.L||m.lv)||P.lv;if(D&&D.dg)L=Math.max(L,Math.min(150,D.dg));return L<20?0:L<40?1:L<60?2:L<80?3:L<100?4:5}
 const PIECES59=['sword','staff','bow','helm','chest','pants','arm','neck','ring'];
@@ -121,6 +121,6 @@ function drop59(m){const si=pick59(m),S=B59[si],kind=PIECES59[Math.random()*PIEC
 window.drop59=drop59;
 // คราฟไม่ได้: สูตรว่าง (กันโค้ดเดิมที่เรียก recipe12 กับ tier ใหม่แล้วพัง)
 {const _rc=recipe12;recipe12=function(id){const it=ITEMS[id];if(it&&it.boss59)return {coin:999999999};return _rc.apply(this,arguments)};window.recipe12=recipe12}
-{const _cs=craftSet12;craftSet12=function(id){const it=ITEMS[id];if(it&&it.boss59){say('👑 '+it.name+' คราฟไม่ได้ — ดรอปจากบอสเท่านั้น');sfx('thud');return}return _cs.apply(this,arguments)};window.craftSet12=craftSet12}
+/* craftSet12 boss59 block consolidated into js/043-fix12.js */
 window.mobKill59=(m,was,boss)=>{try{if(was&&boss&&m.dead&&!m.d59&&!(m.pvp7)){m.d59=1;const ch=m.lb62?0:m.wb10?.5:D&&D.tower10?.05:D&&D.dg?.02:.03;if(Math.random()<ch)drop59(m)}}catch(e){}};
 }catch(e){console.warn('fix59',e)}

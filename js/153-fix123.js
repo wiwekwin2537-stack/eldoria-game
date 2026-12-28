@@ -46,8 +46,7 @@ try{const _ga=gmAllowed;gmAllowed=function(){if(!_ga())return false;try{if(sessi
 // ---------- 3c) fix125: ใส่อุปกรณ์ระดับ 1–8 ได้ทุกเลเวล (ระดับ 9–10 / ชุดบอส / ชุดนครวารี มีเลเวลขั้นต่ำอยู่แล้ว) ----------
 //  → Lv.1 รับชุดระดับ 8 จากเพื่อน (แผงร้าน/ทิ้งของ) แล้วใส่ได้ทันที = ข้ามการเก็บเลเวล
 //  → เลเวลขั้นต่ำ = เลเวลที่ปลดตำราช่างระดับนั้น (1:Lv5 · 2:Lv20 · 3:Lv40 · 4:Lv60 · 5:Lv80 · 6:Lv85 · 7:Lv92 · 8:Lv98)
-try{const req125=it=>{if(!it||it.boss59||it.c2101||it.extra7||!(it.tier>=1&&it.tier<=8))return 0;if(it.kind==='axe'||it.kind==='pick')return 0;const q=SMQ[it.tier];return q?(q.lv|0):0};window.req125=req125;
- const _eq=equipItem;equipItem=function(id){const it=ITEMS[id],L=req125(it);if(L&&P.lv<L){say('🔒 '+it.name+' ต้อง Lv.'+L+' ขึ้นไป');sfx('thud');return}return _eq.apply(this,arguments)};window.equipItem=equipItem}catch(e){console.warn('fix125 eq',e)}
+try{const req125=it=>{if(!it||it.boss59||it.c2101||it.extra7||!(it.tier>=1&&it.tier<=8))return 0;if(it.kind==='axe'||it.kind==='pick')return 0;const q=SMQ[it.tier];return q?(q.lv|0):0};window.req125=req125}catch(e){console.warn('fix125 eq',e)}
 // ---------- 3d) fix125: บอร์ดเควสกิลด์ ----------
 //  1) Lv.111 ขึ้นไป เปิดบอร์ดเควสแล้วเกม error (ทุกเควสตั้งเลเวลสูงสุดไว้ 100+10 → ไม่มีเควสให้สุ่ม) → เลเวลเกินใช้เควสระดับสูงสุดแทน
 //  2) ฟาร์ม XP ไม่จำกัด: รับเควส → มีเควสใหม่มาแทนทันที + รีเฟรช 20🪙 ได้ไม่จำกัด → เลือกแต่ "ขุดแร่ 6 ก้อน" 3 อันพร้อมกัน

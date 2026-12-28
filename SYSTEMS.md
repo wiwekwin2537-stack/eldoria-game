@@ -35,7 +35,7 @@
 | leave62 | 0 | js/094-fix62.js:68 | js/094-fix62.js:68 (เจ้าของเดียว) |
 | canTake | 0 | js/015-core.js:234 | js/015-core.js:234 |
 | drink | 1 | js/030-core.js:18 | js/031-core.js:1783 |
-| equipItem | 8 | js/031-core.js:66 | js/153-fix123.js:50 |
+| equipItem | 0 | js/031-core.js:66 | js/031-core.js:66 (เจ้าของเดียว) |
 
 จุดท้ายไม่ได้แปลว่าพฤติกรรมก่อนหน้าตายทั้งหมด ต้องอ่านว่าเรียกตัวเก่า/alias/hookใดอยู่และเงื่อนไขเมื่อใด
 

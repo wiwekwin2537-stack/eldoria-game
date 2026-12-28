@@ -145,8 +145,8 @@ const CW101={
 // สไนเปอร์: ปืนเดิม + ของประดับตามธีม
 {const _db=drawBow6;drawBow6=function(x,y,aim,tier,pull,arrow,sc){const r=_db.apply(this,arguments);try{const th=(tier|0)-T0_101;if(holdsRifle()&&th>=0&&th<5&&!window.weaponSkin145?.()){ctx.save();ctx.translate(x,y);ctx.rotate(aim);ctx.scale(sc||1,sc||1);
    [()=>{crystal(ctx,10,-8,1.8,5,0);crystal(ctx,20,-6,1.4,4,.4)},()=>{cap(ctx,10,-7,5,3,'#a03ac8')},()=>{flame(ctx,30,1,.5,.6);crack(ctx,[[2,0],[24,0]])},()=>{shell(ctx,8,-4,3.4);pearl(ctx,16,-5,1.6)},()=>{wing(ctx,4,-3,-1,.4);star(ctx,22,-6,2.4,'#ffe88a')}][th]();ctx.restore()}}catch(e){}return r};window.drawBow6=drawBow6}
-// ---------- ใส่ได้ตามเลเวล ----------
-{const _eq=equipItem;equipItem=function(id){const it=ITEMS[id];if(it&&it.c2101){const S=B101[it.tier-T0_101];if(P.lv<S.lv){say('🔒 '+it.name+' ต้อง Lv.'+S.lv+' ขึ้นไป');sfx('thud');return}const b=it.boss59;it.boss59=0;try{return _eq.apply(this,arguments)}finally{it.boss59=b;try{recalcStats()}catch(e){}}}return _eq.apply(this,arguments)};window.equipItem=equipItem}
+/* c2101 level requirement helper used by canonical equipItem in js/031-core.js */
+window.c2101ReqLv=it=>{const S=it&&B101[it.tier-T0_101];return S?(S.lv|0):0};
 // ---------- โบนัสครบ 4 ชิ้น → PTX ----------
 let ver101=0,key101='';
 function bonus101(){let c={};try{c=setCount()}catch(e){}for(let i=0;i<5;i++)if((c[T0_101+i]|0)>=4)return i;return -1}

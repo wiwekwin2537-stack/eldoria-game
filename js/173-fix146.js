@@ -41,9 +41,9 @@ for(const n of ['openBank19','bkSet19','bkDo19']){const f=window[n];if(typeof f!
 {const f=window.opRoll111;if(typeof f==='function')window.opRoll111=function(id){if(!(inv.opt111>0))return f.apply(this,arguments);const fee=FEE146.opt();if((inv.coin|0)<fee){noMoney('ค่าช่างสุ่มออป',fee);return}
   const s0=inv.opt111|0;const r=f.apply(this,arguments);if((inv.opt111|0)<s0){pay(fee);try{saveGame(true)}catch(e){}}return r}}
 try{const mo=new MutationObserver(()=>{try{for(const b of icEl.querySelectorAll('button[onclick*="opRoll111"]')){if(b.dataset.f146)continue;b.dataset.f146=1;b.textContent=b.textContent.replace(/\)\s*$/,'')+' · 🪙'+fmt(FEE146.opt())+')'}}catch(e){}});mo.observe(icEl,{childList:true,subtree:true})}catch(e){}
-/* ---------- 5) คราฟที่ทั่ง: ค่าแรงช่าง ---------- */
-{const _cs=craftSet12;craftSet12=function(id){try{const it=ITEMS[id];if(it&&!it.boss59){const fee=FEE146.craft(id);if((inv.coin|0)<fee){noMoney('ค่าแรงช่างคราฟ'+it.name,fee);return}
-   const g0=GEAR[id]|0;const r=_cs.apply(this,arguments);if((GEAR[id]|0)>g0){pay(fee);try{saveGame(true)}catch(e){}setTimeout(()=>{try{say('⚒️ คราฟ '+it.name+' สำเร็จ! · ค่าแรงช่าง 🪙'+fmt(fee)+' · เปิดกระเป๋า 🎒 เพื่อสวมใส่')}catch(e){}},30)}return r}}catch(e){console.warn('craft146',e)}return _cs.apply(this,arguments)};window.craftSet12=craftSet12}
+/* ---------- 5) คราฟที่ทั่ง: ค่าแรงช่าง (ใช้ใน craftSet12 ที่ js/043-fix12.js) ---------- */
+window.craftFee146=id=>{const it=ITEMS[id];return it&&!it.boss59?FEE146.craft(id):0};
+window.noMoney146=noMoney;window.pay146=pay;
 {const _ah=anvilHTML;anvilHTML=function(){let h=_ah.apply(this,arguments);try{if(FUI.tab!=='craft')return h;
   h=h.replace(/(<button[^>]*onclick="craftSet12\('([^']+)'\)"[^>]*>)/g,(m,a,id)=>ITEMS[id]?a+'<em class="fee146" style="display:block;font:700 10px system-ui;color:#ffd86a">ค่าแรง 🪙'+fmt(FEE146.craft(id))+'</em>':m);
   h=h.replace(/(<button[^>]*onclick="craftCls88\('([a-z]+)',(\d+)\)"[^>]*>)/g,(m,a,c,t)=>{const id=NEEDW[c]+t;return ITEMS[id]?a+'<em class="fee146" style="display:block;font:700 10px system-ui;color:#ffd86a">ค่าแรง 🪙'+fmt(FEE146.craft(id))+'</em>':m})}catch(e){}return h};window.anvilHTML=anvilHTML}

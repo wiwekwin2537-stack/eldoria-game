@@ -24,8 +24,7 @@ const cwOf27=()=>{const it=ITEMS[P.armor.sword];return it&&it.cls?it:null};
 window.cwOk25=()=>{const it=cwOf27();return !!(it&&it.cls===P.cls)};
 // perk เข้า PTX (คิดเฉพาะอาชีพที่ตรง)
 {const _px=PTX;PTX=function(){if(_ptx)return _ptx;const o=_px();const it=cwOf27();if(it&&it.cls===P.cls){const f=CW27[it.cls][1];for(const k in f)o[k]=(o[k]||0)+f[k]}return o}}
-// สวมได้เฉพาะอาชีพของมัน
-{const _eq=equipItem;equipItem=function(id){const it=ITEMS[id];if(it&&it.cls&&it.cls!==P.cls){say('🔒 '+it.name+' ใช้ได้เฉพาะ'+CLS[it.cls].n+'เท่านั้น');sfx('thud');return}const r=_eq(id);try{ptDirty()}catch(e){}return r};window.equipItem=equipItem}
+/* equipItem class check + ptDirty consolidated into js/031-core.js */
 {const _ue=unequip;unequip=function(k){const r=_ue(k);try{ptDirty()}catch(e){}return r};window.unequip=unequip}
 // หลอม (อาวุธปกติ ↔ อาวุธประจำอาชีพ) ที่ปรมาจารย์อาชีพ — ระดับตีบวกติดไปด้วย
 const cwCost27=t=>({coin:400*(t+1),ess:2+t});

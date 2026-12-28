@@ -53,8 +53,7 @@ try{SMQ.push({lv:110,n:'ตำราช่าง: เซ็ต'+TNAMES[9],need:{
 {const _rc=recipe12;recipe12=function(id){const it=ITEMS[id];if(!it||it.tier<9)return _rc(id);const t=it.tier,S=NEWSET24[t-9],m=(RECIPE[it.kind]||{m:3}).m,w=WEAP12.includes(it.kind);
   const R={ingDm:m*3,ess:m+10+(t-9)*3,[S[3]]:m*2+4+(t-9)*3,scale:m+1,dust:m+1,core:2};if(w)R[S[4]]=8+(t-9)*2;else R[S[4]]=3;R.coin=60*(t+1)*m*2;return R}}
 window.recipe12=recipe12;
-// ไอเท็มที่ต้องใช้เลเวล: อุปกรณ์ระดับ 10–11 ต้อง Lv.105 / Lv.128
-{const _eq=equipItem;equipItem=function(id){const it=ITEMS[id];if(it&&it.tier>=9){const need=it.tier===9?105:128;if(P.lv<need){say('🔒 '+it.name+' ต้อง Lv.'+need+' ขึ้นไป');sfx('thud');return}}return _eq(id)}}
+/* equipItem tier>=9 level check consolidated into js/031-core.js */
 // ---------- หน้าตาอุปกรณ์ใหม่ ----------
 const HV24={hi:'#ffffff',mid:'#dfeefa',lo:'#9ab8d0',dk:'#3a4a62',gl:'#fff6c0',gd:'#ffe08a',k:0};
 const PR24=(k,x,y,r,a)=>{const cols=['#ff7a9a','#ffd23a','#7aff9a','#7ad8ff','#c87aff'];for(let i=0;i<5;i++){k.fillStyle=cols[i];k.globalAlpha=.85;k.beginPath();k.moveTo(x,y);k.arc(x,y,r,a+i*1.2566,a+(i+1)*1.2566);k.closePath();k.fill()}k.globalAlpha=1};
