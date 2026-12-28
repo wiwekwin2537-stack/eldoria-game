@@ -104,9 +104,8 @@ function portal72(front){const x=WBG64.x,y=WBG64.y,t=performance.now()/1000,on=!
   ctx.strokeText(s,x,y-96);ctx.fillStyle=on?'#ffe08a':'#c8b8d8';ctx.fillText(s,x,y-96);ctx.font='600 10px system-ui,"Noto Sans Thai",sans-serif';ctx.strokeText(s2,x,y-84);ctx.fillStyle=on?'#ffb07a':'#9a8aaa';ctx.fillText(s2,x,y-84);
   if(Math.hypot(P.x-x,P.y-y)<48){const s3=on?'กดโต้ตอบเพื่อเข้าลานบอสโลก':'ประตูยังปิดอยู่';ctx.strokeText(s3,x,y+24);ctx.fillStyle='#fff';ctx.fillText(s3,x,y+24)}}
  ctx.restore()}
-{const _h=hero;hero=function(){let near=false;try{near=!D&&!window.__IN_OTHER8&&typeof WBG64!=='undefined'&&Math.abs(P.x-WBG64.x)<900&&Math.abs(P.y-WBG64.y)<700}catch(e){}
-  if(!near)return _h.apply(this,arguments);let pv=false;try{pv=!!(ctx&&ctx.canvas&&!ctx.canvas.isConnected)}catch(e){}if(pv)return _h.apply(this,arguments);
-  try{portal72(false)}catch(e){}const ox=WBG64.x;WBG64.x=ox+1e7;let r;try{r=_h.apply(this,arguments)}finally{WBG64.x=ox}try{portal72(true)}catch(e){}return r};window.hero=hero}
+HERO_PIPE.remove('fix64_wbg');
+HERO_PIPE.add('fix72_portal',{when:()=>{try{return !D&&!window.__IN_OTHER8&&typeof WBG64!=='undefined'&&Math.abs(P.x-WBG64.x)<900&&Math.abs(P.y-WBG64.y)<700&&!(ctx&&ctx.canvas&&!ctx.canvas.isConnected)}catch(e){return false}},before(){try{portal72(false)}catch(e){}},after(){try{portal72(true)}catch(e){}}});
 {const _it=interact;interact=function(){try{if(!D&&typeof WBG64!=='undefined'&&Math.hypot(P.x-WBG64.x,P.y-WBG64.y)<48&&!(WB10&&WB10.on)){say('🐉 ประตูมิติยังปิดอยู่ — จะเปิดเมื่อบอสโลกเกิด (12:00 / 20:00 น.)');sfx('thud');try{openWb10()}catch(e){}return true}}catch(e){}return _it.apply(this,arguments)};window.interact=interact}
 // รางวัลบอสโลกเพิ่ม: ชิ้นชุดบอส (โอกาสต่ำ) + แสดง 💠 ที่เซิร์ฟเวอร์แจก
 const setIdx72=()=>{let k=0;try{for(let i=0;i<B59.length;i++)if(P.lv>=B59[i].lv)k=i}catch(e){}return k};

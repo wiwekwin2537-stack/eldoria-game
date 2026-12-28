@@ -39,7 +39,7 @@ const ex16Near=(r)=>{if(D)return null;for(const e of EX16.L)if(Math.hypot(P.x-e.
    const n=EX16.L.find(q=>q.id==='volcano');ex16Go({id:nz.id,ret:n?n.ret:[ZG.x,ZG.y+40]});return true}}catch(_){}
   return _it()}}
 // เดินชนขอบ = ข้ามแมพอัตโนมัติ · วาดป้าย/ทางเดิน
-{const _h=hero;hero=function(){try{if(!D&&!window.__IN_OTHER8){const t=performance.now()/1000;
+HERO_PIPE.add('fix16_exits',{when:()=>!D&&!window.__IN_OTHER8,before(){try{const t=performance.now()/1000;
    for(const e of EX16.L){const nz=ex16Z(e),open=P.lv>=nz.ulv,x=e.x,y=e.y;ctx.save();ctx.globalAlpha=1;
     // ทางเดินหมอก/แสงเรือง
     ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,y,0,x,y,44);g.addColorStop(0,e.c[0]+(open?.42:.16)+')');g.addColorStop(1,e.c[0]+'0)');ctx.fillStyle=g;ctx.fillRect(x-44,y-44,88,88);
@@ -53,6 +53,6 @@ const ex16Near=(r)=>{if(D)return null;for(const e of EX16.L)if(Math.hypot(P.x-e.
     const near=Math.hypot(P.x-x,P.y-y)<46,lx=e.dir==='w'?x+70:x,ly=e.dir==='w'?y-40:y+52;plate7((open?(e.dir==='w'?'⬅ ':'⬆ '):'🔒 ')+nz.e+' '+nz.n+' Lv.'+nz.lv[0]+'+',lx,ly,near?'#fff':e.c[1]);
     if(near)plate7(open?'เดินต่อ / กด E เพื่อไป':'ต้อง Lv.'+nz.ulv,lx,ly+18,'#ffe27a');
     // เดินดันขอบ = ข้ามแมพ
-    if(performance.now()>EX16.cd&&P.mv&&Math.hypot(P.x-x,P.y-y)<26&&((e.dir==='w'&&P.dir==='l')||(e.dir==='n'&&P.dir==='u')))ex16Go(e)}}}catch(_){}_h()}}
+    if(performance.now()>EX16.cd&&P.mv&&Math.hypot(P.x-x,P.y-y)<26&&((e.dir==='w'&&P.dir==='l')||(e.dir==='n'&&P.dir==='u')))ex16Go(e)}}catch(_){}}});
 
 // =====================================================================

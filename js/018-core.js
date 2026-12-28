@@ -53,5 +53,34 @@ function heroBody(){
 }
 function dashStreaks(){const [vx,vy]=P.dv,px=-vy,py=vx,a=Math.min(1,P.dash/DASH.time*1.6);ctx.save();ctx.lineCap='round';ctx.lineWidth=1.6;
  for(let i=0;i<5;i++){const o=(i-2)*6,len=24+((i*37)%5)*7,sx=P.x-vx*8+px*o,sy=P.y-24+py*o*.6;ctx.strokeStyle='rgba(235,245,255,'+(.55*a)+')';ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx-vx*len,sy-vy*len*.7);ctx.stroke()}ctx.restore()}
-function hero(){DPOSE=P.dash>0;if(DPOSE)dashStreaks();if(P.recall>0)recallFx();const t=performance.now()/1000,sw=P.mv?Math.sin(P.t)*.035:Math.sin(t*1.7)*.02+Math.sin(t*.6)*.01;ctx.save();ctx.translate(P.x,P.y);ctx.transform(1,0,sw,1,0,0);ctx.translate(-P.x,-P.y);heroBody();ctx.restore();nameTag()}
+const HERO_PIPE={
+ base:function(){DPOSE=P.dash>0;if(DPOSE)dashStreaks();if(P.recall>0)recallFx();const t=performance.now()/1000,sw=P.mv?Math.sin(P.t)*.035:Math.sin(t*1.7)*.02+Math.sin(t*.6)*.01;ctx.save();ctx.translate(P.x,P.y);ctx.transform(1,0,sw,1,0,0);ctx.translate(-P.x,-P.y);heroBody();ctx.restore();nameTag()},
+ layers:[],
+ setBase(fn){this.base=fn},
+ add(id,spec){const e=typeof spec==='function'?{id,wrap:spec}:Object.assign({id},spec);const idx=this.layers.findIndex(l=>l.id===id);if(idx>=0)this.layers[idx]=e;else this.layers.push(e)},
+ remove(id){const idx=this.layers.findIndex(l=>l.id===id);if(idx>=0)this.layers.splice(idx,1)},
+ run(){
+  const layers=this.layers;let i=layers.length;
+  const step=()=>{
+   const afters=[];let res;
+   try{
+    while(i>0){
+     const L=layers[--i];
+     if(L.when&&!L.when())continue;
+     if(L.wrap){res=L.wrap(step);return res}
+     if(L.before)L.before();
+     if(L.after)afters.push(L.after);
+    }
+    res=this.base?this.base():undefined;
+    return res;
+   }finally{
+    for(let k=afters.length-1;k>=0;k--)afters[k]();
+   }
+  };
+  return step();
+ }
+};
+window.HERO_PIPE=HERO_PIPE;
+function hero(){return HERO_PIPE.run()}
+window.hero=hero;
 function drawGhosts(){if(!ghosts.length)return;const q=[P.x,P.y,P.dir,P.mv];for(const g of ghosts){P.x=g.x;P.y=g.y;P.dir=g.dir;P.mv=true;DPOSE=true;ctx.globalAlpha=Math.min(.26,g.l*1.4);heroBody()}DPOSE=false;ctx.globalAlpha=1;[P.x,P.y,P.dir,P.mv]=q}

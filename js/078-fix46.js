@@ -262,7 +262,7 @@ function draw46(){SKILLAIM46.draw();const t=performance.now()/1000;ctx.save();
  if(buf('bats')){for(let i=0;i<6;i++){const an=t*5+i*1.05;ctx.fillStyle='rgba(120,10,30,.9)';ctx.beginPath();ctx.ellipse(P.x+Math.cos(an)*60,P.y-20+Math.sin(an)*30,7,3,0,0,7);ctx.fill()}}
  const BM=buf('beam');if(BM&&BM.dv){ctx.strokeStyle='rgba(220,140,255,.6)';ctx.lineWidth=16;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(P.x,P.y-14);ctx.lineTo(P.x+BM.dv[0]*420,P.y-14+BM.dv[1]*420);ctx.stroke();ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=4;ctx.stroke()}
  ctx.restore()}
-{const _h=hero;hero=function(){_h();try{draw46()}catch(e){}}}
+HERO_PIPE.add('fix46_fx',{after(){try{draw46()}catch(e){}}});
 // ---------- ตารางพาสซีฟเสริมสกิล (หน้าต่างสกิล แท็บ ⚔️ สกิล) ----------
 {const _r=renderSkw;renderSkw=function(){_r();try{if(skwEl.hidden||SKW.tab!=='sk')return;const L=(PASSIVE[P.cls]||[]).filter(p=>p.sk41);if(!L.length)return;const list=skwEl.querySelector('.list');if(!list||list.querySelector('.pas46'))return;
   const rows=L.map(p=>{const ok=P.lv>=p.lv;return '<tr style="'+(ok?'':'opacity:.6')+'"><td style="padding:3px 6px;color:#ffd23a;white-space:nowrap">Lv.'+p.lv+'</td><td style="padding:3px 6px;white-space:nowrap"><b>'+p.n.replace('⚡ ','')+'</b></td><td style="padding:3px 6px">'+p.d+'</td><td style="padding:3px 6px;white-space:nowrap">'+(ok?'<span style="color:#8fe08a">✓ ทำงาน</span>':'🔒')+'</td></tr>'}).join('');

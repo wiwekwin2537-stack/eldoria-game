@@ -64,11 +64,7 @@ function drawStreaks(){for(const s of ST){const a=1-s.t/s.l;ctx.save();ctx.globa
  ctx.strokeStyle=g;ctx.lineWidth=s.w*a+2;ctx.beginPath();ctx.moveTo(s.x0,s.y0);ctx.lineTo(s.x1,s.y1);ctx.stroke();ctx.strokeStyle='rgba(255,255,255,'+(.8*a)+')';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(s.x0+(s.x1-s.x0)*.4,s.y0+(s.y1-s.y0)*.4);ctx.lineTo(s.x1,s.y1);ctx.stroke();ctx.restore()}}
 function crescent(x,y,ang,a,rgb,R){ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba('+rgb+','+(.75*a)+')';ctx.beginPath();ctx.arc(0,0,R,-1.25,1.25);ctx.arc(-R*.28,0,R*.82,1.15,-1.15,true);ctx.closePath();ctx.fill();
  ctx.fillStyle='rgba(255,255,255,'+(.9*a)+')';ctx.beginPath();ctx.arc(0,0,R,-.9,.9);ctx.arc(-R*.12,0,R*.9,.85,-.85,true);ctx.closePath();ctx.fill();ctx.restore()}
-{const _h=hero;hero=function(){const mine=!window.__IN_OTHER8&&!(ctx&&ctx.canvas&&!ctx.canvas.isConnected);
-  if(mine){try{drawCast();for(const g of G){if(g.dl>0)continue;ghost(g.x,g.y,g.dir,g.a*(1-g.t/g.l),g.tint,g.at,g.glow)}drawStreaks()}catch(e){}}
-  const r=_h.apply(this,arguments);
-  if(mine){try{for(const f of (window.FX73||[])){if(f.k!=='ns144'||f.dl>0||f.x==null)continue;const u=Math.min(1,f.t/f.l);crescent(f.x+(f.side||1)*4,f.y-18,f.ang,1-u,'170,160,255',30+u*14)}}catch(e){}}
-  return r};window.hero=hero}
+HERO_PIPE.add('fix143_ninja',{when:()=>!window.__IN_OTHER8&&!(ctx&&ctx.canvas&&!ctx.canvas.isConnected),before(){try{drawCast();for(const g of G){if(g.dl>0)continue;ghost(g.x,g.y,g.dir,g.a*(1-g.t/g.l),g.tint,g.at,g.glow)}drawStreaks()}catch(e){}},after(){try{for(const f of (window.FX73||[])){if(f.k!=='ns144'||f.dl>0||f.x==null)continue;const u=Math.min(1,f.t/f.l);crescent(f.x+(f.side||1)*4,f.y-18,f.ang,1-u,'170,160,255',30+u*14)}}catch(e){}}});
 // ---------- 3) อัลตินินจา ----------
 try{if(window.NEWU73){NEWU73.ninja=function(){const L=enemies().filter(e=>!e.dead&&Math.hypot(e.x-P.x,e.y-P.y)<300).sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y)),n=10,T0=now();
    HIDE=1;let px=P.x,py=P.y;setTimeout(()=>{HIDE=0},1150);

@@ -33,9 +33,9 @@ function drawDgStair11(){const x=DGST11.x,y=DGST11.y,t=performance.now()/1000;ct
  const g=ctx.createRadialGradient(x,y-20,2,x,y-20,30);g.addColorStop(0,'rgba(170,110,255,'+(.35+.15*Math.sin(t*3))+')');g.addColorStop(1,'rgba(120,60,255,0)');ctx.fillStyle=g;ctx.fillRect(x-30,y-50,60,60);
  for(const s of [-1,1]){ctx.fillStyle='#5a4a3a';ctx.fillRect(x+s*28-3,y-40,6,40);const fl=ctx.createRadialGradient(x+s*28,y-44,0,x+s*28,y-44,10);fl.addColorStop(0,'rgba(255,220,120,.95)');fl.addColorStop(1,'rgba(255,120,30,0)');ctx.fillStyle=fl;ctx.fillRect(x+s*28-10,y-56+Math.sin(t*9+s)*1.5,20,20)}
  ctx.restore()}
-{const _h=hero;hero=function(){if(!(D&&D.shop==='hall'))return _h();try{if(DGST11.y<=P.y+3){drawDgStair11();_h()}else{_h();drawDgStair11()}
+HERO_PIPE.add('fix11_dgstair',{when:()=>!!(D&&D.shop==='hall'),wrap(next){try{if(DGST11.y<=P.y+3){drawDgStair11();next()}else{next();drawDgStair11()}
   plate7('🗝️ ทางลงดันเจี้ยน',DGST11.x,DGST11.y-78,Math.hypot(P.x-DGST11.x,P.y-DGST11.y)<50?'#fff':'#d8b8ff');
-  if(Math.hypot(P.x-DGST11.x,P.y-DGST11.y)<50&&!ZM.open)plate7('กด E / ⚔️ เลือกชั้นดันเจี้ยน',DGST11.x,DGST11.y+18,'#ffe27a')}catch(e){_h()}}}
+  if(Math.hypot(P.x-DGST11.x,P.y-DGST11.y)<50&&!ZM.open)plate7('กด E / ⚔️ เลือกชั้นดันเจี้ยน',DGST11.x,DGST11.y+18,'#ffe27a')}catch(e){next()}}});
 {const _es=enterShop;enterShop=function(id){const r=_es(id);try{if(id==='hall'){if(D.owner)DGST11.x=Math.round(2*D.owner.x-ALT7.x);const tx=Math.floor(DGST11.x/T),ty=Math.floor((DGST11.y-4)/T);if(dm[ty])dm[ty][tx]=WL}}catch(_){}return r}}
 {const _sa=shopAct;shopAct=function(){if(D&&D.shop==='hall'&&!P.sit&&Math.hypot(P.x-DGST11.x,P.y-DGST11.y)<50){if(ZM.open)closeZMenu();else openDgMenu();return true}return _sa()}}
 setInterval(()=>{try{if(ZM.open&&D&&D.shop==='hall'&&Math.hypot(P.x-DGST11.x,P.y-DGST11.y)>90)closeZMenu()}catch(_){}},300);
@@ -56,10 +56,10 @@ function drawBolt11(pts,a,w){ctx.save();ctx.globalCompositeOperation='lighter';c
 {const _rf=recallFx;recallFx=function(){_rf();try{const u=1-P.recall/P.recallMax;if(Math.random()<.18+u*.5){const a=Math.random()*6.28;drawBolt11(boltPath11(P.x+Math.cos(a)*14,P.y-4,60+u*60),.6+u*.4,1.2+u)}
    if(Math.random()<u*.3){ctx.save();ctx.fillStyle='rgba(235,245,255,'+(.08+u*.12)+')';ctx.fillRect(P.x-400,P.y-300,800,600);ctx.restore()}}catch(_){}}}
 {const _tt=toTown;toTown=function(){const r=_tt.apply(this,arguments);try{BOLT11.list.push({x:P.x,y:P.y,t:0});setTimeout(()=>{try{sfx('thud');shake(4,.25)}catch(_){}},60)}catch(_){}return r}}
-{const _h=hero;hero=function(){_h();try{if(!BOLT11.list.length||window.__IN_OTHER8)return;const dt=Math.min(.05,DT||.016);
+HERO_PIPE.add('fix11_bolt',{when:()=>BOLT11.list.length>0&&!window.__IN_OTHER8,after(){try{const dt=Math.min(.05,DT||.016);
   for(const b of BOLT11.list.slice()){b.t+=dt;const a=Math.max(0,1-b.t/.75);if(a<=0){BOLT11.list.splice(BOLT11.list.indexOf(b),1);continue}
    if(!b.p||Math.random()<.35)b.p=boltPath11(b.x,b.y,420);drawBolt11(b.p,a,2.4);if(b.t<.12){ctx.save();ctx.fillStyle='rgba(255,255,255,'+(.55*(1-b.t/.12))+')';ctx.fillRect(b.x-800,b.y-600,1600,1200);ctx.restore()}
-   ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,50);g.addColorStop(0,'rgba(220,240,255,'+a*.8+')');g.addColorStop(1,'rgba(150,200,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(b.x,b.y,50,18,0,0,7);ctx.fill();ctx.restore()}}catch(_){}}}
+   ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,50);g.addColorStop(0,'rgba(220,240,255,'+a*.8+')');g.addColorStop(1,'rgba(150,200,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(b.x,b.y,50,18,0,0,7);ctx.fill();ctx.restore()}}catch(_){}}});
 
 // ---------- 🎩 หมวกแฟชั่น: วาดบนหัวจริง (ตามท่าเดิน/นั่ง/ขี่) และซ่อนผม ----------
 const _hat11=drawHat;drawHat=function(){};

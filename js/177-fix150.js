@@ -11,8 +11,8 @@ try{
 const SL150=['helm','chest','pants','arm'];
 let ARM150=null;
 window.LAST150={g:0,a:-1};
-{const _h=hero;hero=function(){const sv=ARM150;try{ARM150=P.armor?{helm:P.armor.helm,chest:P.armor.chest,pants:P.armor.pants,arm:P.armor.arm}:null}catch(e){ARM150=null}
-  try{return _h.apply(this,arguments)}finally{ARM150=sv}};window.hero=hero}
+HERO_PIPE.add('fix150_arm',{when:()=>!!(typeof FASH!=='undefined'&&FASH.body),wrap(next){const sv=ARM150;try{ARM150=P.armor?{helm:P.armor.helm,chest:P.armor.chest,pants:P.armor.pants,arm:P.armor.arm}:null}catch(e){ARM150=null}
+  try{return next()}finally{ARM150=sv}}});
 function main150(fn,self,args){if(!(window._fashOn&&ARM150&&P.armor))return fn.apply(self,args);
  const sv={};for(const s of SL150)sv[s]=P.armor[s];Object.assign(P.armor,ARM150);
  try{return fn.apply(self,args)}finally{Object.assign(P.armor,sv)}}

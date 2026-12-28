@@ -45,7 +45,7 @@ function mkGate74(){const x=MKG74.x,y=MKG74.y,t=performance.now()/1000;ctx.save(
  ctx.fillStyle='#f4e0b0';ctx.strokeStyle='#5a3a1a';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect?ctx.roundRect(x-40,y-82,80,16,5):ctx.rect(x-40,y-82,80,16);ctx.fill();ctx.stroke();
  ctx.font='bold 10px system-ui,"Noto Sans Thai",sans-serif';ctx.textAlign='center';ctx.fillStyle='#5a2a10';ctx.fillText('🏪 ตลาดนัดเอลโดเรีย',x,y-70);
  if(Math.hypot(P.x-x,P.y-y)<52){ctx.lineWidth=3;ctx.strokeStyle='#2a1406';const s='กดโต้ตอบเพื่อเข้าตลาด';ctx.strokeText(s,x,y+22);ctx.fillStyle='#fff';ctx.fillText(s,x,y+22)}ctx.restore()}
-{const _h=hero;hero=function(){let ok=false;try{ok=!!(D&&D.town&&!D.shop&&!window.__IN_OTHER8&&ctx.canvas.isConnected&&Math.abs(P.x-MKG74.x)<900&&Math.abs(P.y-MKG74.y)<600)}catch(e){}if(ok)try{mkGate74()}catch(e){}return _h.apply(this,arguments)};window.hero=hero}
+HERO_PIPE.add('fix74_mkgate',{when:()=>{try{return !!(D&&D.town&&!D.shop&&!window.__IN_OTHER8&&ctx.canvas.isConnected&&Math.abs(P.x-MKG74.x)<900&&Math.abs(P.y-MKG74.y)<600)}catch(e){return false}},before(){try{mkGate74()}catch(e){}}});
 {const _it=interact;interact=function(){try{if(D&&D.town&&!D.shop&&Math.hypot(P.x-MKG74.x,P.y-MKG74.y)<52&&!(D.npcs||[]).some(n=>n.vis!==false&&Math.hypot(n.x-P.x,n.y-P.y)<56)){window.__mk74=1;enterMk10();return true}}catch(e){}return _it.apply(this,arguments)};window.interact=interact}
 setInterval(()=>{try{if(window.__mk74&&D&&D.town&&!D.shop&&!(typeof inMk10==='function'&&inMk10())){window.__mk74=0;P.x=MKG74.x;P.y=MKG74.y-40;P.dir='u'}}catch(e){}},300);
 // ---------- C) บูติก: นายแบบมาตรฐาน ----------

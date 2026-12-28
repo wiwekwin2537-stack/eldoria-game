@@ -28,9 +28,9 @@ const WBG64=(()=>{try{let best=null,bd=1e9;for(let ty=ZG.ty-9;ty<=ZG.ty-4;ty++)f
 {const _ow=openWb10;openWb10=function(){const r=_ow.apply(this,arguments);try{if(DLG.open&&!inWb10()){DLG.ch=DLG.ch.filter(c=>!/ไปลานบอสโลก/.test(c.t||''));DLG.txt+='\n🚶 ทางเข้า: ประตูลานบอสโลก 🔥 ในทุ่งหญ้า (เหนือประตูมิติ) — เดินไปแล้วกดโต้ตอบ';dlgShowChoices&&0}}catch(e){}return r};window.openWb10=openWb10}
 try{wbHud10.onclick=()=>{try{say('🐉 ลานบอสโลกอยู่ในทุ่งหญ้า เหนือประตูมิติ — เดินไปที่ประตูไฟแล้วกดโต้ตอบ')}catch(e){}}}catch(e){}
 {const _it=interact;interact=function(){try{if(!D&&Math.hypot(P.x-WBG64.x,P.y-WBG64.y)<48){if(WB10.on)enterWb10();else openWb10();return true}}catch(e){}return _it.apply(this,arguments)};window.interact=interact}
-{const _h=hero;hero=function(){try{if(!D&&Math.abs(P.x-WBG64.x)<900&&Math.abs(P.y-WBG64.y)<700){const x=WBG64.x,y=WBG64.y,t=performance.now()/1000,on=WB10&&WB10.on;ctx.save();
+HERO_PIPE.add('fix64_wbg',{when:()=>!D&&Math.abs(P.x-WBG64.x)<900&&Math.abs(P.y-WBG64.y)<700,before(){try{const x=WBG64.x,y=WBG64.y,t=performance.now()/1000,on=WB10&&WB10.on;ctx.save();
   ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(x,y+6,26,8,0,0,7);ctx.fill();ctx.fillStyle='#3a1a10';ctx.fillRect(x-24,y-50,8,56);ctx.fillRect(x+16,y-50,8,56);ctx.fillRect(x-26,y-56,52,9);
   ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,y-22,2,x,y-22,26);g.addColorStop(0,on?'rgba(255,220,120,.95)':'rgba(255,140,60,.45)');g.addColorStop(1,'rgba(255,60,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x,y-22,16,26+Math.sin(t*4)*2,0,0,7);ctx.fill();ctx.globalCompositeOperation='source-over';
   ctx.font='bold 11px system-ui,"Noto Sans Thai",sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#2a0a04';const s='🐉 ลานบอสโลก'+(on?' (เปิดแล้ว!)':'');ctx.strokeText(s,x,y-62);ctx.fillStyle=on?'#ffe08a':'#ffb07a';ctx.fillText(s,x,y-62);
-  if(Math.hypot(P.x-x,P.y-y)<48){ctx.strokeText('กดโต้ตอบเพื่อเข้า',x,y+22);ctx.fillStyle='#fff';ctx.fillText('กดโต้ตอบเพื่อเข้า',x,y+22)}ctx.restore()}}catch(e){}return _h()};window.hero=hero}
+  if(Math.hypot(P.x-x,P.y-y)<48){ctx.strokeText('กดโต้ตอบเพื่อเข้า',x,y+22);ctx.fillStyle='#fff';ctx.fillText('กดโต้ตอบเพื่อเข้า',x,y+22)}ctx.restore()}catch(e){}}});
 }catch(e){console.warn('fix64',e)}

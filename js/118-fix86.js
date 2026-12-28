@@ -5,11 +5,9 @@
 //  แก้: ตอนขี่สัตว์/นั่ง ให้วาดผู้เล่นคนอื่นที่ชั้นนอกสุด (ก่อน/หลังตัวเราตามลำดับ y เหมือนเดิม) แล้วซ่อนรายชื่อจากตัวห่อข้างในชั่วคราว
 try{
 const EMPTY86=new Map();
-{const _h=hero;hero=function(){
-  let clip=false;try{clip=!window.__IN_OTHER8&&!P.dead&&NET.others&&NET.others.size>0&&((typeof MOUNT!=='undefined'&&MOUNT.on&&!!HOME.mount)||!!P.sit)}catch(e){}
-  if(!clip)return _h.apply(this,arguments);
+HERO_PIPE.add('fix86_others',{when:()=>{try{return !window.__IN_OTHER8&&!P.dead&&NET.others&&NET.others.size>0&&((typeof MOUNT!=='undefined'&&MOUNT.on&&!!HOME.mount)||!!P.sit)}catch(e){return false}},wrap(next){
   const real=NET.others,L=Array.from(real.values()),py=P.y;
   for(const o of L)if(o.y<py){try{drawOther(o)}catch(e){}}
-  NET.others=EMPTY86;try{_h.apply(this,arguments)}finally{NET.others=real}
-  for(const o of L)if(o.y>=py){try{drawOther(o)}catch(e){}}};window.hero=hero}
+  NET.others=EMPTY86;try{next()}finally{NET.others=real}
+  for(const o of L)if(o.y>=py){try{drawOther(o)}catch(e){}}}});
 }catch(e){console.warn('fix86',e)}

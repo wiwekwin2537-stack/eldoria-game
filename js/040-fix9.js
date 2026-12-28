@@ -222,7 +222,7 @@ function drawStall10(x,y,ti,n){try{const t=performance.now()/1000;ctx.save();
   ctx.font='900 10px system-ui,"Noto Sans Thai"';ctx.textAlign='center';const w=Math.min(150,ctx.measureText(ti).width+14),by=y-112+Math.sin(t*2)*1.5;
   ctx.fillStyle='rgba(60,30,10,.92)';ctx.strokeStyle='#ffd84a';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect?ctx.roundRect(x-w/2,by-11,w,16,6):ctx.rect(x-w/2,by-11,w,16);ctx.fill();ctx.stroke();ctx.fillStyle='#ffe9a8';ctx.fillText('🏪 '+ti,x,by+1);
   ctx.restore()}catch(e){try{ctx.restore()}catch(_){}}}
-{const _h=hero;hero=function(){_h();try{if(STALL10.open&&inMk10()&&!P.dead)drawStall10(P.x,P.y,STALL10.ti,STALL10.items.length)}catch(e){}}}
+HERO_PIPE.add('fix9_stall',{when:()=>STALL10.open&&inMk10()&&!P.dead,after(){try{drawStall10(P.x,P.y,STALL10.ti,STALL10.items.length)}catch(e){}}});
 
 // =====================================================================
 // ผู้เล่นอื่นแสดงออร่า / รูน / ชุดแฟชั่น / สัตว์ขี่ ของตัวเอง (ไม่ใช่ของเรา)

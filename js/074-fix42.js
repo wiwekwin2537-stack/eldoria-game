@@ -158,7 +158,7 @@ const backNear42=()=>{const Z=D&&D.zone;if(!Z||D.dg)return false;const i=chIdx42
   if(backNear42()){go42(CH42[i-1],'gate');return true}}}catch(e){}return _it.apply(this,arguments)}}
 {const _l=window.dgExitLbl11;window.dgExitLbl11=function(){try{const Z=D&&D.zone;if(Z&&!D.dg){const i=chIdx42(Z.Zd.id);if(i>=1){const p=ZONES[NZI15[CH42[i-1]]];return 'กด E / ⚔️ กลับ '+p.e+' '+p.n}}}catch(e){}return _l.apply(this,arguments)}}
 // วาดประตูไปแมพถัดไป + เดินชนประตู = ไปต่อ
-{const _h=hero;hero=function(){try{const Z=D&&D.zone;
+HERO_PIPE.add('fix42_gates',{when:()=>!!((D&&D.town&&TWR42)||(D&&D.zone&&D.zone.gate42&&!D.dg)),before(){try{const Z=D&&D.zone;
  if(D&&D.town&&TWR42){if(twrNear42())plate7('กด E / ⚔️ เข้าหอคอยบอส 🗼',TWR42.dx,TWR42.dy-74,'#ffe27a');
   const t=performance.now()/1000;ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(TWR42.dx,TWR42.dy-28,0,TWR42.dx,TWR42.dy-28,40);g.addColorStop(0,'rgba(190,120,255,'+(.22+.12*Math.sin(t*2.4))+')');g.addColorStop(1,'rgba(150,80,255,0)');ctx.fillStyle=g;ctx.fillRect(TWR42.dx-40,TWR42.dy-68,80,80);ctx.restore()}
  if(Z&&Z.gate42&&!D.dg){const i=chIdx42(Z.Zd.id),nx=CH42[i+1];if(nx){const nz=ZONES[NZI15[nx]],open=P.lv>=(nz.ulv||0),x=Z.gate42.x,y=Z.gate42.y,t=performance.now()/1000;ctx.save();ctx.globalAlpha=1;
@@ -172,5 +172,5 @@ const backNear42=()=>{const Z=D&&D.zone;if(!Z||D.dg)return false;const i=chIdx42
   ctx.restore();
   const near=gateNear42();plate7((open?'⬅ ':'🔒 ')+nz.e+' '+nz.n+' Lv.'+nz.lv[0]+'+',x,y-78,near?'#fff':'#9af0c8');if(near)plate7(open?'เดินต่อ / กด E เพื่อไป':'ต้อง Lv.'+nz.ulv,x,y+30,'#ffe27a');
   if(performance.now()>EX42.cd&&P.mv&&P.dir==='l'&&gateNear42(26))go42(nx,'ent')}}
- }catch(_){}_h()}}
+ }catch(_){}}});
 }catch(e){console.warn('fix42',e)}

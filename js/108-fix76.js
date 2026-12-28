@@ -56,9 +56,7 @@ function paintSouthGate76(){if(!(D&&D.town)||typeof dcv==='undefined')return;con
 {const _bt=buildTown;buildTown=function(){const r=_bt.apply(this,arguments);try{paintSouthGate76()}catch(e){console.warn('sg76',e)}return r};window.buildTown=buildTown}
 try{if(D&&D.town&&!D.shop){paintSouthGate76();try{mkMini(dcv,TW,TH,2.6)}catch(e){}}}catch(e){}
 // ธงทิวเหนือประตู (ขยับตามลม)
-{const _h=hero;hero=function(){let ok=false;try{ok=!!(D&&D.town&&!D.shop&&!window.__IN_OTHER8&&ctx.canvas.isConnected&&Math.abs(P.y-SG76.y*T)<700)}catch(e){}
-  if(ok)try{const X=SG76.x0*T,W=(SG76.x1-SG76.x0+1)*T,Y=SG76.y*T,t=performance.now()/1000;ctx.save();for(let i=0;i<7;i++){const px=X-18+i*((W+36)/6),py=Y-30+Math.sin(i*.9)*2+Math.sin(t*2+i)*1.5;ctx.fillStyle=['#e04a3a','#f4c040','#4aa0e0','#5ac86a'][i%4];ctx.beginPath();ctx.moveTo(px-4,py);ctx.lineTo(px+4,py);ctx.lineTo(px,py+8+Math.sin(t*3+i));ctx.closePath();ctx.fill()}ctx.restore()}catch(e){}
-  return _h.apply(this,arguments)};window.hero=hero}
+HERO_PIPE.add('fix76_flags',{when:()=>{try{return !!(D&&D.town&&!D.shop&&!window.__IN_OTHER8&&ctx.canvas.isConnected&&Math.abs(P.y-SG76.y*T)<700)}catch(e){return false}},before(){try{const X=SG76.x0*T,W=(SG76.x1-SG76.x0+1)*T,Y=SG76.y*T,t=performance.now()/1000;ctx.save();for(let i=0;i<7;i++){const px=X-18+i*((W+36)/6),py=Y-30+Math.sin(i*.9)*2+Math.sin(t*2+i)*1.5;ctx.fillStyle=['#e04a3a','#f4c040','#4aa0e0','#5ac86a'][i%4];ctx.beginPath();ctx.moveTo(px-4,py);ctx.lineTo(px+4,py);ctx.lineTo(px,py+8+Math.sin(t*3+i));ctx.closePath();ctx.fill()}ctx.restore()}catch(e){}}});
 const inGate76=()=>D&&D.town&&!D.shop&&P.x>=SG76.x0*T-4&&P.x<=(SG76.x1+1)*T+4&&P.y>=32.35*T;
 {const _it=interact;interact=function(){try{if(D&&D.town&&!D.shop&&P.x>=SG76.x0*T-10&&P.x<=(SG76.x1+1)*T+10&&P.y>=31.3*T&&!(D.npcs||[]).some(n=>n.vis!==false&&Math.hypot(n.x-P.x,n.y-P.y)<56)){window.__mk76=1;enterMk10();return true}}catch(e){}return _it.apply(this,arguments)};window.interact=interact}
 let gT76=0;setInterval(()=>{try{if(PAUSED||P.dead)return;if(inGate76()&&P.dir==='d'&&P.mv){if(++gT76>=2){gT76=0;window.__mk76=1;enterMk10()}}else gT76=0}catch(e){}},200);

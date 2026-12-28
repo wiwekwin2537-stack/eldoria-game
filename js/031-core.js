@@ -811,7 +811,7 @@ function dustTick(dt){
   for(let i=0;i<n;i++)DUST.push({x:P.x-dx*6+(Math.random()-.5)*8,y:P.y-1+(Math.random()-.5)*3,vx:-dx*(20+Math.random()*30)+(Math.random()-.5)*24,vy:-dy*(12+Math.random()*16)-(4+Math.random()*10),
    r:(run?2.6:1.8)+Math.random()*1.6,g:run?7:4.5,t:0,l:.35+Math.random()*(run?.4:.25),c:col,a:run?.55:.4})}}
 function drawDust(){for(const d of DUST){const k=d.t/d.l;ctx.fillStyle='rgba('+d.c+','+(d.a*(1-k)*(1-k))+')';ctx.beginPath();ctx.arc(d.x,d.y,d.r+d.g*k,0,7);ctx.fill()}}
-hero=function(){dustTick(DT);drawDust();
+HERO_PIPE.setBase(function(){dustTick(DT);drawDust();
  DPOSE=P.dash>0;if(DPOSE)dashStreaks();if(P.recall>0)recallFx();
  const t=performance.now()/1000,side=P.dir==='l'||P.dir==='r',f=P.dir==='l'?-1:1,run=isRun();
  // เอนตัวไปข้างหน้าเล็กน้อยตอนเดิน (วิ่งเอนมากกว่า)
@@ -819,7 +819,7 @@ hero=function(){dustTick(DT);drawDust();
  if(P.mv&&side&&P.at<0&&!DPOSE)sw+=f*(run?.16:.07);
  const spin=P.at>=0&&P.cmb===2&&P.tool==='sword',d0=P.dir;if(spin)P.dir=angDir(spinInfo().ang);
  if(P.at>=0&&!spin&&side)sw+=f*.08*Math.sin(Math.PI*Math.min(1,P.at*1.3));
- ctx.save();ctx.translate(P.x,P.y);ctx.transform(1,0,sw,1,0,0);if(spin)ctx.scale(1,1-.06*Math.sin(Math.PI*spinInfo().q));ctx.translate(-P.x,-P.y);heroBody();ctx.restore();P.dir=d0;nameTag()};
+ ctx.save();ctx.translate(P.x,P.y);ctx.transform(1,0,sw,1,0,0);if(spin)ctx.scale(1,1-.06*Math.sin(Math.PI*spinInfo().q));ctx.translate(-P.x,-P.y);try{heroBody()}finally{ctx.restore();P.dir=d0}nameTag()});
 
 
 // ---------- v2.4 : คอมโบดาบ 3 จังหวะ (ฟันซ้าย → ฟันขวา → หมุนตัวฟัน) + แสงฟันแบบเรืองแสง ----------
@@ -1605,8 +1605,8 @@ const _dieOrig=die;die=function(){if(P.dead)return;startDeath()};
 {const _w=updWorld;updWorld=function(dt){_w(dt);for(let i=BLOOD.length-1;i>=0;i--){const b=BLOOD[i];if(b.sc!==D){BLOOD.splice(i,1);continue}b.t+=dt;if(b.pool&&b.r<b.max)b.r+=dt*22;if(!b.pool&&b.t>25)BLOOD.splice(i,1)}
  if(P.dead){DEATH.t+=dt;P.hp=0;P.stun=.5;P.iframe=1;P.at=-1;P.mv=false;P.kx=P.ky=0;if(!DEATH.shown&&DEATH.t>1.1){DEATH.shown=true;showDeath()}}}}
 // วาดตัวละครล้มนอน
-{const _h=hero;hero=function(){if(!P.dead)return _h();const u=Math.min(1,DEATH.t/.5),e=u<1?1-Math.pow(1-u,3):1,b=u<1?0:Math.max(0,Math.sin((DEATH.t-.5)*14)*3*Math.exp(-(DEATH.t-.5)*6)),s=DEATH.side,d0=P.dir,m0=P.mv;
- P.dir=s>0?'r':'l';P.mv=false;ctx.save();ctx.translate(P.x,P.y+2);ctx.rotate(-s*Math.PI/2*e);ctx.translate(-P.x,-P.y-2-b);heroBody();ctx.restore();P.dir=d0;P.mv=m0}}
+HERO_PIPE.add('core_dead',{when:()=>!!P.dead,wrap(){const u=Math.min(1,DEATH.t/.5),e=u<1?1-Math.pow(1-u,3):1,b=u<1?0:Math.max(0,Math.sin((DEATH.t-.5)*14)*3*Math.exp(-(DEATH.t-.5)*6)),s=DEATH.side,d0=P.dir,m0=P.mv;
+ P.dir=s>0?'r':'l';P.mv=false;ctx.save();ctx.translate(P.x,P.y+2);ctx.rotate(-s*Math.PI/2*e);ctx.translate(-P.x,-P.y-2-b);try{heroBody()}finally{ctx.restore();P.dir=d0;P.mv=m0}}});
 {const _us=useScroll;useScroll=function(){if(P.dead)return;_us()}}
 {const _tb=toggleBag;toggleBag=function(){if(P.dead)return;_tb()}}
 
@@ -1766,7 +1766,7 @@ setInterval(()=>{{const _n=((srvNow()/1000)%DAY.len)/DAY.len*24;DAY.t=_n;if(wind
 {const _bt=birdTick;birdTick=function(){if(AU.c&&!SET.mute&&!document.hidden&&dayDark(DAY.t)>.6&&(AU.scene==='field'||AU.scene==='town')){setTimeout(birdTick,1500+Math.random()*2500);for(let i=0;i<3+(Math.random()*4|0);i++)tone(4200+Math.random()*300,0,.04,'sine',.025,i*.07,'am');return}_bt()}}
 
 // ---------- 10) วาดเศษ/อนิเมชั่นเก็บของ ต่อจากตัวละคร (ทุกฉาก) · ย่อตัวตอนเก็บของ ----------
-{const _h=hero;hero=function(){if(P.pk>0&&!P.dead){P.pk-=DT;const s=1-.06*Math.sin(Math.min(1,P.pk/.18)*Math.PI);ctx.save();ctx.translate(P.x,P.y);ctx.scale(1,s);ctx.translate(-P.x,-P.y);_h();ctx.restore()}else _h();drawChips();drawPkfx()}}
+HERO_PIPE.add('core_pickup_chips',{wrap(next){if(P.pk>0&&!P.dead){P.pk-=DT;const s=1-.06*Math.sin(Math.min(1,P.pk/.18)*Math.PI);ctx.save();ctx.translate(P.x,P.y);ctx.scale(1,s);ctx.translate(-P.x,-P.y);try{next()}finally{ctx.restore()}}else next();drawChips();drawPkfx()}});
 
 
 // ---------- v3.2 : กำแพงเมืองสมจริง (เชิงเทิน ทางเดินบนกำแพง ตะไคร่ คบไฟ) · ป้อมหลังคากรวย · ซุ้มประตู · รูปปั้นเทพธิดาใหม่ ----------
@@ -1865,7 +1865,7 @@ drawSlime=function(s){if(!s.max)s.max=s.hp;const k=1+((s.lv||1)-1)*.07;ctx.save(
  const lv=s.lv||1,top=s.y-34*k,d=P.lv-lv,col=d>=5?'#9f9':d>=-2?'#fff':d>=-8?'#fb7':'#f66',tx='Lv.'+lv+' สไลม์';
  ctx.font='9px system-ui,sans-serif';ctx.textAlign='center';ctx.lineWidth=2.5;ctx.strokeStyle='#000';ctx.strokeText(tx,s.x,top);ctx.fillStyle=col;ctx.fillText(tx,s.x,top);
  if(s.hp<s.max){ctx.fillStyle='#000a';ctx.fillRect(s.x-16,top+3,32,4);ctx.fillStyle='#e04a3a';ctx.fillRect(s.x-16,top+3,32*Math.max(0,s.hp/s.max),4)}ctx.textAlign='left'};
-{const _h=hero;hero=function(){_h();if(!(D&&D.zone))drawDmgTxt(DT)}}
+HERO_PIPE.add('core_dmgtxt',{when:()=>!(D&&D.zone),after(){drawDmgTxt(DT)}});
 
 // ---------- 3) ระบบแรง ----------
 DASH.fa=15;
@@ -2085,7 +2085,7 @@ function autoTick(dt){AUTO.ix=AUTO.iy=0;if(!AUTO.on||P.dead||PAUSED)return;
  if(d>(isRng()?170:26)){AUTO.ix=dx/d;AUTO.iy=dy/d;const mv=Math.hypot(P.x-AUTO.lx,P.y-AUTO.ly);AUTO.lx=P.x;AUTO.ly=P.y;if(P.at<0&&mv<.3){AUTO.stuck+=dt;if(AUTO.stuck>1.5){AUTO.bl.set(t,now+6000);AUTO.tgt=null}}else AUTO.stuck=0}
  else{P.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?'l':'r'):(dy<0?'u':'d');if(P.at<0&&P.stun<=0){if(P.tool!=='sword'&&P.armor.sword){P.tool='sword';P.draw=true}attack(true)}}}
 {const _w=updWorld;updWorld=function(dt){_w(dt);autoTick(dt)}}
-{const _h=hero;hero=function(){_h();if(AUTO.on&&!P.dead){const a=.6+.4*Math.sin(performance.now()/250);ctx.save();ctx.globalAlpha=a;ctx.font='bold 9px system-ui';ctx.textAlign='center';ctx.lineWidth=2.5;ctx.strokeStyle='#000';ctx.strokeText(AUTO.rest?'🤖 พักเหนื่อย':'🤖 AUTO',P.x,P.y+14);ctx.fillStyle='#7dff8a';ctx.fillText(AUTO.rest?'🤖 พักเหนื่อย':'🤖 AUTO',P.x,P.y+14);ctx.restore()}}}
+HERO_PIPE.add('core_auto',{when:()=>AUTO.on&&!P.dead,after(){const a=.6+.4*Math.sin(performance.now()/250);ctx.save();ctx.globalAlpha=a;ctx.font='bold 9px system-ui';ctx.textAlign='center';ctx.lineWidth=2.5;ctx.strokeStyle='#000';ctx.strokeText(AUTO.rest?'🤖 พักเหนื่อย':'🤖 AUTO',P.x,P.y+14);ctx.fillStyle='#7dff8a';ctx.fillText(AUTO.rest?'🤖 พักเหนื่อย':'🤖 AUTO',P.x,P.y+14);ctx.restore()}});
 {const _sd=startDeath;startDeath=function(){if(AUTO.on)autoToggle(false);_sd()}}
 
 // ---------- H) คำพูด NPC ให้ตรงกับระบบใหม่ ----------
@@ -2284,13 +2284,13 @@ function drawAir(){const t=performance.now()/1000;
  if(P.ww){ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<3;i++){ctx.strokeStyle='rgba(200,230,255,'+(.5-i*.12)+')';ctx.lineWidth=7-i*2;ctx.beginPath();ctx.ellipse(P.x,P.y-12,56-i*8,34-i*5,0,t*14+i*2,t*14+i*2+3.6);ctx.stroke()}ctx.restore()}}
 
 // ---------- ท่าทางผู้เล่น: กระโดด / ร่ายเวท / ถือคทา-ธนู ----------
-{const _h=hero;hero=function(){let jz=0;if(P.jump){const u=Math.min(1,P.jump.t/(P.jump.l*.8));jz=Math.sin(u*Math.PI)*46}
- if(jz){ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(P.x,P.y+1,10,4,0,0,7);ctx.fill();ctx.save();ctx.translate(0,-jz);_h();ctx.restore()}
- else if(P.flip>0){const u=1-P.flip/.35;ctx.save();ctx.translate(P.x,P.y-20);ctx.rotate((P.dir==='l'?1:-1)*u*Math.PI*2);ctx.translate(-P.x,-P.y+20-Math.sin(u*Math.PI)*16);_h();ctx.restore()}
- else _h();
+HERO_PIPE.add('core_jump_cast',{wrap(next){let jz=0;if(P.jump){const u=Math.min(1,P.jump.t/(P.jump.l*.8));jz=Math.sin(u*Math.PI)*46}
+ if(jz){ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(P.x,P.y+1,10,4,0,0,7);ctx.fill();ctx.save();ctx.translate(0,-jz);try{next()}finally{ctx.restore()}}
+ else if(P.flip>0){const u=1-P.flip/.35;ctx.save();ctx.translate(P.x,P.y-20);ctx.rotate((P.dir==='l'?1:-1)*u*Math.PI*2);ctx.translate(-P.x,-P.y+20-Math.sin(u*Math.PI)*16);try{next()}finally{ctx.restore()}}
+ else next();
  if(P.cast>0&&isRng()){const a=Math.min(1,P.cast*3);ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(P.x,P.y,2,P.x,P.y,34);g.addColorStop(0,'rgba(200,150,255,'+(.5*a)+')');g.addColorStop(1,'rgba(120,60,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(P.x,P.y,34,14,0,0,7);ctx.fill();
   ctx.strokeStyle='rgba(210,170,255,'+(.8*a)+')';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(P.x,P.y,26,10,0,0,7);ctx.stroke();ctx.restore()}
- drawAir();if(typeof drawFish==='function')drawFish()}}
+ drawAir();if(typeof drawFish==='function')drawFish()}});
 // คทา / ธนู ในมือและบนหลัง
 function drawStaff(k,tier){const Q=TIERS[tier];k.strokeStyle='#4a2e16';k.lineWidth=3.2;k.lineCap='round';k.beginPath();k.moveTo(0,10);k.lineTo(0,-30);k.stroke();k.strokeStyle='#8a5a2e';k.lineWidth=1.6;k.stroke();
  k.strokeStyle=Q.mid;k.lineWidth=2;k.beginPath();k.arc(0,-34,6,Math.PI*.2,Math.PI*.8,true);k.stroke();const g=k.createRadialGradient(-1,-36,1,0,-35,6);g.addColorStop(0,'#fff');g.addColorStop(.5,Q.gl);g.addColorStop(1,Q.lo);k.fillStyle=g;k.beginPath();k.arc(0,-35,4.5,0,7);k.fill()}
@@ -2828,7 +2828,7 @@ function trainHit(dm){dm.wob=.45;sfx('chop');P.fa=Math.max(0,P.fa-1);
  else if(left%10===0||left<=3)say('🥋 ซ้อมหุ่น… อีก '+left+' ครั้งความอึดจะเพิ่ม');saveTrain()}
 {const _u=useToolHit;useToolHit=function(){const dm=dummyAhead();if(dm&&(P.tool==='sword'||!P.draw)){trainHit(dm);return}_u()}}
 // หุ่นสั่นตอนโดนตี (วาดทับเป็นเส้นสั่น + เศษฟาง)
-{const _h=hero;hero=function(){_h();if(D&&D.town)for(const d of DUMMY_POS)if(d.wob>0){d.wob-=DT;const a=Math.sin(d.wob*40)*d.wob*6;ctx.save();ctx.globalAlpha=.85;ctx.fillStyle='#c9a46a';ctx.fillRect(d.x-12+a,d.y-26,24,4);ctx.fillStyle='#b88a4a';ctx.beginPath();ctx.arc(d.x+a*1.4,d.y-36,6,0,7);ctx.fill();ctx.restore()}}}
+HERO_PIPE.add('core_dummy',{when:()=>!!(D&&D.town),after(){for(const d of DUMMY_POS)if(d.wob>0){d.wob-=DT;const a=Math.sin(d.wob*40)*d.wob*6;ctx.save();ctx.globalAlpha=.85;ctx.fillStyle='#c9a46a';ctx.fillRect(d.x-12+a,d.y-26,24,4);ctx.fillStyle='#b88a4a';ctx.beginPath();ctx.arc(d.x+a*1.4,d.y-36,6,0,7);ctx.fill();ctx.restore()}}});
 
 // ---------- 3) คันเบ็ด = เครื่องมือในช่องลัด (เหมือนขวาน/ที่ขุด) ----------
 const RODS=['rod','rod2'];
@@ -2917,8 +2917,8 @@ function drawOther(o){const sv={};for(const k of NETKEYS)sv[k]=P[k];const kc=key
   Object.assign(P,{x:o.x,y:o.y,dir:o.dir||'d',mv:!!o.mv,t:o.t||0,at:o.at>=0&&o.at<1?o.at:-1,cmb:o.cmb|0,tool:['sword','axe','pick','rod'].includes(o.tool)?o.tool:'sword',draw:!!o.draw,armor:ar,tier:Object.assign({},sv.tier,o.tier),fa:o.run?100:0,run:!!o.run,lv:o.lv|0,name:o.name,dead:false,dash:0,bub:o.bub&&o.bub.until>performance.now()?o.bub:null,jump:null,pk:0,recall:0,stun:0});
   ctx.save();if(o.dead){ctx.globalAlpha=.45}heroBody();ctx.restore();nameTag();
  }catch(e){}finally{window.__IN_OTHER8=false;for(const k of NETKEYS)P[k]=sv[k];keys.ctrl=kc}}
-{const _h=hero;hero=function(){if(!NET.others.size||(D&&D.city2))return _h();const sc=netScene(),L=[...NET.others.values()];
-  for(const o of L)if(o.y<P.y)drawOther(o);_h();for(const o of L)if(o.y>=P.y)drawOther(o)}}
+HERO_PIPE.add('core_net_others',{when:()=>NET.others.size>0&&!(D&&D.city2),wrap(next){const L=[...NET.others.values()];
+  for(const o of L)if(o.y<P.y)drawOther(o);next();for(const o of L)if(o.y>=P.y)drawOther(o)}});
 setInterval(()=>netTick(.05),50);
 {const _cs=chatSay;chatSay=function(ch,who,txt,col){if(NET.on&&col==='#ffe9a8')return;return _cs(ch,who,txt,col)}}
 {const _s=chatSend;chatSend=function(){const t=gid('chatTi').value.trim();if(NET.on&&t){if(t[0]!=='/')netSend({t:'chat',ch:CHT.send,txt:t.slice(0,140)});else if(/^\/g /.test(t))netSend({t:'chat',ch:'guild',txt:t.slice(3,143)})}_s()};gid('chatSend').onclick=chatSend}
@@ -3214,14 +3214,12 @@ function auraEmit(ax,ay,bx,by,W,dt,k){const rate=(W.r?5+W.r.g*3:0)+Math.max(0,W.
   ctx.restore();auraEmit(bx,by,tx,ty,W,DT,1)}}
 {const _bs=backSword;backSword=function(x,by,side,f,d){_bs(x,by,side,f,d);if(P.draw&&P.tool==='sword')return;const W=wAura();if(!W)return;auraEmit(x-4,by-14,x+10,by-40,W,DT,.35)}}
 function armorAura(){let L=0,c=[];for(const s of ['helm','chest','pants','arm']){const id=P.armor[s];if(!id)continue;L+=ENH[id]||0;const r=runeOf(RUNES[id]);if(r)c.push(RUNE_EL[r.el].rgb)}return{L,c}}
-{const _h=hero;hero=function(){const t=performance.now()/1000,W=wAura(),A=armorAura();
-  if(!P.dead){
+HERO_PIPE.add('core_aura_rfx',{before(){if(!P.dead){const t=performance.now()/1000,W=wAura(),A=armorAura();
    if(W&&W.L>=15||A.L>=40){const rgb=W&&W.L>=15?W.rgb:'255,230,140';ctx.save();ctx.globalCompositeOperation='lighter';ctx.translate(P.x,P.y);ctx.scale(1,.42);
     for(let i=0;i<2;i++){ctx.rotate(i?-t*.9:t*.6);ctx.strokeStyle='rgba('+rgb+','+(.35+.15*Math.sin(t*3+i))+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,26+i*8,0,7);ctx.stroke();
      for(let j=0;j<6;j++){const a=j*1.047;ctx.beginPath();ctx.moveTo(Math.cos(a)*(22+i*8),Math.sin(a)*(22+i*8));ctx.lineTo(Math.cos(a+.5)*(30+i*8),Math.sin(a+.5)*(30+i*8));ctx.stroke()}}
     ctx.restore()}
-   if(A.L>=12||A.c.length){const rate=A.L/8+A.c.length*3;if(Math.random()<rate*DT){const rgb=A.c.length?pick(A.c):'255,230,150',a=Math.random()*6.283;rfxP(P.x+Math.cos(a)*12,P.y-4-Math.random()*30,0,-24-Math.random()*20,.9,rgb,1.6,'dot')}}}
-  _h();drawRFX()}}
+   if(A.L>=12||A.c.length){const rate=A.L/8+A.c.length*3;if(Math.random()<rate*DT){const rgb=A.c.length?pick(A.c):'255,230,150',a=Math.random()*6.283;rfxP(P.x+Math.cos(a)*12,P.y-4-Math.random()*30,0,-24-Math.random()*20,.9,rgb,1.6,'dot')}}}},after(){drawRFX()}});
 
 // =====================================================================
 // D) ต้นไม้พาสซีฟ (แบบ POE)
@@ -3548,7 +3546,7 @@ function minDraw(o,t){const S=o.S,c=o.hurt>0?['#fff','#fff',S.col[2]]:S.col,fade
  try{if(o.k==='hawk'){ctx.scale(o.fx,1);drawHawk(o,t)}else{const fake={mv:o.mv,st:o.st==='strike'?'strike':'idle',stt:o.stt,hurt:o.hurt,f:S.f,F:{r:10},sc:1,fx:o.fx,col:S.col,t:o.ph};MOBDRAW[S.f](fake,t+o.ph,c)}}catch(e){}
  ctx.restore();if(o.t<1.2||o.l-o.t<4){ctx.font='8px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(160,255,230,.9)';ctx.fillText(S.n+' '+Math.ceil(o.l-o.t)+'s',o.x,o.y-(S.fly?50:38)*o.sc);ctx.textAlign='left'}}
 function mprojDraw(){for(const p of MPROJ){const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,9);g.addColorStop(0,'rgba(255,240,180,1)');g.addColorStop(.5,'rgba(255,140,40,.8)');g.addColorStop(1,'rgba(255,80,20,0)');ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=g;ctx.fillRect(p.x-9,p.y-9,18,18);ctx.restore()}}
-{const _h=hero;hero=function(){const t=performance.now()/1000;for(const o of MIN)if(o.y<P.y)minDraw(o,t);xsDraw();_h();for(const o of MIN)if(o.y>=P.y)minDraw(o,t);bvDraw();torDraw();mprojDraw()}}
+HERO_PIPE.add('core_minions_fx',{before(){const t=performance.now()/1000;for(const o of MIN)if(o.y<P.y)minDraw(o,t);xsDraw()},after(){const t=performance.now()/1000;for(const o of MIN)if(o.y>=P.y)minDraw(o,t);bvDraw();torDraw();mprojDraw()}});
 {const _p=playerTick;playerTick=function(dt){_p(dt);flkTick(dt);bvTick(dt);torTick(dt);xsTick(dt);minTick(dt);for(let i=3;i<6;i++)CS.cd[i]=Math.max(0,(CS.cd[i]||0)-dt)}}
 // ---------- ใช้สกิลใหม่ + ลดคูลดาวน์/มานาจากพาสซีฟ ----------
 const NEWSK={sword:[
@@ -3858,7 +3856,7 @@ function drawGuide(){const g=guideTarget();if(!g||P.dead)return;const [tx,ty,lab
  else if(d>40){const a=Math.atan2(dy,dx),r=58+Math.sin(t*5)*4;ctx.translate(P.x+Math.cos(a)*r,P.y-14+Math.sin(a)*r*.75);ctx.rotate(a);ctx.globalAlpha=.9;ctx.fillStyle='#ffd84a';ctx.strokeStyle='#5a3a06';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(12,0);ctx.lineTo(-6,-8);ctx.lineTo(-2,0);ctx.lineTo(-6,8);ctx.closePath();ctx.fill();ctx.stroke();ctx.rotate(-a);
   ctx.font='bold 9px system-ui,"Noto Sans Thai",sans-serif';ctx.textAlign='center';ctx.lineWidth=2.5;ctx.strokeStyle='#000';ctx.strokeText(lab+' '+Math.round(d/T)+'ม.',0,-12);ctx.fillStyle='#ffe9a0';ctx.fillText(lab+' '+Math.round(d/T)+'ม.',0,-12)}
  ctx.restore()}
-{const _h=hero;hero=function(){_h();drawGuide();if(D&&D.town&&Math.hypot(P.x-22*T,P.y-9.4*T)<52){ctx.font='bold 11px system-ui,"Noto Sans Thai",sans-serif';ctx.textAlign='center';const s='กด E / ⚔️ เข้าปราสาท',w=ctx.measureText(s).width+14;ctx.fillStyle='rgba(0,0,0,.72)';ctx.fillRect(22*T-w/2,8.6*T-14,w,19);ctx.strokeStyle='#e8c14a';ctx.strokeRect(22*T-w/2+.5,8.6*T-13.5,w-1,18);ctx.fillStyle='#fff';ctx.fillText(s,22*T,8.6*T);ctx.textAlign='left'}}}
+HERO_PIPE.add('core_guide',{after(){drawGuide();if(D&&D.town&&Math.hypot(P.x-22*T,P.y-9.4*T)<52){ctx.font='bold 11px system-ui,"Noto Sans Thai",sans-serif';ctx.textAlign='center';const s='กด E / ⚔️ เข้าปราสาท',w=ctx.measureText(s).width+14;ctx.fillStyle='rgba(0,0,0,.72)';ctx.fillRect(22*T-w/2,8.6*T-14,w,19);ctx.strokeStyle='#e8c14a';ctx.strokeRect(22*T-w/2+.5,8.6*T-13.5,w-1,18);ctx.fillStyle='#fff';ctx.fillText(s,22*T,8.6*T);ctx.textAlign='left'}}});
 // บันทึกเนื้อเรื่อง
 function openJournal(){if(!menuEl.hidden)toggleMenu();ZM.open=false;SHOPK=null;let h='<button class="mini x xclose" onclick="shopEl.hidden=true">✕</button><div id="journal"><b>📜 บันทึกเนื้อเรื่อง</b><small>เศษผลึกอรุณ '+STORY.shards+'/5 💎</small>';
  STCH.forEach((c,i)=>{if(i>STORY.ch)return;const cur=i===STORY.ch;h+='<div class="ch'+(cur?' cur':'')+'"><b>'+(i<STORY.ch?'✅ ':cur?'▶ ':'')+c.t+'</b><small>'+(c.intro||c.d)+'</small>'+(cur&&!c.free?'<small style="color:#ffe9a0">เป้าหมาย: '+c.d+(chNeed()?' ('+Math.min(...chNeed())+'/'+chNeed()[1]+')':'')+(STORY.st==='report'?' — ✅ กลับไปรายงานพระราชา':'')+'</small>':'')+'</div>'});
@@ -4065,7 +4063,7 @@ const BUFFRGB={str:'255,90,70',vit:'255,130,170',agi:'110,230,110',end:'255,214,
 function drawBuffFx(){if(!BUFFS.length||P.dead)return;const t=performance.now()/1000,ks=[...new Set(BUFFS.flatMap(b=>Object.keys(b.st||{})))];if(!ks.length)return;ctx.save();ctx.globalCompositeOperation='lighter';
  ks.forEach((k,i)=>{const rgb=BUFFRGB[k]||'255,255,255',a=t*2.2+i*Math.PI*2/ks.length,x=P.x+Math.cos(a)*16,y=P.y-18+Math.sin(a)*6;const g=ctx.createRadialGradient(x,y,0,x,y,6);g.addColorStop(0,'rgba('+rgb+',.95)');g.addColorStop(1,'rgba('+rgb+',0)');ctx.fillStyle=g;ctx.fillRect(x-6,y-6,12,12);
   if(Math.random()<.08)rfxP(x,y,0,-20,.5,rgb,1.4,'dot')});ctx.restore()}
-{const _h=hero;hero=function(){_h();drawBuffFx()}}
+HERO_PIPE.add('core_bufffx',{after(){drawBuffFx()}});
 {const _rb=renderBuffs;let prev=new Set();renderBuffs=function(){_rb();const cur=new Set(BUFFS.map(b=>b.id));let i=0;const els=buffBox.querySelectorAll('.bx:not(.set)');BUFFS.forEach((b,j)=>{const el=els[j];if(!el)return;if(!el.querySelector('i'))el.insertAdjacentHTML('beforeend','<i></i>');el.querySelector('i').style.width=Math.max(0,b.t/b.dur*100)+'%';if(!prev.has(b.id))el.classList.add('new')});prev=cur}}
 {const _ab=addBuff;addBuff=function(id,F){const had=BUFFS.some(b=>b.id===id);_ab(id,F);if(!had){const ks=Object.keys(F.st||{});for(let i=0;i<24;i++){const k=ks[i%Math.max(1,ks.length)];rfxP(P.x+(Math.random()-.5)*24,P.y-Math.random()*20,(Math.random()-.5)*40,-60-Math.random()*80,.9,BUFFRGB[k]||'255,255,200',2,'spark')}RFX.push({k:'ring',x:P.x,y:P.y,t:0,l:.5,rgb:BUFFRGB[ks[0]]||'255,255,200',s:36});tone(660,990,.25,'triangle',.06);tone(990,1320,.25,'triangle',.05,.1)}}}
 
@@ -4400,7 +4398,7 @@ function startPlace(k){PLACE.k=k;closeLife();say('📍 เดินไปยั�
 const placeBtn=document.createElement('button');placeBtn.textContent='✕ ยกเลิกการวาง';placeBtn.hidden=true;placeBtn.style.cssText='position:absolute;left:50%;transform:translateX(-50%);bottom:calc(120px + var(--sb,0px));z-index:25;font:bold 14px system-ui,"Noto Sans Thai",sans-serif;padding:8px 14px;border-radius:12px;background:#a83a2a;color:#fff;border:2px solid #ffd0b0';gid('wrap').appendChild(placeBtn);placeBtn.onclick=()=>{PLACE.k=null;placeBtn.hidden=true};
 function placeSpot(){const B=BLD[PLACE.k],[tx,ty]=target(),v=DIRV[P.dir];let x=tx-(v[0]<0?B.w-1:0)-(v[0]===0?Math.floor(B.w/2):0),y=ty-(v[1]<0?B.h-1:0)-(v[1]===0?Math.floor(B.h/2):0);let ok=true;
  for(let j=y;j<y+B.h;j++)for(let i=x;i<x+B.w;i++){if(occ(i,j)||HOME.tiles[i+','+j]&&HOME.tiles[i+','+j].till||(i>=HLOT.x-1&&i<HLOT.x+HLOT.w+1&&j>=HLOT.y&&j<HLOT.y+HLOT.h+1)||Math.hypot(i-Math.floor(P.x/T),j-Math.floor(P.y/T))<.5)ok=false}return{x,y,ok}}
-{const _h=hero;hero=function(){if(PLACE.k&&D&&D.home){const B=BLD[PLACE.k],s=placeSpot();ctx.save();ctx.globalAlpha=.55;drawBuild({k:PLACE.k,x:s.x,y:s.y},{});ctx.globalAlpha=1;ctx.strokeStyle=s.ok?'#7ed957':'#ff5a4a';ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.strokeRect(s.x*T,s.y*T,B.w*T,B.h*T);ctx.restore()}_h()}}
+HERO_PIPE.add('core_place',{when:()=>!!(PLACE.k&&D&&D.home),before(){const B=BLD[PLACE.k],s=placeSpot();ctx.save();ctx.globalAlpha=.55;drawBuild({k:PLACE.k,x:s.x,y:s.y},{});ctx.globalAlpha=1;ctx.strokeStyle=s.ok?'#7ed957':'#ff5a4a';ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.strokeRect(s.x*T,s.y*T,B.w*T,B.h*T);ctx.restore()}});
 function confirmPlace(){const B=BLD[PLACE.k],s=placeSpot();if((HOME.tools.hamr|0)<(B.ht|0)){say('ต้องใช้ค้อน'+TIERN[B.ht]+'ขึ้นไป');PLACE.k=null;placeBtn.hidden=true;return}if(!s.ok){say('วางตรงนี้ไม่ได้');sfx('thud');return}if(!costOK(B.c)){say('วัตถุดิบไม่พอ');PLACE.k=null;placeBtn.hidden=true;return}payCost(B.c);HOME.builds.push({k:PLACE.k,x:s.x,y:s.y});homeObjects();saveHome();sfx('chop');setTimeout(()=>sfx('chop'),150);
  for(let i=0;i<16;i++)rfxP(s.x*T+B.w*16,s.y*T+B.h*16,(Math.random()-.5)*120,-40-Math.random()*60,.6,'200,160,110',2.5,'dot');say('🔨 สร้าง'+B.n+'แล้ว');if(!B.deco||!costOK(B.c)){PLACE.k=null;placeBtn.hidden=true}}
 {const _a=attack;attack=function(q){if(PLACE.k&&D&&D.home){confirmPlace();return}return _a(q)}}
@@ -4432,7 +4430,7 @@ const MOUNT={on:false};
 function drawMountBody(k,x,y,f,A){const K=k==='wolf'?{hi:'#c8d0e8',b:'#6a7090',s:'#3a3e58',m:'#e8ecff',leg:'#4a4e68'}:(COAT.bay||COAT[Object.keys(COAT)[0]]);ctx.save();ctx.translate(x,y);ctx.scale(f*.8,.8);ctx.translate(-34,0);
  ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(34,1,40,6,0,0,7);ctx.fill();try{drawHorse({x:0,amp:A},performance.now()/1000,K,A,performance.now()/1000*7)}catch(e){}
  if(k==='wolf'){ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(34,-40,2,34,-40,46);g.addColorStop(0,'rgba(150,180,255,.35)');g.addColorStop(1,'rgba(150,180,255,0)');ctx.fillStyle=g;ctx.fillRect(-12,-86,92,92)}ctx.restore()}
-{const _h=hero;hero=function(){if(!MOUNT.on||P.dead)return _h();const f=P.dir==='l'?-1:P.dir==='r'?1:(MOUNT.f||1);MOUNT.f=f;drawMountBody(HOME.mount,P.x,P.y+2,f,P.mv?1:0);ctx.save();ctx.translate(0,-30);_h();ctx.restore()}}
+HERO_PIPE.add('core_mount0',{when:()=>MOUNT.on&&!P.dead,wrap(next){const f=P.dir==='l'?-1:P.dir==='r'?1:(MOUNT.f||1);MOUNT.f=f;drawMountBody(HOME.mount,P.x,P.y+2,f,P.mv?1:0);ctx.save();ctx.translate(0,-30);try{return next()}finally{ctx.restore()}}});
 {const _sm=spdMul;spdMul=function(){return _sm()*(MOUNT.on?(HOME.mount==='wolf'?1.9:1.6):1)}}
 function toggleMount(){if(!HOME.mount){say('ยังไม่มีสัตว์ขี่ — ซื้อได้ที่ร้านสัตว์ (ลุงขายผักในเมือง / ลุงบุญมี)');return}if(D&&D.shop){say('ขี่ในอาคารไม่ได้');return}MOUNT.on=!MOUNT.on;sfx(MOUNT.on?'hoof':'ui');if(MOUNT.on){tone(300,500,.3,'triangle',.05)}mountB.classList.toggle('on',MOUNT.on)}
 const mountB=document.createElement('button');mountB.id='mountb';mountB.textContent='🐎';mountB.title='ขี่/ลง (R)';mountB.hidden=!HOME.mount;gid('zb').appendChild(mountB);mountB.onclick=toggleMount;
@@ -4442,7 +4440,7 @@ addEventListener('keydown',e=>{if((e.key==='r'||e.key==='R')&&!e.repeat&&documen
 {const _us=useSkill;useSkill=function(i){if(MOUNT.on){MOUNT.on=false;mountB.classList.remove('on')}return _us(i)}}
 {const _es=enterShop;enterShop=function(id){if(MOUNT.on){MOUNT.on=false;mountB.classList.remove('on')}return _es(id)}}
 {const _vt=vitalsTick;vitalsTick=function(dt){const f=P.fa;_vt(dt);if(MOUNT.on&&P.fa<f)P.fa=f}}
-{const _h=hero;hero=function(){const pet=HOME.pet&&!(D&&D.shop);if(pet&&PET.y<P.y)drawPet({k:HOME.pet},PET.x,PET.y);_h();if(pet&&PET.y>=P.y)drawPet({k:HOME.pet},PET.x,PET.y)}}
+HERO_PIPE.add('core_pet',{when:()=>!!(HOME.pet&&!(D&&D.shop)),before(){if(PET.y<P.y)drawPet({k:HOME.pet},PET.x,PET.y)},after(){if(PET.y>=P.y)drawPet({k:HOME.pet},PET.x,PET.y)}});
 {const _p=playerTick;playerTick=function(dt){_p(dt);petTick(dt)}}
 // ร้านสัตว์ในเมือง (ลุงขายผัก): สัตว์เลี้ยง/ม้า มีขายตั้งแต่เลือกอาชีพแล้ว
 {const _nt=npcTalk;npcTalk=function(n){if(n.name==='ลุงขายผัก'||VENDOR&&n.name===VENDOR.farm){talk(n,'สนใจสัตว์เลี้ยงหรือม้าไหมหลาน? ลุงเลี้ยงไว้หลายตัวเลย',[{t:'🐾 ดูสัตว์เลี้ยง/สัตว์ขี่',c:'go',f:()=>{if(P.cls==='none'){say('ลุงจะขายให้เมื่อเจ้าเลือกอาชีพแล้ว (Lv.10)');return}openLife('pet')}},{t:'💬 คุยต่อ',stay:true,f:()=>_nt(n)},BYE]);return}return _nt(n)}}
@@ -4671,17 +4669,17 @@ function seatLegs(x,hipY,f,side,EC,stir){const LG=EC.BLK||'#262631',BT='#2a1a10'
   ctx.strokeStyle='#5a3418';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x+f*2,hipY);ctx.lineTo(x+f*4,hipY+13);ctx.stroke();ctx.fillStyle='#c8ccd6';ctx.fillRect(x+f*4-4,hipY+13,8,2)}
  else{ctx.fillStyle=LG;ctx.fillRect(x-8,hipY,7,6);ctx.fillRect(x+1,hipY,7,6);ctx.fillRect(x-8,hipY+5,6,7);ctx.fillRect(x+2,hipY+5,6,7);ctx.fillStyle=BT;ctx.fillRect(x-8,hipY+11,6,3);ctx.fillRect(x+2,hipY+11,6,3)}
  ctx.restore()}
-{const _h=hero;hero=function(){
+HERO_PIPE.add('core_steed_sit',{when:()=>P.sit||(MOUNT.on&&HOME.mount)||MOUNT.jt>0,wrap(next){
   const now=performance.now(),dt=Math.min(.05,(now-mLastT)/1000);mLastT=now;
-  if(P.sit&&!P.dead&&!MOUNT.on){const EC=EQCOL(),hip=P.y-9;ctx.save();ctx.translate(0,3);ctx.beginPath();ctx.rect(P.x-60,P.y-130,120,130-12);ctx.clip();_h();ctx.restore();const sd=P.dir==='l'||P.dir==='r';seatLegs(P.x,hip,P.dir==='l'?-1:1,sd,EC,false);return}
-  if(!(MOUNT.on&&HOME.mount)||P.dead){if(MOUNT.jt>0)MOUNT.jt-=dt;return _h()}
+  if(P.sit&&!P.dead&&!MOUNT.on){const EC=EQCOL(),hip=P.y-9;ctx.save();ctx.translate(0,3);ctx.beginPath();ctx.rect(P.x-60,P.y-130,120,130-12);ctx.clip();next();ctx.restore();const sd=P.dir==='l'||P.dir==='r';seatLegs(P.x,hip,P.dir==='l'?-1:1,sd,EC,false);return}
+  if(!(MOUNT.on&&HOME.mount)||P.dead){if(MOUNT.jt>0)MOUNT.jt-=dt;return next()}
   const k=HOME.mount,f=P.dir==='l'?-1:P.dir==='r'?1:(MOUNT.f||1);MOUNT.f=f;const A=P.mv?1:0,t=now/1000,g=t*(A?9.5:0);
   let jy=0;if(MOUNT.jt>0){MOUNT.jt-=dt;const u=1-MOUNT.jt/.35;jy=-Math.sin(Math.max(0,Math.min(1,u))*Math.PI)*18}
   if((P.dir==='u'||P.dir==='d')&&window.drawSteedUD7)drawSteedUD7(k,P.x,P.y+2,P.dir,A,0);else drawSteed(k,P.x,P.y+2,f,A);mountParticles(k,P.x,P.y+2,f,A,dt);
   const bob=-Math.abs(Math.sin(g*2))*1.2*A*MSC,saddle=k==='wolf'?-37:-40,hipY=P.y+2+saddle*MSC+bob+jy+1;
   const sv={dir:P.dir,mv:P.mv},ud7=!!window.drawSteedUD7&&(P.dir==='u'||P.dir==='d');if(!ud7)P.dir=f<0?'l':'r';P.mv=false;const EC=EQCOL();
-  ctx.save();ctx.translate(ud7?0:f*2,hipY-(P.y-12));ctx.beginPath();ctx.rect(P.x-70,P.y-140,140,140-12);ctx.clip();MOUNT.on=false;try{_h()}finally{MOUNT.on=true}ctx.restore();
-  if(ud7){seatLegs(P.x,hipY,f,false,EC,true);drawSteedUD7(k,P.x,P.y+2,P.dir,A,1)}else seatLegs(P.x+f*2,hipY,f,true,EC,true);P.dir=sv.dir;P.mv=sv.mv}}
+  ctx.save();ctx.translate(ud7?0:f*2,hipY-(P.y-12));ctx.beginPath();ctx.rect(P.x-70,P.y-140,140,140-12);ctx.clip();MOUNT.on=false;try{next()}finally{MOUNT.on=true}ctx.restore();
+  if(ud7){seatLegs(P.x,hipY,f,false,EC,true);drawSteedUD7(k,P.x,P.y+2,P.dir,A,1)}else seatLegs(P.x+f*2,hipY,f,true,EC,true);P.dir=sv.dir;P.mv=sv.mv}});
 {const _sm=spdMul;spdMul=function(){const b=_sm();if(!MOUNT.on||!HOME.mount)return b;const old=HOME.mount==='wolf'?1.9:1.6,nw=(MOUNTS[HOME.mount]||MOUNTS.horse).spd;return b/old*nw}}
 {const _tm=toggleMount;toggleMount=function(){const was=MOUNT.on;_tm();if(MOUNT.on!==was){MOUNT.jt=.35;for(let i=0;i<16;i++){const a=Math.random()*6.28;rfxP(P.x+Math.cos(a)*14,P.y,Math.cos(a)*50,-10-Math.random()*20,.5,'210,190,150',2.6,'dot')}
   if(MOUNT.on){const k=HOME.mount;tone(520,780,.18,'triangle',.05);tone(780,640,.3,'triangle',.04,.16);if(k!=='wolf'){nz(.35,.08,1800,700,3,'bandpass',.05)}else{tone(300,700,.6,'sawtooth',.03,.05)}say('🐎 ขี่'+((MOUNTS[k]||{}).n||'สัตว์ขี่')+' · เร็วขึ้น '+Math.round(((MOUNTS[k]||MOUNTS.horse).spd-1)*100)+'%')}}}}
@@ -4947,11 +4945,11 @@ function drawHat(F,f,side,d,t){const x=P.x,y=P.y-47,R=(c,a,b,w,h)=>{ctx.fillStyl
  else if(F.hat==='flamecrown'||F.hat==='icecrown'){const fire=F.hat==='flamecrown';R(fire?'#ffd060':'#e8f8ff',x-8,y+1,16,3);for(let i=0;i<5;i++){const px=x-7+i*3.5,hh=fire?5+Math.sin(t*12+i*2)*2.5:6+(i%2?3:0);ctx.fillStyle=fire?(i%2?'#ff6a1a':'#ffb030'):(i%2?'#bfe8ff':'#ffffff');ctx.beginPath();ctx.moveTo(px-1.6,y+1);ctx.lineTo(px,y+1-hh);ctx.lineTo(px+1.6,y+1);ctx.fill()}
   ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,y-2,0,x,y-2,14);g.addColorStop(0,fire?'rgba(255,140,40,.45)':'rgba(170,230,255,.45)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(x-14,y-16,28,28)}
  ctx.restore()}
-{const _h=hero;hero=function(){const F=FASH.body&&OUTFIT[FASH.body];if(!F||P.dead)return _h();const t=performance.now()/1000,d=P.dir,side=d==='l'||d==='r',f=d==='l'?-1:1;
+HERO_PIPE.add('core_fashion',{when:()=>!!(FASH.body&&OUTFIT[FASH.body]&&!P.dead),wrap(next){const F=OUTFIT[FASH.body],t=performance.now()/1000,d=P.dir,side=d==='l'||d==='r',f=d==='l'?-1:1;
   if(d!=='u')drawCape(F,f,side,d,t);const sv={helm:P.armor.helm,chest:P.armor.chest,pants:P.armor.pants,arm:P.armor.arm};window._fashOn=1;P.armor.helm=P.armor.chest=P.armor.pants=P.armor.arm=null;
-  try{_h()}finally{Object.assign(P.armor,sv);window._fashOn=0}
+  try{next()}finally{Object.assign(P.armor,sv);window._fashOn=0}
   if(d==='u')drawCape(F,f,side,d,t);if(!MOUNT.on||!HOME.mount)drawHat(F,f,side,d,t);
-  if(F.fx&&Math.random()<.18){const rgb=F.fx==='petal'?'255,170,200':F.fx==='star'?'255,230,120':F.fx==='fire'?'255,120,30':'230,245,255';rfxP(P.x+(Math.random()-.5)*26,P.y-10-Math.random()*36,(Math.random()-.5)*12,F.fx==='fire'?-30:12,1,rgb,F.fx==='star'?1.6:2,F.fx==='fire'||F.fx==='star'?'spark':'dot')}}}
+  if(F.fx&&Math.random()<.18){const rgb=F.fx==='petal'?'255,170,200':F.fx==='star'?'255,230,120':F.fx==='fire'?'255,120,30':'230,245,255';rfxP(P.x+(Math.random()-.5)*26,P.y-10-Math.random()*36,(Math.random()-.5)*12,F.fx==='fire'?-30:12,1,rgb,F.fx==='star'?1.6:2,F.fx==='fire'||F.fx==='star'?'spark':'dot')}}});
 // อาคารบูติก
 SIGN_ICONS.fashion=k=>{k.fillStyle='#f2a6c2';k.strokeStyle='#3a1a2a';k.lineWidth=2.5;k.beginPath();k.moveTo(-10,-12);k.lineTo(-4,-14);k.quadraticCurveTo(0,-9,4,-14);k.lineTo(10,-12);k.lineTo(14,-4);k.lineTo(9,-2);k.lineTo(9,14);k.lineTo(-9,14);k.lineTo(-9,-2);k.lineTo(-14,-4);k.closePath();k.fill();k.stroke();k.fillStyle='#ffd23a';k.beginPath();k.arc(0,2,3,0,7);k.fill();k.stroke()};
 SD.fashion={name:'บูติกแฟชั่นมาดามโรส',emoji:'👗',icon:'fashion',img:'house2',b:[36,24,5,4],door:{x:62,w:36,t:74,bt:126},sign:{x:128,y:84,arm:24},
@@ -5138,7 +5136,7 @@ function drawUltWorld(under){const t=performance.now()/1000,U=ULT.cast;
   else if(f.k==='phoenix'&&f.cx!=null&&f.t<.85){const a=Math.atan2(f.dy,f.dx||1e-6),fl=Math.sin(f.t*40);ctx.translate(f.cx,f.cy);ctx.rotate(a);ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(0,0,0,0,0,70);g.addColorStop(0,'rgba(255,250,200,.95)');g.addColorStop(.35,'rgba(255,150,40,.8)');g.addColorStop(1,'rgba(255,60,0,0)');ctx.fillStyle=g;ctx.fillRect(-70,-70,140,140);
    ctx.fillStyle='rgba(255,180,60,.9)';for(const s of [-1,1]){ctx.beginPath();ctx.moveTo(10,0);ctx.bezierCurveTo(-10,s*(30+fl*8),-40,s*(46+fl*10),-62,s*(30+fl*6));ctx.bezierCurveTo(-40,s*18,-24,s*8,-10,0);ctx.fill()}ctx.fillStyle='rgba(255,90,20,.8)';ctx.beginPath();ctx.moveTo(-10,0);ctx.lineTo(-90,-12);ctx.lineTo(-80,0);ctx.lineTo(-90,12);ctx.closePath();ctx.fill();ctx.fillStyle='#fff6c0';ctx.beginPath();ctx.moveTo(30,0);ctx.lineTo(4,-6);ctx.lineTo(4,6);ctx.closePath();ctx.fill()}
   ctx.restore()}}
-{const _h=hero;hero=function(){drawUltWorld(true);_h();drawUltWorld(false);drawAnim6();drawInn6()}}
+HERO_PIPE.add('core_ult_anim',{before(){drawUltWorld(true)},after(){drawUltWorld(false);drawAnim6();drawInn6()}});
 
 // =====================================================================
 // ท่าดื่มยา / กินอาหาร
@@ -5447,7 +5445,7 @@ const AIM={r:0,l:Math.PI,d:Math.PI/2,u:-Math.PI/2};
 {const _ts=toolSpr;toolSpr=function(hx,hy,ang){if(!(P.tool==='sword'&&isRng()&&wKind()==='bow'))return _ts(hx,hy,ang);const tier=weaponTier(),at=P.at>=0&&P.at<.5,pull=at?Math.min(1,P.at/.3)*(P.at<.36?1:0):0;
   if(at){const sd=P.dir==='l'?-1:P.dir==='r'?1:0;hx+=sd*7;if(P.dir==='u')hy-=6}const aim=at?AIM[P.dir]:(P.dir==='d'?Math.PI/2+.75:P.dir==='u'?-Math.PI/2-.6:AIM[P.dir]);drawBow6(hx,hy,aim,tier,pull,at&&P.at<.36,at?1:.85);
   if(!WORLDART.part(7,hx-2.5,hy-2.5,5,5)){ctx.fillStyle='#f1d2b0';ctx.fillRect(hx-2.5,hy-2.5,5,5)};P.tip={x:hx+Math.cos(aim)*16,y:hy+Math.sin(aim)*16,t:performance.now()}}}
-{const _h=hero;hero=function(){_h();try{if(!window.BOW7&&!P.dead&&P.draw&&P.tool==='sword'&&isRng()&&wKind()==='bow'&&(P.dir==='l'||P.dir==='r')&&!(P.at>=0)&&!(MOUNT&&MOUNT.on)&&!P.sit){const f=P.dir==='l'?-1:1,s=P.mv?Math.sin(P.t):0;drawBow6(P.x+f*5+s*3*f,P.y-17,AIM[P.dir],P.tier.sword|0,0,false,.85);ctx.fillStyle='#f1d2b0';ctx.fillRect(P.x+f*5+s*3*f-2.5,P.y-19.5,5,5)}}catch(e){}}}
+HERO_PIPE.add('core_bowidle',{when:()=>!window.BOW7&&!P.dead&&P.draw&&P.tool==='sword'&&isRng()&&wKind()==='bow'&&(P.dir==='l'||P.dir==='r')&&!(P.at>=0)&&!(MOUNT&&MOUNT.on)&&!P.sit,after(){try{const f=P.dir==='l'?-1:1,s=P.mv?Math.sin(P.t):0;drawBow6(P.x+f*5+s*3*f,P.y-17,AIM[P.dir],P.tier.sword|0,0,false,.85);ctx.fillStyle='#f1d2b0';ctx.fillRect(P.x+f*5+s*3*f-2.5,P.y-19.5,5,5)}catch(e){}}});
 // ให้ของขวัญ: เลือกจากช่องกระเป๋า (เห็นรูปและจำนวน)
 const gfW=mk6('giftw');const GF={n:null,key:null};
 giftPick=function(n,key){const L=LV(key);if(L.gift===HOME.day){talk(n,'วันนี้ให้ของข้าแล้วนี่นา พรุ่งนี้ค่อยมาใหม่นะ',[BYE],ROM[key].dn);return}
@@ -6274,7 +6272,7 @@ function drawAnvil7(){const x=ANV7.x,y=ANV7.y;ctx.save();
  ctx.fillStyle='#2b2d35';ctx.beginPath();ctx.moveTo(x-8,y-17);ctx.lineTo(x+8,y-17);ctx.lineTo(x+6,y-23);ctx.lineTo(x-6,y-23);ctx.closePath();ctx.fill();
  ctx.fillStyle='#4a4d58';ctx.beginPath();ctx.moveTo(x-17,y-31);ctx.lineTo(x+13,y-31);ctx.lineTo(x+13,y-26);ctx.lineTo(x+7,y-23);ctx.lineTo(x-7,y-23);ctx.lineTo(x-11,y-26);ctx.quadraticCurveTo(x-20,y-27,x-25,y-30);ctx.quadraticCurveTo(x-21,y-31,x-17,y-31);ctx.closePath();ctx.fill();
  ctx.strokeStyle='#15161b';ctx.lineWidth=1.2;ctx.stroke();ctx.fillStyle='#8a8f9e';ctx.fillRect(x-16,y-32,29,2.4);ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(x-14,y-32,10,1);ctx.restore()}
-{const _h=hero;hero=function(){if(!(D&&D.shop==='gear'))return _h();if(ANV7.y<=P.y+3){drawAnvil7();_h()}else{_h();drawAnvil7()}}}
+HERO_PIPE.add('core_anvil',{when:()=>!!(D&&D.shop==='gear'),wrap(next){if(ANV7.y<=P.y+3){drawAnvil7();next()}else{next();drawAnvil7()}}});
 // ตำแหน่งยืน/เป้าค้อน ตามทั่งใหม่ (ยืนซ้ายทั่ง หันขวา · ค้อนลงหน้าทั่ง)
 {const _fs=forgeStart7;forgeStart7=function(id,ok){_fs(id,ok);FRG.a={x:ANV7.x,y:ANV7.y,k:'anvil'};FRG.to={x:ANV7.x-24,y:ANV7.y}}}
 // ตำแหน่งของบนทั่งในฉากตีเหล็ก: เลื่อนให้อยู่บนหน้าทั่ง (y-33)
@@ -6518,8 +6516,8 @@ const SLAM7={j:null,land:false};
 const ULTM7={base:.55,per:.06,max:15};if(typeof ULT!=='undefined'){ULT.fury7=0;ULT.fT7=0}
 {const _cu=castUlt;castUlt=function(){const was=!!ULT.cast;_cu.apply(this,arguments);if(!was&&ULT.cast){ULT.fury7=0;ULT.fT7=4}};window.castUlt=castUlt}
 {const _h=hurtE;hurtE=function(e,mult,o){if(o&&o.ult&&FIN7(mult)){const f=Math.min(ULTM7.max,ULT.fury7|0);mult*=ULTM7.base*(1+f*ULTM7.per);const r=_h(e,mult,o);if(r){ULT.fury7=Math.min(ULTM7.max,(ULT.fury7|0)+1);ULT.fT7=3}return r}return _h(e,mult,o)}}
-{const _h=hero;hero=function(){_h();safe7('fury',()=>{if(!(ULT.fT7>0)||!(ULT.fury7>0))return;ULT.fT7-=DT||.016;const f=ULT.fury7,x=P.x,y=P.y-70,a=Math.min(1,ULT.fT7);ctx.save();ctx.globalAlpha=a;ctx.font='900 12px system-ui';ctx.textAlign='center';
-  ctx.lineWidth=3;ctx.strokeStyle='#2a0800';const s='🔥 FURY ×'+f+(f>=ULTM7.max?' MAX':'');ctx.strokeText(s,x,y);ctx.fillStyle=f>=ULTM7.max?'#ffe24a':'#ff9a4a';ctx.fillText(s,x,y);ctx.restore()})}}
+HERO_PIPE.add('core_fury',{when:()=>ULT.fT7>0&&ULT.fury7>0,after(){safe7('fury',()=>{if(!(ULT.fT7>0)||!(ULT.fury7>0))return;ULT.fT7-=DT||.016;const f=ULT.fury7,x=P.x,y=P.y-70,a=Math.min(1,ULT.fT7);ctx.save();ctx.globalAlpha=a;ctx.font='900 12px system-ui';ctx.textAlign='center';
+  ctx.lineWidth=3;ctx.strokeStyle='#2a0800';const s='🔥 FURY ×'+f+(f>=ULTM7.max?' MAX':'');ctx.strokeText(s,x,y);ctx.fillStyle=f>=ULTM7.max?'#ffe24a':'#ff9a4a';ctx.fillText(s,x,y);ctx.restore()})}});
 
 // =====================================================================
 // 3) ไอเท็ม / คราฟ
@@ -6587,7 +6585,7 @@ function drawBench7(x,y){ctx.save();ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath
  ctx.fillStyle='#c8ccd6';ctx.beginPath();ctx.moveTo(x+2,y-23);ctx.lineTo(x+10,y-23);ctx.lineTo(x+9,y-25);ctx.closePath();ctx.fill();
  ctx.fillStyle='#5a3a1c';ctx.fillRect(x-22,y-36,3,14);ctx.fillStyle='#b8c0cc';ctx.fillRect(x-24,y-38,7,3);ctx.restore()}
 {const _dm=drawMannequin;drawMannequin=function(x,y){if(D&&D.shop==='gear'&&Math.abs(x-CB7.x)<3&&Math.abs(y-CB7.y)<3){try{drawBench7(x,y)}catch(e){}return}return _dm(x,y)}}
-{const _h=hero;hero=function(){_h();if(!(D&&D.shop==='gear'))return;safe7('plates',()=>{const ns=stnNear();plate7('⚒️ แท่นตีบวก',ANV7.x,ANV7.y-44,ns&&ns.k==='anvil'&&!ns.craft?'#fff':'#e8c14a');plate7('🛠️ โต๊ะคราฟ',CB7.x,CB7.y-46,ns&&ns.craft?'#fff':'#9fd8ff')})}}
+HERO_PIPE.add('core_plates',{when:()=>!!(D&&D.shop==='gear'),after(){safe7('plates',()=>{const ns=stnNear();plate7('⚒️ แท่นตีบวก',ANV7.x,ANV7.y-44,ns&&ns.k==='anvil'&&!ns.craft?'#fff':'#e8c14a');plate7('🛠️ โต๊ะคราฟ',CB7.x,CB7.y-46,ns&&ns.craft?'#fff':'#9fd8ff')})}});
 // ปิดทางลัดคราฟในหน้าตีบวก (คราฟที่โต๊ะคราฟเท่านั้น)
 safe7('enhCraftOff',()=>{window.enhCraft7=()=>say('🛠️ คราฟอุปกรณ์ได้ที่ "โต๊ะคราฟ" ข้างหุ่นเกราะ')});
 // กันค้าง: เอฟเฟกต์/สถานะตีบวกต้องไม่ค้างหลังจบ
@@ -6742,7 +6740,7 @@ function drawAltar7(){const x=ALT7.x,y=ALT7.y,t=performance.now()/1000,n=Math.ma
  ctx.globalCompositeOperation='lighter';const fy=y-48+Math.sin(t*2)*2,gl=ctx.createRadialGradient(x,fy,1,x,fy,20+n*3);gl.addColorStop(0,'rgba(255,240,190,'+(.35+n*.1)+')');gl.addColorStop(1,'rgba(160,215,255,0)');ctx.fillStyle=gl;ctx.beginPath();ctx.arc(x,fy,20+n*3,0,7);ctx.fill();
  ctx.globalCompositeOperation='source-over';ctx.fillStyle=n>=5?'#fff6d0':'#bfe4ff';ctx.strokeStyle='#4a6a9a';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,fy-11);ctx.lineTo(x+6,fy-2);ctx.lineTo(x,fy+9);ctx.lineTo(x-6,fy-2);ctx.closePath();ctx.fill();ctx.stroke();
  ctx.fillStyle='rgba(255,255,255,.7)';ctx.beginPath();ctx.moveTo(x,fy-9);ctx.lineTo(x-4,fy-2);ctx.lineTo(x,fy-1);ctx.closePath();ctx.fill();ctx.restore()}
-{const _h=hero;hero=function(){if(!(D&&D.shop==='hall'))return _h();try{if(ALT7.y<=P.y+3){drawAltar7();_h()}else{_h();drawAltar7()}plate7('💎 แท่นคริสตัลอรุณ',ALT7.x,ALT7.y-68,Math.hypot(P.x-ALT7.x,P.y-ALT7.y)<46?'#fff':'#9fd8ff')}catch(e){console.warn('[v478] altar',e)}}}
+HERO_PIPE.add('core_altar',{when:()=>!!(D&&D.shop==='hall'),wrap(next){try{if(ALT7.y<=P.y+3){drawAltar7();next()}else{next();drawAltar7()}plate7('💎 แท่นคริสตัลอรุณ',ALT7.x,ALT7.y-68,Math.hypot(P.x-ALT7.x,P.y-ALT7.y)<46?'#fff':'#9fd8ff')}catch(e){console.warn('[v478] altar',e)}}});
 {const _es=enterShop;enterShop=function(id){const r=_es(id);try{if(id==='hall'&&typeof dm!=='undefined'){const tx=Math.floor(ALT7.x/T),ty=Math.floor((ALT7.y-4)/T);if(dm[ty])dm[ty][tx]=WL}}catch(e){}return r}}
 function openAltar7(){try{const n=Math.max(0,Math.min(5,STORY.shards|0));SHOPK=null;STN.open=null;hideBag();sfx('ui');
  shopEl.innerHTML='<div class="alt7"><button class="mini x xclose" onclick="closeAltar7()">✕</button><b>💎 แท่นคริสตัลอรุณ</b><small>แท่นศักดิ์สิทธิ์ที่รอเศษผลึกอรุณทั้งห้า เมื่อครบ แสงอรุณจะกลับมาปกป้องเอลโดเรีย</small>'
@@ -6753,7 +6751,7 @@ window.openAltar7=openAltar7;window.closeAltar7=closeAltar7;
 {const _sa=shopAct;shopAct=function(){if(D&&D.shop==='hall'&&!P.sit&&Math.hypot(P.x-ALT7.x,P.y-ALT7.y)<46){if(ALT7.open)closeAltar7();else openAltar7();return true}return _sa()}}
 setInterval(()=>{if(ALT7.open&&!(D&&D.shop==='hall'&&Math.hypot(P.x-ALT7.x,P.y-ALT7.y)<80))closeAltar7()},300);
 // ปุ่มกด E ใกล้แท่น: ป้ายกระพริบ
-{const _h=hero;hero=function(){_h();if(D&&D.shop==='hall'&&!ALT7.open&&Math.hypot(P.x-ALT7.x,P.y-ALT7.y)<46)safe7('altChip',()=>plate7('กด E / ⚔️ ดูแท่น',ALT7.x,ALT7.y+18,'#ffe27a'))}}
+HERO_PIPE.add('core_altchip',{when:()=>!!(D&&D.shop==='hall'&&!ALT7.open&&Math.hypot(P.x-ALT7.x,P.y-ALT7.y)<46),after(){safe7('altChip',()=>plate7('กด E / ⚔️ ดูแท่น',ALT7.x,ALT7.y+18,'#ffe27a'))}});
 
 // เวอร์ชัน
 try{window.FM_VER='4.7.8'}catch(e){}

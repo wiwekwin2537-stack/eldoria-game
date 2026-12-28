@@ -30,10 +30,9 @@ function wing104(type,dir,t,front){const x=P.x,y=P.y-27,mv=P.mv?1:0,fl=Math.sin(
   ctx.restore()};
  if(side)one(-f);else{one(-1);one(1)}
  ctx.restore()}
-{const _h=hero;hero=function(){let F=null;try{F=FASH.body&&OUTFIT[FASH.body];if(!(F&&F.wing)||P.dead||window.__lbav65)F=null}catch(e){F=null}
-  if(!F)return _h.apply(this,arguments);const t=performance.now()/1000,d=P.dir;
-  if(d!=='u'){try{wing104(F.wing,d,t,false)}catch(e){}const r=_h.apply(this,arguments);return r}
-  const r=_h.apply(this,arguments);try{wing104(F.wing,d,t,true)}catch(e){}return r};window.hero=hero}
+HERO_PIPE.add('fix104_wing',{when:()=>{try{const F=FASH.body&&OUTFIT[FASH.body];return !!(F&&F.wing&&!P.dead&&!window.__lbav65)}catch(e){return false}},wrap(next){const F=OUTFIT[FASH.body],t=performance.now()/1000,d=P.dir;
+  if(d!=='u'){try{wing104(F.wing,d,t,false)}catch(e){}return next()}
+  const r=next();try{wing104(F.wing,d,t,true)}catch(e){}return r}});
 // ---------- อาวุธคอสตูมชุดนครวารี ----------
 const W104={
  w2_sword:{cls:'sword',n:'ดาบปีกวายุสวรรค์',glow:'150,220,255',gem:280,d:'ใบดาบกว้างสีฟ้าเงิน การ์ดปีกขนนก ลมหมุนรอบใบ'},

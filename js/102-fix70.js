@@ -6,9 +6,9 @@ try{
   const sv={},sc=setCount;try{for(const s of ['helm','chest','pants','arm']){const id=P.armor&&P.armor[s];if(id&&ENH[id]){sv[id]=ENH[id];ENH[id]=0}}setCount=()=>({});return _hb.apply(this,arguments)}
   finally{setCount=sc;for(const id in sv)ENH[id]=sv[id]}};window.heroBody=heroBody}
 // รูปตัวอย่าง: ไม่วาดอนุภาค/ประกาย/ลูกศรนำทาง/ป้ายโลก (เหมือนตอนวาดผู้เล่นอื่น __IN_OTHER8)
-{const _h=hero;hero=function(){let pv=false;try{pv=!!(ctx&&ctx.canvas&&!ctx.canvas.isConnected)}catch(e){}if(!pv)return _h.apply(this,arguments);
+HERO_PIPE.add('fix70_preview',{when:()=>{try{return !!(ctx&&ctx.canvas&&!ctx.canvas.isConnected)}catch(e){return false}},wrap(next){
   const o=window.__IN_OTHER8,r0=RFX.splice(0),dg=window.drawGuide;window.__IN_OTHER8=true;try{drawGuide=function(){}}catch(e){}
-  try{return _h.apply(this,arguments)}finally{window.__IN_OTHER8=o;RFX.length=0;RFX.push(...r0);try{drawGuide=dg}catch(e){}}};window.hero=hero}
+  try{return next()}finally{window.__IN_OTHER8=o;RFX.length=0;RFX.push(...r0);try{drawGuide=dg}catch(e){}}}});
 const fixTxt70=root=>{if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const L=[];while(n=w.nextNode())L.push(n);
  for(const t of L){let v=t.nodeValue,o=v;v=v.replace('💳 เติมเหรียญ','💝 โดเนท').replace('💳 เติม','💝 โดเนท').replace('ยังไม่เปิดระบบเติมเงิน','ยังไม่เปิดรับโดเนท');if(v!==o)t.nodeValue=v}};
 const don70=()=>{try{const W=gid('gem69w');if(!W||W.hidden)return;fixTxt70(W);

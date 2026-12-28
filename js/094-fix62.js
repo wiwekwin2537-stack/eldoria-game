@@ -93,7 +93,7 @@ setInterval(()=>{try{if(!in62()||PAUSED)return;const b=D.boss;if(!b||b.dead||D.w
 // ดาเมจท่าไม้ตาย = % ของเลือดสูงสุดผู้เล่น (โดน 3–4 ครั้งตาย · หลบได้ก็รอด) — ไม่ขึ้นกับเลเวลบอสจนโดนทีเดียวตาย
 const PCT62={hit:.3,thorn:.25,pool:.2,ice:.3,sun:.25,fire:.28,void:.32};
 const COL62={hit:'255,80,60',thorn:'150,255,100',pool:'80,255,190',ice:'170,230,255',sun:'255,230,120',fire:'255,90,40',void:'180,120,255'};
-{let lt=performance.now();const _h=hero;hero=function(){const now=performance.now(),dt=Math.min(.05,(now-lt)/1000);lt=now;
+{let lt=performance.now();HERO_PIPE.add('fix62_aoe',{when:()=>in62()&&!!((D.boss&&!D.boss.dead)||AOE62.length),before(){const now=performance.now(),dt=Math.min(.05,(now-lt)/1000);lt=now;
  if(in62()&&D.boss&&!D.boss.dead){try{const b=D.boss,B=LB62[D.lb62],t=now/1000,rgb=COL62[['thorn','pool','ice','sun','fire','void'][D.lb62]],R=26*b.sc;ctx.save();ctx.globalCompositeOperation='lighter';
    ctx.translate(b.x,b.y+2);ctx.scale(1,.38);ctx.strokeStyle='rgba('+rgb+',.75)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,R,0,7);ctx.stroke();ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,0,R*.7,0,7);ctx.stroke();
    for(let i=0;i<8;i++){const a=t*(b.rage62?2.4:1)+i*Math.PI/4;ctx.fillStyle='rgba('+rgb+',.9)';ctx.fillRect(Math.cos(a)*R*.85-2,Math.sin(a)*R*.85-2,4,4)}ctx.setTransform(1,0,0,1,0,0);ctx.restore();
@@ -104,8 +104,7 @@ const COL62={hit:'255,80,60',thorn:'150,255,100',pool:'80,255,190',ice:'170,230,
    else if(!a.done){a.done=1;a.fade=.35;if(Math.hypot((P.x-a.x)/a.r,(P.y-a.y)/(a.r*.55))<1&&b&&!P.dead){zHurt(b,BAL.hp*(PCT62[a.kind]||.28)*(b.rage62?1.15:1)+(typeof DEF==='function'?DEF()*.8:0),1.2,b.nm);if(a.kind==='ice')P.slowT=Math.max(P.slowT||0,2);if(a.kind==='fire'||a.kind==='sun')P.burnT=Math.max(P.burnT||0,2)}
     try{for(let n=0;n<12;n++)rfxP(a.x+(Math.random()-.5)*a.r,a.y+(Math.random()-.5)*a.r*.5,(Math.random()-.5)*60,-40-Math.random()*60,.6,c,2,'spark')}catch(e){}if(a.kind==='pool'){a.linger=4}}
    else if(a.linger>0){a.linger-=dt;ctx.fillStyle='rgba('+c+',.22)';ctx.beginPath();ctx.ellipse(a.x,a.y,a.r,a.r*.55,0,0,7);ctx.fill();a.tick=(a.tick||0)-dt;if(a.tick<=0&&Math.hypot((P.x-a.x)/a.r,(P.y-a.y)/(a.r*.55))<1&&b&&!P.dead){a.tick=.8;zHurt(b,BAL.hp*.06+(typeof DEF==='function'?DEF()*.8:0),.2,'พิษ'+b.nm)}}
-   else{a.fade-=dt;if(a.fade<=0){AOE62.splice(j,1);continue}ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba('+c+','+a.fade+')';ctx.beginPath();ctx.ellipse(a.x,a.y,a.r,a.r*.55,0,0,7);ctx.fill();ctx.globalCompositeOperation='source-over'}}ctx.restore()}
- return _h()};window.hero=hero}
+   else{a.fade-=dt;if(a.fade<=0){AOE62.splice(j,1);continue}ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba('+c+','+a.fade+')';ctx.beginPath();ctx.ellipse(a.x,a.y,a.r,a.r*.55,0,0,7);ctx.fill();ctx.globalCompositeOperation='source-over'}}ctx.restore()}}});}
 // ---------- ชนะ / รางวัล ----------
 window.mobKill62=(m,i)=>{const B=LB62[i];if(D.won)return;D.won=1;AOE62.length=0;
   for(const q of D.mobs)if(q!==m&&!q.dead)q.dead=true;const k='lbm'+i,n=1+(Math.random()<.25?1:0);inv[k]=(inv[k]|0)+n;const R=['🔱 ตราอสูร ×'+n+' (มี '+inv[k]+'/10)'];

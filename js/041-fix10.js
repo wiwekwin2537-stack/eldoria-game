@@ -24,11 +24,11 @@ function homeDecor11(Zm){try{const k=Zm.cv.getContext('2d'),m=Zm.m,W=Zm.W||HW,H=
 {const _b=buildHomeZone;buildHomeZone=function(){const Zm=_b();Zm.W=Zm.W||HW;Zm.H=Zm.H||HH;homeDecor11(Zm);try{if(D&&D.home&&D.zone===Zm)mkMini(Zm.cv,ZW,ZH,4)}catch(e){}return Zm}}
 // ผีเสื้อกลางวัน / หิ่งห้อยกลางคืน ในที่ดิน
 const BUG11=[];
-{const _h=hero;hero=function(){_h();try{if(!(D&&D.home)||window.__IN_OTHER8)return;const t=performance.now()/1000,night=typeof isNight==='function'?isNight():false;
+HERO_PIPE.add('fix10_bugs',{when:()=>!!(D&&D.home)&&!window.__IN_OTHER8,after(){try{const t=performance.now()/1000,night=typeof isNight==='function'?isNight():false;
   if(BUG11.length<14)BUG11.push({x:P.x+(Math.random()-.5)*600,y:P.y+(Math.random()-.5)*400,a:Math.random()*6,s:.5+Math.random(),c:['#ffd84a','#ff8ab0','#8ad8ff','#ffffff'][Math.random()*4|0]});
   ctx.save();for(const b of BUG11){b.a+=.03*b.s;b.x+=Math.cos(b.a*1.3)*.6*b.s;b.y+=Math.sin(b.a)*.4*b.s;if(Math.hypot(b.x-P.x,b.y-P.y)>520){b.x=P.x+(Math.random()-.5)*500;b.y=P.y+(Math.random()-.5)*360}
    if(night){const al=.45+.45*Math.sin(t*3+b.a*5);const g=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,7);g.addColorStop(0,'rgba(220,255,140,'+al+')');g.addColorStop(1,'rgba(220,255,140,0)');ctx.fillStyle=g;ctx.fillRect(b.x-7,b.y-7,14,14)}
-   else{const w=Math.abs(Math.sin(t*14+b.a*3))*4+1;ctx.fillStyle=b.c;ctx.beginPath();ctx.ellipse(b.x-w/2,b.y,w/2+.5,2.5,0,0,7);ctx.ellipse(b.x+w/2,b.y,w/2+.5,2.5,0,0,7);ctx.fill();ctx.fillStyle='#2a1a10';ctx.fillRect(b.x-.5,b.y-2,1,4)}}ctx.restore()}catch(e){}}}
+   else{const w=Math.abs(Math.sin(t*14+b.a*3))*4+1;ctx.fillStyle=b.c;ctx.beginPath();ctx.ellipse(b.x-w/2,b.y,w/2+.5,2.5,0,0,7);ctx.ellipse(b.x+w/2,b.y,w/2+.5,2.5,0,0,7);ctx.fill();ctx.fillStyle='#2a1a10';ctx.fillRect(b.x-.5,b.y-2,1,4)}}ctx.restore()}catch(e){}}});
 
 // ---------- 🎉 อีเวนต์ประจำวัน (เวลาไทย ทุกชั่วโมงคู่ นาที 00–40 ยกเว้นช่วงบอสโลก 12:00/20:00) ----------
 const EV11={K:[
@@ -49,13 +49,13 @@ setInterval(()=>{try{const e=evNow11();EV11.cur=e;if(!e||!titleEl.hidden){evHud1
 const MET11=[];
 setInterval(()=>{try{const e=EV11.cur;if(!e||e.k!=='meteor'||P.dead||PAUSED||(D&&(D.town||D.shop||D.home||D.tower10||D.wb10||D.mk10||D.arena8)))return;if(Math.random()>.33)return;
   for(let g=0;g<20;g++){const a=Math.random()*6.28,r=90+Math.random()*200,x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;if(typeof wHit7==='function'&&wHit7(x,y))continue;MET11.push({x,y,t:0});sfx('warp');break}}catch(_){}},6000);
-{const _h=hero;hero=function(){_h();try{if(!MET11.length||window.__IN_OTHER8)return;const dt=Math.min(.05,DT||.016);ctx.save();
+HERO_PIPE.add('fix10_meteor',{when:()=>MET11.length>0&&!window.__IN_OTHER8,after(){try{const dt=Math.min(.05,DT||.016);ctx.save();
   for(const mt of MET11.slice()){mt.t+=dt;const u=Math.min(1,mt.t/1.1),sx=mt.x+160*(1-u),sy=mt.y-320*(1-u);
    if(u<1){ctx.strokeStyle='rgba(255,200,120,.8)';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(sx+40,sy-80);ctx.lineTo(sx,sy);ctx.stroke();const g=ctx.createRadialGradient(sx,sy,0,sx,sy,12);g.addColorStop(0,'#fff8d0');g.addColorStop(1,'rgba(255,120,30,0)');ctx.fillStyle=g;ctx.fillRect(sx-12,sy-12,24,24);
     ctx.strokeStyle='rgba(255,90,40,.5)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(mt.x,mt.y,18*u,7*u,0,0,7);ctx.stroke()}
    else{MET11.splice(MET11.indexOf(mt),1);try{sfx('thud');for(let i=0;i<20;i++)rfxP(mt.x,mt.y,(Math.random()-.5)*160,-40-Math.random()*120,.8,'255,160,60',2.4,'spark');
      const n=1+(Math.random()<.5);for(let i=0;i<n;i++)addDrop('estone',mt.x,mt.y);if(Math.random()<.35)addDrop('gem',mt.x,mt.y);if(Math.random()<.12)addDrop('bless',mt.x,mt.y)}catch(_){}}}
-  ctx.restore()}catch(_){}}}
+  ctx.restore()}catch(_){}}});
 
 // ---------- 📜 เนื้อเรื่องภาคใหม่: “เงาเหนือหอคอย” ----------
 try{const free=STCH.findIndex(c=>c.free);if(free>0&&!STCH.some(c=>c.ch11)){

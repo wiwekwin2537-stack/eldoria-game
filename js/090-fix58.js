@@ -35,7 +35,7 @@ function hat58(F,x,by,side,f,d){const t=performance.now()/1000,h=F.hat,back=d===
 {const _dh=drawHat11;drawHat11=function(F,x,by,side,f,d){if(F&&NEWHAT58.has(F.hat)){try{hat58(F,x,by,side,f,d)}catch(e){}return}return _dh.apply(this,arguments)};window.drawHat11=drawHat11}
 // ประกายรอบตัวของชุดใหม่
 const FX58={ember:['255,140,40','spark',-28],rune:['190,150,255','spark',-14],leaf:['120,210,90','dot',14],shadow:['40,30,60','dot',-10],spark:['255,220,120','spark',-18],holy:['255,240,170','spark',-26],feather:['255,255,255','dot',10],soul:['120,255,170','spark',-20],ki:['255,200,90','spark',-30],frost:['170,230,255','dot',-12],spirit:['200,255,150','spark',-8]};
-{const _h=hero;hero=function(){_h();try{const F=FASH.body&&OUTFIT[FASH.body];if(!F||!F.fx58||P.dead)return;const q=FX58[F.fx58];if(q&&Math.random()<.2)rfxP(P.x+(Math.random()-.5)*26,P.y-8-Math.random()*36,(Math.random()-.5)*14,q[2],1,q[0],q[1]==='dot'?2.2:1.6,q[1])}catch(e){}};window.hero=hero}
+HERO_PIPE.add('fix58_fx',{when:()=>!!(FASH.body&&OUTFIT[FASH.body]&&OUTFIT[FASH.body].fx58&&!P.dead),after(){try{const F=OUTFIT[FASH.body],q=FX58[F.fx58];if(q&&Math.random()<.2)rfxP(P.x+(Math.random()-.5)*26,P.y-8-Math.random()*36,(Math.random()-.5)*14,q[2],1,q[0],q[1]==='dot'?2.2:1.6,q[1])}catch(e){}}});
 // ---------- อาวุธแฟชั่นประจำอาชีพ ----------
 const SK58={
  w_sword:{cls:'sword',n:'ดาบราชันย์เหล็กไหล',p:16000,glow:'255,90,60',d:'ดาบใหญ่ใบเงินอักขระแดงเรือง'},

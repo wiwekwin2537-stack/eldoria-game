@@ -33,12 +33,12 @@ const gateNear15=()=>{if(!(D&&D.zone&&!D.dg))return null;const g=gateOf15(D.zone
 {const _it=interact;interact=function(){const g=gateNear15();if(g){const nz=g.nz;if(P.lv<nz.ulv){say('🔒 ประตูมิติสู่ '+nz.n+' ยังปิดผนึก — ต้อง Lv.'+nz.ulv);sfx('thud');return true}
    if(!NMAP15.unl[nz.id]){NMAP15.unl[nz.id]=1;nmapSave15();try{sysSay('🌀 ปลดผนึกประตูมิติ: '+nz.n+'! ต่อไปเลือกจากประตูมิติในทุ่งหญ้าได้เลย');banner('🌀 ปลดผนึกแมพใหม่',nz.n)}catch(e){}}
    LoadingScreenManager.cover({icon:nz.e,title:nz.n,tip:'มีต้นไม้ประจำแมพให้ตัดด้วยขวาน · มอนดรอปวัตถุดิบหายาก'},()=>{try{exitD()}catch(e){}enterZone(NZI15[nz.id])});return true}return _it()}}
-{const _h=hero;hero=function(){_h();try{if(!(D&&D.zone&&!D.dg)||window.__IN_OTHER8)return;const g=gateOf15(D.zone);if(!g)return;const t=performance.now()/1000,x=g.x,y=g.y,open=P.lv>=g.nz.ulv;ctx.save();ctx.globalAlpha=1;
+HERO_PIPE.add('fix15_gate',{when:()=>!!(D&&D.zone&&!D.dg)&&!window.__IN_OTHER8,after(){try{const g=gateOf15(D.zone);if(!g)return;const t=performance.now()/1000,x=g.x,y=g.y,open=P.lv>=g.nz.ulv;ctx.save();ctx.globalAlpha=1;
   ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(x,y+10,22,7,0,0,7);ctx.fill();ctx.globalCompositeOperation='lighter';
   for(let i=0;i<3;i++){ctx.strokeStyle=open?'rgba(160,120,255,'+(.7-i*.2)+')':'rgba(120,120,140,'+(.5-i*.15)+')';ctx.lineWidth=3-i;ctx.beginPath();ctx.ellipse(x,y-16,14+i*4+Math.sin(t*3+i)*1.5,22+i*4,0,0,7);ctx.stroke()}
   if(open){const gg=ctx.createRadialGradient(x,y-16,0,x,y-16,20);gg.addColorStop(0,'rgba(220,200,255,.8)');gg.addColorStop(1,'rgba(120,60,255,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.ellipse(x,y-16,14,22,0,0,7);ctx.fill()}
   ctx.restore();plate7((open?'🌀 ':'🔒 ')+g.nz.n+(open?'':' (Lv.'+g.nz.ulv+')'),x,y-52,Math.hypot(P.x-x,P.y-y)<46?'#fff':'#d8b8ff');
-  if(Math.hypot(P.x-x,P.y-y)<46)plate7('กด E / ⚔️ เข้าประตูมิติ',x,y+22,'#ffe27a')}catch(e){}}}
+  if(Math.hypot(P.x-x,P.y-y)<46)plate7('กด E / ⚔️ เข้าประตูมิติ',x,y+22,'#ffe27a')}catch(e){}}});
 {const _zh=zHit;zHit=function(x,y){try{if(D&&D.zone&&!D.dg){const g=gateOf15(D.zone);if(g&&Math.abs(x-g.x)<12&&y<g.y+6&&y>g.y-10)return true}}catch(e){}return _zh(x,y)}}
 // ---------- ต้นไม้ประจำแมพ: ตัดด้วยขวาน ----------
 {const _zm=zMine;zMine=function(o){if(OREK[o.kind]&&OREK[o.kind].tree){say('🌳 ต้นไม้ต้องตัดด้วยขวาน (กด 2)');return}return _zm(o)}}

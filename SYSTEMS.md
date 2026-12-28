@@ -18,7 +18,7 @@
 ## จุดกำหนดหน้าที่ที่ต้องไล่ก่อนแก้
 | ชื่อ | assign matches | จุดตั้งต้นที่พบ | จุดกำหนดท้ายตามลำดับscript |
 |---|---:|---|---|
-| hero | 53 | js/018-core.js:56 | js/177-fix150.js:14 |
+| hero | 0 | js/018-core.js:56 | js/018-core.js:56 (เจ้าของเดียวผ่าน HERO_PIPE) |
 | mobKill | 0 | js/031-core.js:1016 | js/031-core.js:1016 (เจ้าของเดียว) |
 | interact | 25 | js/023-core.js:42 | js/198-click-move.js:45 |
 | hurtE | 21 | js/031-core.js:1958 | js/155-fix128.js:15 |

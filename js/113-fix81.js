@@ -172,8 +172,8 @@ setInterval(()=>{try{if(!inMk10()){return}const Zm=D.zone;mkGate81(Zm);
  if(MK81.place){if(performance.now()-MK81.place<8000){P.x=(Zm.W/2)*T;P.y=2.9*T;P.dir='d';P.kx=P.ky=0}MK81.place=0;MK81.t=performance.now();return}
  if(performance.now()-MK81.t<1500||PAUSED)return;if(P.y<1.25*T&&Math.abs(P.x-(Zm.W/2)*T)<T+4){MK81.t=performance.now();leaveMk10()}}catch(e){}},100);
 // ป้ายบอกทางเหนือหัวตอนอยู่ใกล้ประตูตลาด
-{const _h=hero;hero=function(){const r=_h.apply(this,arguments);try{if(!window.__IN_OTHER8&&ctx.canvas.isConnected&&inMk10()&&P.y<5*T){const Zm=D.zone;ctx.save();ctx.font='bold 11px system-ui,"Noto Sans Thai",sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.8)';
-  const s='⬆ เดินขึ้นเพื่อกลับเมือง';ctx.strokeText(s,(Zm.W/2)*T,4.4*T);ctx.fillStyle='#ffe9a0';ctx.fillText(s,(Zm.W/2)*T,4.4*T);ctx.restore()}}catch(e){}return r};W81.hero=hero}
+HERO_PIPE.add('fix81_mkexit',{when:()=>!window.__IN_OTHER8&&ctx&&ctx.canvas&&ctx.canvas.isConnected&&inMk10()&&P.y<5*T,after(){try{const Zm=D.zone;ctx.save();ctx.font='bold 11px system-ui,"Noto Sans Thai",sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.8)';
+  const s='⬆ เดินขึ้นเพื่อกลับเมือง';ctx.strokeText(s,(Zm.W/2)*T,4.4*T);ctx.fillStyle='#ffe9a0';ctx.fillText(s,(Zm.W/2)*T,4.4*T);ctx.restore()}catch(e){}}});
 
 // ===================================================================== N5: สกิลลากเล็งแบบ RoV (จอสัมผัส) — แตะ = เล็งอัตโนมัติเหมือนเดิม · ลาก = เลือกทิศ/จุดตก
 const AIM81={on:0,dx:0,dy:0,f:0,cast:null};W81.AIM81=AIM81;
@@ -196,10 +196,10 @@ function aimWrap81(b,s){if(!b||!b.onpointerdown||b.onpointerdown===b.my81)return
 function aimHook81(){try{SBTN.forEach((b,s)=>aimWrap81(b,s));aimWrap81(sk6,4);aimWrap81(sk7,5)}catch(e){}}
 setTimeout(aimHook81,800);setInterval(aimHook81,4000);
 // วาดเส้นเล็ง/วงตกขณะลาก
-{const _h=hero;hero=function(){const r=_h.apply(this,arguments);try{if(AIM81.on&&!window.__IN_OTHER8&&ctx.canvas.isConnected){const R=60+AIM81.f*240,x=P.x,y=P.y-14,ex=x+AIM81.dx*R,ey=y+AIM81.dy*R,t=performance.now()/1000;
+HERO_PIPE.add('fix81_aim',{when:()=>!!(AIM81.on&&!window.__IN_OTHER8&&ctx&&ctx.canvas&&ctx.canvas.isConnected),after(){try{const R=60+AIM81.f*240,x=P.x,y=P.y-14,ex=x+AIM81.dx*R,ey=y+AIM81.dy*R,t=performance.now()/1000;
   ctx.save();ctx.strokeStyle='rgba(120,220,255,.85)';ctx.lineWidth=3;ctx.setLineDash([10,7]);ctx.lineDashOffset=-t*40;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(ex,ey);ctx.stroke();ctx.setLineDash([]);
   ctx.fillStyle='rgba(120,220,255,.16)';ctx.beginPath();ctx.ellipse(ex,ey+8,58,30,0,0,7);ctx.fill();ctx.strokeStyle='rgba(160,235,255,.9)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(ex,ey+8,58,30,0,0,7);ctx.stroke();
-  ctx.fillStyle='#bff0ff';ctx.beginPath();ctx.arc(ex,ey,4,0,7);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y+14,300,0,7);ctx.stroke();ctx.restore()}}catch(e){}return r};W81.hero=hero}
+  ctx.fillStyle='#bff0ff';ctx.beginPath();ctx.arc(ex,ey,4,0,7);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y+14,300,0,7);ctx.stroke();ctx.restore()}catch(e){}}});
 
 // ===================================================================== N9: ชาวเมืองมีชีวิต — กลางคืนกลับเข้าบ้าน (หายจากถนน) · กลางวันเดินเที่ยว/เข้าร้าน · บ้านว่าง 2 หลังให้ครอบครัวอยู่
 const HOMES81={A:{n:'บ้านครอบครัวบุญมี',x:5.5,y:7.6,who:['ชาวนา','ชาวบ้าน','คุณยาย','เด็กน้อย','แม่ค้าผัก','ลุงขายผัก']},
@@ -259,8 +259,8 @@ if(typeof interact==='function'){const _it=interact;interact=function(){try{if(D
    sfx('thud');if(!inside.length){say('🚪 '+H.n+' — ตอนนี้ไม่มีใครอยู่บ้าน (ออกไปทำงานกันหมด)');return true}
    talk({name:'🚪 '+H.n,c:'#c8a060'},'ก๊อก ๆ ๆ... มีเสียงตอบจากในบ้าน\n'+inside.map(n=>'• '+(n.dn||n.name)).join('\n')+'\nจะเรียกใครออกมาคุย?',inside.slice(0,6).map(n=>({t:'🙋 '+(n.dn||n.name),f:()=>{setTimeout(()=>{try{npcTalk(n)}catch(e){}},60)}})).concat([BYE]),'🏠 เคาะประตู');return true}}}catch(e){console.warn('[knock81]',e)}return _it.apply(this,arguments)};W81.interact=interact}
 // ป้ายชื่อบ้านเมื่อเดินใกล้
-{const _h=hero;hero=function(){const r=_h.apply(this,arguments);try{if(D&&D.town&&!D.shop&&!window.__IN_OTHER8&&ctx.canvas.isConnected){
+HERO_PIPE.add('fix81_homes',{when:()=>!!(D&&D.town&&!D.shop&&!window.__IN_OTHER8&&ctx&&ctx.canvas&&ctx.canvas.isConnected),after(){try{
   for(const k of ['A','B']){const [hx,hy]=doorPt81(k),dp=Math.hypot(P.x-hx,P.y-hy);if(dp>500)continue;const inside=(D.npcs||[]).filter(n=>n.l81&&n.l81.hid==='home'&&n.l81.h===k).length;
-   if(dp<70){ctx.save();ctx.font='bold 10px system-ui,"Noto Sans Thai",sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.85)';const s='🏠 '+HOMES81[k].n+(inside?' · แตะเพื่อเคาะประตู':'');ctx.strokeText(s,hx,hy+16);ctx.fillStyle='#ffe9b0';ctx.fillText(s,hx,hy+16);ctx.restore()}}}}catch(e){}return r};W81.hero=hero}
+   if(dp<70){ctx.save();ctx.font='bold 10px system-ui,"Noto Sans Thai",sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.85)';const s='🏠 '+HOMES81[k].n+(inside?' · แตะเพื่อเคาะประตู':'');ctx.strokeText(s,hx,hy+16);ctx.fillStyle='#ffe9b0';ctx.fillText(s,hx,hy+16);ctx.restore()}}}catch(e){}}});
 
 }catch(e){console.warn('fix81',e)}

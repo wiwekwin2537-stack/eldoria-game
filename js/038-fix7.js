@@ -53,9 +53,9 @@ function wings10(x,y,f,ud,k){try{const M=MOUNTS[k];if(!M||!M.fly)return;const t=
 {const _du=drawSteedUD7;drawSteedUD7=function(k,x,y,dir,A,ph){if(WORLDART.mount(k,x,y,dir==='l'?-1:1,A,ph,dir))return;const fl=MOUNTS[k]&&MOUNTS[k].fly;if(fl&&ph===0)wings10(x,y,1,true,k);return _du(k,x,y,dir,A,ph)};window.drawSteedUD7=drawSteedUD7}
 {const _mp=mountParticles;mountParticles=function(k,x,y,f,A,dt){if(MOUNTS[k]&&MOUNTS[k].fly){if(A&&Math.random()<dt*14){rfxP(x+(Math.random()-.5)*20,y-12+Math.random()*8,(Math.random()-.5)*14,16+Math.random()*10,.7,k==='drake'?'220,90,170':'170,215,255',2,'spark')}return}return _mp(k,x,y,f,A,dt)}}
 // ลอยสูงจากพื้น + เงาที่พื้น
-{const _h=hero;hero=function(){if(!(MOUNT.on&&!P.dead&&isFly10()&&!window.__IN_OTHER8))return _h();
-  const t=performance.now()/1000;ctx.save();ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(P.x,P.y+3,20,6,0,0,7);ctx.fill();ctx.restore();
-  ctx.save();ctx.translate(0,-15+Math.sin(t*3)*2);try{_h()}finally{ctx.restore()}}}
+HERO_PIPE.add('fix7_fly',{when:()=>MOUNT.on&&!P.dead&&isFly10()&&!window.__IN_OTHER8,wrap(next){
+ const t=performance.now()/1000;ctx.save();ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(P.x,P.y+3,20,6,0,0,7);ctx.fill();ctx.restore();
+ ctx.save();ctx.translate(0,-15+Math.sin(t*3)*2);try{return next()}finally{ctx.restore()}}});
 // รวมความเร็วเดิน: เพดานไม่ให้เร็วเกินไป
 {const _sm=spdMul;spdMul=function(){let v=_sm();if(swim10()&&!isFly10())v*=.62;return Math.min(v,2.05)}}
 
@@ -80,12 +80,12 @@ setInterval(()=>{try{
  }catch(e){}},250);
 {const _dc=deathCause9;window.deathCause9=function(){if(performance.now()-CROC10.t<6000)return '🐊 ถูกจระเข้ในน้ำลากลงไปกินตาย — ใครโชคร้ายก็โดน!';return _dc()}}
 // ภาพว่ายน้ำ: ซ่อนครึ่งล่างใต้ผิวน้ำ + วงน้ำกระเพื่อม
-{const _h=hero;hero=function(){if(!swim10()||isFly10()){return _h()}
-  const t=performance.now()/1000,x=P.x,y=P.y;
-  ctx.save();ctx.beginPath();ctx.rect(x-80,y-160,160,160-12+Math.sin(t*3)*1.2);ctx.clip();ctx.translate(0,5+Math.sin(t*3)*1);try{_h()}finally{ctx.restore()}
-  ctx.save();ctx.strokeStyle='rgba(235,248,255,.75)';ctx.lineWidth=1.4;for(let i=0;i<3;i++){const u=((t*.9+i/3)%1);ctx.globalAlpha=(1-u)*.8;ctx.beginPath();ctx.ellipse(x,y+2,10+u*16,3+u*6,0,0,7);ctx.stroke()}
-  if(SW10.warn>0){ctx.globalAlpha=.9;const a=t*5;ctx.fillStyle='#143a2a';ctx.beginPath();ctx.moveTo(x+Math.cos(a)*22,y+Math.sin(a)*8-7);ctx.lineTo(x+Math.cos(a)*22+5,y+Math.sin(a)*8+1);ctx.lineTo(x+Math.cos(a)*22-5,y+Math.sin(a)*8+1);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(20,60,40,.8)';ctx.beginPath();ctx.ellipse(x,y+2,26+Math.sin(t*8)*3,10,0,0,7);ctx.stroke()}
-  ctx.restore()}}
+HERO_PIPE.add('fix7_swim',{when:()=>swim10()&&!isFly10(),wrap(next){
+ const t=performance.now()/1000,x=P.x,y=P.y;
+ ctx.save();ctx.beginPath();ctx.rect(x-80,y-160,160,160-12+Math.sin(t*3)*1.2);ctx.clip();ctx.translate(0,5+Math.sin(t*3)*1);try{next()}finally{ctx.restore()}
+ ctx.save();ctx.strokeStyle='rgba(235,248,255,.75)';ctx.lineWidth=1.4;for(let i=0;i<3;i++){const u=((t*.9+i/3)%1);ctx.globalAlpha=(1-u)*.8;ctx.beginPath();ctx.ellipse(x,y+2,10+u*16,3+u*6,0,0,7);ctx.stroke()}
+ if(SW10.warn>0){ctx.globalAlpha=.9;const a=t*5;ctx.fillStyle='#143a2a';ctx.beginPath();ctx.moveTo(x+Math.cos(a)*22,y+Math.sin(a)*8-7);ctx.lineTo(x+Math.cos(a)*22+5,y+Math.sin(a)*8+1);ctx.lineTo(x+Math.cos(a)*22-5,y+Math.sin(a)*8+1);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(20,60,40,.8)';ctx.beginPath();ctx.ellipse(x,y+2,26+Math.sin(t*8)*3,10,0,0,7);ctx.stroke()}
+ ctx.restore()}});
 
 // ---------- เพื่อนเก็บบนเซิร์ฟเวอร์ (98) ----------
 window.FRSYNC10=async function(push){try{if(!window.FM_ACCT||!CLOUD.base())return false;

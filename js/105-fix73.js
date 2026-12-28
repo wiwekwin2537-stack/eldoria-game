@@ -90,7 +90,7 @@ function draw73(){const t=performance.now()/1000;for(const f of FX73){if(f.dl>0)
   const lg=Math.sin(t*30+f.i)*5;ctx.fillRect(-14+lg,-4,5,12);ctx.fillRect(10-lg,-4,5,12);ctx.fillStyle='rgba(255,255,255,.9)';ctx.fillRect(25,-22,3,3);ctx.strokeStyle='rgba(200,255,160,.5)';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(-22,-12);ctx.lineTo(-60,-12);ctx.stroke()}
  else if(f.k==='pop'&&f.hit){}
  ctx.restore()}}
-{const _h=hero;hero=function(){const r=_h.apply(this,arguments);try{if(FX73.length&&!window.__IN_OTHER8&&!(ctx&&ctx.canvas&&!ctx.canvas.isConnected))draw73()}catch(e){}return r};window.hero=hero}
+HERO_PIPE.add('fix73_fx',{when:()=>FX73.length>0&&!window.__IN_OTHER8&&!(ctx&&ctx.canvas&&!ctx.canvas.isConnected),after(){try{draw73()}catch(e){}}});
 // ไอคอนอัลติใหม่
 try{const I73={ninja:['#2a2a6a','#04040c','140,150,255',q=>{q.strokeStyle='#e8ecff';q.lineWidth=6;q.beginPath();q.moveTo(14,80);q.lineTo(82,14);q.moveTo(14,14);q.lineTo(82,80);q.stroke();q.fillStyle='#2a2050';q.fillRect(40,34,16,28)}],
  sniper:['#0a4a5a','#020a0c','120,230,255',q=>{q.strokeStyle='#bff8ff';q.lineWidth=12;q.beginPath();q.moveTo(6,48);q.lineTo(92,48);q.stroke();q.strokeStyle='#ff5050';q.lineWidth=2;q.beginPath();q.arc(48,48,22,0,7);q.moveTo(48,18);q.lineTo(48,78);q.stroke()}],

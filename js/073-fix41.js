@@ -332,7 +332,7 @@ function draw41(){const t=performance.now()/1000;ctx.save();
  if(P.cls==='monk'&&B41.combo>=3&&!P.dead){ctx.save();ctx.font='bold 11px system-ui,"Noto Sans Thai",sans-serif';ctx.textAlign='center';const c=B41.ready?'#ffe27a':'#ffb46a',txt=(B41.ready?'☸ ':'')+B41.combo+' คอมโบ';
   ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.75)';ctx.strokeText(txt,P.x,P.y-62);ctx.fillStyle=c;ctx.fillText(txt,P.x,P.y-62);ctx.restore()}}
 window.draw41=draw41;
-{const _h=hero;hero=function(){_h();try{draw41()}catch(e){}}}
+HERO_PIPE.add('fix41_fx',{after(){try{draw41()}catch(e){}}});
 // ---------- ปุ่มสกิล 6 ช่อง ----------
 const acts41=gid('acts'),wrap41=gid('wrap');
 const mkBtn41=id=>{const b=document.createElement('button');b.className='sk';b.id=id;b.innerHTML='<span class="ic"></span><i class="cd"></i><b class="n"></b><small></small>';acts41.appendChild(b);return b};
