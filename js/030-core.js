@@ -57,7 +57,7 @@ function gainXp(n){
   };
   return window.Guard?Guard.run('gainXp',apply):apply();
 }
-dropLoot=function(x,y,sl){const lv=(sl&&sl.lv)||1,n=1+(Math.random()<.4?1:0),c=1+Math.floor(Math.random()*3)+(lv>>1);for(let i=0;i<n;i++)addDrop('gel',x,y);for(let i=0;i<c;i++)addDrop('coin',x,y);if(sl)setTimeout(()=>gainXp(5*lv),30)};
+/* dropLoot consolidated into js/016-core.js */
 const _dsl=drawSlime;drawSlime=function(s){const k=1+((s.lv||1)-1)*.07;if(k>1){ctx.save();ctx.translate(s.x,s.y);ctx.scale(k,k);ctx.translate(-s.x,-s.y);_dsl(s);ctx.restore()}else _dsl(s);
  ctx.font='bold 9px system-ui';ctx.textAlign='center';ctx.lineWidth=2.5;ctx.strokeStyle='#000';const t='Lv.'+(s.lv||1);ctx.strokeText(t,s.x,s.y-26*k);ctx.fillStyle=['#9f9','#cf9','#ff9','#fb7','#f77'][(s.lv||1)-1];ctx.fillText(t,s.x,s.y-26*k);ctx.textAlign='left'};
 // กระเป๋า: ช่องใหม่

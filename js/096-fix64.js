@@ -6,11 +6,11 @@
 try{
 // ---------- 1) XP / ดรอป ----------
 const XPM64=5; /* ช่วงทดสอบ (2026-10-17): เดิม .65 · ปรับตัวเลขนี้ที่เดียวเพื่อเพิ่ม/ลด XP ทุกแหล่ง */window.XPM64=XPM64;
-const RARE64=new Set(['estone','bless','gem','scale','core','phoenix']);
-{const _ad=addDrop;addDrop=function(type,x,y){if(RARE64.has(type)&&Math.random()>.7)return;return _ad.apply(this,arguments)};window.addDrop=addDrop}
+const RARE64=new Set(['estone','bless','gem','scale','core','phoenix']);window.RARE64=RARE64;
+/* addDrop RARE64 filter consolidated into js/016-core.js */
 // ---------- 2) ดันเจี้ยนชั้นเก่า ----------
 /* D.rep64 mobKill check consolidated into js/031-core.js */
-{const _ad=addDrop;addDrop=function(type,x,y){if(type==='dgkey'&&D&&D.dg&&D.rep64){return}return _ad.apply(this,arguments)};window.addDrop=addDrop}
+/* addDrop dgkey repeat-floor filter consolidated into js/016-core.js */
 {const _dr=dgReward;dgReward=function(f){const R=_dr.apply(this,arguments);try{if(D&&D.rep64){const c=R.filter(k=>k==='coin').slice(0,3);setTimeout(()=>{try{say('📦 ชั้นนี้เคยผ่านแล้ว — กล่องให้แค่ของเล็กน้อย (ลงชั้นใหม่เพื่อรับของดี)')}catch(e){}},300);return c.length?c:['coin']}}catch(e){}return R};window.dgReward=dgReward}
 // ---------- 3) หอคอย: ไม่ให้เข้าชั้นที่เคลียร์แล้ว ----------
 {const _et=enterTower10;enterTower10=function(f){f=f|0;try{if(f>0&&f<=(TW10.data.max|0)){say('🗼 ชั้น '+f+' เคลียร์ไปแล้ว — ท้าชั้นถัดไปได้เลย');sfx('thud');return}}catch(e){}return _et.apply(this,arguments)};window.enterTower10=enterTower10}

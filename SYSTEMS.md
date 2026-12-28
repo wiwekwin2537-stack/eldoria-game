@@ -24,8 +24,8 @@
 | hurtE | 21 | js/031-core.js:1958 | js/155-fix128.js:15 |
 | useSkill | 17 | js/029-core.js:10 | js/170-fix143.js:37 |
 | gainXp | 0 | js/030-core.js | js/030-core.js (เจ้าของเดียว) |
-| dropLoot | 8 | js/016-core.js:44 | js/151-fix119.js:9 |
-| addDrop | 7 | js/016-core.js:43 | js/180-fix153.js:37 |
+| dropLoot | 0 | js/016-core.js:61 | js/016-core.js:61 (เจ้าของเดียว) |
+| addDrop | 0 | js/016-core.js:43 | js/016-core.js:43 (เจ้าของเดียว) |
 | saveGame | 3 | js/031-core.js:1888 | js/139-fix107.js:5 |
 | aimDir | 0 | js/031-core.js:1968 | js/031-core.js:1968 (เจ้าของเดียว) |
 | exitD | 0 | js/023-core.js:26 | js/023-core.js:26 |

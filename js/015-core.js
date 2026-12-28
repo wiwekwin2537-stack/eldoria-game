@@ -230,7 +230,8 @@ const BAGSLOT=[20,26,32,40],BAGCAP=[40,55,70,90];
 const bagSlotsMax=()=>BAGSLOT[P.bagLv|0],bagCapMax=()=>BAGCAP[P.bagLv|0]+P.stats.str*2+P.stats.end;
 function bagCells(){const L=[];if(P.armor.sword)L.push({t:'gear',k:P.armor.sword,n:1,eq:1});for(const id of Object.keys(GEAR).sort())for(let q=0;q<GEAR[id];q++)L.push({t:'gear',k:id,n:1});
  for(const k of INVORDER){if(k==='coin')continue;let n=inv[k]||0;while(n>0){const m=Math.min(99,n);L.push({t:'mat',k,n:m});n-=m}}return L}
-function bagWeight(){let w=0;for(const k in WT)w+=(inv[k]||0)*WT[k];for(const id in GEAR)w+=GEAR[id]*gearW(id);for(const k in P.armor)if(P.armor[k])w+=gearW(P.armor[k]);return Math.round(w*10)/10}
+function bagWeight(){let w=0;const g=id=>{let v=NaN;try{v=ITEMS[id]?gearW(id):NaN}catch(e){}return Number.isFinite(v)?v:1};for(const k in WT){const v=(inv[k]||0)*WT[k];if(Number.isFinite(v))w+=v}for(const id in GEAR){const n=+GEAR[id]||0;w+=n*g(id)}for(const k in P.armor)if(P.armor[k])w+=g(P.armor[k]);return Math.round(w*10)/10}
+window.bagWeight=bagWeight;
 function canTake(k){if(k==='coin')return true;if(bagWeight()+(WT[k]||0)>bagCapMax())return 'weight';if((inv[k]||0)%99!==0)return true;return bagCells().length<bagSlotsMax()?true:'slot'}
 function canTakeGear(id){if(bagWeight()+gearW(id)>bagCapMax())return 'weight';return bagCells().length<bagSlotsMax()?true:'slot'}
 let _ctMsg=0;function noRoom(why){const n=performance.now();if(n-_ctMsg>1500){_ctMsg=n;say(why==='weight'?'⚖️ แบกหนักเกินไป — ขายหรือทิ้งของก่อน':'🎒 กระเป๋าเต็ม — ขายของหรือซื้อกระเป๋าใหญ่ขึ้น (ร้านชำป้าแดง)');sfx('thud')}}

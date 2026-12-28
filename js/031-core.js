@@ -2429,7 +2429,7 @@ for(const k of ['estone','bless']){if(!INVORDER.includes(k))INVORDER.splice(INVO
  return c}}
 for(const k of [...Object.keys(JUNK),'estone','bless','hpp','mpp']){const im=new Image();im.src=iconURL('mat:'+k);DROPIMG[k]=im}
 /* junk/estone/questEv mobKill consolidated into mobKill */
-{const _dl=dropLoot;dropLoot=function(x,y,s){_dl(x,y,s);if(s)questEv('kill','slime',s)}}
+/* dropLoot questEv consolidated into js/016-core.js */
 // ตีบวกต้องใช้หินเสริมพลัง · หินอวยพรกันลดระดับ
 {const _en=enhItem;enhItem=function(id){const it=ITEMS[id],l=ENH[id]||0;if(l>=MAXP)return _en(id);const need=l+1,mk=MATKEY[it.tier];
  if(inv.estone<need){say('ต้องใช้หินเสริมพลัง ×'+need+' (มี '+inv.estone+') — หาได้จากดันเจี้ยน/เควส/แลกที่กิลด์');sfx('thud');return}
@@ -3784,7 +3784,7 @@ function kingTalk(){const o=D.owner,c=STCH[STORY.ch];
  if(c.free){talk(o,pick(['เอลโดเรียสงบสุขได้เพราะเจ้า ผู้กล้า','ข้าได้ยินว่าเจ้ายังท้าทายห้วงลึกอยู่เสมอ','ประตูปราสาทเปิดต้อนรับเจ้าเสมอ']),[{t:'📜 บันทึกเนื้อเรื่อง',f:()=>openJournal()},{t:'👋 ลาก่อน',c:'bye'}]);return}
  const n=chNeed();talk(o,'ภารกิจ “'+c.t.replace(/^บทที่ \d+: /,'')+'” — '+c.d+(n?' ('+Math.min(n[0],n[1])+'/'+n[1]+')':'')+' · '+pick(['ข้าเชื่อมั่นในตัวเจ้า','อย่าประมาทนะ ผู้กล้า','กลับมาเมื่อสำเร็จแล้ว']),[{t:'📜 ฟังภารกิจอีกครั้ง',stay:true,f:()=>talk(o,c.intro||c.d,[BYE])},{t:'💬 คุยเล่น',stay:true,f:()=>talk(o,pick(SHOP_DATA.hall.owner.lines),[BYE])},BYE])}
 // นับเหตุการณ์
-{const _dl=dropLoot;dropLoot=function(x,y,s){_dl(x,y,s);if(s){STORY.k.slime=(STORY.k.slime|0)+1}}}
+/* dropLoot story slime counter consolidated into js/016-core.js */
 /* story boss mobKill counter consolidated into mobKill */
 // ติดตามภารกิจ
 const qtEl=document.createElement('div');qtEl.id='qtrack';qtEl.hidden=true;gid('wrap').appendChild(qtEl);qtEl.onclick=()=>openJournal();
@@ -4800,7 +4800,7 @@ const paIcon=(k,t)=>{const key='pau'+k+t;return ICN6[key]||(ICN6[key]=paIconCv(k
 {const _ri=refreshInv;refreshInv=function(){for(const k in PAK)for(const t of [1,2]){const id='pa_'+k+'_'+t;while(inv[id]>0){inv[id]--;const it=paNew(k,t);setTimeout(()=>{sysSay('🐾 ได้'+PAK[k].n+' '+PAT[t].n+' — '+it.l.map(paLineTxt).join(' · '));try{banner('🐾 เครื่องประดับสัตว์เลี้ยง!',PAK[k].n+' '+PAT[t].n,'')}catch(e){}},300)}}return _ri.apply(this,arguments)}}
 // ดรอปจากมอน
 /* pet accessory mobKill drop consolidated into mobKill */
-{const _dl=dropLoot;dropLoot=function(x,y,s){_dl(x,y,s);if(Math.random()<.002){const ks=Object.keys(PAK);addDrop('pa_'+ks[Math.random()*3|0]+'_1',x,y)}}}
+/* dropLoot pet accessory consolidated into js/016-core.js */
 try{for(const k in PAK)for(const t of [1,2]){DROPIMG&&(DROPIMG['pa_'+k+'_'+t]=DROPIMG['pa_'+k+'_'+t]||null)}}catch(e){}
 function paLineTxt(l){return PAS[l.s].n+' +'+l.v+PAS[l.s].u}
 const PAX=()=>{const o={crit:0,cdmg:0,cres:0,dr:0,pen:0,dmg:0};if(!HOME.pet)return o;for(const s in PA.eq){const it=PA.items.find(q=>q.u===PA.eq[s]);if(it)for(const l of it.l)o[l.s]+=l.v/100}return o};
@@ -5043,7 +5043,7 @@ setInterval(()=>{const d=ULTD[ultK()],rdy=ULT.v>=100;ult6.style.setProperty('--u
 const ultGain=v=>{if(ULT.cast)return;ULT.v=Math.min(100,ULT.v+v)};
 {const _h=hurtE;hurtE=function(e,mult,o){const r=_h(e,mult,o);if(r&&!(o&&o.ult))ultGain(e&&e.boss?1.6:.9);return r}}
 /* ultGain mobKill consolidated into mobKill */
-{const _dl=dropLoot;dropLoot=function(x,y,s){_dl(x,y,s);if(s)ultGain(2)}}
+/* dropLoot ultGain consolidated into js/016-core.js */
 {const _z=zHurt;zHurt=function(src,d,k,m){const h0=P.hp;_z(src,d,k,m);if(P.hp<h0)ultGain(1.5)}}
 addEventListener('keydown',e=>{if((e.key==='u'||e.key==='U')&&document.activeElement.tagName!=='INPUT')castUlt()});
 const ultOv=document.createElement('div');ultOv.id='ultov';ultOv.innerHTML='<div class="vg"></div><div class="nm"></div>';gid('wrap').appendChild(ultOv);
@@ -6575,7 +6575,7 @@ safe7('runeV',()=>{for(const el in RUNE_EL)for(const g of [4,5]){const k='r_'+el
   k.beginPath();k.moveTo(0,-10);k.lineTo(7,-2);k.lineTo(3,9);k.lineTo(-6,6);k.lineTo(-7,-3);k.closePath();k.fill();k.stroke();k.strokeStyle=cols[i%5];k.lineWidth=1.6;k.beginPath();k.moveTo(-2,-5);k.lineTo(2,0);k.lineTo(-1,5);k.stroke();k.restore()});
  const gl=k.createRadialGradient(24,24,1,24,24,20);gl.addColorStop(0,'rgba(220,200,255,.45)');gl.addColorStop(1,'rgba(220,200,255,0)');k.fillStyle=gl;k.fillRect(0,0,48,48);return c}}
 safe7('runeImg',()=>{for(const k of RKEYS.concat(['rshard'])){if(DROPIMG[k]&&k.slice(-1)<'4')continue;const im=new Image();im.src=iconURL('mat:'+k);DROPIMG[k]=im}});
-{const _ad=addDrop;addDrop=function(type,x,y){try{const m=/^r_([a-z]+)(\d)$/.exec(type||'');if(m&&RUNE_EL[m[1]]){const n=+m[2]>=2?3:1;for(let i=0;i<n;i++)_ad('rshard',x,y);return}}catch(e){}return _ad(type,x,y)}}
+/* rune-to-rshard addDrop conversion consolidated into js/016-core.js */
 function runeFromShard7(el){try{if(!RUNE_EL[el])return;if((inv.rshard|0)<5){say('ต้องมีเศษรูน 5 ชิ้น (มี '+(inv.rshard|0)+')');sfx('thud');return}const k='r_'+el+'1',c=canTake(k);if(c!==true){noRoom(c);return}
  inv.rshard-=5;inv[k]=(inv[k]|0)+1;refreshInv();sfx('gem');const R=RUNE_EL[el];say(R.e+' สร้าง'+MN(k)+'สำเร็จ!');for(let i=0;i<22;i++)rfxP(P.x,P.y-30,(Math.random()-.5)*160,-40-Math.random()*120,.8,R.rgb,2.4,'spark');try{handIn7(['mat:rshard'],1)}catch(e){}icShow('mat',(inv.rshard|0)>0?'rshard':k)}
  catch(e){console.warn('[v478] shard',e)}}
@@ -6900,7 +6900,7 @@ Object.defineProperty(GAME_DATABASE,'ZonesData',{get(){return ZONES.filter((z,i)
  {const _h=hurtE;hurtE=function(e,mult,o){if(e&&e.def>0&&isFinite(mult))mult*=1-e.def;return _h(e,mult,o)}}
  // ตาย → ส่งเหตุการณ์ · เหรียญผ่าน Hooks('coin')
  /* Hooks('coin') and MONSTER_DIED/BOSS_DIED events consolidated into mobKill */
- {const _dl=dropLoot;dropLoot=function(x,y,s){_dl(x,y,s);if(s)EventBus.emit(EV.MONSTER_DIED,{m:null,id:'field_slime',x,y,level:1,field:true})}}
+ /* field slime MONSTER_DIED event consolidated into js/016-core.js */
  // ตารางดรอป (เฉพาะมอนที่ระบุ dropTableId นอกจาก legacy)
  const ensureImg=k=>{try{if(!DROPIMG[k]){const im=new Image();im.src=iconURL('mat:'+k);DROPIMG[k]=im}}catch(e){}};
  EventBus.on(EV.MONSTER_DIED,d=>{const m=d.m;if(!m||!m.dropTableId||m.dropTableId==='legacy')return;const T=DB.LootTables[m.dropTableId];if(!T)return;const mul=Hooks.apply('dropChance',1,d);

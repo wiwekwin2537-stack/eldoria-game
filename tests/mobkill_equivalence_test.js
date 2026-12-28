@@ -90,7 +90,7 @@ const curBlocks = [
   sliceBetween(readCur('js/062-fix31.js'), 'const NOMOB31=', '// ---------- 2)'),
   sliceBetween(readCur('js/091-fix59.js'), 'window.mobKill59=', '\n}catch(e)'),
   sliceBetween(readCur('js/094-fix62.js'), 'window.mobKill62=', '// ---------- แท่นผนึกอสูร'),
-  sliceBetween(readCur('js/096-fix64.js'), '{const _ad=addDrop;addDrop=function(type,x,y){if(type===\'dgkey\'', '{const _dr=dgReward;'),
+  "/* LEGACY-03 consolidated addDrop filters (NOMOB31/rep64/RN153) */\n{const _ad=addDrop;addDrop=function(type,x,y){const k=window.RN153&&RN153.kill;if(k&&type!=='dgkey'&&Math.random()>=k.f)return;if(type==='dgkey'&&D&&D.dg&&D.rep64)return;if(typeof MK31!=='undefined'&&MK31>0&&typeof NOMOB31!=='undefined'&&NOMOB31.has(type))return;return _ad.apply(this,arguments)}}",
   sliceBetween(readCur('js/096-fix64.js'), 'window.mobKill64=', '{const _oa=openAltar62;'),
   sliceBetween(readCur('js/104-fix72.js'), 'window.mobKill72=', '\n}catch(e)'),
   sliceBetween(readCur('js/124-fix92.js'), 'window.mobKill92=', '// อันดับทั้งเซิร์ฟ:'),

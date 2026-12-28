@@ -37,7 +37,7 @@ window.rageKillPost153=(m,st)=>{
      if(!st.keep){if((inv.star92|0)>st.s0)inv.star92=st.s0;if((inv.egg92|0)>st.e0)inv.egg92=st.e0}}}}catch(e){}
 };
 /* ของดรอปพื้น (วัตถุดิบ/เหรียญ) ของตัวที่เกินโควตา: ออกตามสัดส่วน */
-{const _ad=addDrop;addDrop=function(type){const k=RN153.kill;if(k&&type!=='dgkey'&&Math.random()>=k.f)return;return _ad.apply(this,arguments)};window.addDrop=addDrop}
+/* addDrop rage quota gate consolidated into js/016-core.js */
 /* ตัวเลขลอย ดาว/ไข่ ที่ไม่ได้จริง — ไม่โชว์ */
 {const _dt=dmgTxt;dmgTxt=function(x,y,t){const k=RN153.kill;if(k&&!k.keep&&/🌟|🥚/.test(String(t)))return;return _dt.apply(this,arguments)};window.dmgTxt=dmgTxt}
 /* คิดโควตาเฉพาะ XP ที่ทางฆ่ามอนหรือปาร์ตี้ส่งเข้ามาโดยตรง */

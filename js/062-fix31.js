@@ -6,7 +6,7 @@
 window.baseXpFactor=.8;
 const NOMOB31=new Set(['stone','iron','copper','silver','gold','gem','ore','ingSt','ingot','ingCu','ingAg','ingAu','ingDm','wood','woodE','woodF','woodS','woodH','woodG']);
 let MK31=0;
-{const _ad=addDrop;addDrop=function(type,x,y){if(MK31>0&&NOMOB31.has(type))return;return _ad(type,x,y)};window.addDrop=addDrop}
+/* addDrop NOMOB31 filter consolidated into js/016-core.js */
 // เหรียญจากการล้มมอน (ส่วนที่บวกตรง ๆ) เหลือ 45% · โอกาสดรอปของเฉพาะตัวมอนสูงขึ้นเล็กน้อย
 window.mobKill31Step=d=>{MK31+=d};
 window.mobKill31Post=(m,c0)=>{try{const g=inv.coin-c0;if(g>0)inv.coin=c0+Math.round(g*.45);

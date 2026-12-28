@@ -40,8 +40,38 @@ function makeRubble(){const c=document.createElement('canvas');c.width=c.height=
 const stumpSpr=makeStump(),rubbleSpr=makeRubble();
 const ores=[],oreAt={},falling=[],drops=[];
 for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(map[y][x]===ORE){const kd=oreKind(x,y),o={id:ores.length+1,tx:x,ty:y,kind:kd,hp:OREK[kd].hp,max:OREK[kd].hp,shake:0,bar:0,regen:0};ores.push(o);oreAt[y*W+x]=o}
-function addDrop(type,x,y){drops.push({type,x,y,z:0,vz:120+Math.random()*80,vx:(Math.random()-.5)*90,vy:(Math.random()-.5)*60,t:0})}
-function dropLoot(x,y){const n=1+(Math.random()<.4?1:0),c=1+Math.floor(Math.random()*3);for(let i=0;i<n;i++)addDrop('gel',x,y);for(let i=0;i<c;i++)addDrop('coin',x,y)}
+function addDrop(type,x,y){
+ const k153=window.RN153&&RN153.kill;
+ if(k153&&type!=='dgkey'&&Math.random()>=k153.f)return;
+ if(type==='dgkey'&&typeof D!=='undefined'&&D&&D.dg&&D.rep64)return;
+ if(window.RARE64&&RARE64.has(type)&&Math.random()>.7)return;
+ if(type==='dgkey'&&typeof D!=='undefined'&&D&&D.dg&&window.dgKeyDirect50){
+  inv.dgkey=(inv.dgkey|0)+1;try{refreshInv();saveGame(true)}catch(e){}
+  try{dmgTxt(x,y-40,'🗝️ +1 กุญแจ','#ffd84a',true)}catch(e){}
+  return;
+ }
+ if(typeof D!=='undefined'&&D&&D.dg&&typeof MK31!=='undefined'&&MK31>0&&type!=='coin'&&type!=='dgkey'){
+  if((window.NOORE40&&NOORE40.has(type))||Math.random()<.5)return;
+ }
+ if(typeof MK31!=='undefined'&&MK31>0&&typeof NOMOB31!=='undefined'&&NOMOB31.has(type))return;
+ try{const m=/^r_([a-z]+)(\d)$/.exec(type||'');if(m&&typeof RUNE_EL!=='undefined'&&RUNE_EL[m[1]]){const n=+m[2]>=2?3:1;for(let i=0;i<n;i++)drops.push({type:'rshard',x,y,z:0,vz:120+Math.random()*80,vx:(Math.random()-.5)*90,vy:(Math.random()-.5)*60,t:0});return}}catch(e){}
+ drops.push({type,x,y,z:0,vz:120+Math.random()*80,vx:(Math.random()-.5)*90,vy:(Math.random()-.5)*60,t:0});
+}
+window.addDrop=addDrop;
+function dropLoot(x,y,sl){
+ const lv=(sl&&sl.lv)||1,n=1+(Math.random()<.4?1:0),c=1+Math.floor(Math.random()*3)+(lv>>1);
+ for(let i=0;i<n;i++)addDrop('gel',x,y);
+ for(let i=0;i<c;i++)addDrop('coin',x,y);
+ if(sl&&typeof gainXp==='function')setTimeout(()=>gainXp(5*lv),30);
+ if(sl&&typeof questEv==='function')questEv('kill','slime',sl);
+ if(sl&&typeof STORY!=='undefined'&&STORY.k)STORY.k.slime=(STORY.k.slime|0)+1;
+ if(typeof PAK!=='undefined'&&Math.random()<.002){const ks=Object.keys(PAK);addDrop('pa_'+ks[Math.random()*3|0]+'_1',x,y)}
+ if(sl&&typeof ultGain==='function')ultGain(2);
+ if(sl&&typeof EventBus!=='undefined'&&typeof EV!=='undefined')EventBus.emit(EV.MONSTER_DIED,{m:null,id:'field_slime',x,y,level:1,field:true});
+ if(typeof recipe12==='function'){try{if(Math.random()<.06)addDrop('essf',x,y)}catch(e){}}
+ try{if(sl&&!window.__IN_OTHER8&&typeof st20Add==='function')st20Add('kills')}catch(e){}
+}
+window.dropLoot=dropLoot;
 /* v5.65 เงินหลักเยอะแสดงย่อ (เจ้าของสั่ง): 250K · 12.5M · 1.2B · ต่ำกว่าแสนแสดงเต็มมีจุลภาค */
 function fmtCoin64(n){n=Math.floor(+n||0);const a=Math.abs(n),f=(v,u)=>(v>=100?Math.floor(v):Math.floor(v*10)/10)+u;return a>=1e9?f(n/1e9,'B'):a>=1e6?f(n/1e6,'M'):a>=1e5?f(n/1e3,'K'):n.toLocaleString('en-US')}window.fmtCoin64=fmtCoin64;
 function refreshInv(){const c=document.getElementById('coinhud');if(c)c.textContent=fmtCoin64(inv.coin);const sb=document.getElementById('scrollbadge');if(sb)sb.textContent=inv.scroll;const b=document.getElementById('bag');if(b&&!b.hidden&&typeof renderBag==='function')renderBag();const cp=document.getElementById('chp');if(cp&&!cp.hidden&&typeof renderChar==='function')renderChar()}
@@ -82,7 +112,7 @@ function updWorld(dt){
   const fr=Math.pow(d.z>0?.6:.03,dt);d.vx*=fr;d.vy*=fr;d.x+=d.vx*dt;d.y+=d.vy*dt;
   const dx=P.x-d.x,dy=(P.y-8)-d.y,dist=Math.hypot(dx,dy)||1;
   if(d.t>.55&&dist<80&&(!window.dropOK7||dropOK7(d))){const sp=(260-dist*1.5+60)*dt;d.x+=dx/dist*sp;d.y+=dy/dist*sp}
-  if(d.t>.35&&dist<14){{const ik=DROPMAP[d.type]||d.type;const cr=canTake(ik);if(cr!==true){noRoom(cr);continue}inv[ik]++;sfx(d.type==='coin'?'coin':(d.type==='gem'||d.type==='gold'||d.type==='silver')?'gem':'pop');if(window.logPick)logPick(ik);refreshInv();drops.splice(i,1)}}}}
+  if(d.t>.35&&dist<14){{const ik=DROPMAP[d.type]||d.type;const cr=canTake(ik);if(cr!==true){noRoom(cr);continue}inv[ik]=(Number.isFinite(+inv[ik])?+inv[ik]:0)+1;sfx(d.type==='coin'?'coin':(d.type==='gem'||d.type==='gold'||d.type==='silver')?'gem':'pop');if(window.logPick)logPick(ik);refreshInv();drops.splice(i,1)}}}}
 function drawOres(x0,x1,y0,y1){for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(map[y][x]===ORE){const o=oreAt[y*W+x];if(!o)continue;
  const sh=o.shake>0?Math.sin(o.shake*60)*2.5*(o.shake/.3):0;
  ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(x*T+16,y*T+28,15,5,0,0,7);ctx.fill();

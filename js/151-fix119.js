@@ -6,7 +6,7 @@
 //     คู่มือ 📖: บอสตำนาน "ประตูหอคอย → แท่นผนึกอสูร (หรือเมนู 🐲)" · หัวข้อ "ที่ดินผู้กล้า (ฟาร์ม)" (เลิกใช้ใน fix114 → บ้านของคุณในเมือง)
 try{
 // 1) นับสไลม์ทุ่งหญ้าเป็น "ล้มมอน"
-{const _dl=dropLoot;dropLoot=function(x,y,s){const r=_dl.apply(this,arguments);try{if(s&&!window.__IN_OTHER8&&typeof st20Add==='function')st20Add('kills')}catch(e){}return r};window.dropLoot=dropLoot}
+/* field slime dropLoot kill-count consolidated into js/016-core.js */
 // 2) ปุ่มกลับหน้าสมัคร/เข้าสู่ระบบ บนจอเตี้ย
 {const st=document.createElement('style');st.textContent='@media (max-height:520px){#tpan{position:relative}#tpan>button.tb.ghost[onclick="tMain()"]{position:absolute;top:8px;left:8px;width:auto!important;height:auto!important;margin:0!important;padding:4px 10px!important;min-height:0!important;font-size:12px!important;line-height:1.4!important;border-radius:9px}}';document.head.appendChild(st)}
 // 3) ข้อความเนื้อเรื่อง
