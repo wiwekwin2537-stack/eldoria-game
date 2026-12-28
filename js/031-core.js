@@ -6854,7 +6854,7 @@ const CUSTOM_MONSTERS=[
 ];
 const LOOT_TABLES={
  legacy:{note:'ดรอปแบบเดิมในโค้ดเกม (ไม่เพิ่มอะไร)',rolls:[]},
- endless_common:{rolls:[{item:'estone',chance:.25,min:1,max:1},{item:'rshard',chance:.35,min:1,max:2},{item:'ingDm',chance:.15,min:1,max:1}]},
+ endless_common:{rolls:[{item:'estone',chance:.25,min:1,max:1},{item:'rshard',chance:.35,min:1,max:2}]},
  endless_rare:{rolls:[{item:'bless',chance:.08,min:1,max:1},{item:'estone',chance:.5,min:1,max:2},{item:'rshard',chance:.6,min:2,max:3}]},
  halloween:{rolls:[{item:'candy7',chance:.6,min:1,max:3},{item:'rshard',chance:.3,min:1,max:1}]},
  halloween_boss:{rolls:[{item:'candy7',chance:1,min:10,max:20},{item:'bless',chance:.5,min:1,max:2},{item:'phoenix',chance:.3,min:1,max:1}]}

@@ -13,9 +13,9 @@ const save = () => { const st = { lots: S.lots, nextLot: S.nextLot, slot: S.wb.s
 const LOOT = [
   { k: 'mount', id: 'drake', nm: '🐉 มังกรเวหาอเวจี (สัตว์ขี่บิน)', min: 60000 },
   { k: 'mount', id: 'pegasus', nm: '🪽 เพกาซัสสายฟ้า (สัตว์ขี่บิน)', min: 35000 },
-  { k: 'gear', id: 'sword5', e: 12, nm: '⚔️ ดาบเพชร +12', min: 50000 }, { k: 'gear', id: 'bow5', e: 12, nm: '🏹 ธนูเพชร +12', min: 50000 },
-  { k: 'gear', id: 'staff5', e: 12, nm: '🔮 คทาเพชร +12', min: 50000 }, { k: 'gear', id: 'chest5', e: 10, nm: '🛡️ เสื้อเกราะเพชร +10', min: 40000 },
-  { k: 'gear', id: 'helm5', e: 10, nm: '⛑️ หมวกเพชร +10', min: 30000 }, { k: 'gear', id: 'ring5', e: 10, nm: '💍 แหวนเพชร +10', min: 30000 },
+  { k: 'gear', id: 'sword15', e: 3, nm: '⚔️ ดาบมังกรโลหิต +3', min: 50000 }, { k: 'gear', id: 'bow15', e: 3, nm: '🏹 ธนูมังกรโลหิต +3', min: 50000 },
+  { k: 'gear', id: 'staff15', e: 3, nm: '🔮 คทามังกรโลหิต +3', min: 50000 }, { k: 'gear', id: 'chest16', e: 2, nm: '🛡️ เกราะจักรพรรดิเงา +2', min: 40000 },
+  { k: 'gear', id: 'helm16', e: 2, nm: '⛑️ หมวกจักรพรรดิเงา +2', min: 30000 }, { k: 'gear', id: 'ring16', e: 2, nm: '💍 แหวนจักรพรรดิเงา +2', min: 30000 },
   { k: 'fash', id: 'w:dragon', nm: '🗡️ อาวุธแฟชั่น มังกร', min: 25000 }, { k: 'fash', id: 'w:thunder', nm: '⚡ อาวุธแฟชั่น สายฟ้า', min: 25000 },
   { k: 'mat', id: 'bless', n: 15, nm: '✨ หินพร ×15', min: 20000 }, { k: 'mat', id: 'estone', n: 80, nm: '💠 หินตีบวก ×80', min: 15000 },
   { k: 'mat', id: 'gem', n: 25, nm: '💎 อัญมณี ×25', min: 15000 }];
