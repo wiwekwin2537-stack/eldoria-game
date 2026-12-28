@@ -26,7 +26,7 @@
 | gainXp | 0 | js/030-core.js | js/030-core.js (เจ้าของเดียว) |
 | dropLoot | 0 | js/016-core.js:61 | js/016-core.js:61 (เจ้าของเดียว) |
 | addDrop | 0 | js/016-core.js:43 | js/016-core.js:43 (เจ้าของเดียว) |
-| saveGame | 3 | js/031-core.js:1888 | js/139-fix107.js:5 |
+| saveGame | 0 | js/031-core.js:2050 | js/031-core.js:2050 (เจ้าของเดียว) |
 | aimDir | 0 | js/031-core.js:1968 | js/031-core.js:1968 (เจ้าของเดียว) |
 | exitD | 0 | js/023-core.js:26 | js/023-core.js:26 |
 | enemies | 3 | js/031-core.js:1956 | js/064-fix33.js:112 |

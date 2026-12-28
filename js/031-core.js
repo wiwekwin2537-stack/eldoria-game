@@ -2046,9 +2046,10 @@ function announceGuildLevel(l0){if(P.lv>l0){const m=GUILD.mem[Math.random()*GUIL
 /* boss guild announcement mobKill consolidated into mobKill */
 
 // ---------- F) เซฟอัตโนมัติ (บันทึกลงเครื่อง) ----------
-const SAVEK='fm_save_v1';let _lastSave=0;const SAVE_STATE={localError:''};window.SAVE_STATE=SAVE_STATE;
-function saveGame(manual){if(document.readyState==='loading'||(FM_ACCT&&window.ONL32&&!ONL32.verified))return false;if(P.dead&&!manual)return false;try{const d={v:1,t:Date.now(),name:P.name,lv:P.lv,xp:P.xp,sp:P.sp,stats:baseStats(),hp:Math.max(1,Math.round(P.hp)),mp:Math.round(P.mp),fa:P.fa,hu:P.hu,armor:Object.assign({},P.armor),tier:P.tier,tool:P.tool,draw:P.draw,bagLv:P.bagLv,
- inv,gear:Object.assign({},window.__PEND8&&__PEND8.g,GEAR),enh:ENH,sk:SK.own,qs:QS.slots,day:DAY.t,buffs:BUFFS.map(b=>({id:b.id,t:b.t}))};for(const [slot,id]of Object.entries(window.__PEND8&&__PEND8.a||{}))if(!d.armor[slot])d.armor[slot]=id;localStorage.setItem(SAVEK,JSON.stringify(d));_lastSave=performance.now();SAVE_STATE.localError='';return true}catch(e){SAVE_STATE.localError=String(e&&e.message||e);if(manual)sysSay('เตรียมข้อมูลบันทึกไม่สำเร็จ — กรุณาลองอีกครั้ง');return false}}
+const SAVEK='fm_save_v1';let _lastSave=0,_noSave=false;const SAVE_STATE={localError:''};window.SAVE_STATE=SAVE_STATE;
+function saveGame(manual){if(_noSave||document.readyState==='loading'||(FM_ACCT&&window.ONL32&&!ONL32.verified))return false;if(P.dead&&!manual)return false;try{const d={v:1,t:Date.now(),name:P.name,lv:P.lv,xp:P.xp,sp:P.sp,stats:baseStats(),hp:Math.max(1,Math.round(P.hp)),mp:Math.round(P.mp),fa:P.fa,hu:P.hu,armor:Object.assign({},P.armor),tier:P.tier,tool:P.tool,draw:P.draw,bagLv:P.bagLv,
+ inv,gear:Object.assign({},window.__PEND8&&__PEND8.g,GEAR),enh:ENH,sk:SK.own,qs:QS.slots,day:DAY.t,buffs:BUFFS.map(b=>({id:b.id,t:b.t}))};for(const [slot,id]of Object.entries(window.__PEND8&&__PEND8.a||{}))if(!d.armor[slot])d.armor[slot]=id;localStorage.setItem(SAVEK,JSON.stringify(d));_lastSave=performance.now();SAVE_STATE.localError='';if(typeof saveX==='function')saveX();if(typeof window.scheduleCloudSave107==='function')window.scheduleCloudSave107();return true}catch(e){SAVE_STATE.localError=String(e&&e.message||e);if(manual)sysSay('เตรียมข้อมูลบันทึกไม่สำเร็จ — กรุณาลองอีกครั้ง');return false}}
+window.saveGame=saveGame;
 function loadGame(){let d;try{d=JSON.parse(localStorage.getItem(SAVEK)||'null')}catch(e){}if(!d||d.v!==1)return false;
  if(d.name)P.name=d.name;Object.assign(P,{lv:d.lv,xp:d.xp,sp:d.sp,fa:d.fa,hu:d.hu,bagLv:d.bagLv|0,tool:d.tool||'sword',draw:!!d.draw});Object.assign(P.stats,d.stats);P.ab={str:0,vit:0,int:0,agi:0,end:0};
  Object.assign(P.armor,d.armor);Object.assign(P.tier,d.tier);for(const k in inv)if(k!=='coin')inv[k]=0;Object.assign(inv,d.inv);for(const k in GEAR)delete GEAR[k];Object.assign(GEAR,d.gear);window.__PEND7={a:{},g:{}};for(const k in P.armor){const id=P.armor[k];if(id&&!ITEMS[id]){__PEND7.a[k]=id;P.armor[k]=null}}for(const id in GEAR)if(!ITEMS[id]){__PEND7.g[id]=GEAR[id];delete GEAR[id]}Object.assign(ENH,d.enh);
@@ -2061,7 +2062,7 @@ setInterval(()=>saveGame(),20000);addEventListener('beforeunload',()=>saveGame()
 gid('resume').insertAdjacentHTML('beforebegin','<b class="sec">💾 บันทึกเกม</b><button class="mini" onclick="saveGame(true)">💾 บันทึกตอนนี้</button><button class="mini" id="delsave" onclick="delSave()">🗑️ ลบเซฟ เริ่มใหม่</button>');
 function delSave(){const b=gid('delsave');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='⚠️ กดอีกครั้งเพื่อยืนยันลบเซฟ';setTimeout(()=>{b.dataset.c='';b.textContent='🗑️ ลบเซฟ เริ่มใหม่'},3000);return}
  try{localStorage.removeItem(SAVEK)}catch(e){}removeEventListener('beforeunload',saveGame);window.onbeforeunload=null;_noSave=true;location.reload()}
-let _noSave=false;{const _sg=saveGame;saveGame=function(m){if(_noSave)return;_sg(m)}}
+/* _noSave guard consolidated into canonical saveGame */
 
 // ---------- G) ฟาร์มออโต้ 🤖 (ใช้ได้นอกเมือง) ----------
 const AUTO={on:false,ix:0,iy:0,tgt:null,stuck:0,lx:0,ly:0,bl:new Map(),pt:0,rest:false};
@@ -2606,7 +2607,7 @@ setInterval(()=>{if(GM.open&&!(D&&D.shop==='guild')&&!(D&&D.town&&Math.hypot(P.x
 function saveX(){try{localStorage.setItem('fm_x',JSON.stringify({dg:DG.max,q:QST,own:SK.own}))}catch(e){}}
 try{const x=JSON.parse(localStorage.getItem('fm_x')||'null');if(x){DG.max=x.dg||1;DG.sel=DG.max;if(x.q)Object.assign(QST,x.q);if(x.own)for(let i=0;i<3;i++)SK.own[i]=x.own[i]}}catch(e){}
 setInterval(saveX,20000);addEventListener('beforeunload',saveX);
-{const _sg=saveGame;saveGame=function(m){_sg(m);saveX()}}
+/* saveX hook consolidated into canonical saveGame */
 // ปรับคำพูด NPC ใหม่
 NL['นักเดินทาง']=['ถ้ำในทุ่งหญ้าคือทางลงดันเจี้ยน 100 ชั้น!','ประตูมิติพาไปเหมืองแร่ได้ 5 แห่ง'];NL['ชาวบ้าน']=['กิลด์นักผจญภัยทางใต้มีเควสให้ทำนะ','ถ้าล้มในการต่อสู้ วิญญาณจะกลับมาที่วิหารแห่งแสง'];
 
