@@ -20,6 +20,7 @@ function heroBody(){
  ctx.fillStyle='#0004';ctx.beginPath();ctx.ellipse(x,y+1,11,4,0,0,7);ctx.fill();
  if(DP){ctx.save();ctx.translate(x,y);if(side)ctx.rotate(f*.42);else ctx.scale(1,.9);ctx.translate(-x,-y)}
  if(bowIdle&&d==='u')Grip145.idle(x,by,d,TOP);
+ if(!at&&d==='u')DP?held(x+16,by-15,1.25):held(x+11,by-13-s*3,.5+tilt);
  if(at&&d==='u')slash();
  if(!posed&&(d==='d'||side))backSword(x,by,side,f,d);
  
@@ -47,7 +48,6 @@ function heroBody(){
  }
  if(window.hairOv8)hairOv8(R,x,by,side,f,d,at);if(!posed&&d!=='d'&&!side)backSword(x,by,side,f,d);drawHelm(R,x,by,side,f,d);eqGlitter(x,by,d,f);
  if(at&&d!=='u')slash();
- if(!at&&d==='u')DP?held(x+16,by-15,1.25):held(x+11,by-13-s*3,.5+tilt);
  if(bowIdle&&d!=='u')Grip145.idle(x,by,d,TOP);
  if(DP)ctx.restore();
 }

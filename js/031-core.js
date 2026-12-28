@@ -2389,8 +2389,10 @@ const NPCNAME={'แม่ค้าผัก':'แม่ค้ามาลี','�
 const equippedWeapon=()=>ITEMS[P.armor.sword]||null;
 const wKind=()=>equippedWeapon()?.kind||'none';
 const weaponTier=()=>equippedWeapon()?.tier??0;
-const holdsRifle=()=>equippedWeapon()?.cls==='sniper'&&wKind()==='bow';
-const holdsKnuckles=()=>equippedWeapon()?.cls==='monk'&&wKind()==='sword';
+const activeWeaponCls=()=>{const it=equippedWeapon();if(!it)return null;if(it.cls)return it.cls;return (P.cls&&P.cls!=='none'&&typeof NEEDW!=='undefined'&&NEEDW[P.cls]===it.kind)?P.cls:null};
+window.activeWeaponCls=activeWeaponCls;
+const holdsRifle=()=>activeWeaponCls()==='sniper'&&wKind()==='bow';
+const holdsKnuckles=()=>activeWeaponCls()==='monk'&&wKind()==='sword';
 // ---------- 1) ไอเทมคทา / ธนู ----------
 KINDS.staff='คทา';KINDS.bow='ธนู';RECIPE.staff={m:3,wood:2};RECIPE.bow={m:2,wood:3};GWB.staff=1.6;GWB.bow=1.4;GK.staff=1;GK.bow=1;
 for(let t=0;t<6;t++)for(const k of ['staff','bow']){const id=k+t;ITEMS[id]={id,kind:k,tier:t,tool:true,name:KINDS[k]+TNAMES[t],stat:(k==='staff'?'โจมตีเวท +':'โจมตีธนู +')+SWATK[t]+(k==='staff'?' · ยิงลูกเวท (INT)':' · ยิงธนู (AGI)')}}

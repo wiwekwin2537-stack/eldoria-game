@@ -73,7 +73,7 @@ function withFlt27(fn,self,args){const it=cwOld27();if(!it)return fn.apply(self,
 {const _db=drawBow6;drawBow6=function(){return withFlt27(_db,this,arguments)}}
 // คทาประจำอาชีพบนหลัง (นักบวช/เนโคร/ผู้อัญเชิญ)
 const BKS27={};
-{const _ti=toolIcon;toolIcon=function(type,tier,sz){if(window.BACKSW7>0&&type==='staff'&&STAFF25.has(P.cls)&&cwOk25()){const key=P.cls+'|'+(tier|0);let c=BKS27[key];if(!c){c=document.createElement('canvas');c.width=c.height=64;const k=c.getContext('2d');const sv=P.tier.sword;P.tier.sword=tier|0;try{k.translate(32,54);k.scale(.95,.95);wpn25(P.cls,k)}catch(e){}P.tier.sword=sv;BKS27[key]=c}return c}return _ti(type,tier,sz)}}
+{const _ti=toolIcon;toolIcon=function(type,tier,sz){const c=window.activeWeaponCls?activeWeaponCls():null;if(window.BACKSW7>0&&type==='staff'&&STAFF25.has(c)&&!window.weaponSkin145?.()){const key=c+'|'+(tier|0);let cv=BKS27[key];if(!cv){cv=document.createElement('canvas');cv.width=cv.height=64;const k=cv.getContext('2d');const sv=P.tier.sword;P.tier.sword=tier|0;try{k.translate(32,54);k.scale(.95,.95);wpn25(c,k)}catch(e){}P.tier.sword=sv;BKS27[key]=cv}return cv}return _ti(type,tier,sz)}}
 // ---------- 4) คืนไอเท็มที่ถูกพักไว้ตอนโหลด (ไอเท็ม Lv.105+/อาวุธอาชีพ) ----------
 window.__CWLOAD27=1;
 

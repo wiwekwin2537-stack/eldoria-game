@@ -76,9 +76,10 @@ const sk58=()=>SK58[window.weaponSkin145?.()]||null;
 {const _fs=fashSword;fashSword=function(id){if(SK58[id])return skCanvas58(id);return _fs(id)};window.fashSword=fashSword}
 {const _ts=toolSpr;toolSpr=function(hx,hy,ang){const S=sk58();if(!S)return _ts(hx,hy,ang);
  if(S.cls!==P.cls||P.tool!=='sword'||S.bow||S.rifle){const sv=FASH.wpn;if(S.cls!==P.cls)FASH.wpn=null;try{return _ts(hx,hy,ang)}finally{FASH.wpn=sv}}
- if(S.staff||FASH.wpn==='w_mage'){staffAt7(hx,hy,ang);return}const t=performance.now()/1000;ctx.save();ctx.translate(hx,hy);ctx.rotate(ang);if(P.dir==='r'&&!S.staff)ctx.scale(-1,1);
- if(S.fist){ctx.drawImage(skCanvas58(FASH.wpn),-12,-12,24,24)}else ctx.drawImage(skCanvas58(FASH.wpn),-23,-36,46,46);
- ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(0,-24,0,0,-24,20);g.addColorStop(0,'rgba('+S.glow+','+(.18+.12*Math.sin(t*4))+')');g.addColorStop(1,'rgba('+S.glow+',0)');ctx.fillStyle=g;ctx.fillRect(-20,-44,40,40);ctx.restore();
+ if(S.staff||FASH.wpn==='w_mage'){const idle=!(window.BACKSW7>0)&&P.at<0;let a=ang;if(idle){const d=P.dir,f=d==='l'?-1:1,s=P.mv?Math.sin(P.t):0;a=(d==='l'||d==='r')?f*(.1+.12*s):(d==='d'?-.06:.06)+.05*s}staffAt7(hx,hy,a);if(idle){const o=orbOf7(hx,hy,a);P.tip={x:o.x,y:o.y,t:performance.now()};ctx.fillStyle='#f1d2b0';ctx.fillRect(hx-3,hy-2.5,6,5)}return}
+ const t=performance.now()/1000;ctx.save();ctx.translate(hx,hy);ctx.rotate(S.fist&&P.at<0?0:ang);if(P.dir==='r'&&!S.staff)ctx.scale(-1,1);
+ if(S.fist){ctx.drawImage(skCanvas58(FASH.wpn),-12,-15,24,24)}else ctx.drawImage(skCanvas58(FASH.wpn),-23,-36,46,46);
+ ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(0,S.fist?0:-24,0,0,S.fist?0:-24,S.fist?12:20);g.addColorStop(0,'rgba('+S.glow+','+(.18+.12*Math.sin(t*4))+')');g.addColorStop(1,'rgba('+S.glow+',0)');ctx.fillStyle=g;ctx.fillRect(S.fist?-12:-20,S.fist?-12:-44,S.fist?24:40,S.fist?24:40);ctx.restore();
  if(Math.random()<.14){const a=ang-Math.PI/2;rfxP(hx+Math.cos(a)*16,hy+Math.sin(a)*16,(Math.random()-.5)*12,-14,.6,S.glow,1.6,'spark')}};window.toolSpr=toolSpr}
 // ธนู/ไรเฟิลแฟชั่น
 const BOWSK58=['#2a1a08','#3aa85a','#ffe08a'];let RIFSK58=null;try{RIFSK58=Object.assign({},TIERS[5]||TIERS[0],{k:'storm',hi:'#e8f4ff',mid:'#3a6ab8',lo:'#1a2a5a',dk:'#0a1028',gl:'#9ad8ff',gd:'#ffe08a'})}catch(e){}

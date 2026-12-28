@@ -61,8 +61,8 @@ function cv104(id){if(CV104[id])return CV104[id];const c=document.createElement(
   for(const [x,y,r] of [[32,13,3.6],[22,4,2.2],[42,4,2.2]]){q.fillStyle='#ffffff';q.beginPath();q.arc(x,y,r,0,7);q.fill();glow(x,y,r*3,S.glow,.8)}}
  else if(id==='w2_ninja'){P_([[29,46],[35,46],[38,22],[32,2],[26,22]],gr(26,0,38,0,['#2a1a3a','#8a6aff','#14081e']),'#06020c',1.2);q.strokeStyle='rgba(220,200,255,.9)';q.lineWidth=.9;q.beginPath();q.moveTo(32,42);q.lineTo(32,8);q.stroke();
   q.fillStyle='#14081e';q.fillRect(29,46,6,12);q.beginPath();q.arc(32,61,4,0,7);q.strokeStyle='#c8b0ff';q.lineWidth=1.6;q.stroke();q.strokeStyle='rgba(190,170,255,.95)';q.lineWidth=1.3;q.beginPath();q.moveTo(36,48);q.lineTo(42,44);q.lineTo(39,40);q.lineTo(46,35);q.stroke();glow(32,24,15,S.glow,.6)}
- else if(id==='w2_paladin'){P_([[28,52],[26,16],[32,4],[38,16],[36,52]],gr(26,0,38,0,['#e8d8a0','#ffffff','#c8a860']),'#3a2a08',1.3);P_([[16,40],[48,40],[48,45],[16,45]],gr(0,40,0,45,['#ffe08a','#a07a20']),'#3a2a08',1.1);
-  q.strokeStyle='rgba(255,240,170,.85)';q.lineWidth=2;q.beginPath();q.arc(32,20,13,0,7);q.stroke();for(let i=0;i<4;i++){feather(16,42,Math.PI+.3+i*.2,9-i);feather(48,42,-.3-i*.2,9-i)}q.fillStyle='#5a3a10';q.fillRect(30.5,52,3,9);glow(32,20,18,S.glow,.6)}
+ else if(id==='w2_paladin'){P_([[28,47],[26,14],[32,3],[38,14],[36,47]],gr(26,0,38,0,['#e8d8a0','#ffffff','#c8a860']),'#3a2a08',1.3);P_([[16,44],[48,44],[48,48],[16,48]],gr(0,44,0,48,['#ffe08a','#a07a20']),'#3a2a08',1.1);
+  q.strokeStyle='rgba(255,240,170,.85)';q.lineWidth=2;q.beginPath();q.arc(32,19,12,0,7);q.stroke();for(let i=0;i<4;i++){feather(16,46,Math.PI+.3+i*.2,9-i);feather(48,46,-.3-i*.2,9-i)}q.fillStyle='#5a3a10';q.fillRect(30.5,48,3,11);q.fillStyle='#ffe08a';q.beginPath();q.arc(32,60,2.2,0,7);q.fill();glow(32,19,18,S.glow,.6)}
  else if(id==='w2_cleric'){q.strokeStyle='#d8b060';q.lineWidth=3;q.beginPath();q.moveTo(32,62);q.lineTo(32,24);q.stroke();q.strokeStyle='#fff6d8';q.lineWidth=1;q.stroke();
   for(let i=0;i<7;i++){const a=-Math.PI/2+(i-3)*.42;q.save();q.translate(32,22);q.rotate(a+Math.PI/2);q.fillStyle=gr(0,-16,0,0,['#ffffff','#ffb0d8','#e05a98']);q.strokeStyle='#8a2a5a';q.lineWidth=.9;q.beginPath();q.ellipse(0,-9,4.4,10,0,0,7);q.fill();q.stroke();q.restore()}
   q.fillStyle='#ffe08a';q.beginPath();q.arc(32,21,4,0,7);q.fill();glow(32,18,18,S.glow,.7)}
@@ -84,9 +84,10 @@ window.cv104=cv104;
 const w104=()=>W104[window.weaponSkin145?.()]||null;
 {const _fs=fashSword;fashSword=function(id){if(W104[id])return cv104(id);return _fs.apply(this,arguments)};window.fashSword=fashSword}
 {const _ts=toolSpr;toolSpr=function(hx,hy,ang){const S=w104();if(!S||S.cls!==P.cls||P.tool!=='sword'||S.bow||S.rifle){if(S&&S.cls!==P.cls){const sv=FASH.wpn;FASH.wpn=null;try{return _ts.apply(this,arguments)}finally{FASH.wpn=sv}}return _ts.apply(this,arguments)}
-  if(S.staff){staffAt7(hx,hy,ang);return}const t=performance.now()/1000;ctx.save();ctx.translate(hx,hy);ctx.rotate(ang);if(P.dir==='r'&&!S.staff)ctx.scale(-1,1);
-  if(S.fist)ctx.drawImage(cv104(FASH.wpn),-12,-12,24,24);else ctx.drawImage(cv104(FASH.wpn),-23,-36,46,46);
-  ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(0,-24,0,0,-24,20);g.addColorStop(0,'rgba('+S.glow+','+(.18+.12*Math.sin(t*4))+')');g.addColorStop(1,'rgba('+S.glow+',0)');ctx.fillStyle=g;ctx.fillRect(-20,-44,40,40);ctx.restore();
+  if(S.staff){const idle=!(window.BACKSW7>0)&&P.at<0;let a=ang;if(idle){const d=P.dir,f=d==='l'?-1:1,s=P.mv?Math.sin(P.t):0;a=(d==='l'||d==='r')?f*(.1+.12*s):(d==='d'?-.06:.06)+.05*s}staffAt7(hx,hy,a);if(idle){const o=orbOf7(hx,hy,a);P.tip={x:o.x,y:o.y,t:performance.now()};ctx.fillStyle='#f1d2b0';ctx.fillRect(hx-3,hy-2.5,6,5)}return}
+  const t=performance.now()/1000;ctx.save();ctx.translate(hx,hy);ctx.rotate(S.fist&&P.at<0?0:ang);if(P.dir==='r'&&!S.staff)ctx.scale(-1,1);
+  if(S.fist)ctx.drawImage(cv104(FASH.wpn),-12,-15,24,24);else ctx.drawImage(cv104(FASH.wpn),-23,-36,46,46);
+  ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(0,S.fist?0:-24,0,0,S.fist?0:-24,S.fist?12:20);g.addColorStop(0,'rgba('+S.glow+','+(.18+.12*Math.sin(t*4))+')');g.addColorStop(1,'rgba('+S.glow+',0)');ctx.fillStyle=g;ctx.fillRect(S.fist?-12:-20,S.fist?-12:-44,S.fist?24:40,S.fist?24:40);ctx.restore();
   if(Math.random()<.14){const a=ang-Math.PI/2;try{rfxP(hx+Math.cos(a)*16,hy+Math.sin(a)*16,(Math.random()-.5)*12,-14,.6,S.glow,1.6,'spark')}catch(e){}}};window.toolSpr=toolSpr}
 // ธนู/ปืนวาดเองทั้งกระบอก
 function bow104(x,y,aim,pull,arrow,sc){const t=performance.now()/1000;ctx.save();ctx.translate(x,y);ctx.rotate(aim);ctx.scale(sc||1,sc||1);const p=Math.min(1,pull||0),sx=-8-p*9; /* v5.61 คันโค้งกลับด้าน: เดิมปลายคันโค้งไปทางเป้า (เหมือนยิงใส่ตัวเอง) → ปลายคันโค้งมาทางคนยิงแบบธนูทุกแบบในเกม · กำ (x=0) อยู่หน้าสุด */
