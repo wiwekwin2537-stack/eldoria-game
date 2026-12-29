@@ -20,16 +20,14 @@ function bodyOff57(st){const p=phase57(st.t/st.l),v=DV57[st.dir]||DV57.r,k=st.k,
  return [st.aim[0]*(1.2*settle-3.2*recoil),.8*settle-st.aim[1]*2*recoil];
 }if(magic){reach=1.2*p.strike*(1-p.recover);y=1.2*Math.sin(p.u*Math.PI)}if(k==='guard'){reach=-2*Math.sin(p.u*Math.PI);y=2*Math.sin(p.u*Math.PI)}if(k==='stomp')y=p.u<.65?-12*Math.sin(p.u/.65*Math.PI):3*Math.sin((p.u-.65)/.35*Math.PI);if(k==='dive')y=p.u<.62?-27*Math.sin(p.u/.62*Math.PI*.5):(-27+27*ease57((p.u-.62)/.18))+2*Math.sin(p.u*Math.PI);return[v[0]*reach,v[1]*reach*.55+y]}
 function arc57(x,y,r,a0,a1,w,alpha,rgb){if(alpha<=0)return;ctx.save();ctx.translate(x,y);ctx.scale(1,.78);ctx.lineCap='round';
- /* Subtle dark contrast under-rim so bright slash pops on light grass/snow too */
- ctx.strokeStyle='rgba(12,8,22,'+(alpha*.28)+')';ctx.lineWidth=w+8;ctx.beginPath();ctx.arc(0,0,r,a0,a1,a1<a0);ctx.stroke();
+ ctx.strokeStyle='rgba(12,8,22,'+(alpha*.26)+')';ctx.lineWidth=w+6;ctx.beginPath();ctx.arc(0,0,r,a0,a1,a1<a0);ctx.stroke();
  ctx.globalCompositeOperation='lighter';
- for(let i=0;i<12;i++){const q=(i+1)/12,t0=a0+(a1-a0)*i/12,t1=a0+(a1-a0)*q;
-  ctx.strokeStyle='rgba('+rgb+','+(alpha*q*.42)+')';ctx.lineWidth=w*q+6;ctx.beginPath();ctx.arc(0,0,r,t0,t1,a1<a0);ctx.stroke();
+ for(let i=0;i<6;i++){const q=(i+1)/6,t0=a0+(a1-a0)*i/6,t1=a0+(a1-a0)*q;
+  ctx.strokeStyle='rgba('+rgb+','+(alpha*q*.45)+')';ctx.lineWidth=w*q+5;ctx.beginPath();ctx.arc(0,0,r,t0,t1,a1<a0);ctx.stroke();
   ctx.strokeStyle='rgba(255,252,240,'+(alpha*q*.95)+')';ctx.lineWidth=Math.max(.8,w*q*.32);ctx.stroke()}
- /* Leading blade tip flare */
  const tx=Math.cos(a1)*r,ty=Math.sin(a1)*r;
- const fl=ctx.createRadialGradient(tx,ty,0,tx,ty,11);fl.addColorStop(0,'rgba(255,255,255,'+alpha+')');fl.addColorStop(.45,'rgba('+rgb+','+(alpha*.75)+')');fl.addColorStop(1,'rgba('+rgb+',0)');
- ctx.fillStyle=fl;ctx.fillRect(tx-11,ty-11,22,22);ctx.restore()}
+ ctx.fillStyle='rgba('+rgb+','+(alpha*.6)+')';ctx.beginPath();ctx.arc(tx,ty,8,0,7);ctx.fill();
+ ctx.fillStyle='rgba(255,255,255,'+alpha+')';ctx.beginPath();ctx.arc(tx,ty,3.5,0,7);ctx.fill();ctx.restore()}
 function overlay57(st,ox,oy){const p=phase57(st.t/st.l),v=DV57[st.dir]||DV57.r,d=st.dir,side=d==='l'||d==='r',f=d==='l'?-1:1,x=P.x+ox,y=P.y+oy,top=EQCOL().TOP,k=st.k,kind=wKind(),sv={tool:P.tool,draw:P.draw,at:P.at},a=Math.atan2(v[1],v[0]);
  ctx.save();try{P.tool='sword';P.draw=true;
   if(kind==='staff'){P.at=p.u;staffParts7(x,y,d,f,top,'all')}

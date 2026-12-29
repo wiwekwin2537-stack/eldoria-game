@@ -148,6 +148,7 @@ if(typeof dmgTxt==='function'){
 }
 if(typeof drawDmgTxt==='function'){
  drawDmgTxt=function(dt){
+  if(!DMGT.length)return;
   const d0=Math.min(.05,dt||.016);
   ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
   for(let i=DMGT.length-1;i>=0;i--){
@@ -258,7 +259,7 @@ if(typeof castUlt==='function'){
  window.castUlt=castUlt;
 }
 
-/* ---------- 4. 3-Layer World VFX Renderer (Decals -> Core Rings/Bolts -> Sparks) ---------- */
+/* ---------- 4. 3-Layer World VFX Renderer (Zero-Work Fast Path when Idle) ---------- */
 function tickAndDrawVfx201(dt){
  /* Idempotent cleanup on scene change or player death */
  if(FB201.lastScene!==D||P.dead){
@@ -267,28 +268,27 @@ function tickAndDrawVfx201(dt){
   window.HITSTOP201=0;FB201.trauma=0;FB201.kx=0;FB201.ky=0;
   return;
  }
+ if(!FB201.decals.length&&!FB201.rings.length&&!FB201.bolts.length&&!FB201.sparks.length)return;
  const d=Math.min(.05,dt||.016);
- /* Layer 3: Ground decals (scorch / cracks / rune echoes in 2.5D perspective) */
+ /* Layer 3: Ground decals (scorch / cracks / rune echoes in 2.5D perspective — zero gradient allocs!) */
  for(let i=FB201.decals.length-1;i>=0;i--){
   const g=FB201.decals[i];g.t+=d;
   if(g.t>=g.l){FB201.decals.splice(i,1);continue}
-  const a=Math.min(1,(g.l-g.t)/.6)*.55;
+  const a=Math.min(1,(g.l-g.t)/.6)*.52;
   ctx.save();ctx.translate(g.x,g.y);ctx.scale(1,.46);ctx.globalAlpha=a;
   if(g.kind==='rune'){
    ctx.strokeStyle='rgba('+g.rgb+',.9)';ctx.lineWidth=2;
    ctx.beginPath();ctx.arc(0,0,g.r,0,7);ctx.stroke();
    ctx.beginPath();ctx.arc(0,0,g.r*.68,0,7);ctx.stroke();
-   for(let k=0;k<6;k++){const ang=g.seed+k*1.047;ctx.beginPath();ctx.moveTo(Math.cos(ang)*g.r*.68,Math.sin(ang)*g.r*.68);ctx.lineTo(Math.cos(ang)*g.r,Math.sin(ang)*g.r);ctx.stroke()}
   }else{
-   const rg=ctx.createRadialGradient(0,0,2,0,0,g.r);
-   rg.addColorStop(0,'rgba(12,6,4,.65)');rg.addColorStop(.6,'rgba('+g.rgb+',.22)');rg.addColorStop(1,'rgba(0,0,0,0)');
-   ctx.fillStyle=rg;ctx.beginPath();ctx.arc(0,0,g.r,0,7);ctx.fill();
-   ctx.strokeStyle='rgba(16,8,4,.75)';ctx.lineWidth=1.8;
+   ctx.fillStyle='rgba(12,6,4,.48)';ctx.beginPath();ctx.arc(0,0,g.r*.8,0,7);ctx.fill();
+   ctx.strokeStyle='rgba(16,8,4,.75)';ctx.lineWidth=1.8;ctx.beginPath();
    for(let k=0;k<5;k++){
     const ang=g.seed+k*1.256;
-    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(ang)*g.r*.55,Math.sin(ang)*g.r*.55);
-    ctx.lineTo(Math.cos(ang+.22)*g.r*.95,Math.sin(ang+.22)*g.r*.95);ctx.stroke();
+    ctx.moveTo(0,0);ctx.lineTo(Math.cos(ang)*g.r*.55,Math.sin(ang)*g.r*.55);
+    ctx.lineTo(Math.cos(ang+.22)*g.r*.95,Math.sin(ang+.22)*g.r*.95);
    }
+   ctx.stroke();
   }
   ctx.restore();
  }

@@ -22,17 +22,19 @@ function check(name, cond) {
 }
 
 // 1. Version & script registration consistency
-check('index.html title is v5.107', html.includes('<title>ตำนานเอลโดเรีย v5.107</title>'));
-check('sw.js cache is eldoria-v5107', sw.includes("const C='eldoria-v5107'"));
-check('No stale ?v=5106 query strings left in index.html', !html.includes('?v=5106'));
-for (const s of ['js/200-ui-hud-craft.js?v=5107', 'js/201-combat-feel-vfx.js?v=5107', 'js/202-monster-boss-craft.js?v=5107']) {
+check('index.html title is v5.108', html.includes('<title>ตำนานเอลโดเรีย v5.108</title>'));
+check('sw.js cache is eldoria-v5108', sw.includes("const C='eldoria-v5108'"));
+check('No stale ?v=5107 query strings left in index.html', !html.includes('?v=5107'));
+for (const s of ['js/200-ui-hud-craft.js?v=5108', 'js/201-combat-feel-vfx.js?v=5108', 'js/202-monster-boss-craft.js?v=5108']) {
   check('index.html loads ' + s, html.includes(s));
 }
 
-// 2. Pillar 1: HUD, ghost bars, radial cooldowns, 128px medallions
+// 2. Pillar 1: HUD, ghost bars, radial cooldowns, 128px medallions + anti-lag guards
 check('UI200 defines ghost bars & radial cooldown CSS', f200.includes('hpGhost200') && f200.includes('mpGhost200') && f200.includes('conic-gradient'));
 check('UI200 upgrades skill medallions to 128px', f200.includes('const S=128') && f200.includes('window.UI200=UI200'));
 check('UI200 does not touch #gm117w button height', !f200.replace(/\/\*[\s\S]*?\*\//g, '').includes('gm117w'));
+check('UI200 has ZERO backdrop-filter blur (mobile GPU killer)', !f200.replace(/\/\*[\s\S]*?\*\//g, '').includes('backdrop-filter'));
+check('UI200 has ZERO forced offsetLeft/offsetWidth layout reflows', !f200.includes('offsetLeft') && !f200.includes('offsetWidth'));
 
 // 3. Pillar 2: WebAudio compressor, MusicDuck, 3-layer SFX keys
 check('011-core uses DynamicsCompressorNode + duckMusic', f011.includes('createDynamicsCompressor') && f011.includes('function duckMusic'));

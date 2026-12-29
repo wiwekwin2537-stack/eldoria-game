@@ -1,5 +1,5 @@
 // ระบบเสียงทั้งหมดสังเคราะห์ด้วย WebAudio (ไม่ต้องมีไฟล์เสียง): เอฟเฟกต์ 3 เลเยอร์ · Compressor กันเสียงแตก · Music Ducking · ดนตรี
-const AU={c:null,scene:'field',last:{},voices:0,maxVoices:28};
+const AU={c:null,scene:'field',last:{},voices:0,maxVoices:18};
 const _clF=f=>Math.max(24,Math.min(18000,Number.isFinite(f)?f:220));
 const _clG=v=>Math.max(.0001,Math.min(1.5,Number.isFinite(v)?v:.05));
 const _clD=d=>Math.max(.012,Math.min(6,Number.isFinite(d)?d:.1));
