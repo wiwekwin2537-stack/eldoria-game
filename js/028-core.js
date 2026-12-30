@@ -21,10 +21,11 @@ function recallTick(dt){if(P.recall<=0)return;
   (document.getElementById('tsr')||{classList:{add(){},remove(){}}}).classList.remove('on');say('วาปกลับเมืองสำเร็จ! เหลือม้วนวาป ×'+inv.scroll);toTown()}}
 // วงเวทใต้เท้า + แสงพุ่งขึ้น + แถบเวลาร่าย (เรียกจาก hero())
 function recallFx(){const u=1-P.recall/P.recallMax,t=performance.now()/1000,x=P.x,y=P.y;ctx.save();ctx.translate(x,y);
- ctx.save();ctx.scale(1,.5);ctx.shadowColor='#bfe0ff';ctx.shadowBlur=12;ctx.strokeStyle='rgba(235,245,255,.95)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,26,0,6.283);ctx.stroke();
+ ctx.save();ctx.scale(1,.5);ctx.strokeStyle='rgba(191,224,255,.35)';ctx.lineWidth=6;ctx.beginPath();ctx.arc(0,0,26,0,6.283);ctx.stroke();
+ ctx.strokeStyle='rgba(235,245,255,.95)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,26,0,6.283);ctx.stroke();
  ctx.rotate(t*1.6);ctx.beginPath();for(let i=0;i<3;i++){const a=i*2.094;ctx.moveTo(Math.cos(a)*16,Math.sin(a)*16);ctx.lineTo(Math.cos(a+2.094)*16,Math.sin(a+2.094)*16)}ctx.stroke();
  ctx.rotate(-t*3.2);ctx.beginPath();ctx.arc(0,0,10+u*6,0,6.283);ctx.stroke();ctx.restore();
- const g=ctx.createLinearGradient(0,0,0,-96);g.addColorStop(0,'rgba(225,240,255,'+(.25+.45*u)+')');g.addColorStop(1,'rgba(200,225,255,0)');ctx.fillStyle=g;ctx.fillRect(-16,-96,32,96);ctx.restore();
+ ctx.fillStyle='rgba(215,236,255,'+(.22+.36*u)+')';ctx.fillRect(-14,-82,28,82);ctx.restore();
  ctx.fillStyle='#000b';ctx.fillRect(x-17,y-70,34,6);ctx.fillStyle='#e8f4ff';ctx.fillRect(x-16,y-69,32*u,4)}
 function buyScroll(){if(inv.coin<RECALL.price){say('เหรียญไม่พอ (ต้องใช้ '+RECALL.price+' เหรียญ)');return}inv.coin-=RECALL.price;inv.scroll++;sfx('coin');refreshInv();say('ซื้อม้วนวาปแล้ว มี ×'+inv.scroll+' (กด 4 หรือ T เพื่อใช้)');if(SHOPK)openShop(SHOPK)}
 // ช่องไอเท็มในแถบด้านล่าง + ช่องในกระเป๋า

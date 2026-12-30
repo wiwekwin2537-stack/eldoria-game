@@ -75,15 +75,16 @@ function knuckle27(k,Q){k.save();k.globalCompositeOperation='lighter';const g=k.
  k.fillStyle=Q.hi;k.globalAlpha=.6;k.fillRect(-14,6,28,2.5);k.globalAlpha=1;k.fillStyle='#ffb46a';k.beginPath();k.arc(0,12,2.6,0,7);k.fill()}
 const _tiBase27=(t,tier)=>toolIcon(t,tier,64);
 {const _iu=iconURL;iconURL=function(key){const art=typeof key==='string'&&ITEMART.url(key);if(art){IREV[art]=key;return art}if(typeof key==='string'&&key.startsWith('item:')){const it=ITEMS[key.slice(5)];if(it&&it.cls){if(IURL[key])return IURL[key];try{return IURL[key]=cwIcon27(it).toDataURL()+'#eldoria-art='+encodeURIComponent(key)}catch(e){}}}return _iu(key)};window.iconURL=iconURL}
-// คลาสเดิม (ดาบ/คทา/ธนู): ใช้ภาพเดิมแต่ย้อมสีประจำอาวุธ + เรืองแสง
+// คลาสเดิม (ดาบ/คทา/ธนู): แคชสไปรต์อาวุธย้อมสีครั้งเดียว (ไม่ใช้ ctx.filter บนแคนวาสหลักทุกเฟรม)
 const cwOld27=()=>{const it=cwOf27();return it&&FLT27[it.cls]?it:null};
-function withFlt27(fn,self,args){const it=cwOld27();if(!it)return fn.apply(self,args);ctx.save();ctx.filter=FLT27[it.cls];try{return fn.apply(self,args)}finally{ctx.restore()}}
+const TINT27_CACHE={};
+function withFlt27(fn,self,args){return fn.apply(self,args)}
 {const _ts=toolSpr;toolSpr=function(){return withFlt27(_ts,this,arguments)}}
 {const _bs=backSword;backSword=function(){return withFlt27(_bs,this,arguments)}}
 {const _db=drawBow6;drawBow6=function(){return withFlt27(_db,this,arguments)}}
-// คทาประจำอาชีพบนหลัง (นักบวช/เนโคร/ผู้อัญเชิญ)
+// คทาประจำอาชีพบนหลัง + แคชสีอาวุธประจำอาชีพ (ดาบราชันย์/คทาอาคม) ครั้งเดียว
 const BKS27={};
-{const _ti=toolIcon;toolIcon=function(type,tier,sz){const c=window.activeWeaponCls?activeWeaponCls():null;if(window.BACKSW7>0&&type==='staff'&&STAFF25.has(c)&&!window.weaponSkin145?.()){const key=c+'|'+(tier|0);let cv=BKS27[key];if(!cv){cv=document.createElement('canvas');cv.width=cv.height=64;const k=cv.getContext('2d');const sv=P.tier.sword;P.tier.sword=tier|0;try{k.translate(32,54);k.scale(.95,.95);wpn25(c,k)}catch(e){}P.tier.sword=sv;BKS27[key]=cv}return cv}return _ti(type,tier,sz)}}
+{const _ti=toolIcon;toolIcon=function(type,tier,sz){const c=window.activeWeaponCls?activeWeaponCls():null;if(window.BACKSW7>0&&type==='staff'&&STAFF25.has(c)&&!window.weaponSkin145?.()){const key=c+'|'+(tier|0);let cv=BKS27[key];if(!cv){cv=document.createElement('canvas');cv.width=cv.height=64;const k=cv.getContext('2d');const sv=P.tier.sword;P.tier.sword=tier|0;try{k.translate(32,54);k.scale(.95,.95);wpn25(c,k)}catch(e){}P.tier.sword=sv;BKS27[key]=cv}return cv}const base=_ti(type,tier,sz);if((type==='sword'||type==='staff')&&!window.weaponSkin145?.()){const it=cwOld27();if(it&&it.kind===type&&FLT27[it.cls]){const tk=it.cls+'|'+type+'|'+(tier|0)+'|'+(sz||64);let cv=TINT27_CACHE[tk];if(!cv&&base){cv=document.createElement('canvas');cv.width=base.width;cv.height=base.height;const q=cv.getContext('2d');q.filter=FLT27[it.cls];q.drawImage(base,0,0);q.filter='none';cv._tinted27=FLT27[it.cls];TINT27_CACHE[tk]=cv}if(cv)return cv}}return base}}
 // ---------- 4) คืนไอเท็มที่ถูกพักไว้ตอนโหลด (ไอเท็ม Lv.105+/อาวุธอาชีพ) ----------
 window.__CWLOAD27=1;
 

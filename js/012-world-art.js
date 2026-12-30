@@ -1,12 +1,9 @@
 /* v5.85 Shared raster artwork. Existing draw functions call this directly; no new render wrappers.
    Collision, movement, equipment, damage and skill timing remain with their original systems. */
-const WORLDART={images:{},cache:new Map(),maxCache:768,ready(k){return !!this.images[k]?.naturalWidth}};
+const WORLDART={pureCode:true,images:{},cache:new Map(),maxCache:768,ready(){return false}};
 window.WORLDART=WORLDART;
-/* v588: เจ้าของสั่ง 2026-10-25 ตัวละครผู้เล่น+NPC กลับเป็นแบบวาดด้วยโค้ดเดิม → ไม่โหลด hero-rig / npc-*-v587 (WORLDART.part/arm/head/npc คืน false → ใช้โค้ดวาดเดิมทุกจุด) */
-/* v589: เจ้าของสั่ง 2026-10-25 ลองขี่แล้วไม่สมจริง (หันหน้า/หลังยังเป็นม้าด้านข้าง · หมาป่า/พยัคฆ์หาย · ออร่าสัตว์ขี่หาย) → สัตว์ขี่กลับเป็นแบบโค้ดเดิม ไม่โหลด mounts-v585 */
-/* v591: เจ้าของสั่ง 2026-10-25 สัตว์เลี้ยง ไก่/วัว/แกะ ของฟาร์ม เอฟเฟกต์สกิล กลับเป็นโค้ด · เก็บภาพฉาก(world) พื้น(terrain) ต้นไม้ แร่ ไอเทม */
-for(const name of ['world','terrain']){const im=new Image();im.decoding='async';im.onload=()=>{if(name==='terrain')try{if(typeof buildGround==='function'){WAVEF.length=0;buildGround()}}catch(e){}};im.src='assets/incoming/'+name+'-v585.png';WORLDART.images[name]=im}
-WORLDART.tile=function(k,n,x,y,w,h){if(!this.ready('terrain'))return false;k.drawImage(this.images.terrain,(n%4)*128,Math.floor(n/4)*128,128,128,x,y,w,h);return true};
+/* v5.110 Pure-Code 100%: zero world/terrain/rig/npc/mount/pet/farm PNG downloads */
+WORLDART.tile=function(){return false};
 /* Whole parts are tinted once and reused. Drawing never reads pixels or allocates a canvas. */
 WORLDART.partImage=function(col,dir,color){if(!this.ready('hero-rig'))return null;const row={d:0,r:1,u:2,l:3}[dir]||0,key=col+'|'+row+'|'+(color||'');let c=this.cache.get(key);if(c){this.cache.delete(key);this.cache.set(key,c);return c}
  c=document.createElement('canvas');c.width=32;c.height=40;const k=c.getContext('2d');k.drawImage(this.images['hero-rig'],col*32,row*40,32,40,0,0,32,40);if(color){const colors=String(color).split(';'),rgb=h=>{const m=/^#([0-9a-f]{6})$/i.exec(h||'');if(!m)return null;const v=parseInt(m[1],16);return[v>>16&255,v>>8&255,v&255]},tint=rgb(colors[0]),skin=rgb(colors[1]),pixels=k.getImageData(0,0,32,40),d=pixels.data;for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const lum=(d[i]+d[i+1]+d[i+2])/3,y=Math.floor(i/4/32);let target=tint,base=105;if(col<2){const warm=d[i]>d[i+1]*1.12&&d[i+1]>d[i+2]*1.12;if(warm&&lum>105){target=skin;base=160}else if(lum<115&&(row===2||y<22)){base=45}else target=null}if(target)for(let j=0;j<3;j++)d[i+j]=Math.max(0,Math.min(255,target[j]*Math.max(.35,Math.min(1.55,lum/base))))}k.putImageData(pixels,0,0)}

@@ -7,12 +7,12 @@
 try{
 const T98=T;
 /* v5.58 ภาพเมือง 2 จาก ChatGPT (ตรวจ/จัดขอบ/ทำพื้นต่อไร้รอยแล้ว) · โหลดไม่ขึ้น → ใช้ภาพวาดด้วยโค้ดเดิม · ตำแหน่งอาคาร/ประตู/ทางเดินเหมือนเดิมทุกจุด */
-const C2ART={src:{b:'assets/city2/buildings-v558.webp',g:'assets/city2/ground-v558.webp'},img:{},ok:{},started:0,
+const C2ART={pureCode:true,src:{},img:{},ok:{},started:1,
  BOX:{weapon:[37,168,309,328],armor:[415,140,322,356],forge:[801,139,317,357],potion:[1192,142,304,354],bank:[31,634,321,374],guild:[405,616,342,392],inn:[791,641,338,367],clock:[1182,611,324,397]},
  SHOP:{gear:'forge',potion:'potion',bank:'bank',guild:'guild',inn:'inn'},
- start(){if(this.started)return;this.started=1;for(const k in this.src){const im=new Image();im.decoding='async';im.onload=()=>{this.ok[k]=1;try{if(this.ok.b&&this.ok.g&&C2.Zm&&!C2.Zm.art558&&!(window.inC2&&inC2()))C2.Zm=null}catch(e){}};im.onerror=()=>{this.ok[k]=0};im.src=this.src[k];this.img[k]=im}},
- ready(k){const im=this.img[k];return this.ok[k]===1&&!!im&&im.naturalWidth>0}};
-window.C2ART=C2ART;setTimeout(()=>{try{if((P.lv|0)>=140)C2ART.start()}catch(e){}},8000);
+ start(){this.started=1},
+ ready(){return false}};
+window.C2ART=C2ART;
 function rng98(s){let a=s>>>0;return ()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296}}
 const sh98=(h,a)=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,f=v=>Math.max(0,Math.min(255,Math.round(a<0?v*(1+a):v+(255-v)*a)));return 'rgb('+f(r)+','+f(g)+','+f(b)+')'};
 // ---------- พื้นผิว ----------

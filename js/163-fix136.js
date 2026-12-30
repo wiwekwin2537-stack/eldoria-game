@@ -198,3 +198,11 @@ REG136.push(['หอคอยบอส+หลังคาบ้านไม่�
  if(!/s\.prop\?visible\(s\.x0,s\.y0,s\.w,s\.h/.test(String(drawTown)))bad.push('drawTown ยังคัด TOWNPROPS ออกด้วย s.x (NaN)');
  const c6=document.getElementById('cut6');if(c6&&getComputedStyle(c6).backdropFilter&&getComputedStyle(c6).backdropFilter!=='none')bad.push('#cut6 ยังมี backdrop-filter เต็มจอ');
  return bad.length?bad.join(' · '):null}]);
+REG136.push(['โค้ดล้วน 100% + อนิเมชั่นฟัน + ไอคอนสมจริง 128px v5.110 (v5110)',()=>{const S=window.SLASH201,I=window.ICON203,bad=[];
+ if(!S||typeof S.drawCrescent!=='function'||typeof S.drawDragoonThrust!=='function'||typeof S.drawMonkPunch!=='function'||typeof S.palette!=='function')bad.push('SLASH201 ไม่ครบ');
+ if(S&&/shadowBlur/.test(String(S.drawCrescent)+String(S.drawDragoonThrust)+String(S.drawMonkPunch)))bad.push('SLASH201 มี shadowBlur');
+ if(!window.ITEMART?.pureCode||!window.TOWNART?.pureCode||!window.TOWNFLOOR?.pureCode||!window.WORLDART?.pureCode||!window.SCENEART?.pureCode)bad.push('ระบบภาพยังไม่เป็นโค้ดล้วน 100%');
+ if(!I||!I.pureCode||typeof I.renderItem!=='function'||typeof I.paintSkill!=='function')bad.push('ICON203 ไม่ครบ');
+ if(I&&(!String(iconURL('item:sword5')).startsWith('data:image/png')||!String(skillIcon('ฟันกากบาทสวรรค์')).startsWith('data:image/png')))bad.push('ICON203 สร้างภาพ PNG ไม่ได้');
+ return bad.length?bad.join(' · '):null}]);
+

@@ -1,6 +1,6 @@
 // ---- ตัวละคร (สไตล์บล็อกแบบในรูปอ้างอิง) ----
 function sword(hx,hy,ang){ctx.save();ctx.translate(hx,hy);ctx.rotate(ang);ctx.translate(0,-4);
- ctx.shadowColor='#2f8bff';ctx.shadowBlur=10;
+ ctx.fillStyle='rgba(47,139,255,.32)';ctx.fillRect(-4,-32,8,30);
  ctx.fillStyle='#1b1d29';ctx.fillRect(-2.5,-30,5,28);
  ctx.beginPath();ctx.moveTo(-2.5,-30);ctx.lineTo(0,-37);ctx.lineTo(2.5,-30);ctx.fill();
  ctx.fillStyle='#8fc6ff';ctx.fillRect(-.8,-30,1.6,27);

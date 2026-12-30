@@ -16,9 +16,17 @@ function cam(mw,mh,oy){const vw=VW/Z,vh=VH/Z,tx=mw<=vw?(mw-vw)/2:Math.max(0,Math
  if(CAMS.k!==k)CAMS={x:tx,y:ty,k};else{const a=1-Math.exp(-9*DT);CAMS.x+=(tx-CAMS.x)*a;CAMS.y+=(ty-CAMS.y)*a}
  const q=v=>Math.round(v*Z*RES)/(Z*RES);return[q(CAMS.x),q(CAMS.y)]}
 const FADE={a:0,c:'#fff'};const fade=c=>{FADE.a=1;FADE.c=c};
-function grade(t,k){if(!SET.grade)return;const cave=k==='cave',g=ctx.createRadialGradient(VW/2,VH/2,150,VW/2,VH/2,430);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,cave?'rgba(0,0,10,.55)':'rgba(8,16,30,.4)');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);
- ctx.fillStyle='rgba(255,196,110,.06)';ctx.fillRect(0,0,VW,VH);
- if(!cave){ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<4;i++){const x=((i*210+t*7)%(VW+240))-120,lg=ctx.createLinearGradient(x,0,x-90,VH);lg.addColorStop(0,'rgba(255,230,160,.07)');lg.addColorStop(1,'rgba(255,230,160,0)');ctx.fillStyle=lg;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+46,0);ctx.lineTo(x-60,VH);ctx.lineTo(x-130,VH);ctx.fill()}ctx.restore()}}
+const GRADE_C={};
+function grade(t,k){if(!SET.grade)return;const cave=k==='cave',key=(cave?'c':'f')+'|'+VW+'|'+VH;
+ let cv=GRADE_C[key];
+ if(!cv){cv=document.createElement('canvas');const gw=Math.max(64,VW>>2),gh=Math.max(64,VH>>2);cv.width=gw;cv.height=gh;const q=cv.getContext('2d');
+  const g=q.createRadialGradient(gw/2,gh/2,Math.min(gw,gh)*.28,gw/2,gh/2,Math.hypot(gw,gh)*.56);
+  g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,cave?'rgba(0,0,10,.55)':'rgba(8,16,30,.38)');
+  q.fillStyle=g;q.fillRect(0,0,gw,gh);
+  if(!cave){q.fillStyle='rgba(255,196,110,.05)';q.fillRect(0,0,gw,gh)}
+  GRADE_C[key]=cv}
+ ctx.drawImage(cv,0,0,VW,VH);
+ if(!cave&&!COARSE&&typeof GQC!=='undefined'&&GQC.lvl==='ultra'){ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,230,160,.035)';for(let i=0;i<3;i++){const x=((i*260+t*7)%(VW+240))-120;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+44,0);ctx.lineTo(x-60,VH);ctx.lineTo(x-124,VH);ctx.fill()}ctx.restore()}}
 // หญ้าโยกตามลม (ลมเป็นคลื่นพัดผ่านแมพ + ใบหญ้าหลบเมื่อตัวละครเดินผ่าน)
 function tufts(x,y,t){const h=hash(x*2.3,y*1.9);if(h>.42)return;const n=h<.18?3:1,gust=Math.sin(x*.35+y*.18-t*1.5)*.5+.5;ctx.lineCap='round';ctx.lineWidth=1.4;
  for(let i=0;i<n;i++){const bx=x*T+4+hash(x+i*3.1,y*1.7)*24,by=y*T+10+hash(y+i*2.3,x*.9)*20,len=7+hash(i,x*y)*8,dx=bx-P.x,dy=by-P.y,dd=Math.hypot(dx,dy),push=dd<28?(1-dd/28)*Math.sign(dx||1)*9:0,sw=(Math.sin(t*2.3+bx*.05)*.6+gust*2.2)*len*.22+push;

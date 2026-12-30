@@ -23,14 +23,8 @@ SCENEREADY.cover=function(){
  return {set:(done,total,text)=>{percent=Math.max(percent,Math.min(99,Math.floor(start+(99-start)*done/total)));if(reuse)B.set(percent,text);else{root.querySelector('.fill106').style.width=percent+'%';root.querySelector('.pc106').textContent=percent+'%';root.querySelector('.st106').textContent=text}},fail:()=>{root.querySelector('.st106').textContent='ยังเตรียมภาพฉากไม่สำเร็จ กรุณาตรวจการเชื่อมต่อแล้วกดลองใหม่';retry.hidden=false},cancel:()=>{if(reuse){B.done=1;clearInterval(B.tick)}root.remove()},close:async()=>{if(reuse){B.allowComplete=true;B.set(100,'ฉากพร้อมแล้ว · กำลังเข้าสู่จุดวาร์ป');B.done=1}else{root.querySelector('.fill106').style.width='100%';root.querySelector('.pc106').textContent='100%';root.querySelector('.st106').textContent='ฉากพร้อมแล้ว · กำลังเข้าสู่จุดวาร์ป'}await new Promise(r=>setTimeout(r,250));root.remove()}};
 };
 SCENEREADY.jobs=function(){
- const jobs=[];for(const key of Object.keys(DECOR560.sheets))jobs.push(()=>DECOR560.load(key));C2ART.start();for(const im of Object.values(C2ART.img))jobs.push(()=>this.image(im).catch(()=>null));for(const s of Object.values(TOWNART.sheets))jobs.push(async()=>{clearTimeout(s.timer);if(s.state!=='ready'){s.state='loading';TOWNART.settled=false}try{await this.image(s.image);s.state='ready';TOWNART.finish()}catch(e){s.state='failed';TOWNART.finish();throw e}});
- jobs.push(async()=>{await this.image(TOWNFLOOR.image);TOWNFLOOR.state='ready'});
- for(const art of [TREEART])jobs.push(async()=>{await this.image(art.image);art.ready=true;art.failed=false});
- const native=new Set(Object.values(ART).filter(i=>i&&typeof i.addEventListener==='function'&&'naturalWidth'in i));for(const im of native)jobs.push(()=>this.image(im));
- const sheets=new Set(ITEMART.sheets.slice(0,2)),keys=[...Object.keys(inv).filter(k=>inv[k]>0),...(QS.slots||[]),...Object.values(P.armor||{}),'item:'+P.tool+(P.tier[P.tool]||0)];
- for(const key of keys){if(typeof key!=='string')continue;const p=ITEMART.positions.get(ITEMART.key(key))||ITEMART.positions.get('item:'+key);if(p)sheets.add(p.sheet)}
- for(const s of sheets)jobs.push(async()=>{if(s.state==='failed'){s.promise=null;s.state='idle'}if(await ITEMART.load(s)!=='ready')throw Error('item');await this.image(s.image)});
- return jobs;
+ /* v5.110 Pure-Code 100%: zero external image downloads to block entry */
+ return [];
 };
 SCENEREADY.enter=function(){
  if(this.task)return this.task;if(this.state==='ready')return Promise.resolve(true);const generation=++this.generation;this.busy=true;this.failed=false;this.state='loading';PAUSED=true;const ui=this.ui=this.cover(),canceled=new Promise(r=>{this.cancelPending=()=>r(null)});

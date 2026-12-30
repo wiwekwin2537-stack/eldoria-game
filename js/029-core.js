@@ -21,10 +21,14 @@ function useSkill(i){if(PAUSED||DOORA.k)return;const S=SKILLS[i];
  else{sfx('heal');P.hp=Math.min(BAL.hp,P.hp+50);SK.fx.push({k:'heal',t:0,l:.7});for(let k=0;k<14;k++)fx.push({x:P.x+(Math.random()-.5)*30,y:P.y-4,vx:0,vy:-60-Math.random()*60,l:.8,c:'110,255,150'});say('💚 เยียวยา เลือด +50')}}
 const skB=[1,2,3].map(n=>document.getElementById('sk'+n));
 skB.forEach((b,i)=>{b.innerHTML='<span class="ic"></span><i class="cd"></i><b class="n"></b><small>'+SKILLS[i].mp+'</small>';b.setAttribute('aria-label',SKILLS[i].name);b.onpointerdown=e=>{e.preventDefault();useSkill(i)}});
+const skU=skB.map(b=>({b,ic:b.querySelector('.ic'),cd:b.querySelector('.cd'),n:b.querySelector('.n'),lo:null,nm:null,em:'',ch:'',nt:''}));
 function skTick(dt){
- for(let i=0;i<3;i++){SK.cd[i]=Math.max(0,SK.cd[i]-dt);const b=skB[i],o=SK.own[i],c=SK.cd[i];
-  b.classList.toggle('lock',!o);b.classList.toggle('nomp',!!o&&P.mp<SKILLS[i].mp);
-  b.querySelector('.ic').textContent=o?SKILLS[i].emoji:'🔒';b.querySelector('.cd').style.height=o&&c>0?(c/SKILLS[i].cd*100)+'%':'0';b.querySelector('.n').textContent=o&&c>0?Math.ceil(c):''}
+ for(let i=0;i<3;i++){SK.cd[i]=Math.max(0,SK.cd[i]-dt);const u=skU[i],o=!!SK.own[i],c=SK.cd[i],nm=o&&P.mp<SKILLS[i].mp;
+  if(u.lo!==!o){u.lo=!o;u.b.classList.toggle('lock',!o)}
+  if(u.nm!==nm){u.nm=nm;u.b.classList.toggle('nomp',nm)}
+  const em=o?SKILLS[i].emoji:'🔒';if(u.em!==em){u.em=em;u.ic.textContent=em}
+  const ch=o&&c>0?Math.round(c/SKILLS[i].cd*100)+'%':'0';if(u.ch!==ch){u.ch=ch;u.cd.style.height=ch}
+  const nt=o&&c>0?String(Math.ceil(c)):'';if(u.nt!==nt){u.nt=nt;u.n.textContent=nt}}
  for(let i=SK.fx.length-1;i>=0;i--){SK.fx[i].t+=dt;if(SK.fx[i].t>=SK.fx[i].l)SK.fx.splice(i,1)}
  for(let i=SK.balls.length-1;i>=0;i--){const b=SK.balls[i];b.t+=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;let gone=b.t>1.1||hit(b.x,b.y);
   if(!gone)for(const s of slimes)if(!s.dead&&Math.hypot(s.x-b.x,s.y-b.y)<22){skHit(s,3,b.x-b.vx*.05,b.y-b.vy*.05);gone=true;break}
@@ -32,10 +36,10 @@ function skTick(dt){
   else if(Math.random()<dt*50)fx.push({x:b.x,y:b.y-14,vx:(Math.random()-.5)*20,vy:-10,l:.3,c:'255,170,60'})}}
 function skDraw(){
  for(const e of SK.fx){const u=e.t/e.l;ctx.save();ctx.globalAlpha=1-u;
-  if(e.k==='spin'){const r=SKILLS[0].r*(.35+.65*u);ctx.strokeStyle='#cfe8ff';ctx.shadowColor='#3a9dff';ctx.shadowBlur=14;ctx.lineWidth=7*(1-u)+2;ctx.beginPath();ctx.ellipse(e.x,e.y-12,r,r*.7,0,0,7);ctx.stroke()}
-  else{const r=22+u*12;ctx.strokeStyle='#8dffa8';ctx.shadowColor='#4fe08a';ctx.shadowBlur=12;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(P.x,P.y,r,r*.5,0,0,7);ctx.stroke()}
+  if(e.k==='spin'){const r=SKILLS[0].r*(.35+.65*u),lw=7*(1-u)+2;ctx.strokeStyle='rgba(58,157,255,.42)';ctx.lineWidth=lw+6;ctx.beginPath();ctx.ellipse(e.x,e.y-12,r,r*.7,0,0,7);ctx.stroke();ctx.strokeStyle='#cfe8ff';ctx.lineWidth=lw;ctx.stroke()}
+  else{const r=22+u*12;ctx.strokeStyle='rgba(79,224,138,.4)';ctx.lineWidth=8;ctx.beginPath();ctx.ellipse(P.x,P.y,r,r*.5,0,0,7);ctx.stroke();ctx.strokeStyle='#8dffa8';ctx.lineWidth=3;ctx.stroke()}
   ctx.restore()}
- for(const b of SK.balls){ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(b.x,b.y-16,1,b.x,b.y-16,16);g.addColorStop(0,'rgba(255,240,170,1)');g.addColorStop(.4,'rgba(255,140,40,.8)');g.addColorStop(1,'rgba(255,80,20,0)');ctx.fillStyle=g;ctx.fillRect(b.x-18,b.y-34,36,36);ctx.restore()}}
+ if(SK.balls.length){ctx.save();ctx.globalCompositeOperation='lighter';for(const b of SK.balls){const bx=b.x,by=b.y-16;ctx.fillStyle='rgba(255,95,25,.35)';ctx.beginPath();ctx.arc(bx,by,15,0,7);ctx.fill();ctx.fillStyle='rgba(255,155,45,.75)';ctx.beginPath();ctx.arc(bx,by,9,0,7);ctx.fill();ctx.fillStyle='#fff4b8';ctx.beginPath();ctx.arc(bx,by,4.5,0,7);ctx.fill()}ctx.restore()}}
 {const _rt=recallTick;recallTick=function(dt){_rt(dt);skTick(dt)};const _dg=drawGhosts;drawGhosts=function(){skDraw();_dg()}}
 addEventListener('keydown',e=>{if(e.repeat||e.key.length!==1)return;const i='567'.indexOf(e.key);if(i>=0)useSkill(i)});
 // ซื้อสกิล
