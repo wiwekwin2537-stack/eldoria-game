@@ -50,7 +50,7 @@ function drawDrops(){for(const d of drops){const px=Math.round(d.x),py=Math.roun
   else if(t==='wood'){ctx.save();ctx.translate(px,yy);ctx.rotate(d.x*.3);ctx.fillStyle='#8a5a2e';ctx.fillRect(-7,-3,14,6);ctx.fillStyle='#d9b27a';ctx.fillRect(-7,-3,3,6);ctx.restore()}
   else if(OREKEYS.includes(t)){ctx.drawImage(OSPR[t],px-7,yy-7,14,14)}
   else if(t==='apple'){ctx.fillStyle='#c0392b';ctx.beginPath();ctx.arc(px,yy,4.5,0,7);ctx.fill();ctx.fillStyle='#4fae3a';ctx.fillRect(px,yy-7,3,2)}
-  else{ctx.save();ctx.shadowColor='#6cf';ctx.shadowBlur=8;ctx.fillStyle='#5ec8ff';ctx.beginPath();ctx.moveTo(px-5,yy-3);ctx.lineTo(px+5,yy-3);ctx.lineTo(px,yy+6);ctx.closePath();ctx.fill();ctx.fillStyle='#d6f4ff';ctx.fillRect(px-3,yy-3,6,2);ctx.restore()}}}
+  else{ctx.fillStyle='rgba(94,200,255,.32)';ctx.beginPath();ctx.arc(px,yy+1,7.5,0,7);ctx.fill();ctx.fillStyle='#5ec8ff';ctx.beginPath();ctx.moveTo(px-5,yy-3);ctx.lineTo(px+5,yy-3);ctx.lineTo(px,yy+6);ctx.closePath();ctx.fill();ctx.fillStyle='#d6f4ff';ctx.fillRect(px-3,yy-3,6,2)}}}
 
 // ---------- ข้อความ "ได้รับ" เวลาเก็บของ ----------
 const picksEl=document.createElement('div');picksEl.id='picks';gid('wrap').appendChild(picksEl);
@@ -1747,21 +1747,24 @@ function slideAxis(dx,dy){const sp=Math.abs(dx||dy);for(const k of [3,6,9,12])fo
 
 // ---------- 9) กลางวัน / กลางคืน (1 วันในเกม = 12 นาทีจริง) ----------
 const DAY={t:((srvNow()/1000)%720)/720*24,len:720};/* v5.11: เวลาในเกมอิงนาฬิกาเซิร์ฟเวอร์ — ทุกคนเห็นเวลาเดียวกัน */// t = ชั่วโมงในเกม
-let NLc=null,NLk=null;
+let NLc=null,NLk=null,NLp=null,NLg=null;
 const dayDark=h=>{if(h>=7&&h<17)return 0;if(h>=17&&h<20)return (h-17)/3;if(h>=5&&h<7)return 1-(h-5)/2;return 1};
 function nightLayer(){const h=DAY.t,dk=dayDark(h);if(dk<=.01&&!(h>=16&&h<19))return;
- const w=Math.ceil(VW/2),hh=Math.ceil(VH/2);if(!NLc||NLc.width!==w||NLc.height!==hh){NLc=document.createElement('canvas');NLc.width=w;NLc.height=hh;NLk=NLc.getContext('2d')}
- const k=NLk;k.globalCompositeOperation='source-over';k.clearRect(0,0,w,hh);
+ const div=COARSE||(typeof GQC!=='undefined'&&(GQC.lvl==='low'||GQC.lvl==='med'))?4:2;
+ const w=Math.ceil(VW/div),hh=Math.ceil(VH/div);if(!NLc||NLc.width!==w||NLc.height!==hh){NLc=document.createElement('canvas');NLc.width=w;NLc.height=hh;NLk=NLc.getContext('2d')}
+ if(!NLp){NLp=document.createElement('canvas');NLp.width=NLp.height=64;const q=NLp.getContext('2d'),g=q.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=g;q.fillRect(0,0,64,64)}
+ if(!NLg){NLg=document.createElement('canvas');NLg.width=NLg.height=64;const q=NLg.getContext('2d'),g=q.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,200,90,.65)');g.addColorStop(1,'rgba(255,160,40,0)');q.fillStyle=g;q.fillRect(0,0,64,64)}
+ const k=NLk;k.globalCompositeOperation='source-over';k.globalAlpha=1;k.clearRect(0,0,w,hh);
  const sunset=h>=16&&h<19.5?Math.sin(Math.min(1,(h-16)/3.5)*Math.PI):0;
  k.fillStyle='rgba('+Math.round(10+60*sunset)+','+Math.round(16+20*sunset)+','+Math.round(48-20*sunset)+','+(.58*dk+.12*sunset)+')';k.fillRect(0,0,w,hh);
- if(dk>.05){k.globalCompositeOperation='destination-out';const cm=window.LASTCAM||[0,0],L=(wx,wy,r,a)=>{const sx=(wx-cm[0])*Z/2,sy=(wy-cm[1])*Z/2,rr=r*Z/2;if(sx<-rr||sy<-rr||sx>w+rr||sy>hh+rr)return;const g=k.createRadialGradient(sx,sy,0,sx,sy,rr);g.addColorStop(0,'rgba(0,0,0,'+a+')');g.addColorStop(1,'rgba(0,0,0,0)');k.fillStyle=g;k.fillRect(sx-rr,sy-rr,rr*2,rr*2)};
+ if(dk>.05){k.globalCompositeOperation='destination-out';const cm=window.LASTCAM||[0,0],L=(wx,wy,r,a)=>{const sx=(wx-cm[0])*Z/div,sy=(wy-cm[1])*Z/div,rr=r*Z/div;if(sx<-rr||sy<-rr||sx>w+rr||sy>hh+rr)return;k.globalAlpha=a;k.drawImage(NLp,sx-rr,sy-rr,rr*2,rr*2)};
   L(P.x,P.y-20,150,.85*dk);
-  if(D&&D.town){for(const [lx,ly] of LAMP_DATA)L(lx*T+16,ly*T-22,110,.9);if(!D.city2)for(const p of TOWNLIFE.lightSources())L(p.x,p.y,p.r*4,.85);L(PAD.x,PAD.y,120,.8);L(22*T,13*T,90,.5)}
+  if(D&&D.town){for(const [lx,ly] of LAMP_DATA)L(lx*T+16,ly*T-22,110,.9);if(!D.city2&&div===2&&!(typeof SET!=='undefined'&&SET.liteArt))for(const p of TOWNLIFE.lightSources())L(p.x,p.y,p.r*4,.85);L(PAD.x,PAD.y,120,.8);L(22*T,13*T,90,.5)}
   else if(!D){L(ZG.x,ZG.y,130,.9);L(WC.x,WC.y,120,.7)}
   else if(D&&D.zone){for(const m of D.mobs)if(m.f==='wisp')L(m.x,m.y-18,80,.7)}
-  k.globalCompositeOperation='source-over'}
+  k.globalAlpha=1;k.globalCompositeOperation='source-over'}
  ctx.drawImage(NLc,0,0,VW,VH);
- if(dk>.3&&D&&D.town){const cm=window.LASTCAM||[0,0];ctx.globalCompositeOperation='lighter';for(const [lx,ly] of LAMP_DATA){const sx=(lx*T+16-cm[0])*Z,sy=(ly*T-22-cm[1])*Z;if(sx<-40||sy<-40||sx>VW+40||sy>VH+40)continue;const g=ctx.createRadialGradient(sx,sy,0,sx,sy,26*Z);g.addColorStop(0,'rgba(255,200,90,'+(.45*dk)+')');g.addColorStop(1,'rgba(255,160,40,0)');ctx.fillStyle=g;ctx.fillRect(sx-30*Z,sy-30*Z,60*Z,60*Z)}ctx.globalCompositeOperation='source-over'}
+ if(dk>.3&&D&&D.town){const cm=window.LASTCAM||[0,0],sz=26*Z;ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.7*dk;for(const [lx,ly] of LAMP_DATA){const sx=(lx*T+16-cm[0])*Z,sy=(ly*T-22-cm[1])*Z;if(sx<-40||sy<-40||sx>VW+40||sy>VH+40)continue;ctx.drawImage(NLg,sx-sz,sy-sz,sz*2,sz*2)}ctx.restore()}
  if(dk>.5&&!D){const t=performance.now()/1000;for(let i=0;i<18;i++){const x=((i*97.3+t*12*(i%3+1))%VW+VW)%VW,y=((i*53.1+Math.sin(t*.7+i)*30)%VH+VH)%VH,a=(Math.sin(t*2.5+i*1.7)+1)/2;ctx.fillStyle='rgba(220,255,140,'+(a*.8*dk)+')';ctx.fillRect(x,y,2,2)}}}
 {const _c2=cam;cam=function(a,b,c){const r=_c2(a,b,c);window.LASTCAM=r;return r}}
 {const _g=grade;grade=function(t,k){_g(t,k);nightLayer()}}
@@ -1866,7 +1869,7 @@ function prop(fn,base,x0,y0,w,h,treeArt,townArt){const c=document.createElement(
  if(townArt)TOWNART.watch(()=>{k.clearRect(x0,y0,w,h);fn(k)});
  if(treeArt&&!TREEART.ready&&!TREEART.failed)TREEART.pending.push(()=>{k.clearRect(x0,y0,w,h);fn(k)})}
 {const _bt=buildTown;buildTown=function(){TOWNPROPS.length=0;_bt();D.stalls=STALL_DATA.concat(TOWNPROPS)}}
-{const _ds=drawStall;drawStall=function(s,t){if(!s.prop)return _ds(s,t);const behind=P.y<s.base&&P.y>s.y0+20&&P.x>s.x0+8&&P.x<s.x0+s.w-8;if(behind)ctx.globalAlpha=.55;if(!window.TOWNLIFE||!TOWNLIFE.drawProp(ctx,s))ctx.drawImage(s.cv,s.x0,s.y0);ctx.globalAlpha=1}}
+{const _ds=drawStall;drawStall=function(s,t){if(!s.prop)return _ds(s,t);const behind=P.y<s.base&&P.y>s.y0+20&&P.x>s.x0+8&&P.x<s.x0+s.w-8;if(behind)ctx.globalAlpha=(s.townVisual&&s.townVisual.roof>0)?.88:.55;if(!window.TOWNLIFE||!TOWNLIFE.drawProp(ctx,s))ctx.drawImage(s.cv,s.x0,s.y0);ctx.globalAlpha=1}}
 
 // ---------- 2) สไลม์: ป้ายชื่อ + หลอดเลือดแบบเดียวกับมอนอื่น ----------
 drawSlime=function(s){if(!s.max)s.max=s.hp;const k=1+((s.lv||1)-1)*.07;ctx.save();ctx.translate(s.x,s.y);ctx.scale(k,k);ctx.translate(-s.x,-s.y);_dsl({...s,hp:99});ctx.restore();
@@ -4029,13 +4032,15 @@ setInterval(()=>{const e=gid('secinfo');if(e&&!menuEl.hidden)e.textContent='เ�
 {const _o=openSkw;openSkw=function(tab){const small=Math.min(innerWidth,innerHeight)<500;if(small&&!SKW._z){SKW.zoom=1.9;SKW._z=1}_o(tab)}}
 
 // ---------- 1) ลื่นขึ้น ----------
-if(SET.fpsCap===undefined)SET.fpsCap=COARSE?30:60;
+if(SET.fpsCap===undefined||(!SET.fps60v109&&COARSE&&SET.fpsCap===30&&(navigator.hardwareConcurrency||4)>=4)){SET.fpsCap=(!COARSE||(navigator.hardwareConcurrency||4)>=4)?60:30;SET.fps60v109=1;saveSet()}
 {const lab=document.createElement('label');lab.innerHTML='อัตราเฟรม<select data-fc><option value="60">60 FPS (ลื่นสุด)</option><option value="30">30 FPS (ประหยัดแบต/เครื่องไม่ร้อน)</option></select>';
- const q=menuEl.querySelector('[data-gq]');q&&q.parentNode.parentNode.insertBefore(lab,q.parentNode.nextSibling);const s=lab.querySelector('select');s.value=String(SET.fpsCap);s.onchange=e=>{e.stopPropagation();SET.fpsCap=+s.value;saveSet();say('อัตราเฟรม '+SET.fpsCap+' FPS')}}
-addEventListener(window.FM_LOADING?'eldoria:ready':'DOMContentLoaded',()=>{if(typeof window.frame!=='function')return;const _f=window.frame;let lastT=0;window.frame=function(now){if(SET.fpsCap===30&&now-lastT<30){requestAnimationFrame(window.frame);return}lastT=now;return _f(now)}});
-// โหมดต่ำ: ความละเอียดต่ำลงอีก · อนุภาคน้อยลง
-GQ.low.res=.6;GQ.low.fx=30;GQ.low.mm=10;GQ.med.res=.85;
-if(SET.gq==='auto'&&GQC.lvl==='low')applyGQ('low',true);
+ const q=menuEl.querySelector('[data-gq]');q&&q.parentNode.parentNode.insertBefore(lab,q.parentNode.nextSibling);const s=lab.querySelector('select');s.value=String(SET.fpsCap);s.onchange=e=>{e.stopPropagation();SET.fpsCap=+s.value;saveSet();say('อัตราเฟรม '+SET.fpsCap+' FPS')}
+ const la=document.createElement('label');la.innerHTML='โหมดภาพเบา (วาดโค้ดล้วน)<input type="checkbox" data-la'+(SET.liteArt?' checked':'')+'>';
+ lab.parentNode.insertBefore(la,lab.nextSibling);la.querySelector('input').onchange=e=>{e.stopPropagation();SET.liteArt=e.target.checked;saveSet();try{if(typeof TWR42!=='undefined')TWR42.art=null;if(D&&D.town&&!D.shop&&!D.city2){buildTown();mkMini(dcv,TW,TH,2.6)}}catch(_){}say(SET.liteArt?'⚡ เปิดโหมดภาพเบา (วาดโค้ดล้วน)':'🖼️ เปิดภาพอาคารเต็มรูปแบบ')}}
+addEventListener(window.FM_LOADING?'eldoria:ready':'DOMContentLoaded',()=>{if(typeof window.frame!=='function')return;const _f=window.frame;let lastT=0;window.frame=function(now){const lim=SET.fpsCap===30?29:11.5;if(now-lastT<lim){requestAnimationFrame(window.frame);return}lastT=now;return _f(now)}});
+// โหมดต่ำ/กลาง: ความละเอียดและเอฟเฟกต์เหมาะกับมือถือ
+GQ.low.res=.6;GQ.low.fx=30;GQ.low.mm=10;GQ.med.res=.85;if(COARSE){GQ.med.grass=false;GQ.med.mm=6}
+if(SET.gq==='auto'&&(GQC.lvl==='low'||GQC.lvl==='med'))applyGQ(GQC.lvl,true);
 // มอนในเหมืองที่อยู่ไกลและยังไม่เห็นเรา = หยุดคิด
 {const _um=updMob;updMob=function(m,dt){if(D&&D.zone&&!D.dg&&!m.boss&&!m.aggro&&Math.abs(m.x-P.x)+Math.abs(m.y-P.y)>900)return;return _um(m,dt)}}
 
@@ -4820,7 +4825,7 @@ setInterval(()=>{for(const b of document.querySelectorAll('#acts .sk')){const n=
 .p6w .fit .it{display:flex;flex-direction:column;gap:5px;padding:8px;border-radius:12px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.12)}
 .p6w .fit .it.own{border-color:#8fe08a}.p6w .fit .it.wear{border-color:#ffe9a0;box-shadow:0 0 10px rgba(255,233,160,.35)}
 .p6w .fit .it canvas,.p6w .fit .it img{width:100%;height:96px;object-fit:contain;border-radius:9px;background:radial-gradient(circle at 50% 60%,#4a3a6a,#1a1428)}
-#cut6{position:absolute;inset:0;z-index:40;pointer-events:none;background:#000;opacity:0;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#cut6{position:absolute;inset:0;z-index:40;pointer-events:none;background:#000;opacity:0;display:none}
 .p6w .bd>.col{overflow-y:auto}.p6w .lst{min-height:76px}
 #pa6pv canvas{display:block;margin:0 auto;width:auto;max-width:100%;height:auto;max-height:120px;border-radius:10px}
 @media (max-height:440px){#pa6pv canvas{max-height:64px}.p6w .card{padding:6px}.p6w .ln{padding:3px 6px;margin:2px 0;font-size:11.5px}.p6w .bd{padding:6px;gap:6px}.p6w .slot{width:50px;height:50px}.p6w .slot img{width:42px;height:42px}.p6w .fit .it canvas,.p6w .fit .it img{height:70px}}
@@ -5049,9 +5054,9 @@ window.lostGet=i=>{const e=LOST.L[i];if(!e)return;const c=lostCost(e);if(inv.coi
 // 5) ประตูแบบภาพตัด: เดินถึงหน้าประตู → ดำ+เบลอ → อยู่ในร้าน
 // =====================================================================
 const cut6=document.createElement('div');cut6.id='cut6';gid('wrap').appendChild(cut6);
-const CUT={a:0,to:0,sp:2};
-setInterval(()=>{if(Math.abs(CUT.a-CUT.to)<.01){CUT.a=CUT.to}else CUT.a+=(CUT.to-CUT.a)*.28;cut6.style.opacity=CUT.a.toFixed(3)},16);
-function cutTo(a){CUT.to=a}window.cutTo=cutTo;
+const CUT={a:0,to:0,sp:2,vis:false};
+setInterval(()=>{const show0=CUT.a>.005;if(CUT.a===CUT.to&&show0===CUT.vis)return;if(Math.abs(CUT.a-CUT.to)<.01){CUT.a=CUT.to}else CUT.a+=(CUT.to-CUT.a)*.28;const show=CUT.a>.005;if(show!==CUT.vis){CUT.vis=show;cut6.style.display=show?'':'none'}if(show)cut6.style.opacity=CUT.a.toFixed(3)},16);
+function cutTo(a){CUT.to=a;if(a>.005&&!CUT.vis){CUT.vis=true;cut6.style.display=''}}window.cutTo=cutTo;
 {const _dt=doorTick;doorTick=function(dt){const d=D&&D.doors&&D.doors.find(q=>q.id===DOORA.k);_dt(dt);if(d&&DOORA.k){if(P.y<d.cy-4)P.y=d.cy-4;if(DOORA.t>.35)cutTo(1)}}}
 {const _es=enterShop;enterShop=function(id){const r=_es(id);FADE.a=0;CUT.a=1;CUT.to=1;setTimeout(()=>cutTo(0),180);return r}}
 {const _ls=leaveShop;leaveShop=function(silent){if(!silent){CUT.a=1;CUT.to=1;setTimeout(()=>cutTo(0),200)}const r=_ls(silent);FADE.a=0;return r}}

@@ -17,6 +17,7 @@ SCENEART.present=function(el,zone){
  this.load(key);
 };
 SCENEART.warm=async function(){
+ if(typeof COARSE!=='undefined'&&COARSE)return;
  const connection=navigator.connection;
  if(connection&&(connection.saveData||/^(slow-2g|2g)$/.test(connection.effectiveType)))return;
  for(const key of Object.keys(this.sources)){if(document.hidden)break;await this.load(key)}

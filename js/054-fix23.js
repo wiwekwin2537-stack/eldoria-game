@@ -27,7 +27,7 @@ function fancyPlate23(tier,x,y,name,lv,t){ctx.save();ctx.font='bold 11px system-
  // กรอบเรืองแสงไล่สี
  const hue=(t*60)%360,gr=ctx.createLinearGradient(px,0,px+w,0);
  if(leg){gr.addColorStop(0,'hsl('+hue+',95%,65%)');gr.addColorStop(.5,'#fff2a0');gr.addColorStop(1,'hsl('+((hue+180)%360)+',95%,65%)')}else{gr.addColorStop(0,'#7ad8ff');gr.addColorStop(.5,'#e0f6ff');gr.addColorStop(1,'#b48cff')}
- ctx.shadowColor=leg?'rgba(255,210,80,.9)':'rgba(120,200,255,.8)';ctx.shadowBlur=8+3*Math.sin(t*4);ctx.strokeStyle=gr;ctx.lineWidth=2.2;rr(ctx,px-1.5,py-1.5,w+3,h+3,10);ctx.stroke();ctx.shadowBlur=0;
+ ctx.strokeStyle=leg?'rgba(255,210,80,.35)':'rgba(120,200,255,.32)';ctx.lineWidth=4.6;rr(ctx,px-1.5,py-1.5,w+3,h+3,10);ctx.stroke();ctx.strokeStyle=gr;ctx.lineWidth=2.2;rr(ctx,px-1.5,py-1.5,w+3,h+3,10);ctx.stroke();
  // อัญมณีหัวท้าย
  for(const gx of [px-1.5,px+w+1.5]){ctx.fillStyle=leg?'#ff4a8a':'#7ad8ff';ctx.strokeStyle='#fff';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(gx,py+h/2-4);ctx.lineTo(gx+3,py+h/2);ctx.lineTo(gx,py+h/2+4);ctx.lineTo(gx-3,py+h/2);ctx.closePath();ctx.fill();ctx.stroke()}
  // แถบแสงวิ่งผ่าน
@@ -43,7 +43,7 @@ function fancyPlate23(tier,x,y,name,lv,t){ctx.save();ctx.font='bold 11px system-
 {const _dt=drawTtl20;drawTtl20=function(id,x,y){const tier=TIER23[id],t=TTLMAP20[id];if(!tier||!t)return _dt(id,x,y);const tm=performance.now()/1000;ctx.save();
   ctx.font='900 '+(tier==='leg'?10:9.5)+'px system-ui,"Noto Sans Thai",sans-serif';ctx.textAlign='center';const s='[ '+t[1]+' ]',w=ctx.measureText(s).width;
   const g=ctx.createLinearGradient(x-w/2,0,x+w/2,0);if(tier==='leg'){const h=(tm*50)%360;g.addColorStop(0,t[2]);g.addColorStop(.5,'#ffffff');g.addColorStop(1,'hsl('+h+',90%,70%)')}else{g.addColorStop(0,t[2]);g.addColorStop(1,'#ffffff')}
-  ctx.lineWidth=3.2;ctx.strokeStyle='rgba(0,0,0,.85)';ctx.strokeText(s,x,y);ctx.shadowColor=t[2];ctx.shadowBlur=tier==='leg'?8+3*Math.sin(tm*3):5;ctx.fillStyle=g;ctx.fillText(s,x,y);ctx.restore()}}
+  ctx.lineWidth=3.2;ctx.strokeStyle='rgba(0,0,0,.85)';ctx.strokeText(s,x,y);ctx.fillStyle=g;ctx.fillText(s,x,y);ctx.restore()}}
 // วาดป้ายหรูทับป้ายเดิม (ของเราและผู้เล่นอื่น)
 {const _nt=nameTag;nameTag=function(){_nt();try{if(!P.name||P.dead)return;const id=window.__IN_OTHER8?window.__OTTL20:myTtl20(),tier=TIER23[id];if(tier)fancyPlate23(tier,Math.round(P.x),Math.round(P.y),P.name,P.lv,performance.now()/1000)}catch(e){}}}
 

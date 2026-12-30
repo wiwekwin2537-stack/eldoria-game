@@ -69,14 +69,15 @@ function twrArt42(){const W=200,H=300,c=document.createElement('canvas');c.width
  k.fillStyle='#2a1a3a';k.strokeStyle='#d8a83a';k.lineWidth=2;const pw=96;k.fillRect(cx-pw/2,dy0-26,pw,17);k.strokeRect(cx-pw/2,dy0-26,pw,17);k.fillStyle='#ffe9a0';k.font='bold 11px system-ui,"Noto Sans Thai",sans-serif';k.textAlign='center';k.fillText('🗼 หอคอยบอส',cx,dy0-13);
  return c}
 function twrPlace42(){if(!(D&&D.town&&dcv)||D.twr42)return;D.twr42=1;try{const k=dcv.getContext('2d'),{bx,by,bw,bh}=TWR42;
-  for(let y=by-1;y<by+bh+1;y++)for(let x=bx-1;x<bx+bw+1;x++){if(D.road&&D.road.has(y*TW+x))continue;if(x<0||y<0||x>=TW||y>=TH)continue;k.drawImage(grassV[gv(x,y)],x*T,y*T)}
+  const gTile=window.TOWNFLOOR&&TOWNFLOOR.state==='ready'?TOWNFLOOR.tile('grass'):null;
+  for(let y=by-1;y<by+bh+1;y++)for(let x=bx-1;x<bx+bw+1;x++){if(D.road&&D.road.has(y*TW+x))continue;if(x<0||y<0||x>=TW||y>=TH)continue;if(gTile)k.drawImage(gTile,(x%4)*T,(y%4)*T,T,T,x*T,y*T,T,T);else k.drawImage(grassV[gv(x,y)],x*T,y*T)}
   for(let y=by;y<by+bh;y++)for(let x=bx;x<bx+bw;x++)if(dm[y])dm[y][x]=1;
   if(!TWR42.art)TWR42.art=twrArt42();const A=TWR42.art,x0=TWR42.dx-A.width/2,y0=TWR42.dy+8-A.height;
   if(window.prop){prop(kk=>kk.drawImage(A,x0,y0),TWR42.dy+6,x0,y0,A.width,A.height,false,true);const pr=TOWNPROPS[TOWNPROPS.length-1];if(pr&&window.TOWNLIFE){pr.townVisual={role:'tower',x:x0,y:y0,w:A.width,h:A.height};TOWNLIFE.register('tower',x0,y0,A.width,A.height)}if(D.stalls&&pr&&!D.stalls.includes(pr))D.stalls.push(pr)}else k.drawImage(A,x0,y0);
   try{mkMini(dcv,TW,TH,2.6)}catch(e){}}catch(e){console.warn('[twr42]',e)}}
 // v4.51: เมืองที่สร้างก่อนแพตช์นี้โหลด (เข้าเกมครั้งแรก) ไม่มีหอคอย → วางซ้ำได้ทุกเมื่อแบบไม่ซ้อน (D.twr42)
 {const _bt=buildTown;buildTown=function(){_bt();twrPlace42()}}setInterval(()=>{try{twrPlace42()}catch(e){}},1000);
-const twrNear42=()=>D&&D.town&&Math.abs(P.x-TWR42.dx)<30&&P.y>TWR42.dy-6&&P.y<TWR42.dy+34;
+const twrNear42=()=>D&&D.town&&!D.city2&&!D.shop&&Math.abs(P.x-TWR42.dx)<40&&P.y>TWR42.dy-10&&P.y<TWR42.dy+42;
 {const _it=interact;interact=function(){if(twrNear42()){try{openTower10()}catch(e){}return true}return _it.apply(this,arguments)}}
 
 // =================== C) แมพป่าคั่น 3 แมพ (ใหญ่ 88×60) ===================
@@ -158,8 +159,9 @@ const backNear42=()=>{const Z=D&&D.zone;if(!Z||D.dg)return false;const i=chIdx42
   if(backNear42()){go42(CH42[i-1],'gate');return true}}}catch(e){}return _it.apply(this,arguments)}}
 {const _l=window.dgExitLbl11;window.dgExitLbl11=function(){try{const Z=D&&D.zone;if(Z&&!D.dg){const i=chIdx42(Z.Zd.id);if(i>=1){const p=ZONES[NZI15[CH42[i-1]]];return 'กด E / ⚔️ กลับ '+p.e+' '+p.n}}}catch(e){}return _l.apply(this,arguments)}}
 // วาดประตูไปแมพถัดไป + เดินชนประตู = ไปต่อ
+{const _dp=drawDoorPrompt;drawDoorPrompt=function(t){_dp(t);if(twrNear42())plate7('กด E / ⚔️ เข้าหอคอยบอส 🗼',TWR42.dx,TWR42.dy-74,'#ffe27a')};window.drawDoorPrompt=drawDoorPrompt}
 HERO_PIPE.add('fix42_gates',{when:()=>!!((D&&D.town&&TWR42)||(D&&D.zone&&D.zone.gate42&&!D.dg)),before(){try{const Z=D&&D.zone;
- if(D&&D.town&&TWR42){if(twrNear42())plate7('กด E / ⚔️ เข้าหอคอยบอส 🗼',TWR42.dx,TWR42.dy-74,'#ffe27a');
+ if(D&&D.town&&TWR42&&!D.city2){
   const t=performance.now()/1000;ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(TWR42.dx,TWR42.dy-28,0,TWR42.dx,TWR42.dy-28,40);g.addColorStop(0,'rgba(190,120,255,'+(.22+.12*Math.sin(t*2.4))+')');g.addColorStop(1,'rgba(150,80,255,0)');ctx.fillStyle=g;ctx.fillRect(TWR42.dx-40,TWR42.dy-68,80,80);ctx.restore()}
  if(Z&&Z.gate42&&!D.dg){const i=chIdx42(Z.Zd.id),nx=CH42[i+1];if(nx){const nz=ZONES[NZI15[nx]],open=P.lv>=(nz.ulv||0),x=Z.gate42.x,y=Z.gate42.y,t=performance.now()/1000;ctx.save();ctx.globalAlpha=1;
   ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,y,0,x,y,56);g.addColorStop(0,'rgba(170,255,220,'+(open?.45:.15)+')');g.addColorStop(1,'rgba(120,220,180,0)');ctx.fillStyle=g;ctx.fillRect(x-56,y-56,112,112);

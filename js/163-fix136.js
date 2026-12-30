@@ -194,3 +194,7 @@ REG136.push(['อัปเกรด 4 เสาหลัก v5.107: HUD/เส�
  if(!window.FEEDBACK||typeof feedback!=='function'||typeof hitStop!=='function')bad.push('ระบบ Game Feel/HitStop หาย');
  if(!window.BOSSHUD202||!document.getElementById('bossbar202'))bad.push('หลอดเลือดบอส BOSSHUD202 หาย');
  return bad.length?bad.join(' · '):null}]);
+REG136.push(['หอคอยบอส+หลังคาบ้านไม่หาย และไม่มีเบลอเต็มจอค้าง (v5109)',()=>{const bad=[];
+ if(!/s\.prop\?visible\(s\.x0,s\.y0,s\.w,s\.h/.test(String(drawTown)))bad.push('drawTown ยังคัด TOWNPROPS ออกด้วย s.x (NaN)');
+ const c6=document.getElementById('cut6');if(c6&&getComputedStyle(c6).backdropFilter&&getComputedStyle(c6).backdropFilter!=='none')bad.push('#cut6 ยังมี backdrop-filter เต็มจอ');
+ return bad.length?bad.join(' · '):null}]);

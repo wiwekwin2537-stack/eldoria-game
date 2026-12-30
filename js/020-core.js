@@ -50,7 +50,7 @@ function drawTown(){const t=performance.now()/1000,[cx,cy]=cam(TW*T,TH*T,.55);
  for(let i=0;i<3;i++){const u=((t*.5+i/3)%1);ctx.strokeStyle='rgba(235,248,255,'+(.7*(1-u))+')';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(22*T,13*T+2,8+u*36,3.5+u*15,0,0,7);ctx.stroke()}
  drawGhosts();drawDrops();const L=D.npcs.filter(n=>visible(n.x,n.y-145,0,155,64)).map(n=>[n.y,()=>drawNPC(n,t)]).concat(
   D.carts.filter(c=>visible(c.x,c.y,0,0,170)).map(c=>[c.y,()=>drawCart(c,t)]),
-  D.stalls.filter(s=>visible(s.x*T,s.y*T,2*T,T,80)).map(s=>[(s.y+1)*T,()=>drawStall(s,t)]),
+  D.stalls.filter(s=>s.prop?visible(s.x0,s.y0,s.w,s.h,16):visible(s.x*T,s.y*T,2*T,T,80)).map(s=>[(s.y+1)*T,()=>drawStall(s,t)]),
   doorLayer(t),FORGE.filter(f=>visible(f.x*T,f.y*T,T,T,85)).map(f=>[(f.y+1)*T,()=>drawForge(f,t)]));
  L.push([P.y,()=>{ctx.globalAlpha=1;/* v5.14: เลิกกะพริบตัวตอนโดนโจมตี (เจ้าของสั่ง) — ช่วงอมตะหลังโดนยังทำงานเหมือนเดิม */hero();ctx.globalAlpha=1}]);
  L.sort((p,q)=>p[0]-q[0]);for(const o of L)o[1]();

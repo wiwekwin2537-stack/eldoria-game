@@ -5,7 +5,7 @@ TOWNFLOOR.image.onerror=()=>{TOWNFLOOR.state='failed';TOWNFLOOR.pending.length=0
 TOWNFLOOR.image.src='assets/town/ground-v538.png';
 TOWNFLOOR.tile=function(kind){if(this.tiles[kind])return this.tiles[kind];const c=document.createElement('canvas');c.width=c.height=128;const q=c.getContext('2d'),i=this.image,w=i.naturalWidth/2,h=i.naturalHeight/2;const p={stone:[0,0],grass:[1,0],earth:[0,1],marble:[1,1]}[kind];q.drawImage(i,p[0]*w,p[1]*h,w,h,0,0,128,128);return this.tiles[kind]=c};
 TOWNFLOOR.paint=function(k,rd){
- if(this.state!=='ready')return false;const make=()=>{const floor=document.createElement('canvas');floor.width=TW*T;floor.height=TH*T;const q=floor.getContext('2d'),patterns={};for(const kind of ['stone','grass','earth','marble'])patterns[kind]=q.createPattern(this.tile(kind),'repeat');
+ if(this.state!=='ready'||(typeof SET!=='undefined'&&SET.liteArt))return false;const make=()=>{const floor=document.createElement('canvas');floor.width=TW*T;floor.height=TH*T;const q=floor.getContext('2d'),patterns={};for(const kind of ['stone','grass','earth','marble'])patterns[kind]=q.createPattern(this.tile(kind),'repeat');
   for(let y=0;y<TH;y++)for(let x=0;x<TW;x++){q.fillStyle=patterns[rd.has(y*TW+x)?'stone':'grass'];q.fillRect(x*T,y*T,T,T)}
   q.fillStyle=patterns.earth;q.fillRect(30*T,19*T,11*T,5*T);q.fillStyle=patterns.marble;q.fillRect(3*T,18*T,9*T,9*T);
   /* Thin stone edging follows the existing road footprint. */

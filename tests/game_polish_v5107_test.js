@@ -22,12 +22,17 @@ function check(name, cond) {
 }
 
 // 1. Version & script registration consistency
-check('index.html title is v5.108', html.includes('<title>ตำนานเอลโดเรีย v5.108</title>'));
-check('sw.js cache is eldoria-v5108', sw.includes("const C='eldoria-v5108'"));
-check('No stale ?v=5107 query strings left in index.html', !html.includes('?v=5107'));
-for (const s of ['js/200-ui-hud-craft.js?v=5108', 'js/201-combat-feel-vfx.js?v=5108', 'js/202-monster-boss-craft.js?v=5108']) {
+check('index.html title is v5.109', html.includes('<title>ตำนานเอลโดเรีย v5.109</title>'));
+check('sw.js cache is eldoria-v5109', sw.includes("const C='eldoria-v5109'"));
+check('No stale ?v=5108 query strings left in index.html', !html.includes('?v=5108'));
+for (const s of ['js/200-ui-hud-craft.js?v=5109', 'js/201-combat-feel-vfx.js?v=5109', 'js/202-monster-boss-craft.js?v=5109']) {
   check('index.html loads ' + s, html.includes(s));
 }
+check('020-core culls TOWNPROPS using x0/y0/w/h (Tower & house roofs visible)', read('js/020-core.js').includes('s.prop?visible(s.x0,s.y0,s.w,s.h'));
+check('014-core uses opaque 2D canvas ({alpha:false})', read('js/014-core.js').includes("getContext('2d',{alpha:false})"));
+const f031 = read('js/031-core.js');
+check('031-core #cut6 has no fullscreen backdrop-filter', !f031.includes('#cut6{position:absolute;inset:0;z-index:40;pointer-events:none;background:#000;opacity:0;backdrop-filter'));
+check('031-core nightLayer caches radial gradient sprites (NLp/NLg)', f031.includes('NLp') && f031.includes('NLg'));
 
 // 2. Pillar 1: HUD, ghost bars, radial cooldowns, 128px medallions + anti-lag guards
 check('UI200 defines ghost bars & radial cooldown CSS', f200.includes('hpGhost200') && f200.includes('mpGhost200') && f200.includes('conic-gradient'));

@@ -147,6 +147,9 @@ window.UI200=UI200;
  box-shadow:0 3px 8px rgba(0,0,0,.62)!important;
  overflow:visible!important;
 }
+#wrap #acts .sk.lock{filter:none!important;opacity:.52!important}
+#wrap #bar img{filter:none!important}
+#wrap #bar .sl.no img{opacity:.38!important}
 #wrap #acts .sk.lock.hasi::after{
  content:"🔒"!important;position:absolute!important;left:50%!important;top:50%!important;
  transform:translate(-50%,-50%)!important;background:none!important;padding:0!important;

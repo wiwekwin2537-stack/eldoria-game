@@ -15,7 +15,7 @@ function passiveRegenBlocked(){
  const fighting=m=>{if(!m||!m.boss||m.dead||!(m.hp>0))return false;const hit=BOSS_HEAL_FIGHT.get(m);return !!m.aggro||!!(hit&&hit.scene===D&&srvNow()<hit.until)};
  return fighting(D.boss)||(D.mobs||[]).some(fighting);
 }
-let ctx;const inv={wood:0,ore:0,gel:0,coin:0,ingot:0,bottle:0,hpp:0,mpp:0},keys={},cv=document.getElementById('c');ctx=cv.getContext('2d');
+let ctx;const inv={wood:0,ore:0,gel:0,coin:0,ingot:0,bottle:0,hpp:0,mpp:0},keys={},cv=document.getElementById('c');ctx=cv.getContext('2d',{alpha:false});
 const solid=t=>(t===WATER&&!(window.SWIM10&&SWIM10()))||t===ORE||t===DOOR||t===WARP;
 const hit=(x,y)=>{if(D)return dhit(x,y);for(const [a,b] of [[-7,-4],[7,-4],[-7,4],[7,4]]){const tx=Math.floor((x+a)/T),ty=Math.floor((y+b)/T);if(!map[ty]||map[ty][tx]===undefined||solid(map[ty][tx]))return true}return false};
 const DIRV={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
