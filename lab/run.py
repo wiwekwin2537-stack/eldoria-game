@@ -2,6 +2,13 @@
 import inspect, json, os, random, sys, time, traceback
 import numpy as np, soundfile as sf, torch
 from voxcpm import VoxCPM
+import voxcpm.model.voxcpm2 as v2
+
+# bfloat16 is emulated (5x slower) on runners whose CPU has no bf16 instructions
+fast = any(k in open('/proc/cpuinfo').read() for k in ('avx512_bf16', 'amx_bf16', 'avx_vnni_int8'))
+if not fast:
+    v2.pick_runtime_dtype = lambda device, dtype: 'float32'
+print('cpu bf16:', fast, open('/proc/cpuinfo').read().split('model name')[1].split('\n')[0], flush=True)
 
 s, n = int(sys.argv[1]), int(sys.argv[2])
 torch.set_num_threads(os.cpu_count())
