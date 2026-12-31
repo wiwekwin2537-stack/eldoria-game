@@ -1,0 +1,50 @@
+name: voice-lab
+on:
+  push:
+    branches: [voice-lab]
+    paths: ['lab/jobs.json']
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: |
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q voxcpm soundfile
+      - name: Make clips
+        run: python lab/run.py ${{ matrix.shard }} 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clips-${{ matrix.shard }}
+          path: out/
+          if-no-files-found: ignore
+          retention-days: 1
+  collect:
+    needs: make
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: clips-*
+          merge-multiple: true
+          path: out/
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A out
+          git commit -qm "clips" || true
+          git push origin HEAD:voice-lab
