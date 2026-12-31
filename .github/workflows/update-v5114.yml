@@ -1,0 +1,28 @@
+name: update-v5.114
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/update-v5114.yml', '*.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          set -e
+          ls *.zip >/dev/null 2>&1 || { echo "waiting for the zip"; exit 0; }
+          python3 -c "import zipfile,glob;[open('/tmp/b','wb').write(z.read(n)) for f in glob.glob('*.zip') for z in [zipfile.ZipFile(f)] for n in z.namelist() if n.endswith('.bundle')]"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch /tmp/b release/v5.114
+          test "$(git rev-parse FETCH_HEAD)" = e8d868c45d0a4f96ec84682a771608442180e0fc
+          git rm -q -- '*.zip'
+          git commit -qm "remove uploaded zip"
+          git merge --no-edit -m "v5.114" FETCH_HEAD
+          test -z "$(git diff --name-only FETCH_HEAD HEAD | grep -v update-v5114.yml)"
+          git push origin HEAD:main
