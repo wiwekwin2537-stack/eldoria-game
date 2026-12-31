@@ -16,7 +16,12 @@ J = json.load(open('lab/jobs.json', encoding='utf-8'))
 groups = {}
 for j in J:
     groups.setdefault(j.get('group') or j['id'], []).append(j)
-mine = [j for i, g in enumerate(sorted(groups)) if i % n == s for j in groups[g]]
+load = [0] * n
+mine = []
+for g in sorted(groups, key=lambda g: (-sum(len(j['text']) + 25 for j in groups[g]), g)):
+    k = load.index(min(load)); load[k] += sum(len(j['text']) + 25 for j in groups[g])
+    if k == s:
+        mine += groups[g]
 mine.sort(key=lambda j: (j['model'], j.get('group') or j['id'], j.get('order', 0)))
 os.makedirs('out', exist_ok=True)
 log = open(f'out/log-{s}.jsonl', 'w', encoding='utf-8')
