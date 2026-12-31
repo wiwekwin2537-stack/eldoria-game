@@ -14,7 +14,9 @@ for(const p in packs)assert.ok(/^(s[0-6]|side|ult-[a-z]+)$/.test(p),'ชุด�
 assert.ok(/if\(!this\.HV\[p\]\)return Promise\.resolve\(false\)/.test(src));for(const p in packs)assert.ok(V.HV[p],'ไม่มีลายเซ็นชุด '+p);
 /* 4) บทเควสหลักและเควสชาวเมืองมีเสียง: ดึงข้อความจากโค้ดแล้วหาในสารบัญด้วยฟังก์ชันจริงของเกม */
 const T=[];for(const m of rd('031-core.js').matchAll(/intro:'([^'\\]+)'/g))T.push(m[1]);for(const f of ['031-core.js','207-quests.js'])for(const m of rd(f).matchAll(/,a:'([^'\\]+)',b:'([^'\\]+)'/g))if(/[ก-ฮ]/.test(m[1]))T.push(m[1],m[2]);assert.ok(T.length>=30,'อ่านบทได้แค่ '+T.length);
-const no=T.filter(t=>V.parts(t,'king').f<.9);/* บางบทถูกเขียนทับภายหลังใน 117/133 จึงไม่ได้ใช้จริง *//* ยังไม่ได้อัดเสียงพากย์ชุดใหม่ = สารบัญว่าง เกมเงียบตอนคุยเควส */if(n)assert.ok(no.length<=T.length*.22,'บทที่ไม่มีเสียง: '+no.map(s=>s.slice(0,40)).join(' | '));
+const no=T.filter(t=>V.parts(t,'king').f<.9);/* บางบทถูกเขียนทับภายหลังใน 117/133 จึงไม่ได้ใช้จริง */assert.ok(no.length<=T.length*.22,'บทที่ไม่มีเสียง: '+no.map(s=>s.slice(0,40)).join(' | '));
+/* 4.1) ตัวละครละเสียง: คนละคนต้องไม่ใช้เสียงเดียวกัน และทักทายต้องไม่มีเสียง */
+const who=new Set(Object.values(V.NAME));assert.equal(who.size,Object.keys(V.NAME).length,'มีตัวละครใช้เสียงซ้ำกัน');assert.ok(who.size>=16&&V.who(null)==='narr'&&V.who({name:'ยามโรแลนด์'})==='');assert.equal(V.parts('สวัสดีนักเดินทาง ยินดีต้อนรับสู่เมือง','king').L.length,0);
 /* 5) จุดต่อกับเกมและการตั้งค่า */
 const c=rd('031-core.js');assert.ok(c.includes('VOICE206.say(DLG.txt,n)')&&c.includes('VOICE206.stop()')&&c.includes('VOICE206.say(CINE.L[CINE.i].t,null)'));assert.ok(rd('010-core.js').includes('voice:.9,')&&rd('025-core.js').includes("['voice','เสียงพากย์เควส']")&&rd('011-core.js').includes('AU.vo=C.createGain()'));assert.ok(html.includes('js/206-voice.js?v=')&&!/voice-s0\.js/.test(html),'ชุดเสียงต้องโหลดตอนใช้ ไม่ใช่ตอนเปิดเกม');
 /* 6) ชุดเสียงโหลดครั้งเดียวต่อเครื่อง: ที่อยู่ไฟล์มีลายเซ็นเนื้อหา และ sw.js เก็บไว้ ไม่ดึงซ้ำแม้เกมขึ้นรุ่นใหม่ */
