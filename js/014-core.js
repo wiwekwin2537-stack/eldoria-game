@@ -46,6 +46,14 @@ function playerTick(dt){
  P.iframe=Math.max(0,P.iframe-dt);P.comboT=Math.max(0,P.comboT-dt);P.red=Math.max(0,P.red-dt);P.sinceHit+=dt;
  if(P.sinceHit>BAL.regenDelay&&!passiveRegenBlocked())P.hp=Math.min(BAL.hp,P.hp+BAL.regen*dt);
  P.mp=Math.min(BAL.mp,P.mp+BAL.mpRegen*dt);
- hpb.style.width=P.hp/BAL.hp*100+'%';mpb.style.width=P.mp/BAL.mp*100+'%';
- hpt.textContent=Math.round(P.hp)+'/'+BAL.hp;mpt.textContent=Math.round(P.mp)+'/'+BAL.mp;
- faceEl.style.borderColor=P.iframe>0?'#ff4a4a':'#e8c14a'}
+ hudBars(dt)}
+/* v5.111 หลอดเลือด/มานา: เขียนเมื่อเลขเปลี่ยน ละเอียดครึ่งเปอร์เซ็นต์ · เลือดลดเห็นทันที ส่วนที่ค่อยๆ ฟื้นอัปเดต 8 ครั้ง/วินาที */
+const HUDB={t:0,hp:-1,mp:-1},barK=v=>Math.round(Math.max(0,Math.min(1,v||0))*200)/200;
+/* v5.111 เตือนเลือดต่ำ: แผ่นขอบแดงนิ่งๆ เต้นด้วย opacity อย่างเดียว (การ์ดจอทำเอง ไม่วาดใหม่) */
+let lowHp=false,lowE=null;function lowEl(){if(lowE)return lowE;const d=typeof document!=='undefined'&&document.getElementById&&document.getElementById('wrap');if(!d||!d.appendChild)return null;lowE=document.createElement('div');lowE.id='lowhp';d.appendChild(lowE);return lowE}
+function hudBars(dt){HUDB.t-=dt;const hp=Math.round(P.hp),mp=Math.round(P.mp);
+ if(HUDB.t<=0||hp<HUDB.hp||mp<HUDB.mp-2){HUDB.t=.12;HUDB.hp=hp;HUDB.mp=mp;
+  uiSty(hpb,'transform','scaleX('+barK(P.hp/BAL.hp)+')');uiSty(mpb,'transform','scaleX('+barK(P.mp/BAL.mp)+')');
+  uiTxt(hpt,hp+'/'+BAL.hp);uiTxt(mpt,mp+'/'+BAL.mp)}
+ const lr=P.hp/BAL.hp,safe=typeof D!=='undefined'&&D&&(D.town||D.city2||D.shop);lowHp=!P.dead&&!safe&&P.hp>0&&(lowHp?lr<.4:lr<=.32);uiCls(lowEl(),'on',lowHp);
+ uiSty(faceEl,'borderColor',P.iframe>0?'#ff4a4a':'#e8c14a')}

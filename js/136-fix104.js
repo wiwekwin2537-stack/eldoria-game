@@ -48,7 +48,7 @@ const W104={
  w2_summoner:{cls:'summoner',n:'ไม้เท้าพฤกษาวิญญาณ',glow:'170,255,140',staff:1,gem:280,d:'กิ่งไม้วิญญาณมีใบไม้เรือง ภูตน้อยบินวน'}};
 for(const k in W104){const s=W104[k];FWPN[k]={n:'🌟 '+s.n,p:30000,b:['#ffffff','#cccccc','#888888'],g:'#e8c14a',glow:s.glow,cls:s.cls,d:s.d+' (เฉพาะ'+((CLS[s.cls]||{}).n||'')+')'};GEMP69['w:'+k]=s.gem}
 const CV104={};
-function cv104(id){if(CV104[id])return CV104[id];const c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d');q.lineCap='round';q.lineJoin='round';
+function cv104(id){if(CV104[id])return CV104[id];const c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d',{willReadFrequently:true});q.lineCap='round';q.lineJoin='round';
  const gr=(x0,y0,x1,y1,cs)=>{const g=q.createLinearGradient(x0,y0,x1,y1);cs.forEach((v,i)=>g.addColorStop(i/(cs.length-1),v));return g};
  const glow=(x,y,r,rgb,a)=>{q.save();q.globalCompositeOperation='lighter';const g=q.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+rgb+','+(a||.8)+')');g.addColorStop(1,'rgba('+rgb+',0)');q.fillStyle=g;q.fillRect(x-r,y-r,r*2,r*2);q.restore()};
  const P_=(pts,f,s,w)=>{q.beginPath();pts.forEach((p,i)=>i?q.lineTo(p[0],p[1]):q.moveTo(p[0],p[1]));q.closePath();if(f){q.fillStyle=f;q.fill()}if(s){q.strokeStyle=s;q.lineWidth=w||1.2;q.stroke()}};

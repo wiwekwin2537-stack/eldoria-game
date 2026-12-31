@@ -9,7 +9,7 @@ window.DGSEED8=f=>DGROUND8()*7919+(f|0)*131;
 // ---------- เหมือง: ผังตายตัวต่อเหมืองอยู่แล้ว (seed คงที่) — ล้างแคชตอนเข้าใหม่ให้ได้ผังเดิมแน่นอนเสมอ ----------
 // ---------- ไอคอนกระเป๋าร้านชำ: ใบเล็ก=ผ้าใบน้ำตาล · กลาง=หนังเขียว · ใหญ่=ม่วงขอบทองและใหญ่กว่า ----------
 const BAGSTY8=[{id:'bagup1',body:'#c9a66b',dk:'#8a6a3a',flap:'#b08a4d',trim:'#6a4a22',s:.62},{id:'bagup2',body:'#4f8a4a',dk:'#2c5a2c',flap:'#3f7340',trim:'#d6c27a',s:.8},{id:'bagup3',body:'#6c3fb8',dk:'#43237a',flap:'#5a30a0',trim:'#ffd34a',s:1}];
-function bagIcon8(st){const c=document.createElement('canvas');c.width=c.height=64;const k=c.getContext('2d'),s=st.s,cx=32,by=58,w=40*s,h=44*s;
+function bagIcon8(st){const c=document.createElement('canvas');c.width=c.height=64;const k=c.getContext('2d',{willReadFrequently:true}),s=st.s,cx=32,by=58,w=40*s,h=44*s;
  k.fillStyle='rgba(0,0,0,.25)';k.beginPath();k.ellipse(cx,by,w*.6,4,0,0,7);k.fill();
  const rr=(x,y,ww,hh,r)=>{k.beginPath();k.moveTo(x+r,y);k.arcTo(x+ww,y,x+ww,y+hh,r);k.arcTo(x+ww,y+hh,x,y+hh,r);k.arcTo(x,y+hh,x,y,r);k.arcTo(x,y,x+ww,y,r);k.closePath()};
  k.strokeStyle=st.dk;k.lineWidth=3;k.beginPath();k.arc(cx,by-h-1,w*.22,Math.PI,0);k.stroke();           // หูหิ้ว

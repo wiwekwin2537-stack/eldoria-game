@@ -39,7 +39,7 @@ function drawSign(t){const x=SP.x,by=SP.y+14,near=Math.hypot(P.x-WC.x,P.y-WC.y)<
  signBoard('เมืองเอลโดเรีย',-74,true,['#c0884a','#85572c'],near);
  ctx.restore()}
 // ประตูเมือง = แถบเรืองแสงที่ขอบแมพด้านขวา เดินชนขอบเพื่อเข้าเมือง (เหมือนทางออกซ้ายสุดของเมือง)
-function drawGate(t){const my=H>>1,x=(W-1)*T,y=(my-1)*T,h=3*T,u=.5+.5*Math.sin(t*2.4),near=Math.hypot(P.x-WC.x,P.y-WC.y)<150;
+function drawGate(t){const my=H>>1,x=(W-1)*T,y=(my-1)*T,h=3*T;if(!inCam(x-90,y-24,T+180,h+30))return;const u=.5+.5*Math.sin(t*2.4),near=Math.hypot(P.x-WC.x,P.y-WC.y)<150;
  const g=ctx.createLinearGradient(x-84,0,x+T,0);g.addColorStop(0,'rgba(120,200,255,0)');g.addColorStop(1,'rgba(150,220,255,'+(.3+.16*u+(near?.14:0))+')');ctx.fillStyle=g;ctx.fillRect(x-84,y,84+T,h);
  ctx.fillStyle='rgba(110,190,255,'+(.5+.14*u)+')';ctx.fillRect(x,y,T,h);
  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=2.6;

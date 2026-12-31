@@ -44,6 +44,7 @@ TOWNFLOOR.tile=function(kind){
  return this.tiles[kind]=c;
 };
 TOWNFLOOR.paint=function(k,rd){
+ if(typeof TOWN111!=='undefined'&&k===TOWN111.pen)return true;/* v5.112 เมืองมีภาพอยู่แล้ว */
  const floor=document.createElement('canvas');floor.width=TW*T;floor.height=TH*T;
  const q=floor.getContext('2d'),patterns={};
  for(const kind of ['stone','grass','earth','marble'])patterns[kind]=q.createPattern(this.tile(kind),'repeat');

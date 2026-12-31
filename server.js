@@ -143,7 +143,7 @@ setInterval(() => { const byScene = new Map(); for (const p of players.values())
   const R2 = AOI_R * AOI_R, rc = Math.ceil(AOI_R / AOI_CELL);
   for (const [sc, list] of byScene) {
     for (const o of list) o._sj = JSON.stringify(Object.assign({ id: o.id, name: o.name, gtag: o.gtag || '' }, o.st));
-    const head = '{"t":"snap","on":' + n + ',"h":' + (PARTY.hostFor(sc, list) | 0) + ',"ps":[';
+    const head = '{"t":"snap","on":' + n + ',"sc":' + JSON.stringify(sc) + ',"h":' + (PARTY.hostFor(sc, list) | 0) + ',"ps":['; /* v5.114 sc = ฉากที่ข้อมูลนี้พูดถึง ไคลเอนต์ใช้ทิ้งข่าวของฉากก่อนหน้า */
     if (list.length <= AOI_MAX + 1) { for (const p of list) { const a = []; for (const o of list) if (o !== p) a.push(o._sj); rawSend(p, head + a.join(',') + ']}'); } continue; }
     const grid = new Map(), cell = o => Math.floor(o.st.x / AOI_CELL) + ':' + Math.floor(o.st.y / AOI_CELL);
     for (const o of list) { const k = cell(o); let g = grid.get(k); if (!g) grid.set(k, g = []); g.push(o); }

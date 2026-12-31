@@ -8,6 +8,7 @@ const box={P:{hp:100,mp:10,dead:false,stun:0,iframe:0,kx:0,ky:0,comboT:0,red:0,s
  pvpOn8:()=>box.pvp,setInterval:fn=>timers.push(fn),pasOn:()=>[{regen:.02,mpr:.5}],PTX:()=>({hpr:.026,mpr:.4}),
  hpb:{style:{}},mpb:{style:{}},hpt:{},mpt:{},faceEl:{style:{}},srvNow:()=>clock,performance:{now:()=>1000},Math,console};
 vm.createContext(box);box.window=box;
+/* v5.111 ตัวช่วยเขียนจอเฉพาะตอนค่าเปลี่ยน อยู่ใน 003-core */const ui=fs.readFileSync('js/003-core.js','utf8');vm.runInContext(ui.slice(ui.indexOf('const uiTxt='),ui.indexOf('\n',ui.indexOf(' uiHtml='))),box);
 vm.runInContext(helper+'\n'+src.slice(src.indexOf('function playerTick')),box);
 for(const marker of ['for(const p of pasOn())','const x=PTX();if(x.hpr']){
  const line=core.split('\n').find(l=>l.startsWith('setInterval')&&l.includes(marker));assert.ok(line);vm.runInContext(line,box);

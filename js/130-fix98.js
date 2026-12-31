@@ -16,7 +16,7 @@ window.C2ART=C2ART;
 function rng98(s){let a=s>>>0;return ()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296}}
 const sh98=(h,a)=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,f=v=>Math.max(0,Math.min(255,Math.round(a<0?v*(1+a):v+(255-v)*a)));return 'rgb('+f(r)+','+f(g)+','+f(b)+')'};
 // ---------- พื้นผิว ----------
-function stoneTex98(pal,mort,cell,seed){const c=document.createElement('canvas');c.width=c.height=128;const k=c.getContext('2d'),R=rng98(seed);k.fillStyle=mort;k.fillRect(0,0,128,128);
+function stoneTex98(pal,mort,cell,seed){const c=MAPCV.make(128,128),k=c.getContext('2d'),R=rng98(seed);k.fillStyle=mort;k.fillRect(0,0,128,128);
  for(let gy=0;gy<128/cell;gy++)for(let gx=0;gx<128/cell;gx++){const off=(gy%2)*cell*.5,x=gx*cell+off+R()*1.6-.8,y=gy*cell+R()*1.6-.8,w=cell-1.5-R()*1.8,h=cell-1.5-R()*1.8,col=pal[Math.floor(R()*pal.length)];
   for(const dx of [0,-128]){const xx=x+dx;k.fillStyle=col;k.beginPath();k.roundRect?k.roundRect(xx+1,y+1,w,h,cell*.3):k.rect(xx+1,y+1,w,h);k.fill();
    k.fillStyle='rgba(255,255,255,.18)';k.fillRect(xx+2,y+1.5,w-3,1);k.fillStyle='rgba(0,0,0,.2)';k.fillRect(xx+1.5,y+h,w-1,1)}}
@@ -108,7 +108,7 @@ function build98(G){C2ART.start();const ART558=C2ART.ready('b')&&C2ART.ready('g'
  fill(40,8,43,10,'bridge');fill(40,53,43,54,'bridge');fill(11,30,12,33,'bridge');fill(71,30,72,33,'bridge');fill(4,40,6,44,'dock');
  rr(75,26,79,37,2,'garden');
  const m=[];for(let y=0;y<H;y++){m[y]=[];for(let x=0;x<W;x++)m[y][x]=G[y][x]==='sea'?WL:FL}
- const cv=document.createElement('canvas');cv.width=W*T;cv.height=H*T;const k=cv.getContext('2d');
+ const cv=MAPCV.make(W*T,H*T),k=cv.getContext('2d');/* v5.113 วาดทั้งเมืองฝั่งซีพียู แล้วส่งขึ้นการ์ดจอครั้งเดียวตอนจบ */
  const TX=C2.tex&&C2.tex();const COB=TX?TX.cobble:stoneTex98(['#9a8a76','#a4927c','#8e7e6c','#ab9a82','#857664','#b0a088'],'#5a4c3e',8,11),PATH=TX?TX.path:stoneTex98(['#d6c9ad','#cdbf9f','#e0d4b8','#c8b896','#dccfb2'],'#a8977a',8,12),
   PLZ=TX?TX.plaza:stoneTex98(['#e2d8c0','#d8ccb0','#ebe2cc','#cfc2a4'],'#a89878',16,13);
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const g=G[y][x],px=x*T,py=y*T,h=hash(x*2.1,y*1.3);
@@ -137,7 +137,7 @@ function build98(G){C2ART.start();const ART558=C2ART.ready('b')&&C2ART.ready('g'
  try{if(C2.groundPost)C2.groundPost(k,G,W,H)}catch(e){console.warn('groundPost',e)}
  // ---------- วัตถุ ----------
  const occ=C2.occ;occ.length=0;C2.doors.length=0;const block=(x,y,w,h)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(m[j])m[j][i]=WL};
- const DQ=[];const sprite=(fn,x0,y0,w,h,base,occl)=>{x0=Math.floor(x0);y0=Math.floor(y0);w=Math.ceil(w);h=Math.ceil(h);const c=document.createElement('canvas');c.width=w;c.height=h;const q=c.getContext('2d');q.translate(-x0,-y0);fn(q);DQ.push({c,x0,y0,base:base||y0+h,i:DQ.length});if(occl)occ.push({cv:c,x0,y0,w,h,base})}; // v4.85: วาดตามลำดับความลึก (ของไม่ไปอยู่บนหลังคา)
+ const DQ=[];const sprite=(fn,x0,y0,w,h,base,occl)=>{x0=Math.floor(x0);y0=Math.floor(y0);w=Math.ceil(w);h=Math.ceil(h);const c=MAPCV.make(w,h),q=c.getContext('2d');q.translate(-x0,-y0);fn(q);DQ.push({c,x0,y0,base:base||y0+h,i:DQ.length});if(occl)occ.push({cv:c,x0,y0,w,h,base})}; // v4.85: วาดตามลำดับความลึก (ของไม่ไปอยู่บนหลังคา)
  const free=(x,y,w,h)=>{for(let j=y-1;j<y+h;j++)for(let i=x;i<x+w;i++){if(!G[j]||G[j][i]!=='street'||m[j][i]!==FL)return false}for(let i=x;i<x+w;i++){const g=G[y+h]&&G[y+h][i];if(!g||g==='sea'||m[y+h][i]!==FL)return false}return true};
  const ROOFS=[['#c0603a','tile'],['#b0503a','tile'],['#4a5a7a','slate'],['#5a6a8a','slate'],['#3a6a5a','slate'],['#a8452f','tile'],['#7a4a8a','slate']],WALLS=['#ecdfc2','#e8d4b0','#f2e8d4','#e0cfb0','#d8c8a8','#efe0c8'],SHUT=['#3a6a8a','#4a7a3a','#8a3a3a','#6a4a2a','#3a4a7a'];
  const BLDS=[];
@@ -202,7 +202,7 @@ function build98(G){C2ART.start();const ART558=C2ART.ready('b')&&C2ART.ready('g'
  k.font='bold 14px system-ui,"Noto Sans Thai",sans-serif';k.textAlign='center';k.lineWidth=4;k.strokeStyle='rgba(0,0,0,.65)';k.strokeText('🌀 ลานประตูมิติ — ทางลงดันเจี้ยน',41.5*T+16,2*T+4);k.fillStyle='#e8d8ff';k.fillText('🌀 ลานประตูมิติ — ทางลงดันเจี้ยน',41.5*T+16,2*T+4);k.textAlign='left';
  const floor=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(m[y][x]===FL)floor.push([x,y]);C2.houses=BLDS.length;
  const Zd={id:'city2',n:'นครวารีอัสตรา',e:'🏙️',lv:[1,1],dark:0,amb:'',pal:{vd:'#22689c'},mobs:[],boss:null,ores:[],raw:'stone',ing:'ingSt',safe:1};
- return {zi:C2.ZI,name:'city2',Zd,m,ores:[],oreAt:{},floor,ent:{x:41,y:57},arena:{x:41,y:31},seen:new Uint8Array(W*H).fill(1),W,H,cv,art558:ART558}}
+ return {zi:C2.ZI,name:'city2',Zd,m,ores:[],oreAt:{},floor,ent:{x:41,y:57},arena:{x:41,y:31},seen:new Uint8Array(W*H).fill(1),W,H,cv:MAPCV.up(cv),art558:ART558}}
 C2.alt=build98;
 // ธงราวข้ามถนน (ทับตัวละคร)
 {const _dt=drawDmgTxt;drawDmgTxt=function(dt){try{if(inC2()&&C2.bunt){const t=performance.now()/1000,CL=['#e74c3c','#f1c40f','#2ecc71','#3498db','#9b59b6','#ffffff'];

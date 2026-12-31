@@ -39,6 +39,8 @@ const ccDone41=()=>{try{return !!(window.SERVER_BOOT&&SERVER_BOOT.ready&&window.
 #cc41 .err{min-height:16px;font-size:12.5px;color:#ff8a7a;text-align:center;margin-top:6px}
 #cc41 .go{display:block;width:100%;margin:6px 0 4px;padding:11px;font:inherit;font-weight:800;font-size:16px;border-radius:12px;cursor:pointer;color:#2a1a06;background:linear-gradient(180deg,#fff0b0,#e8c14a 55%,#b8862a);border:1.5px solid #fff3c0;box-shadow:0 4px 0 #6a4810}
 #cc41 .go:disabled{opacity:.6}
+/* v5.111 จอมือถือแนวนอน: ปุ่มเริ่มเกมเดิมอยู่ใต้ขอบจอ คนใหม่ต้องเลื่อนหาเอง → เกาะขอบล่างให้เห็นตลอด */
+#cc41 .go{position:sticky;bottom:4px;z-index:2}#cc41 .err:not(:empty){position:sticky;bottom:56px;z-index:2;background:#2a1016;border-radius:8px;padding:3px 8px}
 #cc41 .bk{display:block;width:100%;padding:7px;font:inherit;font-size:13px;border-radius:10px;background:none;border:1px solid rgba(255,255,255,.25);color:#cfd0e8;cursor:pointer}
 #cc41 small.nt{display:block;font-size:11px;opacity:.65;text-align:center;line-height:1.4}
 @media (orientation:portrait){#cc41 .box{flex-direction:column;height:100%}#cc41 .pv{flex:0 0 auto}#cc41 .stage{height:30vh;flex:none}}

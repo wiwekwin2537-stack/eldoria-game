@@ -132,7 +132,7 @@ function pbSpawn72(){const Z=pbZone72();if(!Z||P.dead)return 0;try{if(W33.mode==
 const T_72=typeof T==='number'?T:32;
 window.pbSpawn72=pbSpawn72;
 // ว่ายน้ำในแมพธรรมชาติ (fix71): ตรวจชนที่ตำแหน่งผู้เล่นเอง (เช่นตัวตรวจระบบ) ให้ถือว่าน้ำไม่ใช่สิ่งกีดขวางเหมือนตอนเดิน
-{const _zh=zHit;zHit=function(x,y){try{if(D&&D.zone&&D.zone.K&&!D.dg&&!P.dead&&!window.INPT10&&Math.abs(x-P.x)<.5&&Math.abs(y-P.y)<.5){const N=NAT16[D.zone.Zd&&D.zone.Zd.id];if(N&&!N.lava){window.INPT10=1;try{return _zh.apply(this,arguments)}finally{window.INPT10=0}}}}catch(e){}return _zh.apply(this,arguments)};window.zHit=zHit}
+{const _zh=zHit;zHit=function(x,y){try{if(D&&D.zone&&D.zone.K&&!D.dg&&!P.dead&&!window.INPT10&&Math.abs(x-P.x)<.5&&Math.abs(y-P.y)<.5){const N=NAT16[D.zone.Zd&&D.zone.Zd.id];if(N&&!N.lava){window.INPT10=1;try{return _zh(x,y)}finally{window.INPT10=0}}}}catch(e){}return _zh(x,y)};window.zHit=zHit}
 /* enterZone pbSpawn72 timer consolidated into js/031-core.js */
 setInterval(()=>{try{if(pbZone72()&&!PAUSED)pbSpawn72()}catch(e){}},15000);
 window.mobKill72=m=>{try{if(m&&m.pb72&&!m.pbRew72){m.pbRew72=1;const T=PBT72[m.pbi|0],key=(m.pbz||'')+':'+(m.pbi|0),st=PB72.get(),now=srvNow();st.k[key]=now;

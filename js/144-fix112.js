@@ -13,7 +13,7 @@ const pStar=k=>(window.E92&&E92.pets[k])|0,mStar=k=>MS[k]|0;
 // ---------- วัตถุดิบ ----------
 INVMETA.pshard112=['ชิ้นส่วนสัตว์เลี้ยง','ใช้อัปดาวสัตว์เลี้ยง (ดาวละ ค่าพลังทุกอย่าง +2) · เมนู ⭐ อัปดาว'];
 INVMETA.mshard112=['ชิ้นส่วนสัตว์ขี่','ใช้อัปดาวสัตว์ขี่ (ดาวละ เลือด +2% · เดินเร็ว +1% · ดาเมจที่ได้รับ -0.6%) · เมนู ⭐ อัปดาว'];
-try{const _mi=matIcon;matIcon=function(key){if(key!=='pshard112'&&key!=='mshard112')return _mi.apply(this,arguments);const c=document.createElement('canvas');c.width=c.height=48;const k=c.getContext('2d');const pet=key==='pshard112';
+try{const _mi=matIcon;matIcon=function(key){if(key!=='pshard112'&&key!=='mshard112')return _mi.apply(this,arguments);const c=document.createElement('canvas');c.width=c.height=48;const k=c.getContext('2d',{willReadFrequently:true});const pet=key==='pshard112';
  k.lineJoin='round';const g=k.createLinearGradient(8,6,40,42);g.addColorStop(0,'#ffffff');g.addColorStop(.5,pet?'#ffb0d8':'#8ad8ff');g.addColorStop(1,pet?'#c83a8a':'#2a6ac8');k.fillStyle=g;k.strokeStyle='#1a0a1a';k.lineWidth=2;
  if(pet){// อุ้งเท้า
   k.beginPath();k.ellipse(24,30,11,9,0,0,7);k.fill();k.stroke();for(const [x,y] of [[12,17],[20,11],[28,11],[36,17]]){k.beginPath();k.ellipse(x,y,4.4,5.4,0,0,7);k.fill();k.stroke()}}

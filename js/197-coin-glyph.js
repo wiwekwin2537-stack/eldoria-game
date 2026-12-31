@@ -12,7 +12,7 @@
   '\u{1F9F1}':'🏠','\u{1F9F6}':'🎀','\u{1F9F9}':'🌾','\u{1F9FA}':'👜','\u{1F9FE}':'📜','\u{1F9F0}':'🔧','\u{1F9E4}':'✋','\u{1F9B4}':'💀','\u{1F96C}':'🍀','\u{1F96D}':'🍑',
   '\u{1F9ED}':'🗺️','\u{1F9EA}':'⚗️','\u{1F9E8}':'💥','\u{1F9E1}':'❤️','\u{1F90D}':'🤍','\u{1F9D8}':'🙏','\u{1F9D9}':'🎩','\u{1F9DF}':'💀','\u{1F9D1}':'👤','\u{1F98E}':'🐍','\u{1F94B}':'👊','\u{1F967}':'🍰','\u{1F95A}':'🐣','\u{1F95B}':'🍼'};
  function canDraw(ch){if(force0)return false;if(force1)return true;
-  try{const c=canDraw.c||(canDraw.c=document.createElement('canvas'));c.width=c.height=32;const k=c.getContext('2d');k.textBaseline='top';k.font='24px sans-serif';
+  try{const c=canDraw.c||(canDraw.c=document.createElement('canvas'));c.width=c.height=32;const k=c.getContext('2d',{willReadFrequently:true});k.textBaseline='top';k.font='24px sans-serif';
    const shot=s=>{k.clearRect(0,0,32,32);k.fillText(s,0,0);return c.toDataURL()};const a=shot(ch);canDraw.none=canDraw.none||shot('\u{10FFFD}');canDraw.blank=canDraw.blank||shot('');
    /* ฟอนต์ไม่มีตัวนี้ = วาดเหมือนตัวที่ไม่มีแน่ ๆ (กล่อง) หรือไม่วาดอะไรเลย */
    return a!==canDraw.none&&a!==canDraw.blank}catch(e){return true}}

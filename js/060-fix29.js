@@ -10,7 +10,7 @@ const PVPHP29=1.6; // PvP เลือดหนาขึ้น (สู้กั�
 // ---------- สังเวียนดวล ----------
 const DU29={W:26,H:18,Zm:null};
 function buildDuel29(){const W=DU29.W,H=DU29.H,m=[];for(let y=0;y<H;y++){m[y]=[];for(let x=0;x<W;x++){const nx=(x+.5-W/2)/(W/2-1),ny=(y+.5-H/2)/(H/2-1);m[y][x]=nx*nx+ny*ny>1?WL:FL}}
- const c=document.createElement('canvas');c.width=W*T;c.height=H*T;const k=c.getContext('2d');k.fillStyle='#0c0a12';k.fillRect(0,0,c.width,c.height);
+ const c=MAPCV.make(W*T,H*T),k=c.getContext('2d');k.fillStyle='#0c0a12';k.fillRect(0,0,c.width,c.height);
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const px=x*T,py=y*T,h=hash(x*1.7,y*2.3);if(m[y][x]===FL){k.fillStyle=h>.5?'#3a3446':'#342e40';k.fillRect(px,py,T,T);k.strokeStyle='rgba(0,0,0,.25)';k.strokeRect(px+.5,py+.5,T-1,T-1);if(h>.8){k.fillStyle='rgba(120,100,160,.2)';k.fillRect(px+6,py+10,10,3)}}
   else{k.fillStyle='#16121e';k.fillRect(px,py,T,T);if(h>.6){k.fillStyle='#221c2c';k.fillRect(px+4,py+4,T-8,T-8)}}}
  const cx=W*T/2,cy=H*T/2;k.save();k.globalCompositeOperation='lighter';const g=k.createRadialGradient(cx,cy,10,cx,cy,W*T*.42);g.addColorStop(0,'rgba(255,90,60,.22)');g.addColorStop(1,'rgba(255,90,60,0)');k.fillStyle=g;k.fillRect(0,0,c.width,c.height);k.restore();
@@ -19,7 +19,7 @@ function buildDuel29(){const W=DU29.W,H=DU29.H,m=[];for(let y=0;y<H;y++){m[y]=[]
  for(const [x,y] of [[4,4],[W-5,4],[4,H-5],[W-5,H-5]]){const px=x*T+16,py=y*T+16;k.fillStyle='#4a3a2a';k.fillRect(px-7,py-18,14,24);k.fillStyle='#2a1a10';k.fillRect(px-9,py-20,18,5);const f=k.createRadialGradient(px,py-26,2,px,py-26,22);f.addColorStop(0,'rgba(255,220,120,.95)');f.addColorStop(.4,'rgba(255,120,40,.6)');f.addColorStop(1,'rgba(255,80,20,0)');k.fillStyle=f;k.beginPath();k.arc(px,py-26,22,0,7);k.fill()}
  k.font='900 26px Georgia,serif';k.textAlign='center';k.fillStyle='rgba(255,150,110,.35)';k.fillText('⚔  DUEL  ⚔',cx,cy+9);
  const floor=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(m[y][x]===FL)floor.push([x,y]);
- return DU29.Zm={zi:401,Zd:{id:'duel',n:'สังเวียนดวล',e:'⚔️',lv:[1,1],dark:0,amb:'dust',pal:{vd:'#2a1a2a'},mobs:[],boss:null,ores:[],raw:'stone',ing:'ingSt'},m,ores:[],oreAt:{},floor,ent:{x:Math.floor(W/2),y:H-3},arena:{x:Math.floor(W/2),y:Math.floor(H/2)},seen:new Uint8Array(W*H).fill(1),W,H,cv:c}}
+ return DU29.Zm={zi:401,Zd:{id:'duel',n:'สังเวียนดวล',e:'⚔️',lv:[1,1],dark:0,amb:'dust',pal:{vd:'#2a1a2a'},mobs:[],boss:null,ores:[],raw:'stone',ing:'ingSt'},m,ores:[],oreAt:{},floor,ent:{x:Math.floor(W/2),y:H-3},arena:{x:Math.floor(W/2),y:Math.floor(H/2)},seen:new Uint8Array(W*H).fill(1),W,H,cv:MAPCV.up(c)}}
 const okPlace29=()=>!D||D.town||D.arena8;
 function enterDuel29(g){const Zm=DU29.Zm||buildDuel29();PV29.from=D&&D.town?'town':'field';const ret=D?(D.ret||[ZG.x,ZG.y+40]):[P.x,P.y];
  LoadingScreenManager.cover({icon:'⚔️',title:'ศึกดวล: '+P.name+' VS '+g.opp.name,tip:'ล้มคู่ต่อสู้ หรือเหลือเลือดมากกว่าตอนหมดเวลา'},()=>{try{if(D){exitD()}}catch(e){}try{closeZMenu()}catch(e){}
@@ -28,7 +28,7 @@ function enterDuel29(g){const Zm=DU29.Zm||buildDuel29();PV29.from=D&&D.town?'tow
   P.x=(g.side?Zm.W-5:4)*T+16;P.y=Math.floor(Zm.H/2)*T+16;P.dir=g.side?'l':'r';P.kx=P.ky=0;MOUNT.on=false;P.dead=false;P.hp=BAL.hp;P.mp=BAL.mp;P.draw=true;P.tool='sword';for(let i=0;i<CS.cd.length;i++)CS.cd[i]=0})}
 function leaveDuel29(){if(!(D&&D.duel29))return;LoadingScreenManager.cover({icon:'🏰',title:'กลับจากสังเวียน'},()=>{exitD();if(PV29.from==='town')enterTown(1);P.hp=BAL.hp;P.dead=false;P.iframe=0})}
 // ห้ามตีก่อนเริ่ม / หลังจบ · ลูกพลัง ⚔️ แรงขึ้น 30%
-const PVPCB29={sword:.99,mage:.94,archer:.97,ninja:1.42,sniper:1.05,paladin:1.04,cleric:.69,necro:.78,monk:1.47,dragoon:1,summoner:.83};window.PVPCB29=PVPCB29;
+const PVPCB29={sword:1.138,mage:0.811,archer:0.704,ninja:1.452,sniper:0.713,paladin:1.698,cleric:0.567,necro:0.751,monk:2.147,dragoon:0.91,summoner:0.772}/* v5.114 ชดเชยตัวคูณ CB28 ที่ปรับใหม่ ดาเมจดวลเท่าเดิม */;window.PVPCB29=PVPCB29;
 {const _h=hurtE;hurtE=function(e,mult,o){if(e&&e.pvp7){mult*=PVPCB29[P.cls]||1;if(D&&D.duel29&&!(PV29.duel&&PV29.duel.st==='fight'&&!PV29.duel.ko))return 0;if(PV29.pow>performance.now())mult*=1.3}return _h(e,mult,o)}}
 {const _sm=spdMul;spdMul=function(){return _sm()*(PV29.haste>performance.now()?1.35:1)}}
 // ดาเมจ PvP ใหม่: ผู้ตีส่งดาเมจดิบ (ATK×สกิล×คริ) · ผู้โดนลดตามเกราะแบบ % + DR · ×0.3 · ดาเมจต่อครั้งไม่เกิน 18% เลือดสูงสุด (ไม่มีวันช็อต)
@@ -75,11 +75,11 @@ const esc29=s=>String(s==null?'':s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;'
 setInterval(()=>{try{const n=performance.now();
   const du=PV29.duel;if(du&&D&&D.duel29===du.did){const o=NET.others.get(du.opp.id),op=o?Math.max(0,Math.min(100,o.hpP==null?100:o.hpP)):100,mp=Math.max(0,P.hp/BAL.hp*100);
    const left=du.st==='fight'?Math.max(0,Math.ceil((du.end-n)/1000)):du.st==='count'?'':'';
-   hudD29.innerHTML='<div class="pp"><span>'+esc29(P.name)+' <small>Lv.'+P.lv+'</small></span><div class="hb"><i style="width:'+mp.toFixed(0)+'%"></i></div></div><div class="vs">VS<small>'+(left!==''?left+' วิ':'')+'</small></div><div class="pp r"><span><small>Lv.'+du.opp.lv+'</small> '+esc29(du.opp.name)+'</span><div class="hb"><i style="width:'+op.toFixed(0)+'%"></i></div></div>';hudD29.hidden=false;
+   hudD29.innerHTML='<div class="pp"><span>'+esc29(P.name)+' <small>Lv.'+P.lv+'</small></span><div class="hb"><i style="width:'+mp.toFixed(0)+'%"></i></div></div><div class="vs">VS<small>'+(left!==''?left+' วิ':'')+'</small></div><div class="pp r"><span><small>Lv.'+du.opp.lv+'</small> '+esc29(du.opp.name)+'</span><div class="hb"><i style="width:'+op.toFixed(0)+'%"></i></div></div>';uiHide(hudD29,false);
    if(du.st==='count'){const s=Math.ceil((du.fight-n)/1000);if(s!==du.cs&&s>0&&s<=3){du.cs=s;big29(String(s),'#ffd84a');sfx('ui')}}}
-  else hudD29.hidden=true;
-  if(inArena8()&&!(D&&D.duel29)){sb29.hidden=false;sb29.innerHTML='<div class="h">🏟️ สนามประลอง · คิล</div>'+(PV29.sb.length?PV29.sb.map((r,i)=>'<div class="r'+(r.id===NET.id?' me':'')+'"><span>'+(i+1)+'. '+esc29(r.n)+(r.s>=3?' 🔥'+r.s:'')+'</span><span>'+r.k+'/'+r.d+'</span></div>').join(''):'<div class="r"><span>ยังไม่มีใครล้มใคร</span></div>')}else sb29.hidden=true;
-  PV29.feed=PV29.feed.filter(f=>n-f.at<7000);fd29.innerHTML=PV29.feed.map(f=>'<div>'+f.t+'</div>').join('');
+  else uiHide(hudD29,true);
+  if(inArena8()&&!(D&&D.duel29)){uiHide(sb29,false);sb29.innerHTML='<div class="h">🏟️ สนามประลอง · คิล</div>'+(PV29.sb.length?PV29.sb.map((r,i)=>'<div class="r'+(r.id===NET.id?' me':'')+'"><span>'+(i+1)+'. '+esc29(r.n)+(r.s>=3?' 🔥'+r.s:'')+'</span><span>'+r.k+'/'+r.d+'</span></div>').join(''):'<div class="r"><span>ยังไม่มีใครล้มใคร</span></div>')}else uiHide(sb29,true);
+  PV29.feed=PV29.feed.filter(f=>n-f.at<7000);uiHtml(fd29,PV29.feed.map(f=>'<div>'+f.t+'</div>').join(''));
   // เก็บลูกพลัง
   if(inArena8()&&!(D&&D.duel29)&&PV29.orbs.length)for(const o of PV29.orbs){if(Math.hypot(o.x-P.x,o.y-P.y)<46&&n-(PV29.orbReq[o.id]||0)>800){PV29.orbReq[o.id]=n;netSend({t:'aorbtake',id:o.id})}}
  }catch(e){}},100);

@@ -1,7 +1,7 @@
 // fix17.js (v4.25) — ออกแบบแมพป่าใหม่ให้เป็นธรรมชาติ: พื้นไล่สีด้วย noise · ป่าทึบเป็นต้นไม้จริง · ลำธาร/บ่อ/ลาวา · ทางเดินดิน · สะพาน
 // หิน ดอกไม้ เห็ด · ลานบอสเป็นวงหินตั้ง · ต้นไม้บังตัวละครแบบโปร่งเมื่อเดินหลังต้น
 // =====================================================================
-function makeDead16(seed){const c=document.createElement('canvas');c.width=80;c.height=100;const k=c.getContext('2d'),r=i=>hash(seed*5.3+i,seed*2.1+i*.53);
+function makeDead16(seed){const c=document.createElement('canvas');c.width=80;c.height=100;c._cpu=1;const k=c.getContext('2d',{willReadFrequently:true}),r=i=>hash(seed*5.3+i,seed*2.1+i*.53);
  k.fillStyle='rgba(0,0,0,.3)';k.beginPath();k.ellipse(40,92,20,5,0,0,7);k.fill();
  const br=(x,y,a,len,w,d)=>{if(d>4||len<5)return;const x2=x+Math.cos(a)*len,y2=y+Math.sin(a)*len;k.strokeStyle=d<1?'#1c1210':'#2a1a14';k.lineWidth=w;k.lineCap='round';k.beginPath();k.moveTo(x,y);k.quadraticCurveTo((x+x2)/2+(r(d*7+len)-.5)*8,(y+y2)/2,x2,y2);k.stroke();
   if(d>1){k.strokeStyle='rgba(255,110,30,.55)';k.lineWidth=Math.max(.6,w*.25);k.beginPath();k.moveTo(x,y);k.lineTo(x2,y2);k.stroke()}
@@ -10,8 +10,8 @@ function makeDead16(seed){const c=document.createElement('canvas');c.width=80;c.
  br(40,60,-Math.PI/2+(r(1)-.5)*.3,26,6,0);
  k.strokeStyle='rgba(255,120,40,.7)';k.lineWidth=1;k.beginPath();k.moveTo(39,90);k.lineTo(41,78);k.lineTo(39,66);k.stroke();
  for(let i=0;i<10;i++){k.fillStyle=r(i+40)>.5?'rgba(255,150,50,.8)':'rgba(255,90,30,.7)';k.fillRect(14+r(i+60)*52,10+r(i+80)*40,2,2)}attachTreeArt(c,seed,24,'fire');return c}
-function dark16(src,col){const c=document.createElement('canvas');c.width=80;c.height=100;const k=c.getContext('2d');const paint=()=>{k.globalCompositeOperation='source-over';k.clearRect(0,0,80,100);k.drawImage(src,0,0);k.globalCompositeOperation='source-atop';k.fillStyle=col;k.fillRect(0,0,80,100);if(c.treeWatch)for(const fn of c.treeWatch)fn()};paint();watchTreeArt(src,paint);return c}
-function glowTree16(src,col,n,seed){const c=document.createElement('canvas');c.width=80;c.height=100;const k=c.getContext('2d');const paint=()=>{k.globalCompositeOperation='source-over';k.clearRect(0,0,80,100);k.drawImage(src,0,0);k.globalCompositeOperation='source-atop';
+function dark16(src,col){const c=document.createElement('canvas');c.width=80;c.height=100;c._cpu=1;const k=c.getContext('2d',{willReadFrequently:true});const paint=()=>{k.globalCompositeOperation='source-over';k.clearRect(0,0,80,100);k.drawImage(src,0,0);k.globalCompositeOperation='source-atop';k.fillStyle=col;k.fillRect(0,0,80,100);if(c.treeWatch)for(const fn of c.treeWatch)fn()};paint();watchTreeArt(src,paint);return c}
+function glowTree16(src,col,n,seed){const c=document.createElement('canvas');c.width=80;c.height=100;c._cpu=1;const k=c.getContext('2d',{willReadFrequently:true});const paint=()=>{k.globalCompositeOperation='source-over';k.clearRect(0,0,80,100);k.drawImage(src,0,0);k.globalCompositeOperation='source-atop';
  for(let i=0;i<n;i++){const x=12+hash(seed+i,3)*56,y=10+hash(i,seed+7)*50,g=k.createRadialGradient(x,y,0,x,y,4);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');k.fillStyle=g;k.fillRect(x-4,y-4,8,8)}if(c.treeWatch)for(const fn of c.treeWatch)fn()};paint();watchTreeArt(src,paint);return c}
 const NAT16={
  mist:{g:[[52,92,60],[62,104,66],[44,80,54],[72,112,70]],path:'#7a6a4c',pathD:'#5a4a34',liq:['#3a7a8a','#2a5a6a','#9ad8e0'],shore:'#5a6a4a',forest:.56,rockMix:.08,river:1,ponds:2,lava:0,
@@ -21,6 +21,10 @@ const NAT16={
  shadow:{g:[[44,40,58],[52,46,68],[36,32,50],[60,54,78]],path:'#4a4258',pathD:'#2e2840',liq:['#2a1e4a','#140e2a','#b89aff'],shore:'#1c1830',forest:.57,rockMix:.3,river:0,ponds:4,lava:0,
   spr:()=>[glowTree16(dark16(makeTree(41,252),'rgba(12,8,30,.45)'),'rgba(220,180,255,.9)',14,41),glowTree16(dark16(makeTree(42,238),'rgba(12,8,30,.45)'),'rgba(160,230,255,.9)',10,42),dark16(makeTree(43,262),'rgba(12,8,30,.5)')],dec:'shadow'}};
 const NATSPR16={};const natSpr16=id=>NATSPR16[id]||(NATSPR16[id]=NAT16[id].spr());
+/* v5.111 ต้นไม้ตัดได้ในแมพ: ย่อ+วาดเงาไว้แผ่นเดียวต่อชนิดที่ความละเอียดจอจริง แล้วแปะตรงพิกเซล (เดิมย่อภาพใหญ่+ระบายเงาใหม่ทุกต้นทุกเฟรม) */
+const CUTSH={m:new Map(),z:0,draw(kd,sd,x,y){const s=Z*RES;if(this.z!==s){this.m.clear();this.z=s}const key=kd+(sd===1?1:sd?2:0);let c=this.m.get(key);
+ if(!c){c=document.createElement('canvas');c.width=Math.ceil(72*s);c.height=Math.ceil(92*s);const k=c.getContext('2d');k.imageSmoothingQuality='high';k.setTransform(s,0,0,s,36*s,82*s);if(sd===1){k.fillStyle='rgba(0,0,0,.3)';k.beginPath();k.ellipse(0,2,16,5,0,0,7);k.fill()}else if(sd)k.drawImage(glowSpr(sd[1]),-22,-8,44,16);k.drawImage(cutSpr16(kd),-34,-80,68,85);this.m.set(key,c)}
+ const m=ctx.getTransform();if(m.a===s&&m.d===s&&!m.b&&!m.c){ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(c,Math.round(m.e+(x-36)*s),Math.round(m.f+(y-82)*s));ctx.setTransform(m)}else ctx.drawImage(c,x-36,y-82,c.width/s,c.height/s)}};
 const CUTSPR16={};const cutSpr16=kd=>CUTSPR16[kd]||(CUTSPR16[kd]=kd==='treeE'?glowTree16(makeTree(51,112),'rgba(210,255,200,.95)',12,51):kd==='treeF'?glowTree16(makeTree(52,24),'rgba(255,200,80,.95)',14,52):glowTree16(makeTree(53,288),'rgba(230,200,255,.95)',16,53));
 // ---------- v5.68 หุบเขา: ขอบแมพเป็นหน้าผา (K=4) · ป่ากลางแมพเหลือเฉพาะกอใหญ่ · ลบกอเล็กที่ทำให้เดินติด (เจ้าของแจ้ง 2026-10-22: ผู้เล่นเดินติดบ่อย อยากให้ขอบเป็นหุบเขา กว้างไว้ฟาร์มไม้) ----------
 //  ไม่ใช้ R() (ตัวสุ่มของแมพ) → ลำดับสุ่มของแม่น้ำ/ทาง/ต้นไม้ให้ตัดยังเหมือนเดิม · ใช้ทั้ง natGen16 และ natGen42 (fix42)
@@ -75,38 +79,66 @@ function natGen16(zi){const Zd=ZONES[zi],S=NAT16[Zd.id];ZW=62;ZH=44;const R=sran
   let r=R()*wsum,kd=Zd.ores[0][0];for(const [k,w] of Zd.ores){if(r<w){kd=k;break}r-=w}
   const KK=OREK[kd],o={tx:x,ty:y,x:x*T+16,y:y*T+16,kind:kd,hp:KK.hp,max:KK.hp,alive:true,regen:0,shake:0};ores.push(o);oreAt[y*ZW+x]=o;n++}
  {const done=new Set();for(const s0 of [...bridge]){if(done.has(s0))continue;const comp=[],q=[s0];done.add(s0);while(q.length){const i=q.pop();comp.push(i);for(const d of [1,-1,ZW,-ZW]){const j=i+d;if(bridge.has(j)&&!done.has(j)){done.add(j);q.push(j)}}}if(comp.length<4)for(const i of comp)bridge.delete(i)}}
- const Zm={zi,Zd,m,ores,oreAt,floor,ent,arena,seen,W:62,H:44,K,path,bridge,nat16:1};natPaint16(Zm,R,S);return Zm}
+ const Zm={zi,Zd,m,ores,oreAt,floor,ent,arena,seen,W:62,H:44,K,path,bridge,nat16:1};natPaint16(Zm,R,S);Zm.cv=MAPCV.up(Zm.cv);return Zm}
 // ---------- วาดแมพลงแคนวาส ----------
-function natPaint16(Zm,R,S){const {m,K,Zd}=Zm,id=Zd.id,c=document.createElement('canvas');c.width=ZW*T;c.height=ZH*T;const k=c.getContext('2d'),sd=Zm.zi*7.1;
- const rgb=a=>'rgb('+(a[0]|0)+','+(a[1]|0)+','+(a[2]|0)+')',mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t],G=S.g,rn=(a,b)=>a+R()*(b-a);
+/* v5.113 วาดทั้งแมพลงแผ่นฝั่งซีพียู (Zm.cv ยังเป็นแผ่นซีพียูตอนจบ ผู้เรียก natGen16/natGen42 ส่งขึ้นการ์ดจอทีเดียวด้วย MAPCV.up)
+   ลำดับการสุ่ม R() ต้องเหมือนเดิมทุกตัว ไม่งั้นของประดับแมพย้ายที่ */
+function natPaint16(Zm,R,S){const {m,K,Zd}=Zm,id=Zd.id,c=MAPCV.make(ZW*T,ZH*T),k=c.getContext('2d'),sd=Zm.zi*7.1;
+ const G=S.g,rn=(a,b)=>a+R()*(b-a),hex=h=>{const n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255]};
  // 1) พื้นไล่สีนุ่ม ๆ
- for(let py=0;py<c.height;py+=8)for(let px=0;px<c.width;px+=8){const n1=vn(px/150+sd,py/150+3),n2=vn(px/40+sd*2,py/40+11),n3=hash(px*.37,py*.71);
-  let col=mix(G[0],G[1],n1);col=mix(col,G[2],Math.max(0,n2-.55)*1.6);col=mix(col,G[3],Math.max(0,.35-n2)*1.2);const j=(n3-.5)*7;k.fillStyle=rgb([col[0]+j,col[1]+j,col[2]+j]);k.fillRect(px,py,8,8)}
+ /* v5.113 ลงสีในตารางเล็ก 1 จุด = 8x8 แล้วขยายทีเดียว (เดิมสั่งวาดสี่เหลี่ยม 4-8 หมื่นชิ้น สีละคำสั่ง) */
+ {const gw=c.width>>3,gh=c.height>>3,gc=MAPCV.make(gw,gh),gk=gc.getContext('2d'),im=gk.createImageData(gw,gh),d=im.data;
+  /* ค่าเดียวกับ vn() ทุกจุด แต่คิดค่ามุมตารางกับค่าของแถว/คอลัมน์ไว้ก่อน ไม่คิด sin ซ้ำ 4 แสนครั้ง */
+  const axis=(n,s,o)=>{const i=new Int32Array(n),u=new Float64Array(n);for(let g=0;g<n;g++){const x=g*8/s+o,f=Math.floor(x),t=x-f;i[g]=f;u[g]=t*t*(3-2*t)}return[i,u]};
+  const lat=(s,ox,oy)=>{const [xi,xu]=axis(gw,s,ox),[yi,yu]=axis(gh,s,oy),x0=xi[0],y0=yi[0],nx=xi[gw-1]-x0+2,ny=yi[gh-1]-y0+2,H=new Float64Array(nx*ny);for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)H[j*nx+i]=hash(x0+i,y0+j);
+   const row=new Float64Array(gw);return gy=>{const v=yu[gy],r=(yi[gy]-y0)*nx-x0;for(let g=0;g<gw;g++){const p=r+xi[g],u=xu[g],a=H[p],b=H[p+1],e=H[p+nx],f=H[p+nx+1];row[g]=a+(b-a)*u+(e-a)*v+(a-b-e+f)*u*v}return row}},v1=lat(150,sd,3),v2=lat(40,sd*2,11);
+  const [r0,g0,b0]=G[0],[r1,g1,b1]=G[1],[r2,g2,b2]=G[2],[r3,g3,b3]=G[3];
+  for(let gy=0,q=0;gy<gh;gy++){const N1=v1(gy),N2=v2(gy),hy=gy*8*.71;for(let gx=0;gx<gw;gx++,q+=4){const n1=N1[gx],n2=N2[gx],t2=Math.max(0,n2-.55)*1.6,t3=Math.max(0,.35-n2)*1.2,j=(hash(gx*8*.37,hy)-.5)*7;
+   let r=r0+(r1-r0)*n1,g=g0+(g1-g0)*n1,b=b0+(b1-b0)*n1;r=r+(r2-r)*t2;g=g+(g2-g)*t2;b=b+(b2-b)*t2;r=r+(r3-r)*t3;g=g+(g3-g)*t3;b=b+(b3-b)*t3;d[q]=(r+j)|0;d[q+1]=(g+j)|0;d[q+2]=(b+j)|0;d[q+3]=255}}
+  gk.putImageData(im,0,0);k.imageSmoothingEnabled=false;k.drawImage(gc,0,0,c.width,c.height);k.imageSmoothingEnabled=true}
  // ร่มเงาใต้ป่า (พื้นติดป่าเข้มลง)
- for(let y=0;y<ZH;y++)for(let x=0;x<ZW;x++){if(K[y][x]!==1&&K[y][x]!==3&&K[y][x]!==4)continue;const g=k.createRadialGradient(x*T+16,y*T+22,4,x*T+16,y*T+22,34);g.addColorStop(0,'rgba(0,0,0,.30)');g.addColorStop(1,'rgba(0,0,0,0)');k.fillStyle=g;k.fillRect(x*T-18,y*T-12,68,68)}
+ /* แผ่นเงากลมแผ่นเดียวแปะทุกช่อง (เดิมสร้างไล่สีใหม่ทุกช่อง) */
+ const stamp=(r0,r1,c0,c1)=>{const s=MAPCV.make(r1*2,r1*2),q=s.getContext('2d'),g=q.createRadialGradient(r1,r1,r0,r1,r1,r1);g.addColorStop(0,c0);g.addColorStop(1,c1);q.fillStyle=g;q.fillRect(0,0,r1*2,r1*2);return s};
+ {const sh=stamp(4,34,'rgba(0,0,0,.30)','rgba(0,0,0,0)');for(let y=0;y<ZH;y++)for(let x=0;x<ZW;x++)if(K[y][x]===1||K[y][x]===3||K[y][x]===4)k.drawImage(sh,x*T-18,y*T-12)}
  // 2) ทางเดินดิน: เส้นโค้งต่อเนื่อง (วาดบนแคนวาสแยกแล้วผสมโปร่ง)
- {const pc=document.createElement('canvas');pc.width=c.width;pc.height=c.height;const q=pc.getContext('2d');q.lineCap='round';q.lineJoin='round';
-  const P2=[...Zm.path].filter(i=>!K[(i/ZW)|0][i%ZW]||Zm.bridge.has(i)),has=i=>Zm.path.has(i);
+ {const pc=MAPCV.make(c.width,c.height),q=pc.getContext('2d');q.lineCap='round';q.lineJoin='round';
+  const P2=[...Zm.path].filter(i=>!K[(i/ZW)|0][i%ZW]||Zm.bridge.has(i)),N=ZW*ZH,pth=new Uint8Array(N+ZW+2),own=new Uint8Array(N+ZW+2),X=new Float64Array(N),Y=new Float64Array(N);
+  /* v5.113 เดิมทุกช่องลากวงกลม 1 + เส้นหนา 4 ทับกัน → ช่องที่เป็นทางครบ 4 มุมเทเป็นแผ่นเดียว เหลือลากเฉพาะขอบทาง (พื้นที่ที่ลงสีเท่าเดิม) */
+  for(const i of Zm.path){const x=i%ZW,y=(i/ZW)|0;pth[i]=1;X[i]=x*T+16+(hash(x,y)-.5)*4;Y[i]=y*T+16+(hash(y,x)-.5)*4}for(const i of P2)own[i]=1;
+  const full=i=>i>=0&&own[i]&&own[i+1]&&own[i+ZW]&&pth[i+ZW+1],seg=(a,b)=>{q.beginPath();q.moveTo(X[a],Y[a]);q.lineTo(X[b],Y[b]);q.stroke()};
   for(const [lw,col] of [[30,S.pathD],[21,S.path]]){q.strokeStyle=col;q.fillStyle=col;q.lineWidth=lw;
-   for(const i of P2){const x=i%ZW,y=(i/ZW)|0,cx0=x*T+16+(hash(x,y)-.5)*4,cy0=y*T+16+(hash(y,x)-.5)*4;q.beginPath();q.arc(cx0,cy0,lw/2,0,7);q.fill();
-    for(const [dx,dy] of [[1,0],[0,1],[1,1],[-1,1]])if(has(i+dy*ZW+dx)){const j=i+dy*ZW+dx,x2=j%ZW,y2=(j/ZW)|0;q.beginPath();q.moveTo(cx0,cy0);q.lineTo(x2*T+16+(hash(x2,y2)-.5)*4,y2*T+16+(hash(y2,x2)-.5)*4);q.stroke()}}}
+   for(const i of P2)if(full(i)){const x0=Math.floor(Math.min(X[i],X[i+ZW])),y0=Math.floor(Math.min(Y[i],Y[i+1]));q.fillRect(x0,y0,Math.ceil(Math.max(X[i+1],X[i+ZW+1]))-x0,Math.ceil(Math.max(Y[i+ZW],Y[i+ZW+1]))-y0)}
+   for(const i of P2){const br=full(i),bl=full(i-1),tr=full(i-ZW),tl=full(i-ZW-1);
+    if(!(br&&bl&&tr&&tl)){q.beginPath();q.arc(X[i],Y[i],lw/2,0,7);q.fill()}
+    if(pth[i+1]&&!(br&&tr))seg(i,i+1);if(pth[i+ZW]&&!(br&&bl))seg(i,i+ZW);if(pth[i+ZW+1]&&!br)seg(i,i+ZW+1);if(pth[i+ZW-1]&&!bl)seg(i,i+ZW-1)}}
   q.globalCompositeOperation='source-atop';for(let i=0;i<P2.length*3;i++){const t=P2[Math.floor(R()*P2.length)],x=t%ZW,y=(t/ZW)|0;q.fillStyle=R()<.5?'rgba(0,0,0,.18)':'rgba(255,255,255,.08)';q.beginPath();q.ellipse(x*T+rn(2,30),y*T+rn(2,30),rn(1.5,3),rn(1,2),0,0,7);q.fill()}
-  k.globalAlpha=.62;k.drawImage(pc,0,0);k.globalAlpha=1}
+  k.globalAlpha=.62;k.drawImage(pc,0,0);k.globalAlpha=1;MAPCV.free(pc)}
  // 3) น้ำ / ลาวา / บ่อมืด: รูปทรงต่อเนื่อง ขอบโค้ง
  const L=S.liq,lt=[],isL=(x,y)=>K[y]&&(K[y][x]===2||Zm.bridge.has(y*ZW+x));for(let y=0;y<ZH;y++)for(let x=0;x<ZW;x++)if(isL(x,y))lt.push([x,y]);
  // หน้ากากแบบเบลอ+ตัดขอบ → รูปทรงโค้งธรรมชาติ
- const mask=(th)=>{const sc=4,w=Math.ceil(c.width/sc),h=Math.ceil(c.height/sc),m1=document.createElement('canvas');m1.width=w;m1.height=h;const a1=m1.getContext('2d');a1.fillStyle='#fff';for(const [x,y] of lt)a1.fillRect(x*T/sc,y*T/sc,T/sc,T/sc);
-   const m2=document.createElement('canvas');m2.width=w;m2.height=h;const a2=m2.getContext('2d');a2.filter='blur(3px)';a2.drawImage(m1,0,0);a2.filter='none';const id2=a2.getImageData(0,0,w,h),d=id2.data;
-   for(let i=3;i<d.length;i+=4){const v=d[i];d[i]=v>th+20?255:v<th-20?0:Math.round((v-(th-20))/40*255);d[i-1]=d[i-2]=d[i-3]=255}a2.putImageData(id2,0,0);
-   const out=document.createElement('canvas');out.width=c.width;out.height=c.height;const o=out.getContext('2d');o.imageSmoothingEnabled=true;o.drawImage(m2,0,0,c.width,c.height);return out};
- const tint=(mk,col,alpha)=>{const t2=document.createElement('canvas');t2.width=c.width;t2.height=c.height;const o=t2.getContext('2d');o.drawImage(mk,0,0);o.globalCompositeOperation='source-in';if(typeof col==='function')col(o);else{o.fillStyle=col;o.fillRect(0,0,c.width,c.height)}k.globalAlpha=alpha==null?1:alpha;k.drawImage(t2,0,0);k.globalAlpha=1};
- if(lt.length){const mS=mask(70),mW=mask(128),mD=mask(200);
-  tint(mS,S.shore);tint(mW,L[0]);tint(mD,L[1],.6);
-  tint(mW,o=>{for(let i=0;i<lt.length*2;i++){const [x,y]=lt[Math.floor(R()*lt.length)],px=x*T+rn(0,32),py=y*T+rn(0,32);
-    if(S.lava){o.strokeStyle=L[2];o.globalAlpha=.65;o.lineWidth=1.6;o.beginPath();o.moveTo(px,py);o.lineTo(px+rn(-9,9),py+rn(3,8));o.lineTo(px+rn(-9,9),py+rn(8,15));o.stroke();if(R()<.3){o.globalAlpha=.85;o.fillStyle='#2a1208';o.beginPath();o.ellipse(px,py,rn(3,8),rn(2,4),rn(0,3),0,7);o.fill()}}
-    else{o.strokeStyle=L[2];o.globalAlpha=.35;o.lineWidth=1.2;o.beginPath();o.moveTo(px,py);o.quadraticCurveTo(px+6,py-2,px+12,py);o.stroke()}}
-   o.globalAlpha=1;o.globalCompositeOperation='source-atop';const lg=o.createLinearGradient(0,0,0,c.height);lg.addColorStop(0,'rgba(255,255,255,.04)');lg.addColorStop(1,'rgba(0,0,0,.04)');o.fillStyle=lg;o.fillRect(0,0,c.width,c.height)});}
- if(S.lava){k.globalCompositeOperation='lighter';for(const [x,y] of lt){if(R()<.5)continue;const g=k.createRadialGradient(x*T+16,y*T+16,0,x*T+16,y*T+16,46);g.addColorStop(0,'rgba(255,110,30,.2)');g.addColorStop(1,'rgba(255,60,0,0)');k.fillStyle=g;k.fillRect(x*T-30,y*T-30,92,92)}k.globalCompositeOperation='source-over'}
+ /* v5.113 เบลอครั้งเดียว แล้วตัดขอบ 3 ระดับจากแผ่นเดียวกัน · ใส่สีที่ขนาดเล็ก (1/4) แล้วขยายลงแมพเลย ไม่ใช้แผ่นทดเต็มแมพอีก */
+ const sc=4,w4=Math.ceil(c.width/sc),h4=Math.ceil(c.height/sc),soft=()=>{const m1=MAPCV.make(w4,h4),a1=m1.getContext('2d');a1.fillStyle='#fff';for(const [x,y] of lt)a1.fillRect(x*T/sc,y*T/sc,T/sc,T/sc);
+   const m2=MAPCV.make(w4,h4),a2=m2.getContext('2d');a2.filter='blur(3px)';a2.drawImage(m1,0,0);a2.filter='none';return a2.getImageData(0,0,w4,h4).data};
+ /* ชายฝั่ง น้ำตื้น น้ำลึก: สีขึ้นกับค่าเบลอ (0-255) อย่างเดียว คิดไว้เป็นตารางก่อน แล้วลงทั้งแมพรอบเดียว · ขยายลงแมพเฉพาะบริเวณที่มีน้ำ */
+ const ramp=(v,th)=>v>th+20?255:v<th-20?0:Math.round((v-(th-20))/40*255);
+ const flood=src=>{const s=MAPCV.make(w4,h4),q=s.getContext('2d'),im=q.createImageData(w4,h4),d=im.data,mw=new Uint8Array(w4*h4),B=32,bw=Math.ceil(w4/B),hit=new Uint8Array(bw*Math.ceil(h4/B)),TB=new Float64Array(256*5);
+   for(let v=0;v<256;v++){let r=0,g=0,b=0,a=0;for(const [c0,th,op] of [[hex(S.shore),70,1],[hex(L[0]),128,1],[hex(L[1]),200,.6]]){const o=ramp(v,th)/255*op,n=1-o;r=c0[0]*o+r*n;g=c0[1]*o+g*n;b=c0[2]*o+b*n;a=o+a*n}const p=v*5;TB[p]=r;TB[p+1]=g;TB[p+2]=b;TB[p+3]=a;TB[p+4]=ramp(v,128)}
+   for(let y=0,i=0;y<h4;y++){const li=255*(1-(y+.5)/h4)/* ไล่แสงบนลงล่างบางๆ */;for(let x=0;x<w4;x++,i++){const v=src[i*4+3];if(v<50)continue;const p=v*5,a0=TB[p+3];if(!a0)continue;const w=TB[p+4],o=w/255*.04,n=1-o,a=o+a0*n,z=i*4;mw[i]=w;d[z]=(li*o+TB[p]*n)/a+.5;d[z+1]=(li*o+TB[p+1]*n)/a+.5;d[z+2]=(li*o+TB[p+2]*n)/a+.5;d[z+3]=a*255+.5;hit[((y/B)|0)*bw+((x/B)|0)]=1}}
+   q.putImageData(im,0,0);k.save();k.beginPath();for(let i=0;i<hit.length;i++)if(hit[i])k.rect((i%bw)*B*sc-sc,((i/bw)|0)*B*sc-sc,B*sc+sc*2,B*sc+sc*2);k.clip();k.drawImage(s,0,0,c.width,c.height);k.restore();return mw};
+ /* ลายคลื่น/ลาวา: เส้นที่อยู่กลางน้ำวาดลงแมพตรงๆ · เส้นที่คาบขอบฝั่ง (rim) วาดรวมในแผ่นทดแล้วตัดด้วยขอบน้ำทีเดียว · เส้นที่อยู่บนบกข้าม */
+ const rim=[];
+ const wet=(ms,x0,y0,x1,y1,fn)=>{const a=Math.max(0,Math.floor(x0/sc)-1),b=Math.min(w4-1,Math.ceil(x1/sc)+1),e=Math.max(0,Math.floor(y0/sc)-1),f=Math.min(h4-1,Math.ceil(y1/sc)+1);let lo=255,hi=0;for(let y=e;y<=f;y++)for(let x=a;x<=b;x++){const v=ms[y*w4+x];if(v<lo)lo=v;if(v>hi)hi=v}
+   if(!hi)return;if(lo===255)fn(k);else rim.push([a*sc,e*sc,(b-a+1)*sc,(f-e+1)*sc,fn])};
+ const rimDraw=ms=>{if(!rim.length)return;const C=48,per=20,ow=per*C,oh=Math.ceil(rim.length/per)*C,A=MAPCV.make(ow,oh),q=A.getContext('2d'),M=MAPCV.make(ow,oh),mq=M.getContext('2d'),edge=MAPCV.make(w4,h4),eq=edge.getContext('2d'),im=eq.createImageData(w4,h4);for(let i=0;i<ms.length;i++)im.data[i*4+3]=ms[i];eq.putImageData(im,0,0);
+   const at=(z,i,X,Y,W,H,f)=>{const ox=(i%per)*C,oy=((i/per)|0)*C;z.save();z.beginPath();z.rect(ox,oy,W,H);z.clip();z.translate(ox-X,oy-Y);f(z);z.restore()};
+   rim.forEach(([X,Y,W,H,fn],i)=>{at(q,i,X,Y,W,H,fn);at(mq,i,X,Y,W,H,z=>z.drawImage(edge,0,0,c.width,c.height))});q.globalCompositeOperation='destination-in';q.drawImage(M,0,0);
+   rim.forEach(([X,Y,W,H],i)=>k.drawImage(A,(i%per)*C,((i/per)|0)*C,W,H,X,Y,W,H))};
+ if(lt.length){const mW=flood(soft());
+  for(let i=0;i<lt.length*2;i++){const [x,y]=lt[Math.floor(R()*lt.length)],px=x*T+rn(0,32),py=y*T+rn(0,32);
+   if(S.lava){const x1=px+rn(-9,9),y1=py+rn(3,8),x2=px+rn(-9,9),y2=py+rn(8,15),rock=R()<.3,a=rock?rn(3,8):0,b=rock?rn(2,4):0,t=rock?rn(0,3):0;
+    wet(mW,px-10,py-9,px+10,py+17,o=>{o.strokeStyle=L[2];o.globalAlpha=.65;o.lineWidth=1.6;o.beginPath();o.moveTo(px,py);o.lineTo(x1,y1);o.lineTo(x2,y2);o.stroke();if(rock){o.globalAlpha=.85;o.fillStyle='#2a1208';o.beginPath();o.ellipse(px,py,a,b,t,0,7);o.fill()}o.globalAlpha=1})}
+   else wet(mW,px-1,py-2,px+13,py+1,o=>{o.strokeStyle=L[2];o.globalAlpha=.35;o.lineWidth=1.2;o.beginPath();o.moveTo(px,py);o.quadraticCurveTo(px+6,py-2,px+12,py);o.stroke();o.globalAlpha=1})}rimDraw(mW)}
+ if(S.lava){const gl=stamp(0,46,'rgba(255,110,30,.2)','rgba(255,60,0,0)');k.globalCompositeOperation='lighter';for(const [x,y] of lt){if(R()<.5)continue;k.drawImage(gl,x*T-30,y*T-30)}k.globalCompositeOperation='source-over'}
  // สะพาน
  {const B=Zm.bridge,done=new Set();for(const s0 of B){if(done.has(s0))continue;const comp=[],q=[s0];done.add(s0);while(q.length){const i=q.pop();comp.push(i);for(const d of [1,-1,ZW,-ZW]){const j=i+d;if(B.has(j)&&!done.has(j)){done.add(j);q.push(j)}}}
   let x0=1e9,x1=-1,y0=1e9,y1=-1;for(const i of comp){const x=i%ZW,y=(i/ZW)|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}const hz=(x1-x0)>(y1-y0);
@@ -117,7 +149,7 @@ function natPaint16(Zm,R,S){const {m,K,Zd}=Zm,id=Zd.id,c=document.createElement(
   k.fillStyle=W1[2];for(const i of comp){const x=i%ZW,y=(i/ZW)|0,px=x*T,py=y*T;if(hz){if(!B.has(i-ZW))k.fillRect(px,py-3,T,4);if(!B.has(i+ZW))k.fillRect(px,py+T-1,T,4)}else{if(!B.has(i-1))k.fillRect(px-3,py,4,T);if(!B.has(i+1))k.fillRect(px+T-1,py,4,T)}}}}
  // 4) ของประดับพื้น
  const fl=Zm.floor;for(let i=0;i<fl.length*1.4;i++){const [x,y]=fl[Math.floor(R()*fl.length)];if(Zm.path.has(y*ZW+x))continue;const px=x*T+rn(3,29),py=y*T+rn(5,29),r=R();
-  if(S.dec==='mist'){if(r<.45){k.strokeStyle=['#5fa05a','#7ab86a','#3f7a40'][i%3];k.lineWidth=1.3;k.lineCap='round';for(let j=0;j<3;j++){k.beginPath();k.moveTo(px,py);k.quadraticCurveTo(px+(j-1)*3,py-5,px+(j-1)*5,py-8);k.stroke()}}
+  if(S.dec==='mist'){if(r<.45){k.strokeStyle=['#5fa05a','#7ab86a','#3f7a40'][i%3];k.lineWidth=1.3;k.lineCap='round';k.beginPath();for(let j=0;j<3;j++){k.moveTo(px,py);k.quadraticCurveTo(px+(j-1)*3,py-5,px+(j-1)*5,py-8)}k.stroke()}
    else if(r<.6){k.fillStyle=['#e8f4ff','#bfe0ff','#fff2b0','#e0c8ff'][i%4];for(let j=0;j<3;j++){k.beginPath();k.arc(px+j*4-4,py+(j%2)*3,1.6,0,7);k.fill()}}
    else if(r<.68){k.fillStyle='#e8e0d0';k.fillRect(px,py-4,2,4);k.fillStyle=['#c84a3a','#d8a050','#e8e0f0'][i%3];k.beginPath();k.ellipse(px+1,py-4,4,2.6,0,Math.PI,0);k.fill()}
    else if(r<.74){k.fillStyle='#3a6a3a';k.beginPath();k.ellipse(px,py,9,6,0,0,7);k.fill();k.fillStyle='#4f8a4a';k.beginPath();k.ellipse(px-2,py-2,6,4,0,0,7);k.fill()}
@@ -167,22 +199,22 @@ function natPaint16(Zm,R,S){const {m,K,Zd}=Zm,id=Zd.id,c=document.createElement(
    if(!isC(x,y-1)){k.fillStyle='rgba(255,255,255,.18)';k.fillRect(px,py,T,2)}}}
  // 7) ต้นไม้ป่า (เรียงตามแกน y)
  const spr=natSpr16(id),tr=[];for(let y=0;y<ZH;y++)for(let x=0;x<ZW;x++){if(K[y][x]!==1&&!(K[y][x]===4&&y>0&&x>0&&y<ZH-1&&x<ZW-1&&K[y-1][x]===4&&K[y+1][x]===4&&K[y][x-1]===4&&K[y][x+1]===4&&hash(x*4.1+sd,y*3.3)<.3))continue; /* v5.68: ต้นไม้บนสันหุบเขา (ตกแต่ง) */const h=hash(x*1.31+Zm.zi,y*2.17),sc=.88+h*.32;tr.push({x:x*T+16+(hash(x,y*3)-.5)*10,base:y*T+28+(hash(y,x*5)-.5)*6,sc,s:spr[Math.floor(h*spr.length)%spr.length],f:hash(x*3,y)>.5})}
- tr.sort((a,b)=>a.base-b.base);for(const t of tr)natTree16(k,t);Zm.trees16=tr;
+ tr.sort((a,b)=>a.base-b.base);for(const t of tr)natTree16(k,t,undefined,MAPCV.soft(t.s));Zm.trees16=tr;
  // 8) หมอกบาง ๆ
  if(id==='mist'){k.fillStyle='rgba(210,240,230,.05)';for(let i=0;i<50;i++){k.beginPath();k.ellipse(R()*c.width,R()*c.height,70+R()*90,16+R()*20,0,0,7);k.fill()}}
  Zm.cv=c}
-function natTree16(k,t,a){k.save();if(a!==undefined)k.globalAlpha=a;k.translate(t.x,t.base);if(t.f)k.scale(-1,1);k.drawImage(t.s,-40*t.sc,-94*t.sc,80*t.sc,100*t.sc);k.restore()}
+function natTree16(k,t,a,s){k.save();if(a!==undefined)k.globalAlpha=a;k.translate(t.x,t.base);if(t.f)k.scale(-1,1);k.drawImage(s||t.s,-40*t.sc,-94*t.sc,80*t.sc,100*t.sc);k.restore()}
 {const _gz=genZone;genZone=function(zi){const Zd=ZONES[zi];if(Zd&&NAT16[Zd.id]){if(ZCACHE[zi]){ZW=62;ZH=44;return ZCACHE[zi]}return ZCACHE[zi]=natGen16(zi)}return _gz(zi)}}
 for(const id in NAT16)delete ZCACHE[NZI15[id]];
 // ---------- ต้นไม้บังตัวละคร (โปร่งเมื่ออยู่หลังต้น) + หมอกลอย ----------
 {const _dd=drawDmgTxt;drawDmgTxt=function(dt){try{const Zm=D&&D.zone;if(Zm&&Zm.nat16&&Zm.trees16){const ent=[];ent.push([P.x,P.y,1]);for(const mb of D.mobs)ent.push([mb.x,mb.y,0]);
    for(const t of Zm.trees16){if(Math.abs(t.x-P.x)>520||Math.abs(t.base-P.y)>420)continue;const w=30*t.sc,top=t.base-88*t.sc;let pl=false,mo=false;for(const [x,y,isP] of ent){if(y<t.base-4&&y>top+10&&Math.abs(x-t.x)<w){if(isP)pl=true;else mo=true}}
     if(pl)natTree16(ctx,t,.45);else if(mo)natTree16(ctx,t)}
-   if(Zm.Zd.id==='mist'){const tt=performance.now()/1000;ctx.save();ctx.fillStyle='rgba(220,245,235,.07)';for(let i=0;i<6;i++){const x=P.x-260+((i*170+tt*12)%560),y=P.y-160+i*60+Math.sin(tt*.3+i)*20;ctx.beginPath();ctx.ellipse(x,y,120,26,0,0,7);ctx.fill()}ctx.restore()}}}catch(e){}return _dd(dt)}}
+   if(Zm.Zd.id==='mist'){const tt=performance.now()/1000;for(let i=0;i<6;i++)glow(P.x-260+((i*170+tt*12)%560),P.y-160+i*60+Math.sin(tt*.3+i)*20,150,34,'220,245,235',.13)}}}catch(e){}return _dd(dt)}}
 // ---------- ต้นไม้ให้ตัด: ใช้สไปรต์จริง + แสงเรืองบอกว่าตัดได้ ----------
 {const _do=drawOreZ;drawOreZ=function(o){if(!(D&&D.zone&&D.zone.nat16&&OREK[o.kind]&&OREK[o.kind].tree))return _do(o);const sh=o.shake>0?Math.sin(o.shake*60)*2.5*(o.shake/.3):0,x=o.tx*T+16+sh,y=o.ty*T+28,t=performance.now()/1000,c=TREEPAL15[o.kind]||['','','#fff','rgba(255,255,255,.3)'];
-  ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,y,0,x,y,22);g.addColorStop(0,c[3]);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x,y,22,8,0,0,7);ctx.fill();ctx.restore();
-  ctx.save();ctx.translate(x,y);ctx.rotate(o.shake>0?Math.sin(o.shake*55)*.05:Math.sin(t*1.2+o.tx)*.01);ctx.drawImage(cutSpr16(o.kind),-34,-80,68,85);ctx.restore();
-  ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<3;i++){const a=t*1.1+i*2.1+o.tx;ctx.fillStyle=c[2];ctx.globalAlpha=.55+.3*Math.sin(t*3+i);ctx.beginPath();ctx.arc(x+Math.cos(a)*16,y-46+Math.sin(a*1.3)*12,1.5,0,7);ctx.fill()}ctx.restore()}}
+  /* v5.111 แสงโคนต้นกับจุดลอยใช้แผ่นแสงสำเร็จ (ในป่ามีหลายสิบต้น เดิมสร้างไล่สีใหม่ทุกต้นทุกเฟรม) */const G=c.g111||(c.g111=/^rgba\((\d+,\d+,\d+),([\d.]+)\)$/.exec(c[3])||[0,'255,255,255','.3']),V=c.v111||(c.v111=[1,3,5].map(i=>parseInt(c[2].padEnd(7,'f').slice(i,i+2),16)).join());
+  if(o.shake>0){ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(o.shake*55)*.05);ctx.drawImage(cutSpr16(o.kind),-34,-80,68,85);ctx.restore()}else CUTSH.draw(o.kind,G,x,y);
+  /* จุดแสงบอกว่าตัดได้ โชว์เฉพาะต้นที่เดินไปถึงใกล้ๆ */if(Math.abs(x-P.x)<240&&Math.abs(y-P.y)<170){ctx.globalCompositeOperation='lighter';for(let i=0;i<3;i++){const a=t*1.1+i*2.1+o.tx;glow(x+Math.cos(a)*16,y-46+Math.sin(a*1.3)*12,2.6,2.6,V,.8+.2*Math.sin(t*3+i))}ctx.globalCompositeOperation='source-over'}}}
 
 // =====================================================================

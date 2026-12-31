@@ -26,7 +26,7 @@ function rng99(s){let a=s>>>0;return ()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.im
 function pn99(seed,P,terms){const R=rng99(seed),L=[];for(let i=0;i<terms;i++){const f1=1+Math.floor(R()*6),f2=Math.floor(R()*7)-3,a=1/(f1+Math.abs(f2)),ph=R()*6.283;L.push([f1,f2,a,ph]);L.push([f2,f1,a*.8,ph+1])}
  let tot=0;for(const q of L)tot+=q[2];return (x,y)=>{let v=0;for(const [f1,f2,a,ph] of L)v+=a*Math.sin(6.283*(f1*x+f2*y)/P+ph);return .5+.5*v/tot}}
 const hx99=h=>{const n=parseInt(h.slice(1),16);return [n>>16,n>>8&255,n&255]};
-function grass99(seed){const S=128,c=document.createElement('canvas');c.width=c.height=S;const k=c.getContext('2d'),R=rng99(seed),n1=pn99(seed,S,8),n2=pn99(seed+7,S,10);
+function grass99(seed){const S=128,c=MAPCV.make(S,S),k=c.getContext('2d'),R=rng99(seed),n1=pn99(seed,S,8),n2=pn99(seed+7,S,10);
  const im=k.createImageData(S,S),d=im.data,A=hx99('#3c6a28'),B=hx99('#79a444'),Cc=hx99('#8a9a3a');
  for(let y=0;y<S;y++)for(let x=0;x<S;x++){const t=n1(x,y),u=n2(x,y),g=(R()-.5)*.08,i=(y*S+x)*4;for(let j=0;j<3;j++){let v=A[j]+(B[j]-A[j])*Math.min(1,Math.max(0,t*1.15-.05+g));v=v+(Cc[j]-v)*Math.max(0,u-.72)*1.4;d[i+j]=v}d[i+3]=255}
  k.putImageData(im,0,0);
@@ -34,7 +34,7 @@ function grass99(seed){const S=128,c=document.createElement('canvas');c.width=c.
  const CL=['rgba(40,80,25,.55)','rgba(120,170,70,.5)','rgba(160,190,90,.45)','rgba(30,60,20,.5)','rgba(100,150,55,.55)'];for(let i=0;i<1300;i++)blade(R()*S,R()*S,2+R()*4,-Math.PI/2+(R()-.5)*.9,CL[Math.floor(R()*CL.length)]);
  const FL=['#fff6c8','#ffd84a','#ff9ab0','#c8b0ff'];for(let i=0;i<10;i++){const x=R()*S,y=R()*S;k.fillStyle=FL[Math.floor(R()*FL.length)];for(const [a,b] of [[0,-1.4],[1.4,0],[0,1.4],[-1.4,0]]){k.beginPath();k.arc(x+a,y+b,1,0,7);k.fill()}k.fillStyle='#e8a02a';k.beginPath();k.arc(x,y,.8,0,7);k.fill()}
  return c}
-function stones99(seed,cell,pal,mort,opt){opt=opt||{};const S=128,c=document.createElement('canvas');c.width=c.height=S;const N=Math.max(2,Math.round(S/cell));cell=S/N;const k=c.getContext('2d'),R=rng99(seed),n1=pn99(seed+3,S,8),moss=pn99(seed+11,S,6);
+function stones99(seed,cell,pal,mort,opt){opt=opt||{};const S=128,c=MAPCV.make(S,S);const N=Math.max(2,Math.round(S/cell));cell=S/N;const k=c.getContext('2d'),R=rng99(seed),n1=pn99(seed+3,S,8),moss=pn99(seed+11,S,6);
  const pts=[],cols=[];for(let j=0;j<N;j++)for(let i=0;i<N;i++){const ox=(opt.brick?((j%2)*.5):0);pts.push([(i+ox+.5+(R()-.5)*(opt.jit||.55))*cell,(j+.5+(R()-.5)*(opt.jit||.55))*cell]);const pc=hx99(pal[Math.floor(R()*pal.length)]),sh=(R()-.5)*.14;cols.push(pc.map(v=>v*(1+sh)))}
  const im=k.createImageData(S,S),d=im.data,M=hx99(mort),MO=hx99('#5a6a32');
  for(let y=0;y<S;y++)for(let x=0;x<S;x++){const gx=Math.floor(x/cell),gy=Math.floor(y/cell);let d1=1e9,d2=1e9,bi=0,bx=0,by=0;

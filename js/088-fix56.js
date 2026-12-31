@@ -7,7 +7,7 @@ const bought56=i=>!!(P.cls!=='none'&&CSK[P.cls]&&CSK[P.cls][i]);window.bought56=
 try{const D0=Object.getOwnPropertyDescriptor(SHOP_DATA.skill,'buy'),g0=D0&&D0.get;Object.defineProperty(SHOP_DATA.skill,'buy',{configurable:true,get(){let L=[];try{L=g0?g0.call(SHOP_DATA.skill):(D0&&D0.value)||[]}catch(e){}
   if(P.cls!=='none'&&CSKILLS[P.cls]){const C=CSKILLS[P.cls];for(let i=3;i<C.length;i++){const s=C[i];L=L.concat([{id:'csk'+i,name:s.n+(bought56(i)?' (เรียนแล้ว ✓)':P.lv<s.lv?' (ต้อง Lv.'+s.lv+')':''),emoji:s.e,price:bought56(i)?0:s.price,note:'สกิลอาชีพช่อง '+(i+1)+' · '+s.d+' · มานา '+(Array.isArray(s.mp)?s.mp.join('/'):s.mp)+' · คูลดาวน์ '+s.cd+' วิ'}])}}return L}})}catch(e){console.warn('fix56 shop',e)}
 // ปุ่มสกิลบนจอ: ยังไม่ซื้อ = ล็อก
-{const _u=updSkBar;updSkBar=function(){_u.apply(this,arguments);try{if(P.cls==='none')return;const bar=barOf();SBTN.forEach((b,s)=>{const i=bar[s];if(i>=3&&!bought56(i))b.classList.add('lock')})}catch(e){}};window.updSkBar=updSkBar}
+/* v5.111 เงื่อนไขล็อกสกิลที่ยังไม่ซื้อ ย้ายไปอยู่ใน updSkBar (js/031) ที่เดียว ไม่ต้องเขียนคลาสทับกันทุกรอบ */
 // หน้าต่างสกิล: บอกว่าต้องซื้อ
 {const _r=renderSkw;renderSkw=function(){_r.apply(this,arguments);try{if(skwEl.hidden||P.cls==='none')return;const L=CSKILLS[P.cls];[...skwEl.querySelectorAll('.list .card.sk')].slice(0,L.length).forEach((c,i)=>{if(i<3||bought56(i)||c.querySelector('.buy56'))return;
   c.classList.remove('on');c.classList.add('lock');const b=c.querySelector('b');if(b)b.insertAdjacentHTML('afterend',' <span class="buy56" style="font-size:11px;color:#ffd86a;font-weight:800">📘 เรียนที่ร้านสกิล '+L[i].price.toLocaleString()+' 🪙'+(P.lv<L[i].lv?' (Lv.'+L[i].lv+')':'')+'</span>')})}catch(e){}};window.renderSkw=renderSkw}

@@ -36,8 +36,8 @@ function heroBody(){
    if(!WORLDART.arm(x,by-26,ex,ey,hx2,hy2,TOP,d)){ctx.save();ctx.translate(x,by-26);ctx.rotate(t1);R(TOP,-3,0,6,7);ctx.translate(0,6);ctx.rotate(t2-t1);R(TOP,-3,0,6,7);R(SK,-3,5,6,4);ctx.restore()}WORLDART.part(7,hx2-3,hy2-2,6,4,d);drawArm(hx2-3,hy2-8);drawRing(hx2-3,hy2-2)}
   if(!at){if(DP)held(x-f*10,by-19,-f*1.35);else held(hnd[0],hnd[1],f*(.9-tilt))}
  }else{ // มองหน้า/หลัง
-  const l1=DP?7:Math.max(0,s)*(run?5:3.5),l2=DP?0:Math.max(0,-s)*(run?5:3.5);
-  if(WORLDART.ready('hero-rig')){for(const [xx,ll]of[[x-7,l1],[x+1,l2]]){WORLDART.part(5,xx,by-13-ll,6,7,d,LGA);WORLDART.part(6,xx,by-7-ll,7,8,d)}}else{R(LGA,x-7,by-12-l1,6,12);R(LGA,x+1,by-12-l2,6,12)}kneeFront(R,x,by,l1,l2);
+  const wd=at&&!DP&&window.stance201?Math.round(3.4*stance201()):0,l1=DP?7:wd?(P.cmb===1?0:wd*.9):Math.max(0,s)*(run?5:3.5),l2=DP?0:wd?(P.cmb===1?wd*.9:0):Math.max(0,-s)*(run?5:3.5);
+  if(WORLDART.ready('hero-rig')){for(const [xx,ll]of[[x-7-wd,l1],[x+1+wd,l2]]){WORLDART.part(5,xx,by-13-ll,6,7,d,LGA);WORLDART.part(6,xx,by-7-ll,7,8,d)}}else{R(LGA,x-7-wd,by-12-l1,6,12);R(LGA,x+1+wd,by-12-l2,6,12)}kneeFront(R,x,by,l1,l2,wd);
   if(!WORLDART.part(2,x-8,by-29,16,18,d,TOP)){R(TOP,x-8,by-26,16,14);R(COL,x-8,by-28,16,4)}drawChest(R,x,by,side,f,d);drawNeck(x,by,side,d);
   if(!posed&&!bowIdle&&!(at&&(d==='d'||(window.RNGARM7&&RNGARM7())))){if(DP){ctx.save();ctx.translate(x-8,by-25);ctx.rotate(.95);R(TOP,-6,0,6,12);R(SK,-6,9,6,4);ctx.restore()}else{if(!WORLDART.arm(x-11,by-26+s*3,x-11,by-20+s*3,x-11,by-13+s*3,TOP,d)){R(TOP,x-14,by-26+s*3,6,12);R(SK,x-14,by-15+s*3,6,4)}WORLDART.part(7,x-14,by-15+s*3,6,4,d);drawArm(x-14,by-21+s*3)}}
   if(!posed&&!bowIdle&&!(at&&(d==='u'||(d==='d'&&window.CHOP6&&CHOP6())||(window.RNGARM7&&RNGARM7())))){if(DP){ctx.save();ctx.translate(x+8,by-25);ctx.rotate(-.95);R(TOP,0,0,6,12);R(SK,0,9,6,4);ctx.restore()}else{if(!WORLDART.arm(x+11,by-26-s*3,x+11,by-20-s*3,x+11,by-13-s*3,TOP,d)){R(TOP,x+8,by-26-s*3,6,12);R(SK,x+8,by-15-s*3,6,4)}WORLDART.part(7,x+8,by-15-s*3,6,4,d);drawArm(x+8,by-21-s*3);drawRing(x+8,by-15-s*3)}}

@@ -18,16 +18,15 @@ const LB62=[
 window.LB62=LB62;
 // ---------- ตราอสูร (ไอเท็มในกระเป๋า) ----------
 LB62.forEach((B,i)=>{const k='lbm'+i;INVMETA[k]=['ตราอสูร: '+B.n,'ได้จากการปราบ'+B.n+' · สะสม 10 อันแลกชิ้นเซ็ต '+((window.B59&&B59[i])?B59[i].n:'')+' ที่แท่นผนึกอสูร'];if(!INVORDER.includes(k))INVORDER.push(k);WT[k]=.05;if(inv[k]===undefined)inv[k]=0});
-{const _mi=matIcon;matIcon=function(key){const m=/^lbm(\d)$/.exec(key||'');if(!m)return _mi(key);const B=LB62[+m[1]],c=document.createElement('canvas');c.width=c.height=48;const k=c.getContext('2d');
+{const _mi=matIcon;matIcon=function(key){const m=/^lbm(\d)$/.exec(key||'');if(!m)return _mi(key);const B=LB62[+m[1]],c=document.createElement('canvas');c.width=c.height=48;const k=c.getContext('2d',{willReadFrequently:true});
   const g=k.createRadialGradient(24,22,2,24,24,22);g.addColorStop(0,B.c[2]);g.addColorStop(.6,B.c[0]);g.addColorStop(1,B.c[1]);k.fillStyle=g;k.strokeStyle='#14100a';k.lineWidth=2.4;k.beginPath();for(let i=0;i<6;i++){const a=-Math.PI/2+i*Math.PI/3;k.lineTo(24+Math.cos(a)*20,24+Math.sin(a)*20)}k.closePath();k.fill();k.stroke();
   k.font='20px serif';k.textAlign='center';k.textBaseline='middle';k.fillText(B.e,24,25);return c}}
-try{for(let i=0;i<6;i++){const im=new Image();im.src=iconURL('mat:lbm'+i);DROPIMG['lbm'+i]=im}}catch(e){}
 // ---------- แมพลานบอส ----------
 const ZM62={};
 function build62(i){if(ZM62[i])return ZM62[i];const B=LB62[i],M=B.map,W=36,H=28,m=[];
  for(let y=0;y<H;y++){m[y]=[];for(let x=0;x<W;x++){const dx=(x-W/2+.5)/(W/2-1),dy=(y-H/2+.5)/(H/2-1);m[y][x]=(dx*dx+dy*dy>1)?WL:FL}}
  const pillars=[[9,8],[26,8],[9,19],[26,19]];for(const [x,y] of pillars)m[y][x]=WL;for(let y=H-3;y<H;y++)for(let x=W/2-1;x<=W/2;x++)m[y][x]=FL;for(let x=0;x<W;x++)m[H-1][x]=WL;
- const c=document.createElement('canvas');c.width=W*T;c.height=H*T;const k=c.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a);
+ const c=MAPCV.make(W*T,H*T),k=c.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a);
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const px=x*T,py=y*T,h=hash(x*1.3+i,y*2.1);
   if(m[y][x]===WL){k.fillStyle=M.wl;k.fillRect(px,py,T,T);k.fillStyle='rgba(255,255,255,.06)';k.fillRect(px+2,py+2,T-4,T-10);k.fillStyle='rgba(0,0,0,.45)';k.fillRect(px,py+T-6,T,6)}
   else{k.fillStyle=(x+y)%2?M.fl[0]:M.fl[1];k.fillRect(px,py,T,T);k.strokeStyle='rgba(0,0,0,.18)';k.strokeRect(px+.5,py+.5,T-1,T-1);
@@ -42,7 +41,7 @@ function build62(i){if(ZM62[i])return ZM62[i];const B=LB62[i],M=B.map,W=36,H=28,
  for(const [x,y] of pillars){const px=x*T+16,py=y*T+16;k.fillStyle=M.wl;k.fillRect(px-9,py-40,18,50);k.fillStyle='rgba(255,255,255,.1)';k.fillRect(px-9,py-40,5,50);const g=k.createRadialGradient(px,py-44,0,px,py-44,14);g.addColorStop(0,M.ac);g.addColorStop(1,'rgba(0,0,0,0)');k.fillStyle=g;k.fillRect(px-14,py-58,28,28)}
  k.font='900 22px Georgia,serif';k.textAlign='center';k.fillStyle='rgba(255,255,255,.3)';k.fillText(B.e+' ลานผนึก'+B.n,cx,T*2.4);
  const floor=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(m[y][x]===FL)floor.push([x,y]);
- return ZM62[i]={zi:700+i,name:'lb'+i,Zd:{id:'lboss'+i,n:'ลานผนึก'+B.n,e:B.e,lv:[B.lv,B.lv],dark:1,amb:'dust',pal:{vd:M.wl},mobs:[],boss:null,ores:[],raw:'stone',ing:'ingSt'},m,ores:[],oreAt:{},floor,ent:{x:W/2,y:H-3},arena:{x:W/2,y:Math.floor(H/2)-1},seen:new Uint8Array(W*H).fill(1),W,H,cv:c}}
+ return ZM62[i]={zi:700+i,name:'lb'+i,Zd:{id:'lboss'+i,n:'ลานผนึก'+B.n,e:B.e,lv:[B.lv,B.lv],dark:1,amb:'dust',pal:{vd:M.wl},mobs:[],boss:null,ores:[],raw:'stone',ing:'ingSt'},m,ores:[],oreAt:{},floor,ent:{x:W/2,y:H-3},arena:{x:W/2,y:Math.floor(H/2)-1},seen:new Uint8Array(W*H).fill(1),W,H,cv:MAPCV.up(c)}}
 // ---------- เข้า/ออก ----------
 const in62=()=>!!(D&&D.lb62!=null);window.in62=in62;
 {const _ns=netScene;netScene=function(){if(D&&D.lb62!=null)return 'towerlb'+D.lb62;return _ns()};window.netScene=netScene}

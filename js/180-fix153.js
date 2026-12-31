@@ -49,8 +49,8 @@ window.rageKillXp153=rageKillXp153;window.ragePartyXp153=ragePartyXp153;
 /* ป้ายบอกโควตา (ใต้แถบเกจคลั่ง) + ข้อความแท็บทุ่งสังหารให้ตรงกับจริง (เดิมบอก "XP ทั้งหมดเข้าดาวตำนาน" ซึ่งเป็นของสมัยตัน Lv.150) */
 const q153=document.createElement('div');q153.id='q153';gid('wrap').appendChild(q153);
 {const st=document.createElement('style');st.textContent='#q153{position:absolute;left:50%;top:calc(126px + var(--st,0px));transform:translateX(-50%);z-index:5;pointer-events:none;display:none;font:800 10px system-ui,"Noto Sans Thai",sans-serif;color:#ffe0b0;background:rgba(30,8,6,.78);border:1px solid #a8401a;border-radius:8px;padding:2px 8px;white-space:nowrap}#q153.lo{color:#ffb0a0;border-color:#ff5a2a}';document.head.appendChild(st)}
-setInterval(()=>{try{const on=inR153();q153.style.display=on?'block':'none';if(!on)return;const h=gid('rg93');if(h){const b=h.getBoundingClientRect(),w=gid('wrap').getBoundingClientRect();if(b.height)q153.style.top=Math.round(b.bottom-w.top+4)+'px'}
-  fill153();const lo=RN153.tok<1;q153.className=lo?'lo':'';q153.textContent=lo?'😮‍💨 ฆ่าเกินโควตา — รางวัลเหลือ '+Math.round(LOW153*100)+'% ชั่วคราว (โควตาคืน '+T153+' ตัว/นาที)':'🎁 โควตารางวัลเต็ม '+Math.floor(RN153.tok)+'/'+T153+' ตัว'}catch(e){}},400);
+setInterval(()=>{try{const on=inR153();uiSty(q153,'display',on?'block':'none');if(!on)return;const h=gid('rg93');if(h){const b=h.getBoundingClientRect(),w=gid('wrap').getBoundingClientRect();if(b.height)uiSty(q153,'top',Math.round(b.bottom-w.top+4)+'px')}
+  fill153();const lo=RN153.tok<1;uiCls(q153,'lo',lo);uiTxt(q153,lo?'😮‍💨 ฆ่าเกินโควตา — รางวัลเหลือ '+Math.round(LOW153*100)+'% ชั่วคราว (โควตาคืน '+T153+' ตัว/นาที)':'🎁 โควตารางวัลเต็ม '+Math.floor(RN153.tok)+'/'+T153+' ตัว')}catch(e){}},400);
 try{const _f=window.TABX92&&TABX92.farm;if(_f)TABX92.farm=function(){return String(_f.apply(this,arguments)).replace('XP ทั้งหมดเข้า 🌠 ดาวตำนาน','XP เข้าเลเวลตามปกติ (ถึง Lv.200 แล้วเข้า 🌠 ดาวตำนาน) · รางวัลเต็ม '+T153+' ตัวแรกของทุกนาที เกินนั้นได้ '+Math.round(LOW153*100)+'%')}}catch(e){}
 /* REG136: ฆ่ารัว 200 ตัวในทุ่งสังหาร (จำลองกวาดฝูงเร็วสุด) → เลเวล/เงิน/เครื่องมือ ต้องไม่พุ่ง */
 try{if(window.REG136)REG136.push(

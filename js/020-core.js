@@ -1,4 +1,29 @@
 const shopEl=document.getElementById('shop');
+/* ---- v5.113 แผ่นภาพแมพ ----
+   มือถือวาดผ่านการ์ดจอ: สั่งวาดชิ้นเล็กๆ หลายหมื่นคำสั่งลงแผ่นแมพทีเดียว = จอค้างเป็นวินาทีตอนเข้าแมพ (วัดเครื่องจริง POCO M7 Pro 5G ป่าหมอก 2.7 วิ)
+   ให้วาดแมพลงแผ่นฝั่งซีพียูจนเสร็จก่อน (make) แล้วส่งขึ้นการ์ดจอครั้งเดียว (up) · ภาพต้นทางที่เป็นแผ่นปกติให้แปลงด้วย soft ก่อนวาดลงแผ่น make ไม่งั้นต้องหยิบกลับจากการ์ดจอทุกครั้งที่แปะ */
+const MAPCV={kept:new WeakMap(),
+ make(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d',{willReadFrequently:true});c._cpu=1;return c},
+ up(c){if(!c||!c._cpu)return c;const g=document.createElement('canvas');g.width=c.width;g.height=c.height;g.getContext('2d').drawImage(c,0,0);this.free(c);return g},
+ free(c){c.width=c.height=0},/* คืนหน่วยความจำแผ่นทดทันที ไม่รอตัวเก็บขยะ (แผ่นละ 11-21 MB) */
+ soft(s){if(!s||s._cpu||!s.width)return s;let c=this.kept.get(s);if(!c){c=this.make(s.width,s.height);c.getContext('2d').drawImage(s,0,0);this.kept.set(s,c)}return c}};
+window.MAPCV=MAPCV;
+/* ---- v5.112 ภาพเมืองเก็บไว้ใช้ซ้ำ ----
+   เดิมเข้าเมืองทุกครั้งวาดพื้น บ้าน กำแพง ต้นไม้ใหม่ทั้งเมือง (แผ่นใหญ่ 2 แผ่น + ของย่อยราว 35 แผ่น) แล้วทิ้ง = จอค้างแวบหนึ่งทุกครั้งที่เข้าเมือง
+   ตอนนี้วาดครั้งเดียว ครั้งต่อไปโค้ดสร้างเมืองยังทำงานครบทุกชั้น (กำแพงกันเดิน ชาวเมือง ประตูร้าน) แต่ได้ปากกาเปล่า เลยไม่ลงสีซ้ำ
+   ภาพเมืองไม่ขึ้นกับเลเวล เนื้อเรื่อง เวลา หรือระดับภาพ · สลับโหมดภาพเบา ภาพหลุดจากหน่วยความจำ หรือสั่ง TOWN111.v++ = วาดใหม่ให้เองรอบถัดไป
+   begin/end ถูกเรียกจากชั้นนอกสุดของ buildTown (164) */
+const TOWN111={cv:null,ok:false,key:'',v:0,busy:false,mute:false,pen:null,props:[],pi:0,mini:null,folk:new Map(),last:null,
+ mkPen(){const o={},g={addColorStop(){},setTransform(){}},pr=CanvasRenderingContext2D.prototype;for(const n of Object.getOwnPropertyNames(pr)){const d=Object.getOwnPropertyDescriptor(pr,n);if(d&&typeof d.value==='function')o[n]=()=>{}}
+  o.createLinearGradient=o.createRadialGradient=o.createConicGradient=o.createPattern=()=>g;o.measureText=s=>({width:String(s).length*6.5});o.getTransform=()=>new DOMMatrix();return o},
+ canvas(){if(this.mute)return this.cv;const c=document.createElement('canvas');c.width=TW*T;c.height=TH*T;if(this.busy){this.cv=c;const real=c.getContext('2d');c.getContext=()=>this.mute?this.pen:real;c.addEventListener('contextlost',()=>{if(this.cv===c)this.v++})}return c},
+ begin(){const key=(typeof SET!=='undefined'&&SET.liteArt?1:0)+'|'+this.v;if(!this.pen)this.pen=this.mkPen();
+  this.mute=this.ok&&!!this.cv&&this.key===key;this.busy=true;this.pi=0;if(!this.mute){this.ok=false;this.cv=null;this.mini=null;this.props.length=0;this.key=key}
+  const L=this.last;if(L){(L.npcs||[]).forEach((n,i)=>{if(n&&n.__spr)this.folk.set(i+n.name,n.__spr)});(L.carts||[]).forEach((c,i)=>{if(c&&c.__spr)this.folk.set('cart'+i,c.__spr)})}},
+ /* แผ่นภาพชาวเมืองชุดก่อนใช้ต่อได้เลย แล้วทยอยวาดใหม่ทีละคนในครึ่งวินาทีแรก (เดิมวาดทุกคนพร้อมกันในเฟรมแรก) */
+ end(done){if(!this.mute)this.ok=!!done&&!window.FM_LOADING&&!!this.cv&&dcv===this.cv;this.busy=this.mute=false;if(!(D&&D.town))return;this.last=D;const now=performance.now(),take=(o,k)=>{const c=this.folk.get(k);if(c&&o&&!o.__spr){c.hold=now+60+Math.random()*380;Object.defineProperty(o,'__spr',{value:c,writable:true,configurable:true,enumerable:false})}};
+  (D.npcs||[]).forEach((n,i)=>take(n,i+n.name));(D.carts||[]).forEach((c,i)=>take(c,'cart'+i));for(const s of STALL_DATA)for(const q of ['__sprB','__sprF'])if(s[q])s[q].hold=now+60+Math.random()*380}};
+window.TOWN111=TOWN111;
 function buildTown(){
  dm=[];for(let y=0;y<TH;y++)dm[y]=Array(TW).fill(0);
  dcv=document.createElement('canvas');dcv.width=TW*T;dcv.height=TH*T;const k=dcv.getContext('2d');
@@ -42,21 +67,21 @@ function townDoors(){const L=SHOP_ORDER.map(id=>{const S=SHOP_DATA[id],[bx,by,bw
  return L}
 function doorNear(){for(const d of D.doors)if(Math.abs(P.x-d.cx)<30&&P.y>d.cy-4&&P.y<d.cy+30)return d;return null}
 function drawTown(){const t=performance.now()/1000,[cx,cy]=cam(TW*T,TH*T,.55);
- view(cx,cy);const visible=sceneView(cx,cy);ctx.fillStyle='#223';ctx.fillRect(cx,cy,VW/Z,VH/Z);
+ view(cx,cy);const visible=sceneView(cx,cy);if(cx<0||cy<0||cx+VW/Z>TW*T||cy+VH/Z>TH*T){ctx.fillStyle='#223';ctx.fillRect(cx,cy,VW/Z,VH/Z)}
  const x=Math.max(0,Math.floor(cx)-2),y=Math.max(0,Math.floor(cy)-2);
  const w=Math.min(dcv.width,Math.ceil(cx+VW/Z)+2)-x,h=Math.min(dcv.height,Math.ceil(cy+VH/Z)+2)-y;
- if(w>0&&h>0)ctx.drawImage(dcv,x,y,w,h,x,y,w,h);
- TOWNLIFE.drawBuildings(ctx,visible);if(!D.city2)padLight();
+ if(w>0&&h>0){ctx.imageSmoothingEnabled=Z*RES!==1;ctx.drawImage(dcv,x,y,w,h,x,y,w,h);ctx.imageSmoothingEnabled=true}
+ TOWNLIFE.drawBuildings(ctx,visible);if(!D.city2){padLight();TOWNDECO.ground(t,visible)}
  for(let i=0;i<3;i++){const u=((t*.5+i/3)%1);ctx.strokeStyle='rgba(235,248,255,'+(.7*(1-u))+')';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(22*T,13*T+2,8+u*36,3.5+u*15,0,0,7);ctx.stroke()}
  drawGhosts();drawDrops();const L=D.npcs.filter(n=>visible(n.x,n.y-145,0,155,64)).map(n=>[n.y,()=>drawNPC(n,t)]).concat(
-  D.carts.filter(c=>visible(c.x,c.y,0,0,170)).map(c=>[c.y,()=>drawCart(c,t)]),
+  D.carts.filter(c=>visible(c.x,c.y,0,0,170)).map(c=>[c.y,()=>{const x=Math.round(c.x),y=Math.round(c.y);if(!SPR.draw(c,'',c.dir+(c.moving?'m':'s'),x,y,-92,-92,184,102,()=>drawCart(c,t),c.moving?10:3))drawCart(c,t)}]),
   D.stalls.filter(s=>s.prop?visible(s.x0,s.y0,s.w,s.h,16):visible(s.x*T,s.y*T,2*T,T,80)).map(s=>[(s.y+1)*T,()=>drawStall(s,t)]),
   doorLayer(t),FORGE.filter(f=>visible(f.x*T,f.y*T,T,T,85)).map(f=>[(f.y+1)*T,()=>drawForge(f,t)]));
  L.push([P.y,()=>{ctx.globalAlpha=1;/* v5.14: เลิกกะพริบตัวตอนโดนโจมตี (เจ้าของสั่ง) — ช่วงอมตะหลังโดนยังทำงานเหมือนเดิม */hero();ctx.globalAlpha=1}]);
  L.sort((p,q)=>p[0]-q[0]);for(const o of L)o[1]();
-  if(!D.city2){TOWNLIFE.drawFlags(ctx,t,visible);TOWNLIFE.drawNativeFlags(ctx,t,visible);TOWNLIFE.drawLights(ctx,t,visible);TOWNLIFE.drawLabels(ctx,visible);}drawBubbles();drawDoorPrompt(t);
- for(const p of fx){ctx.fillStyle=`rgba(${p.c||'90,170,255'},${Math.min(1,p.l*2)})`;ctx.beginPath();ctx.arc(p.x,p.y,3,0,7);ctx.fill()}
- ui();grade(t,'town');ctx.fillStyle='#000a';ctx.fillRect(VW/2-70,lby(),140,22);ctx.fillStyle='#fff';ctx.font='bold 13px system-ui,sans-serif';ctx.textAlign='center';ctx.fillText('เมืองเอลโดเรีย',VW/2,lby()+16);ctx.textAlign='left';
+  if(!D.city2){TOWNLIFE.drawFlags(ctx,t,visible);TOWNLIFE.drawNativeFlags(ctx,t,visible);TOWNLIFE.drawLights(ctx,t,visible);TOWNDECO.air(t,visible);TOWNLIFE.drawLabels(ctx,visible);}drawBubbles();drawDoorPrompt(t);
+ drawFx();
+ ui();grade(t,'town');ctx.fillStyle='#000a';ctx.fillRect(VW/2-70,lby(),140,22);txt111('เมืองเอลโดเรีย',VW/2,lby()+16,'bold 13px system-ui,sans-serif','#fff');
  if(P.red>0){ctx.fillStyle='rgba(255,0,0,'+P.red+')';ctx.fillRect(0,0,VW,VH)}}
 // ---- NPC เดินได้ · รถม้า/เกวียน · แผงตลาด ----
 const mkNPC=n=>({x:n.x*T,y:n.y*T,home:{x:n.x*T,y:n.y*T},name:n.name,c:n.c,h:n.h,lines:n.lines,i:0,spear:n.spear,fixed:n.fixed,g:n.g||'m',age:n.age||'adult',hs:n.hs,beard:n.beard,mu:n.mu,hat:n.hat,apron:n.apron,cane:n.cane,sk:n.sk,pants:n.pants,r:(n.r||4)*T,sp:n.sp||26,dir:'d',t:Math.random()*9,wait:Math.random()*3,tg:null,mv:false,bub:null,wave:0});

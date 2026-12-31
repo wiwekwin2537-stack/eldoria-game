@@ -71,7 +71,7 @@ function drawShop(){const t=performance.now()/1000,S=D.S,o=D.owner,sc=Math.min(V
  if(D.shop==='gear'){L.push([6*T+30,()=>drawMannequin(14*T+16,6*T+30)],[8*T+30,()=>drawMannequin(1*T+16,8*T+30)])}
  L.sort((p,q)=>p[0]-q[0]);for(const l of L)l[1]();
   drawBubbles();
-  for(const p of fx){ctx.fillStyle=`rgba(${p.c||'90,170,255'},${Math.min(1,p.l*2)})`;ctx.beginPath();ctx.arc(p.x,p.y,3,0,7);ctx.fill()}
+  drawFx();
  ctx.fillStyle=SHOP_TINT[D.shop];ctx.fillRect(0,0,IW*T,IH*T);
  if(shopNear()&&shopEl.hidden){const txt='กด E / ⚔️ คุยกับ'+o.name,y=o.y+20+Math.sin(t*4)*2;ctx.font='bold 11px system-ui,"Noto Sans Thai",sans-serif';const w=ctx.measureText(txt).width+16;
   ctx.fillStyle='rgba(0,0,0,.72)';ctx.fillRect(o.x-w/2,y-13+56,w,19);ctx.strokeStyle='#e8c14a';ctx.lineWidth=1;ctx.strokeRect(o.x-w/2+.5,y-12.5+56,w-1,18);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(txt,o.x,y+56);ctx.textAlign='left'}

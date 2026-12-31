@@ -178,13 +178,15 @@ function updNpc95(dt){const L=D.npcs||[];for(const n of L){n.mv=false;n.t=(n.t||
 function enterCity2(from){return Guard.run('enterCity2',()=>{if(P.lv<C2.LV){say('🔒 นครวารีอัสตรา ต้อง Lv.'+C2.LV+' ขึ้นไป');sfx('thud');return}
   if(D&&(D.tower10||D.wb10||D.dg||D.arena8||D.duel29||D.mk10)){say('ออกจากที่นี่ก่อน แล้วค่อยเดินทางไปนครวารี');sfx('thud');return}
   if(D&&D.shop){say('ออกจากร้านก่อน');sfx('thud');return}
-  const Zm=buildC2();
-  LoadingScreenManager.cover({icon:'⛵',title:'นครวารีอัสตรา',tip:'เมืองที่ 2 · ลงดันเจี้ยนที่ลานประตูมิติทางเหนือ · ร้าน/โต๊ะคราฟ/ธนาคาร เหมือนเมืองแรก'},()=>{
+  const card={icon:'⛵',title:'นครวารีอัสตรา',tip:'เมืองที่ 2 · ลงดันเจี้ยนที่ลานประตูมิติทางเหนือ · ร้าน/โต๊ะคราฟ/ธนาคาร เหมือนเมืองแรก'},go=()=>{const Zm=buildC2();LoadingScreenManager.cover(card,()=>{
    if(D){try{exitD()}catch(e){}}
    try{closeZMenu()}catch(e){}ZW=Zm.W;ZH=Zm.H;sfx('warp');setScene('cave');flushDrops();if(!(dsav&&dsav.length))dsav=slimes.splice(0);else slimes.length=0;ZPROJ.length=0;
    dm=Zm.m;dcv=Zm.cv;D={zone:Zm,mobs:[],spT:1e9,bossT:1e9,boss:null,ret:[ZG.x,ZG.y+40],ban:0,city2:1,npcs:npcs95()};mkMini(Zm.cv,ZW,ZH,3);
    const sp=from==='dg'?{x:41.5,y:9.5}:{x:41.5,y:55.5};P.x=sp.x*T+16;P.y=sp.y*T+16;P.dir=from==='dg'?'d':'u';P.kx=P.ky=0;MOUNT.on=false;try{mountB.classList.remove('on')}catch(e){}
-   try{banner('🏙️ นครวารีอัสตรา','เมืองที่ 2 · ลานประตูมิติอยู่ทางเหนือ','green')}catch(e){}})})}
+   try{banner('🏙️ นครวารีอัสตรา','เมืองที่ 2 · ลานประตูมิติอยู่ทางเหนือ','green')}catch(e){}})};
+  /* v5.112 เข้าครั้งแรกต้องวาดเมืองทั้งเมือง ให้หน้าโหลดขึ้นก่อนแล้วค่อยวาด (เดิมจอค้างเฉยๆ ก่อนหน้าโหลดจะโผล่) */
+  if(C2.Zm||window.__noDefer106)return go();if(C2.wait)return;C2.wait=1;LoadingScreenManager.cover(card);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{C2.wait=0;Guard.run('enterCity2',go)},30)))})}
 window.enterCity2=enterCity2;
 function backToCity1(){LoadingScreenManager.cover({icon:'⛵',title:'เมืองเอลโดเรีย',tip:'ล่องเรือกลับเมืองแรก'},()=>{try{exitD()}catch(e){}try{enterTown()}catch(e){}})}
 window.backToCity2_1=backToCity1;
@@ -233,7 +235,7 @@ function drawUnder95(){const t=performance.now()/1000,[x0,y0,x1,y1]=view95();
 C2.depth=function(L,t,[x0,y0,x1,y1]){
  for(const o of C2.occ){if(o.x0>x1||o.x0+o.w<x0||o.y0>y1||o.y0+o.h<y0)continue;L.push([o.base,()=>ctx.drawImage(o.cv,o.x0,o.y0)])}
  for(const n of D.npcs||[])if(n.x>x0-48&&n.x<x1+48&&n.y>y0-48&&n.y<y1+80)L.push([n.y,()=>drawNPC(n,t)]);
- for(const o of NET.others.values())if(o.x>x0-96&&o.x<x1+96&&o.y>y0-96&&o.y<y1+120)L.push([o.y,()=>drawOther(o)]);
+ for(const o of NET.others.values())if(o.x>x0-96&&o.x<x1+96&&o.y>y0-96&&o.y<y1+120)L.push([o.y,()=>showOther(o)]);
 };
 function drawOver95(){
  const b=near95();if(b){let x,y,txt;if(b.k==='door'){x=b.d.x;y=b.d.y-6;txt='🚪 กด E เข้า '+b.d.n}else if(b.k==='portal'){const pp=portalPos95(b.i,C2.portals.length);x=pp.x;y=pp.y-80;txt=P.lv>=b.p.lv?'🌀 กด E ลง '+b.p.n:'🔒 ต้อง Lv.'+b.p.lv}

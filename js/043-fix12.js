@@ -33,13 +33,12 @@ INVMETA.essf=['เศษแก่นเวทมนตร์','ดรอปจ�
 INVMETA.ess=['แก่นเวทมนตร์','วัตถุดิบหลักของชุดและอาวุธทุกเซ็ต'];
 INVMETA.whet=['หินลับคม','ใช้แล้วโจมตี +12% นาน 10 นาที (ทำจากแท่งหิน)'];
 for(const k of ['essf','ess','whet']){if(!INVORDER.includes(k))INVORDER.splice(INVORDER.indexOf('ingSt'),0,k);WT[k]=.1;if(inv[k]===undefined)inv[k]=0}
-{const _mi=matIcon;matIcon=function(key){if(key!=='essf'&&key!=='ess'&&key!=='whet')return _mi(key);const c=document.createElement('canvas');c.width=c.height=48;const k=c.getContext('2d');k.lineJoin='round';
+{const _mi=matIcon;matIcon=function(key){if(key!=='essf'&&key!=='ess'&&key!=='whet')return _mi(key);const c=document.createElement('canvas');c.width=c.height=48;const k=c.getContext('2d',{willReadFrequently:true});k.lineJoin='round';
   if(key==='whet'){const g=k.createLinearGradient(0,14,0,36);g.addColorStop(0,'#c8ccd6');g.addColorStop(1,'#6a6e7a');k.fillStyle=g;k.strokeStyle='#2a2c34';k.lineWidth=1.6;k.beginPath();k.moveTo(8,30);k.lineTo(14,16);k.lineTo(40,16);k.lineTo(34,30);k.closePath();k.fill();k.stroke();k.strokeStyle='rgba(255,255,255,.6)';k.beginPath();k.moveTo(16,19);k.lineTo(36,19);k.stroke();k.fillStyle='#ffd84a';k.font='bold 12px sans-serif';k.fillText('✦',30,42);return c}
   const big=key==='ess',g=k.createRadialGradient(24,22,1,24,24,big?17:11);g.addColorStop(0,'#ffffff');g.addColorStop(.35,'#d8a8ff');g.addColorStop(1,'rgba(110,40,220,.15)');
   if(big){k.fillStyle=g;k.beginPath();k.arc(24,24,17,0,7);k.fill();k.fillStyle='#8a4ad8';k.strokeStyle='#3a1478';k.lineWidth=1.6;k.beginPath();k.moveTo(24,10);k.lineTo(33,24);k.lineTo(24,38);k.lineTo(15,24);k.closePath();k.fill();k.stroke();k.fillStyle='rgba(255,255,255,.7)';k.beginPath();k.moveTo(24,13);k.lineTo(19,23);k.lineTo(24,22);k.closePath();k.fill()}
   else{k.fillStyle=g;k.fillRect(8,8,32,32);for(const [x,y,s] of [[18,22,1],[30,18,.8],[26,32,.9]]){k.fillStyle='#a86ae8';k.strokeStyle='#3a1478';k.lineWidth=1.2;k.beginPath();k.moveTo(x,y-7*s);k.lineTo(x+4*s,y);k.lineTo(x,y+7*s);k.lineTo(x-4*s,y);k.closePath();k.fill();k.stroke()}}
   return c}}
-for(const k of ['essf','ess','whet'])try{const im=new Image();im.src=iconURL('mat:'+k);DROPIMG[k]=im}catch(e){}
 // ดรอปเศษแก่นเวท: มอนในเหมือง/ดันเจี้ยน/หอคอย 30% · บอส 4–6 ชิ้น · สไลม์ทุ่งหญ้า 6%
 /* essf drop consolidated into js/031-core.js */
 /* dropLoot essf drop consolidated into js/016-core.js */

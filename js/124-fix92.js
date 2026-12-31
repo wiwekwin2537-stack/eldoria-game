@@ -129,7 +129,7 @@ window.buy92=buy92;
 INVMETA.star92=['ดาวนิรันดร์','เงินพิเศษหลัง Lv.150 · แลกไข่/หินพร/หินตีบวก ที่เมนู 🌠 ตำนาน → หอคอยนิรันดร์'];
 INVMETA.egg92=['ไข่สัตว์ลึกลับ','วางที่แท่นฟัก (เมนู 🌠 ตำนาน → ฟักไข่) รอ 20 นาที ได้สัตว์เลี้ยงสุ่ม ★1–★5'];
 for(const k of ['star92','egg92'])if(!INVORDER.includes(k))INVORDER.splice(3,0,k);
-{const _mi=matIcon;matIcon=function(key){if(key!=='star92'&&key!=='egg92')return _mi(key);const c=document.createElement('canvas');c.width=c.height=48;const k=c.getContext('2d');k.lineJoin='round';
+{const _mi=matIcon;matIcon=function(key){if(key!=='star92'&&key!=='egg92')return _mi(key);const c=document.createElement('canvas');c.width=c.height=48;const k=c.getContext('2d',{willReadFrequently:true});k.lineJoin='round';
   if(key==='star92'){const g=k.createRadialGradient(24,22,2,24,24,22);g.addColorStop(0,'#ffffff');g.addColorStop(.35,'#ffe08a');g.addColorStop(1,'#b06aff');k.fillStyle=g;k.strokeStyle='#4a2a7a';k.lineWidth=2;
    k.beginPath();for(let j=0;j<10;j++){const r=j%2?9:21,a=j*Math.PI/5-Math.PI/2;k.lineTo(24+Math.cos(a)*r,25+Math.sin(a)*r)}k.closePath();k.fill();k.stroke()}
   else{const g=k.createLinearGradient(0,6,0,44);g.addColorStop(0,'#fff8e8');g.addColorStop(1,'#d8b8ff');k.fillStyle=g;k.strokeStyle='#5a3a8a';k.lineWidth=2;

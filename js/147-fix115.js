@@ -34,7 +34,7 @@ const LVR=['1–49','50–99','100–149','150+ / ดันเจี้ยนน
 const MAXN=20,CNT=[4,6,9,13,18],COIN=n=>Math.round(1500*Math.pow(n+1,1.8)/100)*100;
 GR.forEach((G,i)=>{INVMETA[PK[i]]=['ชิ้นส่วนสัตว์เลี้ยง·'+G.n,'อัปดาวสัตว์เลี้ยงขั้น'+G.n+' (ดาวละ ค่าพลังทุกอย่าง +2) · เมนู ⭐ อัปดาว'];INVMETA[MK[i]]=['ชิ้นส่วนสัตว์ขี่·'+G.n,'อัปดาวสัตว์ขี่ขั้น'+G.n+' (ดาวละ เลือด +2% · เดินเร็ว +1% · ดาเมจที่ได้รับ -0.6%) · เมนู ⭐ อัปดาว']});
 for(const k of PK.concat(MK))try{if(window.INVORDER&&!INVORDER.includes(k))INVORDER.push(k)}catch(e){}
-try{const _mi=matIcon;matIcon=function(key){let gi=PK.indexOf(key),pet=true;if(gi<0){gi=MK.indexOf(key);pet=false}if(gi<0)return _mi.apply(this,arguments);const G=GR[gi].g,c=document.createElement('canvas');c.width=c.height=48;const k=c.getContext('2d');k.lineJoin='round';
+try{const _mi=matIcon;matIcon=function(key){let gi=PK.indexOf(key),pet=true;if(gi<0){gi=MK.indexOf(key);pet=false}if(gi<0)return _mi.apply(this,arguments);const G=GR[gi].g,c=document.createElement('canvas');c.width=c.height=48;const k=c.getContext('2d',{willReadFrequently:true});k.lineJoin='round';
  const g=k.createLinearGradient(8,6,40,42);g.addColorStop(0,G[0]);g.addColorStop(.5,G[1]);g.addColorStop(1,G[2]);k.fillStyle=g;k.strokeStyle='#1a0a0a';k.lineWidth=2;
  if(pet){k.beginPath();k.ellipse(24,30,11,9,0,0,7);k.fill();k.stroke();for(const [x,y] of [[12,17],[20,11],[28,11],[36,17]]){k.beginPath();k.ellipse(x,y,4.4,5.4,0,0,7);k.fill();k.stroke()}}
  else{k.lineWidth=9;k.strokeStyle='#1a0a0a';k.beginPath();k.arc(24,22,13,Math.PI*.15,Math.PI*.85,true);k.stroke();k.lineWidth=6;k.strokeStyle=g;k.stroke();k.fillStyle='#fff';for(const a of [-.6,-1.2,-1.9,-2.5]){k.beginPath();k.arc(24+Math.cos(a)*13,22+Math.sin(a)*13,1.4,0,7);k.fill()}}

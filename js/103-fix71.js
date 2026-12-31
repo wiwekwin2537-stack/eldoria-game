@@ -29,8 +29,7 @@ const GM71_HASH='33011594c1caecd8e9e43637704680d84a9977b751207f4ad6d7d48f240a6f4
 // ---------- E) ว่ายน้ำในแมพธรรมชาติ ----------
 const wz71=()=>{try{const Z=D&&D.zone;if(!Z||!Z.K||D.dg)return false;const N=NAT16[Z.Zd&&Z.Zd.id];return !!(N&&!N.lava)}catch(e){return false}};
 const kAt71=(x,y)=>{const Z=D.zone,tx=Math.floor(x/T),ty=Math.floor(y/T);return Z.K[ty]&&Z.K[ty][tx]};
-{const _zh=zHit;zHit=function(x,y){if(!(window.INPT10&&wz71()&&!P.dead&&!(MOUNT&&MOUNT.on)))return _zh.apply(this,arguments);const Zm=D.zone;
-  for(const [a,b] of [[-7,-4],[7,-4],[-7,4],[7,4]]){const tx=Math.floor((x+a)/T),ty=Math.floor((y+b)/T);if(!Zm.m[ty])return true;if(Zm.m[ty][tx]!==FL&&!(Zm.K[ty]&&Zm.K[ty][tx]===2))return true;const o=Zm.oreAt[ty*ZW+tx];if(o&&o.alive)return true}return false};window.zHit=zHit}
+{const _zh=zHit;zHit=function(x,y){if(!(window.INPT10&&wz71()&&!P.dead&&!(MOUNT&&MOUNT.on)))return _zh(x,y);const Zm=D.zone;return zCell111(Zm,x-7,y-4,1)||zCell111(Zm,x+7,y-4,1)||zCell111(Zm,x-7,y+4,1)||zCell111(Zm,x+7,y+4,1)};window.zHit=zHit}
 {const _sw=window.swim10;window.swim10=function(){try{if(_sw&&_sw())return true;if(P.dead||!wz71())return false;return kAt71(P.x,P.y)===2}catch(e){return false}}}
 setInterval(()=>{try{if(MOUNT&&MOUNT.on&&wz71()&&kAt71(P.x,P.y)===2&&!(typeof isFly10==='function'&&isFly10())){MOUNT.on=false;try{mountB.classList.remove('on')}catch(e){}say('🌊 สัตว์ขี่ว่ายน้ำไม่ได้ — ลงจากหลังแล้ว')}}catch(e){}},400);
 // ---------- F) ลิขสิทธิ์ ----------

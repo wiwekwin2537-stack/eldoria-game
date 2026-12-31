@@ -8,13 +8,12 @@ const MAPMAT14={woodE:['ไม้โบราณ','ตัดได้ใน "ป
  obsid:['หินออบซิเดียน','ดรอปจากมอนใน "หุบเขาภูเขาไฟ"','#2a2230','#ff5a1a','gem'],
  soulc:['ผลึกวิญญาณ','ดรอปจากมอนใน "ถ้ำเงามืด"','#e8d8ff','#7a3ad8','gem']};
 for(const k in MAPMAT14){INVMETA[k]=[MAPMAT14[k][0],MAPMAT14[k][1]];if(!INVORDER.includes(k))INVORDER.splice(INVORDER.indexOf('ingSt'),0,k);WT[k]=k.startsWith('wood')?.6:.2;if(inv[k]===undefined)inv[k]=0}
-{const _mi=matIcon;matIcon=function(key){const M=MAPMAT14[key];if(!M)return _mi(key);const c=document.createElement('canvas');c.width=c.height=48;const k=c.getContext('2d');k.lineJoin='round';k.strokeStyle='rgba(15,10,5,.8)';k.lineWidth=1.6;
+{const _mi=matIcon;matIcon=function(key){const M=MAPMAT14[key];if(!M)return _mi(key);const c=document.createElement('canvas');c.width=c.height=48;const k=c.getContext('2d',{willReadFrequently:true});k.lineJoin='round';k.strokeStyle='rgba(15,10,5,.8)';k.lineWidth=1.6;
   if(M[4]==='wood'){for(const [y,s] of [[30,1],[20,.9]]){const g=k.createLinearGradient(0,y-6,0,y+6);g.addColorStop(0,M[2]);g.addColorStop(1,M[3]==='#ff6a2a'?'#1a1010':'#2a1a0a');k.fillStyle=g;k.beginPath();k.rect(8,y-6*s,30,12*s);k.fill();k.stroke();
     k.fillStyle=M[2];k.beginPath();k.ellipse(38,y,4*s,6*s,0,0,7);k.fill();k.stroke();k.strokeStyle=M[3];k.lineWidth=1;k.beginPath();k.ellipse(38,y,2*s,3.4*s,0,0,7);k.stroke();k.strokeStyle='rgba(15,10,5,.8)';k.lineWidth=1.6}
    if(key==='woodF'){k.fillStyle='rgba(255,120,30,.8)';for(const x of [14,22,30])k.fillRect(x,28,4,1.6)}if(key==='woodS'){const g=k.createRadialGradient(24,24,0,24,24,22);g.addColorStop(0,'rgba(200,170,255,.45)');g.addColorStop(1,'rgba(200,170,255,0)');k.fillStyle=g;k.fillRect(0,0,48,48)}return c}
   const g=k.createRadialGradient(20,18,1,24,24,18);g.addColorStop(0,'#ffffff');g.addColorStop(.4,M[2]);g.addColorStop(1,M[3]);k.fillStyle=g;k.beginPath();k.moveTo(24,6);k.lineTo(36,18);k.lineTo(32,40);k.lineTo(16,40);k.lineTo(12,18);k.closePath();k.fill();k.stroke();
   k.strokeStyle='rgba(255,255,255,.6)';k.lineWidth=1;k.beginPath();k.moveTo(24,6);k.lineTo(22,22);k.lineTo(16,40);k.moveTo(22,22);k.lineTo(32,40);k.stroke();return c}}
-for(const k in MAPMAT14)try{const im=new Image();im.src=iconURL('mat:'+k);DROPIMG[k]=im}catch(e){}
 // ---------- ขยายระดับอุปกรณ์เป็น 9 ระดับ (เซ็ตใหม่ 7–9) ----------
 const NEWSET14=[['พิทักษ์พงไพร','ลึกลับ','#3affc8','mistc','woodE'],['อัคคีภูผา','อมตะ','#ff3a2a','obsid','woodF'],['วิญญาณอนธการ','ปฐมกาล','#e8e0ff','soulc','woodS']];
 const NEWPAL14=[

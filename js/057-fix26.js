@@ -74,8 +74,7 @@ setInterval(()=>{try{const s=ptStart26();
  window.ptReset=ptReset;window.ptAlloc=ptAlloc}
 // ---------- ไอคอนสกิลขนาดเล็ก (แคช) ----------
 const IC26={};
-function ic26(name){if(IC26[name]!==undefined)return IC26[name];const fn=SKART[name];if(!fn)return IC26[name]=null;try{const c=document.createElement('canvas');c.width=c.height=96;const q=c.getContext('2d');q.lineCap='round';q.lineJoin='round';fn(q,96);
-  const d=document.createElement('canvas');d.width=d.height=60;const k=d.getContext('2d');k.drawImage(c,0,0,60,60);return IC26[name]=d.toDataURL('image/jpeg',.82)}catch(e){return IC26[name]=null}}
+function ic26(name){if(IC26[name]!==undefined)return IC26[name];try{const c=SKICO.raw(name);if(!c)return IC26[name]=null;const d=document.createElement('canvas');d.width=d.height=80;const k=d.getContext('2d',{willReadFrequently:true});k.imageSmoothingQuality='high';k.drawImage(c,10,10,108,108,0,0,80,80);return IC26[name]=d.toDataURL('image/jpeg',.86)}catch(e){return IC26[name]=null}}
 // ---------- วาดต้นไม้ ----------
 const STAR26=(()=>{let s='',r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<140;i++){const a=rnd()*Math.PI*2,d=Math.sqrt(rnd())*425;s+='<circle cx="'+(Math.cos(a)*d).toFixed(0)+'" cy="'+(Math.sin(a)*d).toFixed(0)+'" r="'+(rnd()*1.2+.3).toFixed(1)+'" fill="#fff" opacity="'+(rnd()*.35+.08).toFixed(2)+'"/>'}return s})();
 function ptSVG(){const N=PNODES,t=performance.now(),own=id=>PT.a.has(id),me=ptStart26(),fl=PT.flash&&t-PT.flash.t<900?PT.flash.id:null,hw=430/SKW.zoom;

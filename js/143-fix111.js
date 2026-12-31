@@ -73,7 +73,7 @@ window.opRoll111=id=>{if(!(inv.opt111>0)){say('ไม่มีหินสุ่
 {const _ic=icShow;icShow=function(t,k){const r=_ic.apply(this,arguments);try{if(t==='gear'&&slotOf111(k)&&!icEl.hidden&&!icEl.querySelector('.op111')){const host=icEl.querySelector('.ib')||icEl;host.insertAdjacentHTML(host===icEl?'beforeend':'afterend',opHTML111(k))}}catch(e){}return r};window.icShow=icShow}
 // ---------- หินสุ่มออป ----------
 INVMETA.opt111=['หินสุ่มออป','สุ่มออป (ค่าพิเศษ) ของอุปกรณ์ใหม่ 1 ครั้ง · แตะอุปกรณ์ในกระเป๋า → 🎲 สุ่มออปใหม่'];
-try{const _mi=matIcon;matIcon=function(key){if(key!=='opt111')return _mi.apply(this,arguments);const c=document.createElement('canvas');c.width=c.height=48;const k=c.getContext('2d');
+try{const _mi=matIcon;matIcon=function(key){if(key!=='opt111')return _mi.apply(this,arguments);const c=document.createElement('canvas');c.width=c.height=48;const k=c.getContext('2d',{willReadFrequently:true});
  const g=k.createLinearGradient(8,6,40,42);g.addColorStop(0,'#fff2c8');g.addColorStop(.45,'#c88aff');g.addColorStop(1,'#4a2a8a');k.fillStyle=g;k.strokeStyle='#1a0a2a';k.lineWidth=2;k.beginPath();k.moveTo(24,4);k.lineTo(42,16);k.lineTo(38,38);k.lineTo(24,45);k.lineTo(10,38);k.lineTo(6,16);k.closePath();k.fill();k.stroke();
  k.strokeStyle='rgba(255,255,255,.55)';k.lineWidth=1.2;k.beginPath();k.moveTo(24,4);k.lineTo(24,45);k.moveTo(6,16);k.lineTo(42,16);k.stroke();k.fillStyle='#fff';for(const [x,y] of [[17,24],[31,24],[24,32]]){k.beginPath();k.arc(x,y,2.6,0,7);k.fill()}return c};window.matIcon=matIcon}catch(e){}
 {const _s=src7;src7=function(key){let S=[];try{S=_s(key)||[]}catch(e){}if(String(key).replace(/^mat:/,'')==='opt111')S=[['⚔️','ดรอปจากมอนทุกแมพ 1.2% · บอส 30%'],['📅','หีบโบนัสเควสรายวัน']];return S};window.src7=src7}

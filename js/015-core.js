@@ -50,7 +50,7 @@ function kneeSide(R,x,by,s,f){const id=P.armor.pants;if(!id)return;const t=ITEMS
 const TICON={};
 function toolIcon(type,tier,sz){sz=sz||64;const key=type+tier+'_'+sz;return TICON[key]||(TICON[key]=iconCanvasT(type,sz,tier))}
 function iconCanvas(type,sz,tier){return iconCanvasT(type,sz||64,tier|0)}
-function iconCanvasT(type,sz,tier){const c=document.createElement('canvas');c.width=c.height=sz;const k=c.getContext('2d');k.scale(sz/64,sz/64);paintItem(k,type,tier);return c}
+function iconCanvasT(type,sz,tier){const c=document.createElement('canvas');c.width=c.height=sz;const k=c.getContext('2d',{willReadFrequently:true});k.scale(sz/64,sz/64);paintItem(k,type,tier);return c}
 const OL='#14161e';
 function texture(k,Q,t,seed){
  if(t===0){for(let i=0;i<80;i++){const x=hash(i,seed)*64,y=hash(seed,i+9)*64,r=.5+hash(i,3)*1.6;k.fillStyle=hash(i,5)>.5?'rgba(255,255,255,.17)':'rgba(10,10,22,.24)';k.beginPath();k.arc(x,y,r,0,7);k.fill()}
@@ -269,7 +269,7 @@ function paintIngot(k,t){const Q=TIERS[t],g=k.createLinearGradient(8,20,40,36);g
  k.fillStyle=g;k.strokeStyle='#1d222c';k.lineWidth=1.6;k.beginPath();k.moveTo(6,35);k.lineTo(13,19);k.lineTo(36,19);k.lineTo(43,35);k.closePath();k.fill();k.stroke();k.shadowBlur=0;
  k.fillStyle=Q.hi;k.beginPath();k.moveTo(13,19);k.lineTo(36,19);k.lineTo(34,24);k.lineTo(15,24);k.closePath();k.fill();
  k.fillStyle='rgba(255,255,255,.5)';k.fillRect(16,26,9,2)}
-function matIcon(key){const c=document.createElement('canvas');c.width=c.height=48;const k=c.getContext('2d');k.lineJoin='round';
+function matIcon(key){const c=document.createElement('canvas');c.width=c.height=48;const k=c.getContext('2d',{willReadFrequently:true});k.lineJoin='round';
  const ING={ingSt:0,ingot:1,ingCu:2,ingAg:3,ingAu:4,ingDm:5};
  if(key==='stone'||key==='iron'||key==='copper'||key==='silver'||key==='gold'){const im=OREIMGS[key];if(im&&im.complete&&im.naturalWidth)k.drawImage(im,0,0,48,48);else paintOre(k,key,48)}
  else if(key==='ore')k.drawImage(gemIcon(),0,0,48,48);

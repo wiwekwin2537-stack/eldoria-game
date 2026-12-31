@@ -4,12 +4,11 @@
 // ---------- 🗝️ กุญแจดันเจี้ยน ----------
 INVMETA.dgkey=['กุญแจดันเจี้ยน','ได้จากบอสดันเจี้ยน · ใช้เปิดทางลงชั้นถัดไป'];
 if(!INVORDER.includes('dgkey'))INVORDER.splice(INVORDER.indexOf('scroll')+1,0,'dgkey');WT.dgkey=.1;if(inv.dgkey===undefined)inv.dgkey=0;
-{const _mi=matIcon;matIcon=function(key){if(key!=='dgkey')return _mi(key);const c=document.createElement('canvas');c.width=c.height=48;const k=c.getContext('2d');
+{const _mi=matIcon;matIcon=function(key){if(key!=='dgkey')return _mi(key);const c=document.createElement('canvas');c.width=c.height=48;const k=c.getContext('2d',{willReadFrequently:true});
   const g=k.createLinearGradient(0,8,0,40);g.addColorStop(0,'#fff0a0');g.addColorStop(1,'#c8901a');k.fillStyle=g;k.strokeStyle='#5a3a08';k.lineWidth=2;
   k.beginPath();k.arc(16,18,9,0,7);k.fill();k.stroke();k.fillStyle='#3a2408';k.beginPath();k.arc(16,18,3.5,0,7);k.fill();
   k.fillStyle=g;k.fillRect(23,15,18,6);k.strokeRect(23,15,18,6);k.fillRect(33,21,4,7);k.strokeRect(33,21,4,7);k.fillRect(38,21,3,5);k.strokeRect(38,21,3,5);
   k.fillStyle='rgba(180,140,255,.6)';k.beginPath();k.arc(16,18,1.6,0,7);k.fill();return c}}
-try{const im=new Image();im.src=iconURL('mat:dgkey');DROPIMG.dgkey=im}catch(e){}
 // บอสดันเจี้ยน: ดรอปกุญแจแทนการปลดชั้นทันที
 /* dungeon boss key drop consolidated into js/031-core.js */
 function dgUseKey11(next){if((inv.dgkey|0)<=0){say('🔒 ต้องมีกุญแจดันเจี้ยน (ได้จากบอสชั้นนี้)');sfx('thud');return false}

@@ -27,7 +27,7 @@ function buildRoad144(){if(R144.Zm)return R144.Zm;const W=RW,H=RH,m=[];
  for(const [x,y] of CRATES)m[y][x]=WL;
  for(let y=0;y<H;y++)for(let x=SEA;x<W;x++)m[y][x]=isPier(x,y)?FL:WL;
  /* ---- วาดพื้นหลัง ---- */
- const c=document.createElement('canvas');c.width=W*T;c.height=H*T;const k=c.getContext('2d');
+ const c=MAPCV.make(W*T,H*T),k=c.getContext('2d');
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const px=x*T,py=y*T,h=hash(x*1.3,y*2.7),ry=roadY(x),dr=Math.abs(y-ry);
   if(x>=SEA){const d=x-SEA;k.fillStyle=d<1?'#3f9fc8':d<4?'#2f86b8':'#246fa4';k.fillRect(px,py,T,T);if(h>.6){k.fillStyle='rgba(255,255,255,.12)';k.fillRect(px+4+h*10,py+8+h*12,10,2)}continue}
   const sand=x>=88,shore=x>=SEA-2;
@@ -78,7 +78,7 @@ function buildRoad144(){if(R144.Zm)return R144.Zm;const W=RW,H=RH,m=[];
  for(const [x,y] of [[SEA-3,9.3],[SEA-3,15.2],[96,9.3]]){const px=x*T+16,py=y*T;k.fillStyle='#3a3a3a';k.fillRect(px-2,py-30,4,34);k.fillStyle='#ffd86a';k.fillRect(px-5,py-38,10,9)}
  const floor=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(m[y][x]===FL)floor.push([x,y]);
  return R144.Zm={zi:744,name:'road144',Zd:{id:'road144',n:'ถนนตะวันออก',e:'🛤️',lv:[1,1],dark:0,amb:'dust',pal:{vd:'#2f5a2a'},mobs:[],boss:null,ores:[],raw:'stone',ing:'ingSt'},
-  m,ores:[],oreAt:{},floor,ent:{x:2,y:roadY(2)+1},arena:{x:60,y:12},seen:new Uint8Array(W*H).fill(1),W,H,cv:c}}
+  m,ores:[],oreAt:{},floor,ent:{x:2,y:roadY(2)+1},arena:{x:60,y:12},seen:new Uint8Array(W*H).fill(1),W,H,cv:MAPCV.up(c)}}
 window.buildRoad144=buildRoad144;
 const inRoad=()=>!!(D&&D.road144);window.inRoad144=inRoad;
 const NPCD=[

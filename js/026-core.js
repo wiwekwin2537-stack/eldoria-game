@@ -3,7 +3,10 @@ function act(){attack()}
 document.querySelectorAll('[data-d]').forEach(b=>{const k=b.dataset.d;
  b.onpointerdown=e=>{e.preventDefault();keys[k]=1};
  ['onpointerup','onpointerleave','onpointercancel'].forEach(ev=>b[ev]=()=>{keys[k]=0})});
-document.getElementById('atk').onpointerdown=e=>{e.preventDefault();attack()};if(!COARSE)cv.onpointerdown=attack;
+/* v5.114 กดปุ่มตีค้างไว้ = ฟันต่อเนื่อง (นอกเมือง ไม่รวมตกปลา) · frame ใน 070 เรียก atkHold ทุกเฟรม */
+const ATKH={id:null,t:0};function atkHold(){if(performance.now()-ATKH.t<230||PAUSED||P.dead||(D&&(D.town||D.shop||D.home))||(typeof FISH!=='undefined'&&FISH.st)||(typeof DLG!=='undefined'&&DLG.open))return;attack(true)}
+{const b=document.getElementById('atk'),up=e=>{if(e.pointerId===ATKH.id)ATKH.id=null};b.onpointerdown=e=>{e.preventDefault();ATKH.id=e.pointerId;ATKH.t=performance.now();try{b.setPointerCapture(e.pointerId)}catch(x){}attack()};for(const k of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(k,up);addEventListener('blur',()=>{ATKH.id=null})}
+if(!COARSE)cv.onpointerdown=attack;
 const rb=document.getElementById('run');rb.onclick=()=>{P.run=!P.run;rb.style.outline=P.run?'3px solid #3a8dff':''};
 document.getElementById('dashb').onpointerdown=e=>{e.preventDefault();doDash()};
 const KM={ArrowUp:'u',w:'u',ArrowDown:'d',s:'d',ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r'};

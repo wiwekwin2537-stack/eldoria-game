@@ -36,6 +36,7 @@ const byUid82=uid=>{if(!D||!D.mobs||!uid)return null;for(const m of D.mobs)if(m.
 function local82(b){b.L=Math.min(110,P.lv+8);b.atk=myAtk82();b.max=WB10.max||b.max;b.hp=Math.max(1,WB10.hp||b.hp);b.lh=b.hp;b.my33=0;b.pend33=0;b.summoned=2;b.loc82=NET.id||1} // loc82 = ไอดีเรา (ค่านี้ถูกส่งต่อไปกับข้อมูลมอน จึงต้องเทียบกับไอดีตัวเอง)
 const isLoc82=b=>!!(b&&b.loc82&&b.loc82===(NET.id||1));
 function wbSnap82(d){
+ if(d.sc!=null&&d.sc!==netScene())return;/* v5.114 ข่าวของฉากก่อนหน้า ไม่ใช้ */
  if(!inWb10()){WB82.mode='solo';WB82.D=null;return}
  const h=d.h|0,now=performance.now();let want='solo';
  if(WB82.D!==D){WB82.D=D;WB82.mode='solo';WB82.bad={};WB82.h=-1}

@@ -14,6 +14,12 @@ const syncSc33=()=>{const sc=netScene();return /^(z|dg):/.test(sc)};
   const R=srand(90001+zi*7919),mr=Math.random;Math.random=R;try{return _gz(zi)}finally{Math.random=mr}}}
 for(const k in ZCACHE)if(+k<200)delete ZCACHE[k];
 // ---------- โหมด: solo / host / mirror ----------
+/* v5.114 ข่าวจากเซิร์ฟเวอร์ที่ยังเป็นของฉากก่อนหน้า (เพิ่งเปลี่ยนแมพ) ห้ามใช้ตัดสินว่าใครคุมมอน
+   เดิมใช้ → คิดว่าคนอื่นคุม มอนทั้งแมพโดนล้าง แล้วเกิดใหม่ทีละตัวทุก 5 วิ แมพโล่งตอนเล่นกับเพื่อน · เซิร์ฟเวอร์รุ่นเก่าไม่บอกชื่อฉาก ให้รอ 1.5 วิหลังเปลี่ยนฉาก */
+const scSeen33=sc=>{if(sc!==W33.lastSc){W33.lastSc=sc;W33.mode='solo';W33.scT=performance.now()}};
+const stale33=(d,sc)=>d.sc!=null?d.sc!==sc:performance.now()-(W33.scT||0)<1500;
+/* คนคุมมอนพับจอ/เปิดเมนูค้าง → ไม่ส่งข้อมูลมอนเกิน 4 วิ ทั้งที่ข่าวฉากยังมาปกติ (นับข่าว 35 ครั้ง กันเครื่องเราเองเพิ่งตื่น) แจ้งเซิร์ฟเวอร์ให้ย้ายคนคุม (party.js hstale) */
+const quiet33=()=>{if(W33.mode!=='mirror'||W33.rxH!==W33.host){W33.rxH=W33.host;W33.rxT=performance.now();W33.quiet=0;return}const now=performance.now();if(++W33.quiet>=35&&now-W33.rxT>4000&&now-(W33.repT||0)>5200){W33.repT=now;netSend({t:'hstale',h:W33.host})}};
 const others33=()=>{const L=[];for(const o of NET.others.values())L.push(o);return L};
 const mobByUid33=uid=>{if(!D||!D.mobs)return null;for(const m of D.mobs)if(m.uid===uid)return m;return null};
 function ser33(m){const o={};for(const k in m){const v=m[k];if(typeof v==='function'||k==='tg'||k==='dv'||k==='tgt33'||k==='my33')continue;if(v&&typeof v==='object'){if(Array.isArray(v)){if(v.every(x=>typeof x!=='object'))o[k]=v}else if(k==='F'){const f={};for(const q in v)if(typeof v[q]!=='object'&&typeof v[q]!=='function')f[q]=v[q];o.F=f}continue}o[k]=typeof v==='number'?Math.round(v*100)/100:v}return o}
@@ -26,9 +32,9 @@ function setMode33(m){if(m===W33.mode)return;const prev=W33.mode;W33.mode=m;
 function reqFull33(){const now=performance.now();if(now-W33.reqT<2500||!W33.host)return;W33.reqT=now;netSend({t:'sx',k:'mreq',to:W33.host})}
 // ---------- ข้อความ ----------
 {const _nm=netMsg;netMsg=function(d){
-  if(d&&d.t==='snap'){try{W33.host=d.h|0;const sc=netScene();if(sc!==W33.lastSc){W33.lastSc=sc;W33.mode='solo'}
+  if(d&&d.t==='snap'){try{const sc=netScene();scSeen33(sc);if(!stale33(d,sc)){W33.host=d.h|0;
     if(!NET.on||!syncSc33()||!W33.host||!D||!D.zone)setMode33('solo');
-    else if(W33.host===NET.id||!(d.ps&&d.ps.length))setMode33('host');else setMode33('mirror')}catch(e){}}
+    else if(W33.host===NET.id||!(d.ps&&d.ps.length))setMode33('host');else setMode33('mirror');quiet33()}}catch(e){}}
   if(d&&d.t==='sx'){try{onSx33(d)}catch(e){console.warn('sx',e)}return}
   return _nm(d)}}
 function onSx33(d){if(!D||!D.zone||d.sc!==netScene())return;const k=d.k;
@@ -38,6 +44,7 @@ function onSx33(d){if(!D||!D.zone||d.sc!==netScene())return;const k=d.k;
    if(d.stun>0&&m.F&&!m.boss){m.st='strike';m.stt=Math.min(2,d.stun)}
    if(m.hp<=0)mobKill(m);return}
  if(W33.mode!=='mirror'||d.from!==W33.host)return; // ข้อมูลมอนรับจากโฮสต์เท่านั้น
+ W33.rxT=performance.now();W33.quiet=0;
  if(k==='mn'||k==='mf'){for(const o of d.list||[]){if(!o||!o.uid)continue;let m=mobByUid33(o.uid);if(m){if(o.hp<m.hp)noteBossFight(m);Object.assign(m,{hp:o.hp,max:o.max});continue}
    m=Object.assign({},o,{tx:o.x,ty:o.y});if(!m.F||!m.F.sz&&FAM[m.f])m.F=Object.assign({},FAM[m.f]||{},m.F||{});D.mobs.push(m);if(m.boss)D.boss=m}return}
  if(k==='ms'){for(const r of d.v||[]){const m=mobByUid33(r[0]);if(!m){reqFull33();continue}
@@ -86,7 +93,7 @@ window.partyXp33=partyXp33;
   if(W33.mode==='solo')return _uz(dt);
   const Zm=D.zone,host=W33.mode==='host';
   for(let i=D.mobs.length-1;i>=0;i--){const m=D.mobs[i];if(m.dead){D.mobs.splice(i,1);continue}updMob(m,dt);if(!D||!D.zone)return;if(m.dead)D.mobs.splice(i,1)}
-  if(host){const normal=D.mobs.filter(m=>!m.boss).length;if(normal<(D.dg?16:Math.round(16*ZW*ZH/1564))&&(D.spT-=dt)<=0){spawnMob(true);D.spT=5}
+  if(host){const normal=D.mobs.filter(m=>!m.boss).length;if(normal<(D.dg?16:Math.round(16*ZW*ZH/1564))&&(D.spT-=dt)<=0){spawnMob(true);D.spT=Math.max(1.5,5/(1+NET.others.size))}/* v5.114 มาหลายคน มอนเกิดไวขึ้นตามจำนวนคน ต่อคนเท่าเล่นคนเดียว */
    if(!D.boss&&D.bossT>0&&(D.bossT-=dt)<=0)spawnBoss()}
   for(let i=ZPROJ.length-1;i>=0;i--){const p=ZPROJ[i];if(host&&!p.sid33){p.sid33=1;if(NET.others.size)W33.newZ.push([Math.round(p.x),Math.round(p.y),Math.round(p.vx),Math.round(p.vy),Math.round(p.l*100)/100,p.r,p.c])}
    p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
@@ -102,7 +109,7 @@ window.partyXp33=partyXp33;
 {const _sb=spawnBoss;spawnBoss=function(){if(W33.mode==='mirror')return;return _sb()}}
 {const _dp=dgPacks;dgPacks=function(f){const r=_dp(f);if(W33.mode==='mirror'&&D&&D.mobs){D.mobs.length=0;D.boss=null}return r}}
 // ออก/เปลี่ยนฉาก → กลับเป็นโหมดเดี่ยวจนกว่าเซิร์ฟเวอร์บอกโฮสต์ใหม่
-setInterval(()=>{try{const sc=netScene();if(sc!==W33.lastSc){W33.lastSc=sc;W33.mode='solo'}if(!NET.on&&W33.mode!=='solo')W33.mode='solo'}catch(e){}},250);
+setInterval(()=>{try{scSeen33(netScene());if(!NET.on&&W33.mode!=='solo')W33.mode='solo'}catch(e){}},250);
 // เล็งอัตโนมัติ: ถ้ามีมอนในระยะ เล็งมอนก่อนผู้เล่น PvP (กันลูกธนูไปโดนเพื่อน)
 {const _en=enemies;enemies=function(){const L=_en();if(window.AIM33&&L.some(e=>!e.pvp7))return L.filter(e=>!e.pvp7);return L}}
 /* aimDirใน031จัดขอบเขตAIM33เอง คงตัวกรองenemiesด้านบน */

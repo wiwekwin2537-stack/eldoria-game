@@ -33,7 +33,8 @@ function treeTheme(seed,hue){if(seed===51||(seed>=21&&seed<=24))return ['ancient
 function attachTreeArt(c){return c}
 function watchTreeArt(src,paint){(src.treeWatch||(src.treeWatch=[])).push(paint)}
 function paintTreeArt(){}
-function makeTree(seed,hue){const c=document.createElement('canvas');c.width=80;c.height=100;const k=c.getContext('2d');
+/* v5.113 ภาพต้นไม้อยู่ฝั่งซีพียู (_cpu) เพราะถูกใช้วาดลงแผ่นแมพฝั่งซีพียู ไม่ต้องหยิบกลับจากการ์ดจอ */
+function makeTree(seed,hue){const c=document.createElement('canvas');c.width=80;c.height=100;c._cpu=1;const k=c.getContext('2d',{willReadFrequently:true});
  const r=i=>hash(seed*3.1+i,seed*1.7+i*.37);
  k.fillStyle='rgba(0,0,0,.28)';k.beginPath();k.ellipse(40,92,24,6,0,0,7);k.fill();
  const gx=k.createLinearGradient(30,0,50,0);gx.addColorStop(0,'#2e2014');gx.addColorStop(.45,'#7a5634');gx.addColorStop(1,'#33241a');

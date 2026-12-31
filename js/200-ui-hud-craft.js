@@ -3,7 +3,7 @@
 //   1) Ornate dark-slate + antique gold bevel HUD (#hud, #mini, #bar, #padd, #acts, modals)
 //   2) Delayed Damage Ghost Bar on HP & MP (#hpGhost, #mpGhost) + low-HP portrait warning
 //   3) Radial Cooldown Sweep (conic-gradient) + Ready Pulse + readable Mana Pill on skill buttons
-//   4) Upgraded 128px high-contrast metallic medallion skill icons (removes ugly double white ring)
+//   4) (รูปสกิลย้ายไป js/024-skill-icons.js ตั้งแต่ v5.114)
 //   5) Tidies #pmdot7 star badge so it never overlaps #vit6 vitality bars
 // =====================================================================
 try{
@@ -257,8 +257,7 @@ function tickHudCraft200(dt){
  else UI200.ghostMp=Math.max(mpPct,UI200.ghostMp-d*60);
  UI200.lastMp=mpPct;
 
- if(ghHp){const w=(Math.round(UI200.ghostHp*2)/2)+'%';if(ghHp._w!==w){ghHp._w=w;ghHp.style.width=w}}
- if(ghMp){const w=(Math.round(UI200.ghostMp*2)/2)+'%';if(ghMp._w!==w){ghMp._w=w;ghMp.style.width=w}}
+ /* v5.111 เงาหลอดเขียน 8 ครั้ง/วินาที แล้วให้ transition เกลี่ยเอง */UI200.gT=(UI200.gT||0)-d;if(UI200.gT<=0){UI200.gT=.12;uiSty(ghHp,'transform','scaleX('+barK(UI200.ghostHp/100)+')');uiSty(ghMp,'transform','scaleX('+barK(UI200.ghostMp/100)+')')}
  if(typeof faceEl!=='undefined'&&faceEl){
   const low=P.hp>0&&hpPct<28;
   if(faceEl._l200!==low){faceEl._l200=low;faceEl.classList.toggle('lowhp200',low)}
@@ -295,72 +294,4 @@ if(typeof playerTick==='function'){
  window.playerTick=playerTick;
 }
 
-/* ---------- 3. Upgraded 128px High-Contrast Medallion Skill Icons (Zero ctx.filter overhead) ---------- */
-const SKI200={};
-function frame200(src){
- const S=128,c=document.createElement('canvas');c.width=c.height=S;
- const q=c.getContext('2d'),cx=S/2,cy=S/2;
- q.fillStyle='rgba(0,0,0,.44)';q.beginPath();q.arc(cx+1,cy+3,60,0,7);q.fill();
-
- q.save();q.beginPath();q.arc(cx,cy,50,0,7);q.clip();
- q.fillStyle='#0c0916';q.fillRect(0,0,S,S);
- q.drawImage(src,cx-53,cy-53,106,106);
- const vg=q.createRadialGradient(cx,cy-6,18,cx,cy,52);
- vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(.74,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(4,2,10,.58)');
- q.fillStyle=vg;q.fillRect(0,0,S,S);
- q.strokeStyle='rgba(255,228,150,.48)';q.lineWidth=3;
- q.beginPath();q.arc(cx,cy,48.5,0,7);q.stroke();
- const gl=q.createLinearGradient(0,cy-50,0,cy-4);
- gl.addColorStop(0,'rgba(255,255,255,.30)');gl.addColorStop(.55,'rgba(255,255,255,.05)');gl.addColorStop(1,'rgba(255,255,255,0)');
- q.fillStyle=gl;q.beginPath();q.ellipse(cx,cy-26,38,20,0,0,7);q.fill();
- q.restore();
-
- const ring=(r,w,stops)=>{const g=q.createLinearGradient(cx-r*.4,cy-r,cx+r*.4,cy+r);stops.forEach(([o,cc])=>g.addColorStop(o,cc));q.strokeStyle=g;q.lineWidth=w;q.beginPath();q.arc(cx,cy,r,0,7);q.stroke()};
- ring(58.5,5.5,[[0,'#422806'],[.5,'#1d1103'],[1,'#0d0701']]);
- ring(55,6.8,[[0,'#fff6c8'],[.22,'#f6cf62'],[.5,'#a8741e'],[.78,'#ecc050'],[1,'#6a440c']]);
- ring(50.5,2.6,[[0,'#4e3008'],[1,'#241503']]);
-
- q.strokeStyle='rgba(255,252,226,.92)';q.lineWidth=1.8;
- q.beginPath();q.arc(cx,cy,56.8,Math.PI*1.12,Math.PI*1.58);q.stroke();
- q.strokeStyle='rgba(255,244,196,.48)';q.lineWidth=1.2;
- q.beginPath();q.arc(cx,cy,53.2,Math.PI*.12,Math.PI*.48);q.stroke();
-
- for(const a of [-Math.PI/2,0,Math.PI/2,Math.PI]){
-  const x=cx+Math.cos(a)*55,y=cy+Math.sin(a)*55;
-  q.fillStyle='#4a2c06';q.beginPath();q.arc(x,y,3.1,0,7);q.fill();
-  q.fillStyle='#fff4be';q.beginPath();q.arc(x-.5,y-.5,1.8,0,7);q.fill();
- }
- return c.toDataURL();
-}
-UI200.frame=frame200;
-
-if(typeof skillIcon==='function'){
- const _si200=skillIcon;
- skillIcon=function(name){
-  if(SKI200[name]!==undefined)return SKI200[name];
-  let u=null;
-  try{
-   const fn=typeof SKART!=='undefined'&&SKART[name];
-   if(fn){
-    const c=document.createElement('canvas');c.width=c.height=96;
-    const q=c.getContext('2d');q.lineCap='round';q.lineJoin='round';
-    try{fn(q,96)}catch(e){}
-    u=frame200(c);
-   }
-  }catch(e){u=null}
-  if(!u)u=_si200.apply(this,arguments);
-  return SKI200[name]=u;
- };
- window.skillIcon=skillIcon;
- /* Force refresh any skill buttons already rendered before js/200 loaded */
- setTimeout(()=>{
-  try{
-   for(const b of document.querySelectorAll('#acts .sk')){
-    const n=b.getAttribute('aria-label'),u=n?skillIcon(n):null;
-    const want=u?'url('+u+')':'';
-    b._ski=want;b.style.backgroundImage=want;b.classList.toggle('hasi',!!u);
-   }
-  }catch(e){}
- },120);
-}
 }catch(e){console.warn('ui200',e)}

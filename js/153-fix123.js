@@ -9,9 +9,9 @@
 try{
 // ---------- 1) server clock ----------
 const setOff123=(st,t0,t1)=>{if(!(st>1.5e12))return;SRV.pb=st-(t0+t1)/2;SRV.ok=true};
-{const _c=CLOUD.call;CLOUD.call=async function(path,body,ms){const t0=performance.now();const r=await _c.apply(this,arguments);try{const t1=performance.now();if(r&&r.ok){if(path==='/api/ping'&&r.t)setOff123(r.t,t0,t1);else if(path==='/api/save'&&r.upd&&t1-t0<8000)setOff123(r.upd,t0,t1)}}catch(e){}return r}}
+{const _c=CLOUD.call;CLOUD.call=async function(path,body,ms){const t0=performance.now();const r=await _c.apply(this,arguments);try{const t1=performance.now();if(r&&r.ok){if(path==='/api/ping'&&r.t){setOff123(r.t,t0,t1);if(window.PACE){PACE.net=PACE.net?Math.round(Math.min(PACE.net*1.4,t1-t0)):Math.round(t1-t0);PACE.nt=t1}}else if(path==='/api/save'&&r.upd&&t1-t0<8000)setOff123(r.upd,t0,t1)}}catch(e){}return r}}
 const ping123=async()=>{try{if(!CLOUD.base()){SRV.ok=true;return}await CLOUD.call('/api/ping',{},8000)}catch(e){}};
-ping123();setInterval(()=>{if(!SRV.ok||Math.random()<.02)ping123()},5000);
+ping123();setInterval(()=>{if(!SRV.ok||Math.random()<.02||(SET.fps&&!document.hidden&&performance.now()-PACE.nt>9000))ping123()},5000);
 // ---------- 2) sync-before-send for player trades ----------
 const sl123=ms=>new Promise(r=>setTimeout(r,ms));
 async function safeSync123(){for(let i=0;i<80&&CLOUD.inflight;i++)await sl123(100);try{saveGame(true)}catch(e){}

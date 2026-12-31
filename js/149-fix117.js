@@ -22,7 +22,7 @@ INVMETA.drill117=['สว่านเจาะรู','เจาะรูอั�
 INVMETA.plier117=['คีมถอดอัญมณี','ถอดอัญมณีออกจากรูโดยไม่แตก 1 ครั้ง'];
 for(const c of CK)for(let g=1;g<=5;g++)INVMETA[GK(c,g)]=['อัญมณี'+GC[c].n+' ขั้น '+g,'ใส่รูอุปกรณ์: '+fxTxt(GC[c].fx(g))+' · รวม 3 เม็ด = ขั้นถัดไป'];
 try{const L=['drill117','plier117'];for(const c of CK)for(let g=1;g<=5;g++)L.push(GK(c,g));for(const k of L)if(window.INVORDER&&!INVORDER.includes(k))INVORDER.push(k)}catch(e){}
-try{const _mi=matIcon;matIcon=function(key){const P2=PG(key);if(!P2&&key!=='drill117'&&key!=='plier117')return _mi.apply(this,arguments);const c=document.createElement('canvas');c.width=c.height=48;const k=c.getContext('2d');k.lineJoin='round';k.lineCap='round';
+try{const _mi=matIcon;matIcon=function(key){const P2=PG(key);if(!P2&&key!=='drill117'&&key!=='plier117')return _mi.apply(this,arguments);const c=document.createElement('canvas');c.width=c.height=48;const k=c.getContext('2d',{willReadFrequently:true});k.lineJoin='round';k.lineCap='round';
  if(P2){const G=GC[P2.c].g,gr=k.createLinearGradient(10,6,38,42);gr.addColorStop(0,G[0]);gr.addColorStop(.5,G[1]);gr.addColorStop(1,G[2]);k.fillStyle=gr;k.strokeStyle='#120810';k.lineWidth=2;
   k.beginPath();k.moveTo(14,12);k.lineTo(34,12);k.lineTo(42,22);k.lineTo(24,42);k.lineTo(6,22);k.closePath();k.fill();k.stroke();k.strokeStyle='rgba(255,255,255,.6)';k.lineWidth=1;k.beginPath();k.moveTo(6,22);k.lineTo(42,22);k.moveTo(14,12);k.lineTo(19,22);k.lineTo(24,42);k.lineTo(29,22);k.lineTo(34,12);k.stroke();
   k.fillStyle='rgba(255,255,255,.75)';k.beginPath();k.moveTo(16,14);k.lineTo(22,14);k.lineTo(18,19);k.closePath();k.fill();for(let i=0;i<P2.g;i++){k.fillStyle='#ffe08a';k.strokeStyle='#000';k.lineWidth=1;k.beginPath();k.arc(8+i*8,45,2.6,0,7);k.fill();k.stroke()}}

@@ -6,7 +6,7 @@ const MAT24={woodH:['ไม้สวรรค์','ตัดได้ใน "ท
  woodG:['ไม้ทวยเทพ','ตัดได้ใน "บัลลังก์ทวยเทพ" · ทำด้ามอาวุธระดับเทพ','#3a2a5a','#ff9ad8','wood'],
  starc:['ผลึกดารา','ดรอปจากมอนใน "ทุ่งเมฆสวรรค์"','#fffbe0','#7ad8ff','gem'],
  godc:['แก่นทวยเทพ','ดรอปจากมอนใน "บัลลังก์ทวยเทพ"','#ffe8f8','#c84aff','gem']};
-for(const k in MAT24){MAPMAT14[k]=MAT24[k];INVMETA[k]=[MAT24[k][0],MAT24[k][1]];if(!INVORDER.includes(k))INVORDER.splice(INVORDER.indexOf('ingSt'),0,k);WT[k]=k.startsWith('wood')?.6:.2;if(inv[k]===undefined)inv[k]=0;try{const im=new Image();im.src=iconURL('mat:'+k);DROPIMG[k]=im}catch(e){}}
+for(const k in MAT24){MAPMAT14[k]=MAT24[k];INVMETA[k]=[MAT24[k][0],MAT24[k][1]];if(!INVORDER.includes(k))INVORDER.splice(INVORDER.indexOf('ingSt'),0,k);WT[k]=k.startsWith('wood')?.6:.2;if(inv[k]===undefined)inv[k]=0;}
 // ---------- ต้นไม้ใหม่ ----------
 OREK.treeH={n:'ต้นไม้สวรรค์',req:4,hp:20,drop:'woodH',cnt:[1,3],xp:40,fx:'255,240,180',tree:1};
 OREK.treeG={n:'ต้นไม้ทวยเทพ',req:5,hp:24,drop:'woodG',cnt:[1,3],xp:60,fx:'255,150,230',tree:1};

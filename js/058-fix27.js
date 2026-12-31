@@ -3,7 +3,7 @@
 // ---------- 1) คลาสเดิมเหลือ 3 สกิล ----------
 for(const k of ['sword','mage','archer'])if(CSKILLS[k]&&CSKILLS[k].length>3)CSKILLS[k].length=3;
 for(const k in SKBAR)SKBAR[k]=[0,1,2,3];try{localStorage.setItem('fm_skbar',JSON.stringify(SKBAR))}catch(e){}
-{const _u=updSkBar;updSkBar=function(){_u();try{const L=CSKILLS[P.cls];if(!L||L.length<=3)sk5.style.display='none'}catch(e){}}}
+/* v5.111 ซ่อนปุ่มช่อง 4 เมื่ออาชีพมี 3 สกิล ย้ายไปอยู่ใน updSkBar (js/031) ที่เดียว */
 CLS.mage.d='จอมเวทดาเมจเวทล้วน — ลูกไฟ/สายฟ้า/อุกกาบาต ระเบิดวงกว้าง ดาเมจสกิลแรงที่สุด (ไม่มีสมุน) · ดาเมจจาก INT';
 CLS.mage.pas='INT +4+Lv/2 · มานาฟื้นเร็ว ×2.5 · ดาเมจเวท +15%';
 CLS.sword.d='อัศวินดาบ ประชิดตัว ถึก เลือดเยอะ ฟันวงกว้าง · ดาเมจจาก STR';CLS.archer.d='นักธนูยิงไกลและเร็ว ยิงหลายดอก คริติคอลสูง · ดาเมจจาก AGI';
@@ -61,7 +61,7 @@ function rifle27(k,Q){k.fillStyle='#3a2414';k.strokeStyle='#100a06';k.lineWidth=
  k.fillStyle='#22222a';k.fillRect(4,-7,12,3.4);k.fillStyle=Q.gl;k.beginPath();k.arc(16,-5.3,1.8,0,7);k.fill();k.fillStyle='#14141a';k.fillRect(6,2,2,5)}
 const FLT27={sword:'grayscale(1) sepia(1) saturate(3.2) brightness(1.18)',mage:'grayscale(1) sepia(1) saturate(3) hue-rotate(225deg) brightness(1.1)',archer:'grayscale(1) sepia(1) saturate(2.6) hue-rotate(65deg) brightness(1.05)'};
 const CWI27={};
-function cwIcon27(it){const key=it.id;if(CWI27[key])return CWI27[key];const c=document.createElement('canvas');c.width=c.height=64;const k=c.getContext('2d'),W=CW27[it.cls];
+function cwIcon27(it){const key=it.id;if(CWI27[key])return CWI27[key];const c=document.createElement('canvas');c.width=c.height=64;const k=c.getContext('2d',{willReadFrequently:true}),W=CW27[it.cls];
  if(FLT27[it.cls]){k.filter=FLT27[it.cls];k.drawImage(_tiBase27(it.kind,it.tier),0,0,64,64);k.filter='none'}
  else{const sv=P.tier.sword,sc=P.cls;P.tier.sword=it.tier;P.cls=it.cls;try{k.save();if(it.cls==='sniper'){k.translate(14,46);k.rotate(-.78);k.scale(1.45,1.45);rifle27(k,TIERS[it.tier]||TIERS[0])}
    else if(it.cls==='monk'){k.translate(32,34);knuckle27(k,TIERS[it.tier]||TIERS[0])}
@@ -74,7 +74,6 @@ function knuckle27(k,Q){k.save();k.globalCompositeOperation='lighter';const g=k.
  for(let i=0;i<4;i++){const x=-13.5+i*9;k.fillStyle='#16121f';k.beginPath();k.arc(x,-3,3.6,0,7);k.fill();k.strokeStyle=Q.hi;k.lineWidth=2;k.stroke()}
  k.fillStyle=Q.hi;k.globalAlpha=.6;k.fillRect(-14,6,28,2.5);k.globalAlpha=1;k.fillStyle='#ffb46a';k.beginPath();k.arc(0,12,2.6,0,7);k.fill()}
 const _tiBase27=(t,tier)=>toolIcon(t,tier,64);
-{const _iu=iconURL;iconURL=function(key){const art=typeof key==='string'&&ITEMART.url(key);if(art){IREV[art]=key;return art}if(typeof key==='string'&&key.startsWith('item:')){const it=ITEMS[key.slice(5)];if(it&&it.cls){if(IURL[key])return IURL[key];try{return IURL[key]=cwIcon27(it).toDataURL()+'#eldoria-art='+encodeURIComponent(key)}catch(e){}}}return _iu(key)};window.iconURL=iconURL}
 // คลาสเดิม (ดาบ/คทา/ธนู): แคชสไปรต์อาวุธย้อมสีครั้งเดียว (ไม่ใช้ ctx.filter บนแคนวาสหลักทุกเฟรม)
 const cwOld27=()=>{const it=cwOf27();return it&&FLT27[it.cls]?it:null};
 const TINT27_CACHE={};
@@ -84,7 +83,7 @@ function withFlt27(fn,self,args){return fn.apply(self,args)}
 {const _db=drawBow6;drawBow6=function(){return withFlt27(_db,this,arguments)}}
 // คทาประจำอาชีพบนหลัง + แคชสีอาวุธประจำอาชีพ (ดาบราชันย์/คทาอาคม) ครั้งเดียว
 const BKS27={};
-{const _ti=toolIcon;toolIcon=function(type,tier,sz){const c=window.activeWeaponCls?activeWeaponCls():null;if(window.BACKSW7>0&&type==='staff'&&STAFF25.has(c)&&!window.weaponSkin145?.()){const key=c+'|'+(tier|0);let cv=BKS27[key];if(!cv){cv=document.createElement('canvas');cv.width=cv.height=64;const k=cv.getContext('2d');const sv=P.tier.sword;P.tier.sword=tier|0;try{k.translate(32,54);k.scale(.95,.95);wpn25(c,k)}catch(e){}P.tier.sword=sv;BKS27[key]=cv}return cv}const base=_ti(type,tier,sz);if((type==='sword'||type==='staff')&&!window.weaponSkin145?.()){const it=cwOld27();if(it&&it.kind===type&&FLT27[it.cls]){const tk=it.cls+'|'+type+'|'+(tier|0)+'|'+(sz||64);let cv=TINT27_CACHE[tk];if(!cv&&base){cv=document.createElement('canvas');cv.width=base.width;cv.height=base.height;const q=cv.getContext('2d');q.filter=FLT27[it.cls];q.drawImage(base,0,0);q.filter='none';cv._tinted27=FLT27[it.cls];TINT27_CACHE[tk]=cv}if(cv)return cv}}return base}}
+{const _ti=toolIcon;toolIcon=function(type,tier,sz){const c=window.activeWeaponCls?activeWeaponCls():null;if(window.BACKSW7>0&&type==='staff'&&STAFF25.has(c)&&!window.weaponSkin145?.()){const key=c+'|'+(tier|0);let cv=BKS27[key];if(!cv){cv=document.createElement('canvas');cv.width=cv.height=64;const k=cv.getContext('2d',{willReadFrequently:true});const sv=P.tier.sword;P.tier.sword=tier|0;try{k.translate(32,54);k.scale(.95,.95);wpn25(c,k)}catch(e){}P.tier.sword=sv;BKS27[key]=cv}return cv}const base=_ti(type,tier,sz);if((type==='sword'||type==='staff')&&!window.weaponSkin145?.()){const it=cwOld27();if(it&&it.kind===type&&FLT27[it.cls]){const tk=it.cls+'|'+type+'|'+(tier|0)+'|'+(sz||64);let cv=TINT27_CACHE[tk];if(!cv&&base){cv=document.createElement('canvas');cv.width=base.width;cv.height=base.height;const q=cv.getContext('2d');q.filter=FLT27[it.cls];q.drawImage(base,0,0);q.filter='none';cv._tinted27=FLT27[it.cls];TINT27_CACHE[tk]=cv}if(cv)return cv}}return base}}
 // ---------- 4) คืนไอเท็มที่ถูกพักไว้ตอนโหลด (ไอเท็ม Lv.105+/อาวุธอาชีพ) ----------
 window.__CWLOAD27=1;
 

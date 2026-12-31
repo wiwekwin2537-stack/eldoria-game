@@ -152,52 +152,11 @@ for(const k in SKN25)SKFN[k]=SKN25[k];
 // เนโคร: ดูดเลือด · กระสุนคริแน่นอน
 {const _he=hurtE;hurtE=function(e,mult,o){o=o||{};const d=_he(e,mult,o);try{if(d>0&&P.cls==='necro')P.hp=Math.min(BAL.hp,P.hp+d*.04)}catch(_){}return d}}
 // ---------- วาด ----------
-function draw25(){const t=performance.now()/1000;ctx.save();
- for(const e of E25){const u=e.t/e.l,a=1-u;ctx.save();
-  if(e.k==='slashX'){ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(180,190,255,'+a+')';ctx.lineWidth=4;for(const s of [-1,1]){ctx.beginPath();ctx.moveTo(e.x-18,e.y-18*s);ctx.lineTo(e.x+18,e.y+18*s);ctx.stroke()}}
-  else if(e.k==='clones'){ctx.globalAlpha=a*.6;for(let i=0;i<4;i++){const ang=i*1.57+u*3;ctx.fillStyle='#2a2a4a';ctx.beginPath();el25(e.x+Math.cos(ang)*40,e.y-16+Math.sin(ang)*20,7,14,0,0,7);ctx.fill()}ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(150,160,255,'+a+')';ctx.lineWidth=5;ctx.beginPath();el25(e.x,e.y-10,70*(.5+u),40*(.5+u),0,0,7);ctx.stroke()}
-  else if(e.k==='smoke'){for(let i=0;i<10;i++){const ang=i*.63,r=20+u*60;ctx.fillStyle='rgba(120,120,140,'+(.45*a)+')';ctx.beginPath();ctx.arc(e.x+Math.cos(ang)*r,e.y-10+Math.sin(ang)*r*.5,16+u*10,0,7);ctx.fill()}}
-  else if(e.k==='pierceFlash'){
-   ctx.translate(e.x,e.y);ctx.rotate(e.angle);
-   if(e.t<.075){
-    ctx.globalCompositeOperation='lighter';
-    ctx.globalAlpha=1-e.t/.075;
-    ctx.fillStyle='#ffab59';ctx.beginPath();
-    ctx.moveTo(-2,0);ctx.lineTo(5,-5);ctx.lineTo(19,-1);ctx.lineTo(25,0);
-    ctx.lineTo(10,3);ctx.lineTo(5,5);ctx.closePath();ctx.fill();
-    ctx.fillStyle='#fff4d7';ctx.beginPath();ctx.moveTo(0,0);
-    ctx.lineTo(6,-2);ctx.lineTo(17,0);ctx.lineTo(6,2);ctx.closePath();ctx.fill();
-   }
-   ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.28*a*a;
-   ctx.fillStyle='#cbc1b4';
-   for(let i=0;i<3;i++){
-    ctx.beginPath();ctx.ellipse(4+i*5+u*(9+i*4),(i-1)*(2+u*5),3+u*6,2+u*4,0,0,Math.PI*2);ctx.fill();
-   }
-  }
-  else if(e.k==='muzzle'){ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(e.x,e.y,0,e.x,e.y,16);g.addColorStop(0,'rgba(255,250,200,'+a+')');g.addColorStop(1,'rgba(255,150,40,0)');ctx.fillStyle=g;ctx.fillRect(e.x-16,e.y-16,32,32)}
-  else if(e.k==='barrage'){ctx.fillStyle='rgba(255,210,80,.12)';ctx.beginPath();el25(e.x,e.y,e.r,e.r*.6,0,0,7);ctx.fill();ctx.strokeStyle='rgba(255,210,80,.6)';ctx.lineWidth=1.5;ctx.stroke();ctx.globalCompositeOperation='lighter';
-   for(let i=0;i<6;i++){const px=e.x+(Math.random()-.5)*e.r*1.6,py=e.y+(Math.random()-.5)*e.r;ctx.fillStyle='rgba(255,230,140,.9)';ctx.fillRect(px-1,py-6,2,8);ctx.fillStyle='rgba(255,160,40,.5)';ctx.beginPath();ctx.arc(px,py,4,0,7);ctx.fill()}}
-  else if(e.k==='hammer'||e.k==='holyburst'||e.k==='halo'||e.k==='deathnova'||e.k==='sweep'){const c=e.k==='deathnova'?'120,255,170':e.k==='sweep'?'255,140,100':'255,240,170',R=(e.k==='halo'?110:e.k==='deathnova'?140:e.k==='sweep'?88:95)*(.3+.7*Math.min(1,u*2));
-   ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba('+c+','+a+')';ctx.lineWidth=8*a+2;ctx.beginPath();el25(e.x,e.y,R,R*.62,0,0,7);ctx.stroke();const g=ctx.createRadialGradient(e.x,e.y-10,0,e.x,e.y-10,R);g.addColorStop(0,'rgba('+c+','+(.4*a)+')');g.addColorStop(1,'rgba('+c+',0)');ctx.fillStyle=g;ctx.fillRect(e.x-R,e.y-R-10,R*2,R*2);
-   if(e.k==='hammer'&&u<.5){ctx.fillStyle='rgba(255,240,170,'+a+')';ctx.fillRect(e.x-10,e.y-60+u*60,20,14);ctx.fillRect(e.x-2,e.y-46+u*60,4,22)}}
-  else if(e.k==='bash'){ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,240,170,'+(.7*a)+')';ctx.beginPath();ctx.arc(e.x,e.y-12,14+u*16,0,7);ctx.fill()}
-  else if(e.k==='pillar'||e.k==='beam'){const on=u>.55?1-(u-.55)/.45:u/.55*.4,c=e.k==='beam'?'255,250,210':'255,230,140';ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba('+c+','+(.25*(u<.55?u/.55:on))+')';ctx.beginPath();el25(e.x,e.y,e.r,e.r*.6,0,0,7);ctx.fill();
-   if(u>.5){const w=(e.k==='beam'?44:30)*on,g=ctx.createLinearGradient(e.x-w,0,e.x+w,0);g.addColorStop(0,'rgba('+c+',0)');g.addColorStop(.5,'rgba('+c+','+on+')');g.addColorStop(1,'rgba('+c+',0)');ctx.fillStyle=g;ctx.fillRect(e.x-w,e.y-400,w*2,400)}}
-  else if(e.k==='grave'){ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(120,255,170,'+a+')';ctx.lineWidth=2;ctx.beginPath();el25(e.x,e.y,50,30,0,0,7);ctx.stroke();for(let i=0;i<6;i++){const ang=i*1.05+t;ctx.fillStyle='rgba(120,255,170,'+a+')';ctx.fillText('✦',e.x+Math.cos(ang)*46-3,e.y+Math.sin(ang)*28)}}
-  else if(e.k==='curse'){ctx.fillStyle='rgba(60,200,120,.14)';ctx.beginPath();el25(e.x,e.y,e.r,e.r*.6,0,0,7);ctx.fill();ctx.strokeStyle='rgba(120,255,170,.6)';ctx.lineWidth=2;ctx.setLineDash([6,5]);ctx.lineDashOffset=-t*20;ctx.stroke();ctx.setLineDash([]);
-   ctx.globalCompositeOperation='lighter';for(let i=0;i<5;i++){const ang=t*1.5+i*1.26;ctx.fillStyle='rgba(150,255,190,.5)';ctx.beginPath();ctx.arc(e.x+Math.cos(ang)*e.r*.6,e.y+Math.sin(ang)*e.r*.35-10-((t*30+i*12)%30),3,0,7);ctx.fill()}}
-  else if(e.k==='fist'){ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,200,120,'+a+')';ctx.beginPath();ctx.arc(e.x,e.y,7+u*8,0,7);ctx.fill()}
-  else if(e.k==='thrust'){ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(255,180,140,'+a+')';ctx.lineWidth=7*a+2;ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.x+e.dx*150*Math.min(1,u*3),e.y+e.dy*150*Math.min(1,u*3));ctx.stroke()}
-  else if(e.k==='breath'){ctx.globalCompositeOperation='lighter';const ang=Math.atan2(e.dy,e.dx);for(let i=0;i<14;i++){const d=((t*260+i*14)%170),sp=(Math.sin(i*7.1)*.45)*d/170,x=e.x+Math.cos(ang+sp)*d,y=e.y+Math.sin(ang+sp)*d,g=ctx.createRadialGradient(x,y,0,x,y,8+d*.12);g.addColorStop(0,'rgba(255,240,170,'+a+')');g.addColorStop(.5,'rgba(255,120,30,'+(.7*a)+')');g.addColorStop(1,'rgba(255,40,0,0)');ctx.fillStyle=g;ctx.fillRect(x-30,y-30,60,60)}}
-  else if(e.k==='dragondive'){const dv=Math.min(1,u/.55),x=e.x+(1-dv)*120,y=e.y-(1-dv)*300;ctx.fillStyle='rgba(255,60,20,'+(.2*dv)+')';ctx.beginPath();el25(e.x,e.y,e.r,e.r*.6,0,0,7);ctx.fill();
-   if(u<.6){ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,y,0,x,y,30);g.addColorStop(0,'#fff6c8');g.addColorStop(.4,'rgba(255,120,30,.9)');g.addColorStop(1,'rgba(255,40,0,0)');ctx.fillStyle=g;ctx.fillRect(x-30,y-30,60,60);ctx.globalCompositeOperation='source-over';ctx.fillStyle='#8a1a0a';ctx.beginPath();ctx.moveTo(x-22,y-20);ctx.quadraticCurveTo(x,y-50,x+22,y-20);ctx.lineTo(x,y);ctx.closePath();ctx.fill()}}
-  else if(e.k==='roar'){const R=(e.big?150:70)*u;ctx.globalCompositeOperation='lighter';for(let j=0;j<3;j++){ctx.strokeStyle='rgba('+e.c+','+(a*(1-j*.3))+')';ctx.lineWidth=4;ctx.beginPath();el25(e.x,e.y-6,R-j*14,(R-j*14)*.6,0,0,7);ctx.stroke()}}
-  ctx.restore()}
- // ออร่า: โล่เทพ / อวยพร / เงา / อรหันต์
- if(B25.shieldT>0){ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(255,240,170,'+(.5+.2*Math.sin(t*6))+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(P.x,P.y-20,30,0,7);ctx.stroke();ctx.fillStyle='rgba(255,240,170,.1)';ctx.fill()}
- if(B25.blessT>0){ctx.globalCompositeOperation='lighter';for(let i=0;i<2;i++){ctx.strokeStyle='rgba(255,250,210,.7)';ctx.lineWidth=1.5;ctx.beginPath();el25(P.x,P.y-52-i*3,10+i*3,3,0,0,7);ctx.stroke()}}
- if(B25.zen){ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(P.x,P.y-20,4,P.x,P.y-20,60);g.addColorStop(0,'rgba(255,210,120,.35)');g.addColorStop(1,'rgba(255,170,60,0)');ctx.fillStyle=g;ctx.fillRect(P.x-60,P.y-80,120,120)}
- ctx.restore()}
+function draw25(){for(const e of E25){if(e.k!=='pierceFlash'){SKFX.e25(e);continue}
+  /* สไนเปอร์เจาะเกราะ: ไฟปากกระบอก + ควัน */const u=e.t/e.l,a=1-u;ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.angle);
+  if(e.t<.075){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=1-e.t/.075;ctx.fillStyle='#ffab59';ctx.beginPath();ctx.moveTo(-2,0);ctx.lineTo(5,-5);ctx.lineTo(19,-1);ctx.lineTo(25,0);ctx.lineTo(10,3);ctx.lineTo(5,5);ctx.closePath();ctx.fill();ctx.fillStyle='#fff4d7';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(6,-2);ctx.lineTo(17,0);ctx.lineTo(6,2);ctx.closePath();ctx.fill()}
+  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.28*a*a;ctx.fillStyle='#cbc1b4';for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(4+i*5+u*(9+i*4),(i-1)*(2+u*5),3+u*6,2+u*4,0,0,Math.PI*2);ctx.fill()}ctx.restore()}
+ SKFX.buffs25(B25)}
 // กระสุนแบบใหม่ (วาดเองแทนลูกกลมม่วงตั้งต้น)
 /* v5.70 กระสุนแสงปืนสไน — วาดในแกนทิศกระสุน (ctx ถูกหมุนแล้ว: +x = ทิศบิน) */
 const GUN70={t:['255,236,170','255,190,80',26,2.2],ap:['170,230,255','90,170,255',46,3.4],head:['255,120,110','255,60,60',34,2.6],twin:['255,226,140','255,170,60',30,2.2]};
@@ -212,14 +171,7 @@ function gun70(p,t){ctx.globalCompositeOperation='lighter';
 window.gun70=gun70;
 const MYK25=new Set(['shuri25','bullet25','holy25','soul25','bone25','palm25','dragonfist25']);
 {const _da=drawAir;drawAir=function(){const mine=[],keep=[];for(const p of PROJ)(MYK25.has(p.k)||p.gun?mine:keep).push(p);const all=PROJ.slice();PROJ.length=0;PROJ.push(...keep);try{_da()}finally{PROJ.length=0;PROJ.push(...all)}
- const t=performance.now()/1000;for(const p of mine){const a=Math.atan2(p.vy,p.vx);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(a);
-  if(p.k==='shuri25'){ctx.rotate(t*20);ctx.fillStyle='#c8d0e0';ctx.strokeStyle='#2a2a3a';ctx.lineWidth=1;ctx.beginPath();for(let i=0;i<4;i++){const b=i*1.5708;ctx.lineTo(Math.cos(b)*8,Math.sin(b)*8);ctx.lineTo(Math.cos(b+.785)*2.5,Math.sin(b+.785)*2.5)}ctx.closePath();ctx.fill();ctx.stroke()}
-  else if(p.gun){gun70(p,t)}
-  else if(p.k==='bullet25'){ctx.globalCompositeOperation='lighter';const g=ctx.createLinearGradient(-30,0,6,0);g.addColorStop(0,'rgba(255,200,80,0)');g.addColorStop(1,'rgba(255,240,180,.95)');ctx.fillStyle=g;ctx.fillRect(-30,-1.6,36,3.2);ctx.fillStyle='#fff';ctx.beginPath();el25(4,0,4,2,0,0,7);ctx.fill()}
-  else if(p.k==='holy25'||p.k==='soul25'){ctx.globalCompositeOperation='lighter';const c=p.k==='holy25'?'255,245,190':'120,255,170',g=ctx.createRadialGradient(0,0,0,0,0,12);g.addColorStop(0,'#fff');g.addColorStop(.4,'rgba('+c+',.9)');g.addColorStop(1,'rgba('+c+',0)');ctx.fillStyle=g;ctx.beginPath();el25(-4,0,16,10,0,0,7);ctx.fill();if(p.k==='soul25'){ctx.fillStyle='#14102a';ctx.fillRect(-1,-3,2,2);ctx.fillRect(3,-3,2,2)}}
-  else if(p.k==='bone25'){ctx.fillStyle='#e8e0d0';ctx.strokeStyle='#4a4038';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(14,0);ctx.lineTo(-10,-3);ctx.lineTo(-14,0);ctx.lineTo(-10,3);ctx.closePath();ctx.fill();ctx.stroke();ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(120,255,170,.35)';ctx.fillRect(-26,-4,14,8)}
-  else{const big=p.k==='dragonfist25',c=big?'255,170,60':'255,220,150';ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba('+c+',.9)';ctx.lineWidth=big?8:5;ctx.beginPath();ctx.arc(-10,0,p.r,-1.1,1.1);ctx.stroke();ctx.fillStyle='rgba('+c+',.35)';ctx.beginPath();ctx.arc(-6,0,p.r*.7,-1.3,1.3);ctx.fill();if(big){ctx.fillStyle='rgba(255,240,180,.9)';ctx.font='bold 18px system-ui';ctx.fillText('龍',-8,6)}}
-  ctx.restore()}
+ const t=performance.now()/1000;for(const p of mine){if(SKFX.proj(p))continue;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(Math.atan2(p.vy,p.vx));if(p.gun)gun70(p,t);else VXB.blit('ray','255,190,70',.1,-14,0,0,.8,.7,1);ctx.restore()}
  if(!window.__IN_OTHER8)draw25()}}
 // กระสุนพิเศษตอนชน: ดูดเลือด / คริแน่นอน
 {const _sh=shoot;shoot=function(kind,o){const n=PROJ.length;_sh(kind,o);try{const p=PROJ[PROJ.length-1];if(p&&o){if(o.crit25)p.crit25=1;if(o.leech)p.leech=o.leech}
@@ -248,35 +200,6 @@ const MELEE25=new Set(['ninja','paladin','monk','dragoon']),STAFF25=new Set(['cl
   if(pull>.6){ctx.globalCompositeOperation='lighter';G14(ctx,33,0,8,'rgba(255,230,150,.7)')}ctx.restore()}}
 // ผู้เล่นคนอื่น: ใช้คลาสของเขาตอนวาด
 {const _do=drawOther;drawOther=function(o){const sv=P.cls;P.cls=CLS[o.cls]?o.cls:'none';try{return _do(o)}finally{P.cls=sv}}}
-// ---------- ไอคอนสกิล ----------
-function ic25(q,S,c1,c2,fn){skBg(q,S,c1,c2,'#ffe9a0');try{fn(q,S)}catch(e){}}
-const star25=(q,x,y,r,n,c)=>{q.fillStyle=c;q.beginPath();for(let i=0;i<n*2;i++){const a=i*Math.PI/n-Math.PI/2,rr=i%2?r*.4:r;q.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}q.closePath();q.fill()};
-const ICONS25={
- 'ดาวกระจายพายุ':(q,S)=>ic25(q,S,'#3a3a6a','#05050f',q=>{sglow(q,48,48,40,'150,160,255');for(let i=0;i<5;i++){const a=i*1.256;star25(q,48+Math.cos(a)*24,48+Math.sin(a)*24,10,4,'#dfe6f6')}star25(q,48,48,16,4,'#ffffff')}),
- 'เงาพริบตา':(q,S)=>ic25(q,S,'#2a2a4a','#000005',q=>{sglow(q,60,40,34,'140,140,255');q.fillStyle='rgba(20,20,40,.9)';q.beginPath();q.ellipse(34,56,12,24,0,0,7);q.fill();q.fillStyle='rgba(120,120,220,.6)';q.beginPath();q.ellipse(60,50,12,24,0,0,7);q.fill();skSword(q,66,30,.6,40,'#ffffff')}),
- 'พันเงาสังหาร':(q,S)=>ic25(q,S,'#4a1a3a','#050005',q=>{sglow(q,48,48,42,'200,120,255');for(let i=0;i<6;i++)skSword(q,48,48,i*1.047,44,'#e8e0ff')}),
- 'กระสุนเจาะเกราะ':(q,S)=>ic25(q,S,'#5a4a10','#0a0602',q=>{sglow(q,70,30,30,'255,220,120');q.fillStyle='#ffe08a';q.save();q.translate(48,52);q.rotate(-.7);q.fillRect(-26,-5,40,10);q.beginPath();q.moveTo(14,-5);q.lineTo(26,0);q.lineTo(14,5);q.fill();q.restore();q.strokeStyle='rgba(255,240,180,.8)';q.lineWidth=2;for(let i=0;i<3;i++){q.beginPath();q.moveTo(10+i*6,80-i*2);q.lineTo(30+i*6,60-i*2);q.stroke()}}),
- 'ยิงสามจังหวะ':(q,S)=>ic25(q,S,'#4a3a10','#050302',q=>{q.strokeStyle='#ffd23a';q.lineWidth=4;q.beginPath();q.arc(48,48,26,0,7);q.stroke();q.beginPath();q.moveTo(48,10);q.lineTo(48,86);q.moveTo(10,48);q.lineTo(86,48);q.stroke();q.fillStyle='#ff4a3a';q.beginPath();q.arc(48,48,6,0,7);q.fill()}),
- 'ห่ากระสุนพิฆาต':(q,S)=>ic25(q,S,'#6a2a0a','#0a0200',q=>{sglow(q,48,60,40,'255,160,40');for(let i=0;i<9;i++){q.fillStyle='#ffe08a';q.fillRect(14+i*8,10+(i%3)*10,3,26)}q.fillStyle='rgba(255,120,30,.8)';q.beginPath();q.ellipse(48,72,34,12,0,0,7);q.fill()}),
- 'ค้อนศักดิ์สิทธิ์':(q,S)=>ic25(q,S,'#6a5a20','#0a0802',q=>{sglow(q,48,40,40,'255,240,170');q.fillStyle='#ffe08a';q.save();q.translate(48,48);q.rotate(-.6);q.fillRect(-4,-6,8,44);q.fillStyle='#fff6d8';q.fillRect(-18,-24,36,20);q.restore()}),
- 'ดาบแห่งแสง':(q,S)=>ic25(q,S,'#5a5a2a','#060602',q=>{sglow(q,48,40,42,'255,250,200');skSword(q,48,84,0,66,'#fff6d8','#ffd23a')}),
- 'ปราการเทพ':(q,S)=>ic25(q,S,'#4a4a6a','#05050a',q=>{sglow(q,48,48,40,'255,240,170');q.fillStyle='#ffe08a';q.strokeStyle='#5a4010';q.lineWidth=3;q.beginPath();q.moveTo(48,12);q.lineTo(78,24);q.lineTo(74,58);q.lineTo(48,84);q.lineTo(22,58);q.lineTo(18,24);q.closePath();q.fill();q.stroke();q.fillStyle='#fff6d8';q.fillRect(44,28,8,40);q.fillRect(32,40,32,8)}),
- 'แสงรักษา':(q,S)=>ic25(q,S,'#2a6a4a','#020a05',q=>{sglow(q,48,48,42,'150,255,180');q.fillStyle='#bfffd0';q.fillRect(40,20,16,56);q.fillRect(20,40,56,16)}),
- 'พิพากษาสวรรค์':(q,S)=>ic25(q,S,'#6a6a3a','#0a0a05',q=>{sglow(q,48,30,40,'255,250,200');q.fillStyle='rgba(255,250,210,.85)';q.beginPath();q.moveTo(36,0);q.lineTo(60,0);q.lineTo(56,90);q.lineTo(40,90);q.closePath();q.fill();star25(q,48,26,12,8,'#ffffff')}),
- 'อวยพรเทวา':(q,S)=>ic25(q,S,'#4a5a7a','#05060a',q=>{sglow(q,48,48,40,'255,250,220');q.strokeStyle='#ffe08a';q.lineWidth=3;q.beginPath();q.ellipse(48,24,16,5,0,0,7);q.stroke();for(const s of [-1,1]){q.fillStyle='#ffffff';q.beginPath();q.moveTo(48,50);q.quadraticCurveTo(48+s*30,26,48+s*40,40);q.quadraticCurveTo(48+s*30,60,48,64);q.fill()}}),
- 'ปลุกโครงกระดูก':(q,S)=>ic25(q,S,'#2a4a3a','#000503',q=>{sglow(q,48,60,40,'120,255,170');q.fillStyle='#e8e0d0';q.beginPath();q.arc(48,40,18,0,7);q.fill();q.fillStyle='#14102a';q.beginPath();q.arc(41,38,5,0,7);q.arc(55,38,5,0,7);q.fill();q.fillStyle='#e8e0d0';q.fillRect(38,54,20,8);q.fillStyle='rgba(120,255,170,.9)';q.beginPath();q.arc(41,38,2,0,7);q.arc(55,38,2,0,7);q.fill()}),
- 'คำสาปวิญญาณ':(q,S)=>ic25(q,S,'#1a4a3a','#000302',q=>{sglow(q,48,48,42,'120,255,170');q.fillStyle='rgba(200,255,220,.85)';q.beginPath();q.arc(48,40,18,Math.PI,0);q.lineTo(66,70);for(let i=0;i<4;i++)q.lineTo(60-i*6,64+(i%2)*6);q.lineTo(30,70);q.closePath();q.fill();q.fillStyle='#14102a';q.fillRect(40,36,4,6);q.fillRect(52,36,4,6)}),
- 'กองทัพมรณะ':(q,S)=>ic25(q,S,'#2a3a2a','#000200',q=>{sglow(q,48,70,44,'120,255,170');for(let i=0;i<3;i++){const x=24+i*24;q.fillStyle='#e8e0d0';q.beginPath();q.arc(x,46,11,0,7);q.fill();q.fillStyle='#14102a';q.fillRect(x-6,43,4,4);q.fillRect(x+2,43,4,4)}}),
- 'หมัดพันครั้ง':(q,S)=>ic25(q,S,'#6a3a10','#0a0502',q=>{sglow(q,60,48,36,'255,200,120');for(let i=0;i<5;i++){q.fillStyle='rgba(255,220,170,'+(.3+i*.15)+')';q.beginPath();q.arc(30+i*9,48+(i%2?6:-6),12,0,7);q.fill()}}),
- 'ฝ่ามือมังกร':(q,S)=>ic25(q,S,'#7a4a10','#0a0502',q=>{sglow(q,48,48,42,'255,210,120');q.fillStyle='#ffe0b0';q.beginPath();q.ellipse(48,54,18,22,0,0,7);q.fill();for(let i=0;i<4;i++)q.fillRect(32+i*9,20,7,26)}),
- 'จิตอรหันต์':(q,S)=>ic25(q,S,'#7a5a2a','#0a0802',q=>{sglow(q,48,48,44,'255,220,140');for(let i=0;i<8;i++){const a=i*.785;q.fillStyle=i%2?'#ffb0c8':'#ffd8e0';q.beginPath();q.ellipse(48+Math.cos(a)*18,56+Math.sin(a)*10,12,6,a,0,7);q.fill()}q.fillStyle='#ffe08a';q.beginPath();q.arc(48,40,10,0,7);q.fill()}),
- 'แทงทะลวง':(q,S)=>ic25(q,S,'#6a1a10','#0a0201',q=>{sglow(q,70,26,30,'255,160,120');q.strokeStyle='#e8e0d0';q.lineWidth=5;q.beginPath();q.moveTo(14,82);q.lineTo(70,26);q.stroke();q.fillStyle='#ffffff';q.beginPath();q.moveTo(84,12);q.lineTo(66,24);q.lineTo(72,30);q.closePath();q.fill()}),
- 'กระโดดมังกร':(q,S)=>ic25(q,S,'#5a1a2a','#0a0203',q=>{sglow(q,48,74,40,'255,140,100');q.fillStyle='#c83a2a';q.beginPath();q.moveTo(48,10);q.lineTo(64,40);q.lineTo(52,36);q.lineTo(52,70);q.lineTo(44,70);q.lineTo(44,36);q.lineTo(32,40);q.closePath();q.fill();q.strokeStyle='rgba(255,220,170,.8)';q.lineWidth=3;q.beginPath();q.ellipse(48,78,30,8,0,0,7);q.stroke()}),
- 'มังกรเทพลงมา':(q,S)=>ic25(q,S,'#8a2a0a','#0a0200',q=>{sglow(q,48,60,44,'255,140,40');q.fillStyle='#8a1a0a';q.beginPath();q.moveTo(20,30);q.quadraticCurveTo(48,0,76,30);q.lineTo(48,74);q.closePath();q.fill();q.fillStyle='#ffd23a';q.beginPath();q.arc(40,34,3,0,7);q.arc(56,34,3,0,7);q.fill()}),
- 'เรียกหมาป่า':(q,S)=>ic25(q,S,'#2a5a2a','#020502',q=>{sglow(q,48,48,40,'180,255,120');q.fillStyle='#c8d8b0';q.beginPath();q.moveTo(24,30);q.lineTo(34,14);q.lineTo(40,30);q.lineTo(56,30);q.lineTo(62,14);q.lineTo(72,30);q.lineTo(68,60);q.lineTo(48,78);q.lineTo(28,60);q.closePath();q.fill();q.fillStyle='#d8ff7a';q.fillRect(36,42,6,4);q.fillRect(54,42,6,4)}),
- 'สัญชาตญาณป่า':(q,S)=>ic25(q,S,'#4a3a1a','#050302',q=>{sglow(q,48,48,40,'255,220,140');q.fillStyle='#8a5a2e';for(const s of [-1,1]){q.beginPath();q.moveTo(48,48);q.quadraticCurveTo(48+s*24,20,48+s*44,34);q.lineTo(48+s*14,56);q.closePath();q.fill()}q.fillStyle='#f4ead8';q.beginPath();q.arc(48,44,9,0,7);q.fill();q.fillStyle='#ffc23a';q.fillRect(55,44,7,3)}),
- 'ราชสีห์วิญญาณ':(q,S)=>ic25(q,S,'#7a5a10','#0a0802',q=>{sglow(q,48,48,44,'255,230,140');for(let i=0;i<12;i++){const a=i*.5236;q.fillStyle='#e8a030';q.beginPath();q.ellipse(48+Math.cos(a)*22,48+Math.sin(a)*22,10,6,a,0,7);q.fill()}q.fillStyle='#ffe9a0';q.beginPath();q.arc(48,48,18,0,7);q.fill();q.fillStyle='#3a2a08';q.fillRect(40,44,4,4);q.fillRect(52,44,4,4)})};
-for(const n in ICONS25)SKART[n]=ICONS25[n];
 // ---------- หน้าเลือกอาชีพ: 11 คลาส เลื่อนดูได้ ----------
 {const _oc=openClassMenu;openClassMenu=function(){try{ZM.open=false;SHOPK=null;STN.open=null;hideBag();sfx('ui');const cur=P.cls;
  let h='<button class="mini x xclose" onclick="closeClassMenu()">✕</button><b>🎓 ปรมาจารย์อาชีพ — เลือกเส้นทางของเจ้า (11 อาชีพ)</b><small>อาชีพปัจจุบัน: '+CLS[cur].e+' '+CLS[cur].n+(cur==='none'?' · เลือกครั้งแรกฟรี':' · เปลี่ยนอาชีพ 500 🪙')+(P.lv<CLASS_LV?' · <span style="color:#ffd84a">🔒 ต้อง Lv.'+CLASS_LV+' (ตอนนี้ Lv.'+P.lv+')</span>':'')+'</small><div class="cls7 cls25">';
@@ -292,6 +215,6 @@ for(const n in ICONS25)SKART[n]=ICONS25[n];
 try{NPC_DATA.forEach(n=>{if(n.name==='ปรมาจารย์อาชีพ')n.lines=['เลือกเส้นทางของเจ้า — มีถึง 11 อาชีพ: ดาบ เวท ธนู นินจา สไนเปอร์ พาลาดิน นักบวช เนโครแมนเซอร์ มังค์ อัศวินมังกร ผู้อัญเชิญสัตว์']})}catch(e){}
 // ดาบบนหลัง: ใช้รูปอาวุธประจำคลาส (นินจา/พาลาดิน/อัศวินมังกร) · มังค์ไม่มีอาวุธบนหลัง
 const BKI25={};
-{const _ti=toolIcon;toolIcon=function(type,tier,sz){const c=window.activeWeaponCls?activeWeaponCls():null;if(window.BACKSW7>0&&type==='sword'&&MELEE25.has(c)&&!window.weaponSkin145?.()){const key=c+'|'+(P.tier.sword|0);let cv=BKI25[key];if(!cv){cv=document.createElement('canvas');cv.width=cv.height=64;const k=cv.getContext('2d');if(c!=='monk'){const s={ninja:1.35,paladin:1.25,dragoon:.88}[c]||1;k.translate(32,c==='dragoon'?50:46);k.scale(s,s);try{wpn25(c,k)}catch(e){}}BKI25[key]=cv}return cv}return _ti(type,tier,sz)}}
+{const _ti=toolIcon;toolIcon=function(type,tier,sz){const c=window.activeWeaponCls?activeWeaponCls():null;if(window.BACKSW7>0&&type==='sword'&&MELEE25.has(c)&&!window.weaponSkin145?.()){const key=c+'|'+(P.tier.sword|0);let cv=BKI25[key];if(!cv){cv=document.createElement('canvas');cv.width=cv.height=64;const k=cv.getContext('2d',{willReadFrequently:true});if(c!=='monk'){const s={ninja:1.35,paladin:1.25,dragoon:.88}[c]||1;k.translate(32,c==='dragoon'?50:46);k.scale(s,s);try{wpn25(c,k)}catch(e){}}BKI25[key]=cv}return cv}return _ti(type,tier,sz)}}
 
 // =====================================================================

@@ -7,7 +7,7 @@ try{
 const EMPTY86=new Map();
 HERO_PIPE.add('fix86_others',{when:()=>{try{return !window.__IN_OTHER8&&!P.dead&&NET.others&&NET.others.size>0&&((typeof MOUNT!=='undefined'&&MOUNT.on&&!!HOME.mount)||!!P.sit)}catch(e){return false}},wrap(next){
   const real=NET.others,L=Array.from(real.values()),py=P.y;
-  for(const o of L)if(o.y<py){try{drawOther(o)}catch(e){}}
+  for(const o of L)if(o.y<py){try{showOther(o)}catch(e){}}
   NET.others=EMPTY86;try{next()}finally{NET.others=real}
-  for(const o of L)if(o.y>=py){try{drawOther(o)}catch(e){}}}});
+  for(const o of L)if(o.y>=py){try{showOther(o)}catch(e){}}}});
 }catch(e){console.warn('fix86',e)}

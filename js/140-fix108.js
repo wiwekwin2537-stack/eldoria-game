@@ -30,6 +30,7 @@ const QP108=[
  {t:'fish',d:'ตกปลา',n:()=>5,u:'ตัว'},
  {t:'enh',d:'ตีบวกอุปกรณ์',n:()=>3,u:'ครั้ง',min:5},
  {t:'c2b',d:'ล้มบอสดันเจี้ยนนครวารี',n:()=>1,u:'ตัว',min:150}];
+window.QP108=QP108;window.prog108=(t,n)=>prog108(t,n);
 const snap108=()=>{const s={kills:ST20.kills|0,boss:ST20.boss|0,tree:ST20.tree|0,ore:ST20.ore|0,fish:ST20.fish|0,c2b:0};try{const B=STORY.c2b||{};for(const k in B)s.c2b+=B[k]|0}catch(e){}return s};
 let base108=snap108();
 function roll108(){const lv=P.lv|0,C=QP108.filter(q=>lv>=(q.min||0)&&lv<=(q.max||999));const L=[];const pool=C.slice();

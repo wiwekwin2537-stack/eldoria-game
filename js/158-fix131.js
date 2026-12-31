@@ -6,7 +6,7 @@
 try{
 INVMETA.lock130=['หินล็อกออป','ล็อกบรรทัดออปที่ชอบไว้ตอนสุ่มออปใหม่ (1 ก้อน/บรรทัด) · แตะอุปกรณ์ในกระเป๋า → แตะ 🔓 ที่บรรทัดออป'];
 try{if(window.INVORDER&&!INVORDER.includes('lock130'))INVORDER.push('lock130')}catch(e){}
-try{const _mi=matIcon;matIcon=function(key){if(key!=='lock130')return _mi.apply(this,arguments);const c=document.createElement('canvas');c.width=c.height=48;const k=c.getContext('2d');
+try{const _mi=matIcon;matIcon=function(key){if(key!=='lock130')return _mi.apply(this,arguments);const c=document.createElement('canvas');c.width=c.height=48;const k=c.getContext('2d',{willReadFrequently:true});
  const g=k.createLinearGradient(8,6,40,42);g.addColorStop(0,'#fff6d0');g.addColorStop(.5,'#6ad8ff');g.addColorStop(1,'#1a4a8a');k.fillStyle=g;k.strokeStyle='#0a1a2a';k.lineWidth=2;
  k.beginPath();k.moveTo(24,4);k.lineTo(42,16);k.lineTo(38,38);k.lineTo(24,45);k.lineTo(10,38);k.lineTo(6,16);k.closePath();k.fill();k.stroke();
  k.fillStyle='#2a1a06';k.fillRect(16,22,16,13);k.strokeStyle='#2a1a06';k.lineWidth=3;k.beginPath();k.arc(24,22,6,Math.PI,0);k.stroke();k.fillStyle='#ffd86a';k.fillRect(22,26,4,5);return c};window.matIcon=matIcon}catch(e){}

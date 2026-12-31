@@ -1,6 +1,6 @@
 // fix91 (v4.79) — ไล่รายการ 101 ข้อของเจ้าของ (HANDOFF ข้อ 40) ข้อที่ยังไม่เคยทำ:
 //  ข้อ 23: ตั้งค่า "ขนาดปุ่มโจมตี/สกิล" 70–150% (เดิมปรับได้แค่จอย)
-//  ข้อ 53: เกมเดิมล็อกตัวระหว่างร่าย (P.stun) อยู่แล้ว แต่กดสกิลอื่นระหว่างท่า ปุ่มจะหายเฉย ๆ → ตอนนี้ "จองไว้" แล้วร่ายให้เองทันทีที่ท่าเดิมจบ (ภายใน 1.3 วิ) · สกิลกดต่อ 3 จังหวะยังกดต่อได้ปกติ
+//  ข้อ 53: กดสกิลระหว่างท่าเดิมยังไม่จบ/ติดจังหวะต่อท่า/กำลังพุ่ง ปุ่มจะไม่หาย → "จองไว้" แล้วร่ายให้เองทันทีที่ว่าง (ภายใน 1.3 วิ) · v5.114 รวมสกิลกดต่อ 3 จังหวะด้วย และจองเฉพาะสกิลที่ใกล้พร้อม (เหลือไม่เกิน 0.9 วิ)
 //  ข้อ 73: ตรากิลด์ — โล่สีประจำกิลด์ (สีคิดจากชื่อย่อกิลด์ ทุกเครื่องเห็นตรงกัน ไม่ต้องแก้เซิร์ฟเวอร์) หน้าชื่อย่อกิลด์บนหัวตัวละคร
 try{
 // ---------- ข้อ 23 ขนาดปุ่ม ----------
@@ -12,11 +12,12 @@ const applyBtn91=()=>{try{const a=gid('acts');if(!a)return;const mobile=matchMed
    (jo||host).insertAdjacentElement('afterend',lb)}}}catch(e){}return r};window.toggleMenu=toggleMenu}
 // ---------- ข้อ 53 รอท่าสกิลจบ ----------
 const Q91={i:-1,t:0,last:-1,ct:0};window.Q91=Q91;
-const posing91=()=>{try{return P.stun>0&&performance.now()-Q91.ct<1500}catch(e){return false}};
-{const _us=useSkill;useSkill=function(i){try{if(i!==Q91.last&&posing91()&&!P.dead){Q91.i=i;Q91.t=performance.now();return}}catch(e){}
+const posing91=()=>{try{const n=performance.now();return (P.stun>0||P.dash>0)&&n-Q91.ct<1500||n<SKLOCK32.until}catch(e){return false}};
+const near91=i=>(i===1&&CS.step>0)||!((CS.cd||[])[i]>.9);
+{const _us=useSkill;useSkill=function(i){try{if(posing91()&&!P.dead&&!PAUSED){if(near91(i)){Q91.i=i;Q91.t=performance.now()}return}}catch(e){}
   const cd0=(CS.cd||[]).slice(),mp0=P.mp;const r=_us.apply(this,arguments);try{if(P.mp<mp0-.01||(CS.cd||[]).some((v,k)=>v>(cd0[k]||0)+.05)){Q91.last=i;Q91.ct=performance.now()}}catch(e){}return r};window.useSkill=useSkill}
 // เกมเดิมมีหน่วงหลังท่าจบอีกเล็กน้อย → ลองร่ายซ้ำทุก 40ms จนสำเร็จ หรือครบ 1.3 วินับจากที่กด
-setInterval(()=>{try{if(Q91.i<0)return;if(performance.now()-Q91.t>1300){Q91.i=-1;return}if(!posing91()){const i=Q91.i,ct=Q91.ct;Q91.i=-1;Q91.last=-1;useSkill(i);if(Q91.ct===ct&&Q91.i<0){Q91.i=i}}}catch(e){Q91.i=-1}},40);
+setInterval(()=>{try{if(Q91.i<0)return;if(performance.now()-Q91.t>1300){Q91.i=-1;return}if(!posing91()&&(CS.step>0&&Q91.i===1||!((CS.cd||[])[Q91.i]>0))){const i=Q91.i,ct=Q91.ct;Q91.i=-1;useSkill(i);if(Q91.ct===ct&&Q91.i<0){Q91.i=i}}}catch(e){Q91.i=-1}},33);
 // ---------- ข้อ 73 ตรากิลด์ ----------
 const gcol91=tag=>{let h=0;for(const ch of String(tag))h=(h*31+ch.charCodeAt(0))>>>0;const a=h%360,b=(a+140+(h>>9)%80)%360;return ['hsl('+a+',70%,52%)','hsl('+b+',75%,62%)',(h>>4)%4]};
 function emblem91(x,y,tag){const [c1,c2,m]=gcol91(tag);ctx.save();ctx.translate(x,y);ctx.beginPath();ctx.moveTo(-5,-6);ctx.lineTo(5,-6);ctx.lineTo(5,0);ctx.quadraticCurveTo(5,5,0,7);ctx.quadraticCurveTo(-5,5,-5,0);ctx.closePath();

@@ -31,12 +31,7 @@ function drawSlime(s){const cyc=s.t%.9;let sy=1,z=0;
  else{const u=Math.min(1,(cyc-.7)/.2);sy=.78+.22*u}
  const sx=1+(1-sy)*.9,px=Math.round(s.x),py=Math.round(s.y),k=1-z/50;
  ctx.fillStyle='rgba(0,0,0,'+(.28*k)+')';ctx.beginPath();ctx.ellipse(px,py+1,13*k,4*k,0,0,7);ctx.fill();
- ctx.save();ctx.translate(px,py-z);ctx.scale(sx,sy);const h=s.hurt>0;
- const gr=ctx.createRadialGradient(-4,-15,2,0,-9,16);
- gr.addColorStop(0,h?'#fff':'#c9e8ff');gr.addColorStop(.5,h?'#ffd0d0':'#4aa8ff');gr.addColorStop(1,h?'#ff8080':'#2a5fc4');
- ctx.fillStyle=gr;ctx.strokeStyle='rgba(15,45,110,.85)';ctx.lineWidth=1.5;
- ctx.beginPath();ctx.moveTo(-13,0);ctx.bezierCurveTo(-15,-14,-8,-21,0,-21);ctx.bezierCurveTo(8,-21,15,-14,13,0);ctx.quadraticCurveTo(0,3,-13,0);ctx.fill();ctx.stroke();
- ctx.fillStyle='rgba(255,255,255,.7)';ctx.beginPath();ctx.ellipse(-5,-15,3.5,2,-.5,0,7);ctx.fill();
- ctx.fillStyle='#0b1e4a';ctx.fillRect(-6,-10,3,4);ctx.fillRect(3,-10,3,4);ctx.fillStyle='#fff';ctx.fillRect(-5,-10,1,1);ctx.fillRect(4,-10,1,1);
+ /* v5.114 ตัวสไลม์วาดที่ MONART.slime (สีตามเลเวล) ที่นี่ทำแค่ยืดหด/กระโดด */
+ const im=MONART.slime(s.lv||1,1);ctx.save();ctx.translate(px,py-z);ctx.scale(sx/3,sy/3);ctx.drawImage(im,-60,-92);if(s.hurt>0){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.6;ctx.drawImage(im,-60,-92)}
  ctx.restore();
  if(s.hp<3){ctx.fillStyle='#000a';ctx.fillRect(px-10,py-34,20,3);ctx.fillStyle='#e44';ctx.fillRect(px-10,py-34,20*s.hp/3,3)}}

@@ -136,7 +136,7 @@ function natGen42(zi){const Zd=ZONES[zi],S=NAT16[Zd.id];ZW=BIG42.W;ZH=BIG42.H;co
   let r=R()*wsum,kd=Zd.ores[0][0];for(const [k2,w] of Zd.ores){if(r<w){kd=k2;break}r-=w}
   const KK=OREK[kd],o={tx:x,ty:y,x:x*T+16,y:y*T+16,kind:kd,hp:KK.hp,max:KK.hp,alive:true,regen:0,shake:0};ores.push(o);oreAt[y*ZW+x]=o;n++}
  {const done=new Set();for(const s0 of [...bridge]){if(done.has(s0))continue;const comp=[],q2=[s0];done.add(s0);while(q2.length){const i=q2.pop();comp.push(i);for(const d of [1,-1,ZW,-ZW]){const j=i+d;if(bridge.has(j)&&!done.has(j)){done.add(j);q2.push(j)}}}if(comp.length<4)for(const i of comp)bridge.delete(i)}}
- const Zm={zi,Zd,m,ores,oreAt,floor,ent,arena,seen,W:ZW,H:ZH,K,path,bridge,nat16:1,gate42:{x:gate.x*T+16,y:gate.y*T+16}};natPaint16(Zm,R,S);return Zm}
+ const Zm={zi,Zd,m,ores,oreAt,floor,ent,arena,seen,W:ZW,H:ZH,K,path,bridge,nat16:1,gate42:{x:gate.x*T+16,y:gate.y*T+16}};natPaint16(Zm,R,S);Zm.cv=MAPCV.up(Zm.cv);return Zm}
 {const _gz=genZone;genZone=function(zi){const Zd=ZONES[zi];if(Zd&&Zd.big42){if(ZCACHE[zi]){ZW=ZCACHE[zi].W;ZH=ZCACHE[zi].H;return ZCACHE[zi]}return ZCACHE[zi]=natGen42(zi)}return _gz(zi)}}
 // ทางออกขอบซ้ายทุ่งหญ้า → ป่าละเมาะ (เดิมไปป่าหมอกตรง ๆ)
 try{const e=EX16.L.find(q=>q.dir==='w');if(e)e.id='grove'}catch(e){}

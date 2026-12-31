@@ -51,7 +51,7 @@ window.mobKill96=(m,was)=>{try{const d=dgOf96();if(d&&m&&!was&&m.dead&&m.boss&&!
 const MATS96={};for(const d of DG96){MATS96[d.raw]={n:d.rn,col:d.col,core:0,d};MATS96[d.ing]={n:d.inn,col:d.col,core:1,d}}window.MATS96=MATS96;
 for(const k in MATS96){const M=MATS96[k];INVMETA[k]=[M.n,(M.core?'แก่นบอสของ':'วัตถุดิบจาก')+M.d.n+' (Lv.'+M.d.lv[0]+'–'+M.d.lv[1]+') · นำไปให้ช่างหลอมอัสตราในนครวารีแลกหินตีบวก/หินพร/อัญมณี'];
  if(!INVORDER.includes(k))INVORDER.push(k);if(!(k in WT))WT[k]=M.core?.5:.2}
-{const _mi=matIcon;matIcon=function(key){const M=MATS96[key];if(!M)return _mi(key);const c=document.createElement('canvas');c.width=c.height=48;const k=c.getContext('2d');const col=M.col;
+{const _mi=matIcon;matIcon=function(key){const M=MATS96[key];if(!M)return _mi(key);const c=document.createElement('canvas');c.width=c.height=48;const k=c.getContext('2d',{willReadFrequently:true});const col=M.col;
   const g=k.createRadialGradient(24,24,2,24,24,23);g.addColorStop(0,'rgba('+col+',.55)');g.addColorStop(1,'rgba('+col+',0)');k.fillStyle=g;k.fillRect(0,0,48,48);k.lineJoin='round';k.lineWidth=2;k.strokeStyle='rgba(20,10,30,.85)';
   const gr=k.createLinearGradient(10,6,38,42);gr.addColorStop(0,'#ffffff');gr.addColorStop(.35,'rgb('+col+')');gr.addColorStop(1,'rgba(20,20,40,1)');k.fillStyle=gr;
   if(M.core){k.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,r=i%2?10:19;k.lineTo(24+Math.cos(a)*r,24+Math.sin(a)*r)}k.closePath();k.fill();k.stroke();k.fillStyle='rgba(255,255,255,.85)';k.beginPath();k.arc(24,24,5,0,7);k.fill()}

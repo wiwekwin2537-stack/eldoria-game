@@ -44,6 +44,6 @@ try{const gw=gid('gb66');if(gw)new MutationObserver(()=>{try{for(const d of gw.q
   if(/ที่ดินผู้กล้า \(ฟาร์ม\)/.test(sm.textContent)){sm.textContent='🏠 บ้านของคุณ';const b=d.querySelector('div,p,small')||d;if(b!==d)b.innerHTML='บ้านหลังคาเขียว <b>มุมซ้ายบนของเมืองเอลโดเรีย</b> (ได้หลังจบบท 13) · กด E ที่ป้ายหน้าบ้าน → <b>🔨 สร้าง/อัปเกรด</b> ใช้วัตถุดิบ+เหรียญ (7 ขั้น กระท่อม → ปราสาทเพชร) · นอนพัก 18:00–05:00 ได้บัฟค่าพลังทุกอย่างตามขั้นบ้าน · แต่งงานแล้วคู่ครองอยู่บ้านนี้'}
   else d.innerHTML=fx(d.innerHTML)}}catch(e){}}).observe(gw,{childList:true,subtree:true})}catch(e){}
 /* ป้ายชื่อบ้านพักวาดลงแผนที่เมืองตอนสร้างเมือง (สร้างไปก่อนสคริปต์นี้โหลด) → สร้างใหม่ 1 ครั้งเมื่ออยู่ในเมือง */
-try{const _bt=buildTown;buildTown=function(){const r=_bt.apply(this,arguments);try{dcv._v137=1}catch(e){}return r};window.buildTown=buildTown}catch(e){console.warn('137 bt',e)}
+try{const _bt=buildTown;buildTown=function(){let done=false;TOWN111.begin();try{const r=_bt.apply(this,arguments);done=true;try{dcv._v137=1}catch(e){}return r}finally{TOWN111.end(done)}};window.buildTown=buildTown}catch(e){console.warn('137 bt',e)}
 {const rb=()=>{try{if(!D||!D.town||D.shop||D.city2||!dcv||dcv._v137)return;const x=P.x,y=P.y,dr=P.dir;buildTown();mkMini(dcv,TW,TH,2.6);P.x=x;P.y=y;P.dir=dr}catch(e){console.warn('fix137 rebuild',e)}};setInterval(rb,700)}
 }catch(e){console.warn('fix137',e)}

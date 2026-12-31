@@ -56,7 +56,7 @@ setInterval(ONL32.tick,1000);
 // ---------- เอาตัวเลือก "ออฟไลน์/ตั้งเซิร์ฟเวอร์เอง" ออกจากเมนู ----------
 try{const inp=gid('netUrl');if(inp){const sec=inp.closest('div');for(const id of ['netGo','netOff'])gid(id)&&gid(id).remove();inp.closest('label').remove()}
  const nb=gid('netb');if(nb)nb.onclick=()=>{try{sysSay(NET.on?'🌐 ออนไลน์ '+NET.n+' คน':'🔌 กำลังเชื่อมต่อเซิร์ฟเวอร์…')}catch(e){}}}catch(e){}
-{const _ns=netStatus;netStatus=function(){_ns();const b=gid('netb');if(b)b.title=NET.on?'ออนไลน์ '+NET.n+' คน':'กำลังเชื่อมต่อ…';const s=gid('netst');if(s&&!NET.on)s.textContent=NET.ws?'🟡 กำลังเชื่อมต่อ…':'🔴 ไม่ได้เชื่อมต่อ — กำลังลองใหม่'}}
+/* v5.111 ข้อความสถานะเครือข่ายรวมไว้ที่ netStatus ใน 031-core ที่เดียว */
 // เชื่อมต่อใหม่เร็วขึ้น (ไม่หน่วงนานแบบเดิม)
 setInterval(()=>{if(!ONL32.dev&&ONL32.verified&&FM_ACCT&&!NET.ws&&SET.server&&!document.hidden)try{netConnect()}catch(e){}},3000);
 window.ONL32=ONL32;

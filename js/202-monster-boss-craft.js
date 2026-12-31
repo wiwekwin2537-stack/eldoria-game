@@ -4,7 +4,7 @@
 //      60% / 30% Phase Markers, Enrage Fiery Pulse & Punish Window indicator
 //   2) Enhanced Monster & Boss Rendering around drawMob (organic breathing, impact squash-stretch,
 //      white hit-flash halo, glowing eyes, multi-ring Phase 2 / Enrage boss aura, punish cue)
-//      — 100% procedural Canvas, preserves MOBDRAW/drawWolf/drawGolem/drawBat & REG136!
+//      — ตัวมอนวาดที่ 024-monster-art (MONART)
 //   3) Fair Counterplay Punish Window (+20% damage bonus when hitting a staggered boss)
 // =====================================================================
 try{
@@ -213,15 +213,10 @@ if(typeof drawMob==='function'){
   }
   _dm202.apply(this,arguments);
 
-  /* Fast crisp Hit-Flash Halo + Slash Cross (no createRadialGradient!) */
+  /* v5.111 โดนตีแล้วตัววาบขาวนุ่มๆ (เดิมขีดกากบาททับทุกตัว เลิกใช้เพราะ VXB มีภาพโดนตีแล้ว) */
   if(fl>0){
-   const fa=Math.min(1,fl/.12),cy=m.y-(m.F&&m.F.fly?22:16)*s;
-   ctx.save();ctx.globalCompositeOperation='lighter';
-   ctx.fillStyle='rgba(255,244,210,'+(fa*.42)+')';ctx.beginPath();ctx.arc(m.x,cy,r*.9,0,7);ctx.fill();
-   ctx.strokeStyle='rgba(255,255,255,'+(fa*.95)+')';ctx.lineWidth=2.2;
-   ctx.beginPath();ctx.moveTo(m.x-r*.52,cy-r*.42);ctx.lineTo(m.x+r*.52,cy+r*.42);
-   ctx.moveTo(m.x+r*.42,cy-r*.32);ctx.lineTo(m.x-r*.42,cy+r*.32);ctx.stroke();
-   ctx.restore();
+   const fa=Math.min(1,fl/.12),cy=m.y-(m.F&&m.F.fly?22:16)*s,co=ctx.globalCompositeOperation;
+   ctx.globalCompositeOperation='lighter';glow(m.x,cy,r*1.25,r*1.25,'255,244,210',fa*.8);ctx.globalCompositeOperation=co;
   }
   if(enr&&!m.dead){
    const ey=m.y-24*s;

@@ -38,7 +38,7 @@ const bst=document.createElement('style');bst.textContent='#book65 .w{width:760p
 document.head.appendChild(bst);
 function pic65(s,lock){const c=document.createElement('canvas');c.width=c.height=144;const sv=ctx;try{ctx=c.getContext('2d');ctx.translate(72,112);const sc=s.boss?1.9:2.6;ctx.scale(sc,sc);
   const m={x:0,y:0,f:s.f,fx:1,sc:1,mv:false,st:'idle',hurt:0,F:{r:10},nm:s.n,boss:s.boss};const col=s.c||['#888','#444','#fff'];
-  if(MOBDRAW[s.f])MOBDRAW[s.f](m,1,col);if(lock){ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-atop';ctx.fillStyle='#14121c';ctx.fillRect(0,0,144,144)}}catch(e){}finally{ctx=sv}return c}
+  if(MONART.defOf(m)){ctx.setTransform(1,0,0,1,0,0);MONART.portrait(ctx,m,col,144,136)}else if(MOBDRAW[s.f])MOBDRAW[s.f](m,1,col);if(lock){ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-atop';ctx.fillStyle='#14121c';ctx.fillRect(0,0,144,144)}}catch(e){}finally{ctx=sv}return c}
 function bookRender65(){const k=BOOK65.load().k,L=BOOK65.species(),done=BOOK65.done(),seen=L.filter(s=>(k[s.n]|0)>0).length;
  const st={};for(const s of done){const x=BOOK65.statOf(s);st[x]=(st[x]||0)+1}let p=0,next=null;for(const [n,v] of BOOK65.MILE){if(done.length>=n)p=v;else if(!next)next=[n,v]}
  gid('book65sum').innerHTML='พบแล้ว <b>'+seen+'</b>/'+L.length+' ชนิด · สะสมครบ <b>'+done.length+'</b> ชนิด<br>โบนัสตอนนี้: '+(Object.keys(st).map(x=>x.toUpperCase()+' +'+st[x]).join(' · ')||'ยังไม่มี')+(p?' · ดาเมจ/เลือด +'+Math.round(p*100)+'%':'')+(next?'<br><small>ครบ '+next[0]+' ชนิด → ดาเมจ/เลือด +'+Math.round(next[1]*100)+'% · มอนธรรมดา '+BOOK65.NEED+' ตัว / บอส '+BOOK65.NEED_BOSS+' ครั้ง = +1 สเตตัส</small>':'');

@@ -14,7 +14,7 @@ function buildTower10(f){if(TW10.Zm[f])return TW10.Zm[f];const W=30,H=24,m=[],[c
  for(let y=0;y<H;y++){m[y]=[];for(let x=0;x<W;x++){const dx=(x-W/2+.5)/(W/2-1),dy=(y-H/2+.5)/(H/2-1);m[y][x]=(dx*dx+dy*dy>1)?WL:FL}}
  for(const [x,y] of [[8,7],[21,7],[8,16],[21,16]])m[y][x]=WL;
  for(let y=H-3;y<H;y++)for(let x=W/2-1;x<=W/2;x++)m[y][x]=FL;for(let x=0;x<W;x++)m[H-1][x]=WL;
- const c=document.createElement('canvas');c.width=W*T;c.height=H*T;const k=c.getContext('2d');
+ const c=MAPCV.make(W*T,H*T),k=c.getContext('2d');
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const px=x*T,py=y*T,h=hash(x*1.7,y*2.3);
   if(m[y][x]===WL){k.fillStyle='#0c0a12';k.fillRect(px,py,T,T);k.fillStyle=c2;k.fillRect(px+2,py+2,T-4,T-8);k.fillStyle='rgba(0,0,0,.4)';k.fillRect(px,py+T-6,T,6)}
   else{k.fillStyle=(x+y)%2?c1:c2;k.fillRect(px,py,T,T);k.strokeStyle='rgba(0,0,0,.25)';k.strokeRect(px+.5,py+.5,T-1,T-1);if(h>.86){k.fillStyle='rgba(255,255,255,.05)';k.fillRect(px+6,py+10,10,3)}}}
@@ -24,7 +24,7 @@ function buildTower10(f){if(TW10.Zm[f])return TW10.Zm[f];const W=30,H=24,m=[],[c
  k.font='900 20px Georgia,serif';k.textAlign='center';k.fillStyle='rgba(255,255,255,.25)';k.fillText('🗼 ชั้น '+f,cx,T*2.4);
  const floor=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(m[y][x]===FL)floor.push([x,y]);
  return TW10.Zm[f]={zi:500+f,name:'tower'+f,Zd:{id:'tower',n:'หอคอยบอส ชั้น '+f,e:'🗼',lv:[TW10.lvOf(f),TW10.lvOf(f)],dark:1,amb:'dust',pal:{vd:'#0c0a12'},mobs:[],boss:null,ores:[],raw:'stone',ing:'ingSt'},
-  m,ores:[],oreAt:{},floor,ent:{x:W/2,y:H-3},arena:{x:W/2,y:Math.floor(H/2)-1},seen:new Uint8Array(W*H).fill(1),W,H,cv:c}}
+  m,ores:[],oreAt:{},floor,ent:{x:W/2,y:H-3},arena:{x:W/2,y:Math.floor(H/2)-1},seen:new Uint8Array(W*H).fill(1),W,H,cv:MAPCV.up(c)}}
 const inTower10=()=>!!(D&&D.tower10);window.inTower10=inTower10;
 function enterTower10(f){return Guard.run('enterTower',()=>{f=Math.max(1,Math.min(TW10.MAXF,f|0));
   if(D&&(D.zone||D.shop)&&!inTower10()){say('เข้าหอคอยได้จากเมืองหรือทุ่งหญ้า');sfx('thud');return}
@@ -81,7 +81,7 @@ window.openTower10=openTower10;
 
 // ---------- 🔥 เกมออนไลน์ = โหมดยากสำหรับทุกคน (ไม่มีปุ่มเปิด/ปิด) ----------
 const HARD10={on:true};window.HARD10=HARD10;try{localStorage.removeItem('fm_hard10')}catch(e){}
-{const _ms=mobStats;mobStats=function(L,f,elite,boss){const s=_ms(L,f,elite,boss);if(!(D&&(D.tower10||D.wb10))){s.hp=Math.round(s.hp*1.7);s.atk=Math.round(s.atk*1.35)}return s}}
+{const _ms=mobStats;mobStats=function(L,f,elite,boss){const s=_ms(L,f,elite,boss);if(!(D&&(D.tower10||D.wb10))){s.hp=Math.round(s.hp*1.7);if(boss)s.atk=Math.round(s.atk*1.35)/* v5.111 มอนธรรมดาใช้ MOBATK111 ใน 031 */}return s}}
 /* HARD10 mobKill bonus consolidated into js/031-core.js */
 try{const at=PM7.findIndex(m=>m[1]==='ตั้งค่า');PM7.splice(at<0?PM7.length-1:at,0,['🗼','หอคอย',()=>openTower10()]);pmRender7()}catch(e){console.warn('[tower] pm',e)}
 

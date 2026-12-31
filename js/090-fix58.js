@@ -51,7 +51,7 @@ const SK58={
  w_summoner:{cls:'summoner',n:'ไม้เท้าพญาหงส์',p:16000,glow:'255,160,80',staff:1,d:'ไม้เท้าขนหงส์เพลิง วิญญาณนกบินวน'}};
 for(const k in SK58){const s=SK58[k];FWPN[k]={n:'⭐ '+s.n,p:s.p,b:['#ffffff','#cccccc','#888888'],g:'#e8c14a',glow:s.glow,cls:s.cls,d:s.d+' (เฉพาะ'+((CLS[s.cls]||{}).n||'')+')'}}
 const SKC58={};
-function skCanvas58(id){if(SKC58[id])return SKC58[id];const c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d');q.lineCap='round';q.lineJoin='round';
+function skCanvas58(id){if(SKC58[id])return SKC58[id];const c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d',{willReadFrequently:true});q.lineCap='round';q.lineJoin='round';
  const grad=(x0,y0,x1,y1,cs)=>{const g=q.createLinearGradient(x0,y0,x1,y1);cs.forEach((v,i)=>g.addColorStop(i/(cs.length-1),v));return g};
  const glow=(x,y,r,rgb,a)=>{q.save();q.globalCompositeOperation='lighter';const g=q.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+rgb+','+(a||.8)+')');g.addColorStop(1,'rgba('+rgb+',0)');q.fillStyle=g;q.fillRect(x-r,y-r,r*2,r*2);q.restore()};
  const blade=(pts,cs,st)=>{q.fillStyle=grad(26,0,38,0,cs);q.strokeStyle=st||'#14141a';q.lineWidth=1.3;q.beginPath();q.moveTo(pts[0][0],pts[0][1]);for(const p of pts.slice(1))q.lineTo(p[0],p[1]);q.closePath();q.fill();q.stroke()};

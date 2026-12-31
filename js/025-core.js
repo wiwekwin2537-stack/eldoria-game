@@ -13,8 +13,8 @@ menuEl.innerHTML='<b>⚙️ ตั้งค่าเกม</b>'
  +`<label>ความโปร่งใส<input type="range" min="0.2" max="1" step=".05" value="${SET.joyOp}" data-n="joyOp"></label>`
  +`<label>ดันสุดขอบ = วิ่ง<input type="checkbox" data-c="joyRun" ${SET.joyRun?'checked':''}></label></div>`
  +`<label>ปุ่มวิ่งคีย์บอร์ด<select data-s="runKey"><option value="ctrl">Ctrl</option><option value="c">C</option></select></label>`
- +'<b class="sec">🔊 เสียง / ภาพ</b>'+[['master','เสียงรวม'],['music','ดนตรี'],['sfx','เอฟเฟกต์']].map(([k,n])=>`<label>${n}<input type="range" min="0" max="1" step=".05" value="${SET[k]}" data-k="${k}"></label>`).join('')
- +[['minimap','แผนที่วงกลม'],['grass','หญ้าโยกตามลม'],['grade','แสงเงา/โทนภาพ'],['fps','แสดง FPS']].map(([k,n])=>`<label>${n}<input type="checkbox" data-c="${k}" ${SET[k]?'checked':''}></label>`).join('')
+ +'<b class="sec">🔊 เสียง / ภาพ</b>'+[['master','เสียงรวม'],['music','ดนตรี'],['sfx','เอฟเฟกต์'],['voice','เสียงพูด']].map(([k,n])=>`<label>${n}<input type="range" min="0" max="1" step=".05" value="${SET[k]}" data-k="${k}"></label>`).join('')
+ +[['chant','เสียงร่ายสกิล'],['minimap','แผนที่วงกลม'],['grass','หญ้าโยกตามลม'],['grade','แสงเงา/โทนภาพ'],['fps','แสดง FPS']].map(([k,n])=>`<label>${n}<input type="checkbox" data-c="${k}" ${SET[k]?'checked':''}></label>`).join('')
  +`<label>ความละเอียด<select data-r><option value="1">ปกติ</option><option value="1.5">สูง</option><option value="2">สูงมาก</option></select></label>`
  +`<button class="mini" id="fsb">⛶ เต็มจอ</button><button class="mini" id="dbg">📍 โชว์พิกัดต้นไม้</button><button class="mini" id="cp">📋 คัดลอกพิกัด</button><button class="mini" id="resume">▶ เล่นต่อ</button><small>เดิน WASD/ลูกศร · <b>Shift</b> พุ่ง (ใช้มานา) · <b>Ctrl</b> วิ่ง · J โจมตี/ใช้ของ · E คุย/เปิดประตู · 4/T ม้วนวาปกลับเมือง · 1/2/3/Q เปลี่ยนของ · I กระเป๋า · M เสียง · Esc เมนู</small>`;
 document.getElementById('wrap').appendChild(menuEl);menuEl.querySelector('[data-r]').value=String(SET.res);for(const s of menuEl.querySelectorAll('[data-s]'))s.value=SET[s.dataset.s];
@@ -25,7 +25,8 @@ document.getElementById('resume').onclick=()=>toggleMenu();
 function toggleMenu(){menuEl.hidden=!menuEl.hidden;PAUSED=!menuEl.hidden;sfx('ui')}
 // แผนที่วงกลม
 const mini=document.getElementById('mini'),MX=mini.getContext('2d');let MI=null,MINIW=null;
-function mkMini(src,w,h,ppt){const c=document.createElement('canvas');c.width=w*ppt;c.height=h*ppt;c.getContext('2d').drawImage(src,0,0,c.width,c.height);MI={src:c,s:ppt/T}}
+function mkMini(src,w,h,ppt){/* v5.112 แผนที่ย่อของเมืองทำครั้งเดียว (เดิมย่อทั้งเมืองใหม่ 3-4 รอบต่อการเข้าเมืองหนึ่งครั้ง) */const tw=src===TOWN111.cv;if(tw){if(TOWN111.busy)return;if(TOWN111.mini){MI=TOWN111.mini;return}}
+ const c=document.createElement('canvas');c.width=w*ppt;c.height=h*ppt;c.getContext('2d').drawImage(src,0,0,c.width,c.height);MI={src:c,s:ppt/T};if(tw&&TOWN111.ok)TOWN111.mini=MI}
 function setMini(m){MI=m}
 {const c=document.createElement('canvas'),k=c.getContext('2d'),pp=3;c.width=W*pp;c.height=H*pp;const col={[GRASS]:'#5a9a45',[WATER]:'#2f6fb5',[SAND]:'#d8c880',[TREE]:'#2f6a2c',[ORE]:'#5ec8ff',[DOOR]:'#6a6a70',[WARP]:'#b48cff',[TOWNGATE]:'#7fe0ff'};
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){k.fillStyle=col[map[y][x]]||'#5a9a45';k.fillRect(x*pp,y*pp,pp,pp)}MINIW=MI={src:c,s:pp/T}}

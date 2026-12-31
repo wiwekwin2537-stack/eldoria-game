@@ -54,7 +54,7 @@ function buildWb10(){if(WB10.Zm)return WB10.Zm;const W=40,H=30,m=[];
  for(let y=0;y<H;y++){m[y]=[];for(let x=0;x<W;x++){const dx=(x-W/2+.5)/(W/2-1),dy=(y-H/2+.5)/(H/2-1);m[y][x]=(dx*dx+dy*dy>1)?WL:FL}}
  for(let y=H-3;y<H;y++)for(let x=W/2-1;x<=W/2;x++)m[y][x]=FL;for(let x=0;x<W;x++)m[H-1][x]=WL;
  for(const [x,y] of [[10,9],[29,9],[10,20],[29,20],[20,6]])m[y][x]=WL;
- const c=document.createElement('canvas');c.width=W*T;c.height=H*T;const k=c.getContext('2d');
+ const c=MAPCV.make(W*T,H*T),k=c.getContext('2d');
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const px=x*T,py=y*T,h=hash(x*1.1,y*1.9);
   if(m[y][x]===WL){k.fillStyle='#120606';k.fillRect(px,py,T,T);k.fillStyle='#3a1410';k.fillRect(px+2,py+2,T-4,T-8);k.fillStyle='rgba(255,90,20,.25)';k.fillRect(px+4,py+T-10,T-8,3)}
   else{k.fillStyle=h>.5?'#2a1612':'#24120e';k.fillRect(px,py,T,T);k.strokeStyle='rgba(0,0,0,.35)';k.strokeRect(px+.5,py+.5,T-1,T-1);
@@ -64,7 +64,7 @@ function buildWb10(){if(WB10.Zm)return WB10.Zm;const W=40,H=30,m=[];
  k.font='900 22px Georgia,serif';k.textAlign='center';k.fillStyle='rgba(255,160,90,.35)';k.fillText('🐉 ลานบอสโลก',cx,T*2.6);
  const floor=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(m[y][x]===FL)floor.push([x,y]);
  return WB10.Zm={zi:600,name:'wboss',Zd:{id:'wboss',n:'ลานบอสโลก',e:'🐉',lv:[1,1],dark:1,amb:'dust',pal:{vd:'#120606'},mobs:[],boss:null,ores:[],raw:'stone',ing:'ingAu'},
-  m,ores:[],oreAt:{},floor,ent:{x:W/2,y:H-3},arena:{x:W/2,y:Math.floor(H/2)-2},seen:new Uint8Array(W*H).fill(1),W,H,cv:c}}
+  m,ores:[],oreAt:{},floor,ent:{x:W/2,y:H-3},arena:{x:W/2,y:Math.floor(H/2)-2},seen:new Uint8Array(W*H).fill(1),W,H,cv:MAPCV.up(c)}}
 const inWb10=()=>!!(D&&D.wb10);window.inWb10=inWb10;
 function enterZone10(Zm,extra,title,tip,scene){if(D&&(D.zone||D.shop)&&!(D.wb10||D.mk10)){say('ไปได้จากเมืองหรือทุ่งหญ้า');sfx('thud');return false}
  LoadingScreenManager.cover({icon:Zm.Zd.e,title,tip},()=>{if(D&&(D.town||D.wb10||D.mk10)){try{exitD()}catch(e){}}
@@ -138,7 +138,7 @@ function buildMk10(){if(MK10.Zm)return MK10.Zm;const W=44,H=30,m=[];
  for(let y=H-1;y<H;y++)for(let x=W/2-1;x<=W/2;x++)m[y][x]=FL;for(let x=0;x<W;x++)if(m[H-1][x]===FL&&!(x>=W/2-1&&x<=W/2))m[H-1][x]=WL;m[H-1][W/2-1]=WL;m[H-1][W/2]=WL;
  const cx=W/2,cy=H/2;for(let y=cy-1;y<=cy;y++)for(let x=cx-1;x<=cx;x++)m[y][x]=WL; // น้ำพุ
  const trees=[[4,5],[39,5],[4,24],[39,24],[12,4],[31,4]];for(const [x,y] of trees)m[y][x]=WL;
- const c=document.createElement('canvas');c.width=W*T;c.height=H*T;const k=c.getContext('2d');
+ const c=MAPCV.make(W*T,H*T),k=c.getContext('2d');
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const px=x*T,py=y*T,h=hash(x*1.3,y*2.7);
   if(m[y][x]===WL&&(y<2||x<1||x>=W-1||y>=H-1)){k.fillStyle='#6a4a32';k.fillRect(px,py,T,T);k.fillStyle='#8a6444';k.fillRect(px+1,py+1,T-2,T-10);k.fillStyle='#b8865a';k.fillRect(px+1,py+1,T-2,4);continue}
   const road=Math.abs(x-cx+.5)<2.5||Math.abs(y-cy+.5)<2.5,ring=Math.hypot(x-cx+.5,y-cy+.5)<6;
@@ -154,7 +154,7 @@ function buildMk10(){if(MK10.Zm)return MK10.Zm;const W=44,H=30,m=[];
  k.fillStyle='#4a2a1a';k.fillRect(cx*T-90,T*.2,180,40);k.strokeStyle='#ffd84a';k.lineWidth=2;k.strokeRect(cx*T-90,T*.2,180,40);k.font='900 18px Georgia,serif';k.textAlign='center';k.fillStyle='#ffd84a';k.fillText('🏪 ตลาดกลางเอลโดเรีย',cx*T,T*.2+27);
  const floor=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(m[y][x]===FL)floor.push([x,y]);
  return MK10.Zm={zi:700,name:'market',Zd:{id:'market',n:'ตลาดกลาง',e:'🏪',lv:[1,1],dark:0,amb:'dust',pal:{vd:'#6a4a32'},mobs:[],boss:null,ores:[],raw:'stone',ing:'ingSt'},
-  m,ores:[],oreAt:{},floor,ent:{x:W/2,y:H-2},arena:{x:W/2,y:H/2},seen:new Uint8Array(W*H).fill(1),W,H,cv:c}}
+  m,ores:[],oreAt:{},floor,ent:{x:W/2,y:H-2},arena:{x:W/2,y:H/2},seen:new Uint8Array(W*H).fill(1),W,H,cv:MAPCV.up(c)}}
 const inMk10=()=>!!(D&&D.mk10);window.inMk10=inMk10;
 function enterMk10(){enterZone10(buildMk10(),{mk10:1},'ตลาดกลางเอลโดเรีย','ตั้งแผงขายของ ซื้อของจากผู้เล่นคนอื่น · ไม่มี PvP','town')}
 function leaveMk10(){if(!inMk10())return;stallClose10(true);LoadingScreenManager.cover({icon:'🏰',title:'กลับเมือง'},()=>{exitD();enterTown(1)})}

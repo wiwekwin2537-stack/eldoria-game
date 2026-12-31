@@ -19,7 +19,7 @@ const RG93={meter:0,need:150,wave:0,waveT:0,bossDue:0,sendT:0,
 const WAVE93=45;
 
 // ---------- มอนเบาแต่มาเยอะ ----------
-{const _ms=mobStats;mobStats=function(L,f,elite,boss){const s=_ms.apply(this,arguments);try{if(inRage93()&&!boss){s.hp=Math.round(s.hp*.32);s.atk=Math.round(s.atk*.6)}}catch(e){}return s};window.mobStats=mobStats}
+{const _ms=mobStats;mobStats=function(L,f,elite,boss){const s=_ms.apply(this,arguments);try{if(inRage93()&&!boss){s.hp=Math.round(s.hp*.32)/* v5.111 พลังโจมตีฐานลดแล้วใน 031 ไม่ต้องลดซ้ำ */}}catch(e){}return s};window.mobStats=mobStats}
 function spotNear93(ax,ay,r0,r1){const Zm=D.zone;for(let g=0;g<260;g++){const [x,y]=Zm.floor[Math.floor(Math.random()*Zm.floor.length)];const px=x*T+16,py=y*T+16,d=Math.hypot(px-ax,py-ay);
   if(d<r0||d>r1)continue;if(Zm.oreAt[y*ZW+x]&&Zm.oreAt[y*ZW+x].alive)continue;if(Math.hypot(x-Zm.ent.x,y-Zm.ent.y)<5)continue;return [px,py]}return null}
 function pack93(gold){const Zd=D.zone.Zd,ps=[{x:P.x,y:P.y,dead:P.dead}];try{for(const o of NET.others.values())ps.push(o)}catch(e){}
@@ -76,20 +76,24 @@ setInterval(()=>{try{if(!inRage93()){RG93.partyN=0;return}let c=0;for(const o of
 {const st=document.createElement('style');st.textContent=
  '#rg93{position:absolute;left:50%;top:calc(64px + var(--st,0px));transform:translateX(-50%);z-index:5;pointer-events:none;display:none;text-align:center;font:900 11px system-ui,"Noto Sans Thai",sans-serif;color:#fff;min-width:210px}'+
  '#rg93 .bx{background:rgba(30,8,6,.85);border:1.5px solid #ff5a2a;border-radius:10px;padding:4px 10px}#rg93 .bar{height:8px;border-radius:4px;background:#1a0606;overflow:hidden;margin:3px 0 2px}'+
- '#rg93 .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff8a2a,#ff2a1a)}#rg93.wv .bx{border-color:#ffd84a;animation:rg93p .5s infinite alternate}@keyframes rg93p{from{box-shadow:0 0 4px #ff2a1a}to{box-shadow:0 0 16px #ff2a1a}}'+
+ '#rg93 .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff8a2a,#ff2a1a)}#rg93 .bx{position:relative}#rg93.wv .bx{border-color:#ffd84a}#rg93.wv .bx::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 16px #ff2a1a;animation:glowA 1s infinite;pointer-events:none}'+
  '#cb93{position:absolute;right:14px;top:42%;z-index:5;pointer-events:none;display:none;text-align:right;font:900 34px system-ui,"Noto Sans Thai",sans-serif;color:#ffd86a;text-shadow:0 2px 0 #7a2a06,0 0 12px rgba(255,90,40,.8)}'+
  '#cb93 small{display:block;font-size:12px;color:#fff;text-shadow:0 1px 2px #000}'+
+ /* v5.111 จอมือถือแนวนอน: ย้ายคอมโบไปซ้าย (เดิมทับปุ่มสกิลกับปุ่มอัลติเมท) */'@media (max-height:520px){#cb93{right:auto;left:calc(16px + var(--sl,0px));top:calc(184px + var(--st,0px));text-align:left}}'+
  '#vg93{position:absolute;inset:0;z-index:3;pointer-events:none;display:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(200,20,10,.38) 100%)}';document.head.appendChild(st)}
 const hud93=document.createElement('div');hud93.id='rg93';gid('wrap').appendChild(hud93);
 const cb93=document.createElement('div');cb93.id='cb93';gid('wrap').appendChild(cb93);
 const vg93=document.createElement('div');vg93.id='vg93';gid('wrap').appendChild(vg93);
-setInterval(()=>{try{const on=inRage93();hud93.style.display=on?'block':'none';vg93.style.display=on&&RG93.wave?'block':'none';if(!on){cb93.style.display='none';return}
-  hud93.className=RG93.wave?'wv':'';const pc=RG93.wave?Math.max(0,RG93.waveT/WAVE93*100):RG93.meter/RG93.need*100;
-  hud93.innerHTML='<div class="bx">'+(RG93.wave?'⚠️ คลื่นอสูรคลั่ง · เหลือ '+Math.ceil(RG93.waveT)+' วิ':(D.boss&&!D.boss.dead?'👑 ราชาอสูรคลั่ง!':'🔥 เกจคลั่ง '+Math.floor(pc)+'% (ทุกคนฆ่ารวมกัน)'))+
-   '<div class="bar"><i style="width:'+pc+'%"></i></div>'+(RG93.partyN?'👥 ฟาร์มกลุ่ม '+(RG93.partyN+1)+' คน · XP +'+Math.round((partyMul93()-1)*100)+'%':'👥 ชวนเพื่อนมาฟาร์มด้วย XP +20%/คน')+'</div>';
-  const c=RG93.combo>=3&&performance.now()-RG93.comboT<4000;cb93.style.display=c?'block':'none';
-  if(c){const left=Math.max(0,4-(performance.now()-RG93.comboT)/1000);cb93.innerHTML='🔥 x'+RG93.combo+'<small>คอมโบ · XP +'+Math.round((comboMul93()-1)*100)+'% · '+left.toFixed(1)+' วิ</small>';
-   cb93.style.fontSize=(34+Math.min(18,RG93.combo/12))+'px'}}catch(e){}},120);
+/* v5.111 เขียนลงจอเฉพาะตอนเลขเปลี่ยน (เดิมสร้างกล่องใหม่ทั้งกล่อง 8 ครั้ง/วินาทีตลอดเวลาที่ฟาร์ม) */
+hud93.innerHTML='<div class="bx"><span></span><div class="bar"><i></i></div><em style="font-style:normal"></em></div>';cb93.innerHTML='<b style="font:inherit"></b><small></small>';
+const h93t=hud93.querySelector('span'),h93b=hud93.querySelector('i'),h93p=hud93.querySelector('em'),c93n=cb93.querySelector('b'),c93s=cb93.querySelector('small');
+setInterval(()=>{try{const on=inRage93();uiSty(hud93,'display',on?'block':'none');uiSty(vg93,'display',on&&RG93.wave?'block':'none');if(!on){uiSty(cb93,'display','none');return}
+  uiCls(hud93,'wv',RG93.wave);const pc=RG93.wave?Math.max(0,RG93.waveT/WAVE93*100):RG93.meter/RG93.need*100;
+  uiTxt(h93t,RG93.wave?'⚠️ คลื่นอสูรคลั่ง · เหลือ '+Math.ceil(RG93.waveT)+' วิ':(D.boss&&!D.boss.dead?'👑 ราชาอสูรคลั่ง!':'🔥 เกจคลั่ง '+Math.floor(pc)+'% (ทุกคนฆ่ารวมกัน)'));uiSty(h93b,'width',Math.round(pc)+'%');
+  uiTxt(h93p,RG93.partyN?'👥 ฟาร์มกลุ่ม '+(RG93.partyN+1)+' คน · XP +'+Math.round((partyMul93()-1)*100)+'%':'👥 ชวนเพื่อนมาฟาร์มด้วย XP +20%/คน');
+  const c=RG93.combo>=3&&performance.now()-RG93.comboT<4000;uiSty(cb93,'display',c?'block':'none');
+  if(c){const left=Math.max(0,4-(performance.now()-RG93.comboT)/1000);uiTxt(c93n,'🔥 x'+RG93.combo);uiTxt(c93s,'คอมโบ · XP +'+Math.round((comboMul93()-1)*100)+'% · '+Math.ceil(left)+' วิ');
+   uiSty(cb93,'fontSize',Math.round(34+Math.min(18,RG93.combo/12))+'px')}}catch(e){}},120);
 // ---------- เข้าแมพ ----------
 function farmGo93(){if(P.lv<150){say('🔒 ทุ่งสังหาร ต้อง Lv.150');sfx('thud');return}
  if(D&&(D.tower10||D.wb10||D.mk10||D.arena8||D.duel29||D.dg)){say('ออกจากที่นี่ก่อน แล้วค่อยไปทุ่งสังหาร');sfx('thud');return}

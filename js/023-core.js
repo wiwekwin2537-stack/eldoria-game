@@ -61,7 +61,7 @@ function drawD(){if(D.town)return drawTown();if(D.shop)return drawShop();const t
  for(const s of slimes)if(s.y<=P.y)drawSlime(s);
  ctx.globalAlpha=1;/* v5.14: เลิกกะพริบตัวตอนโดนโจมตี (เจ้าของสั่ง) — ช่วงอมตะหลังโดนยังทำงานเหมือนเดิม */hero();ctx.globalAlpha=1;
  for(const s of slimes)if(s.y>P.y)drawSlime(s);
- for(const p of fx){ctx.fillStyle=`rgba(${p.c||'90,170,255'},${Math.min(1,p.l*2)})`;ctx.beginPath();ctx.arc(p.x,p.y,3,0,7);ctx.fill()}
+ drawFx();
  ui();
  const sx=(P.x-cx)*Z,sy=(P.y-cy-20)*Z,vg=ctx.createRadialGradient(sx,sy,90,sx,sy,330);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(5,3,12,.7)');ctx.fillStyle=vg;ctx.fillRect(0,0,VW,VH);
  ctx.fillStyle='#000a';ctx.fillRect(VW/2-110,lby(),220,22);ctx.fillStyle='#fff';ctx.font='bold 13px system-ui,sans-serif';ctx.textAlign='center';
