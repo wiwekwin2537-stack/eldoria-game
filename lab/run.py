@@ -1,5 +1,5 @@
 """Make spoken lines for the game with VoxCPM2 / MaFaiTTS on a plain CPU runner: python run.py <shard> <of>"""
-import json, os, sys, time, traceback
+import inspect, json, os, random, sys, time, traceback
 import numpy as np, soundfile as sf, torch
 from voxcpm import VoxCPM
 
@@ -29,6 +29,9 @@ for j in mine:
         if j.get('ref'):
             r = j['ref'] if os.path.exists(j['ref']) else f"out/{j['ref']}.flac"
             kw['reference_wav_path'] = r
+        seed = kw['seed']; random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
+        ok = set(inspect.signature(getattr(tts, '_generate', tts.generate)).parameters)
+        kw = {k: v for k, v in kw.items() if k in ok}
         w = np.asarray(tts.generate(**kw), dtype=np.float32).reshape(-1); sr = tts.tts_model.sample_rate
         sf.write(f, w, sr, subtype='PCM_16')
         o = dict(id=j['id'], sec=round(len(w) / sr, 2), took=round(time.time() - t, 1), sr=sr)
