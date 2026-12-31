@@ -1,0 +1,5 @@
+{"id": "lily-b", "err": "VoxCPM._generate() got an unexpected keyword argument 'seed'"}
+{"id": "drunk-1", "err": "VoxCPM._generate() got an unexpected keyword argument 'seed'"}
+{"id": "kane-2", "err": "VoxCPM._generate() got an unexpected keyword argument 'seed'"}
+{"id": "narr-1", "err": "VoxCPM._generate() got an unexpected keyword argument 'seed'"}
+{"id": "vill-2", "err": "VoxCPM._generate() got an unexpected keyword argument 'seed'"}
