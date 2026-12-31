@@ -61,11 +61,11 @@ try{if(window.NEWU73){NEWU73.ninja=function(){const L=enemies().filter(e=>!e.dea
    for(let k=0;k<12;k++)rfxP(P.x+(Math.random()-.5)*20,P.y-10-Math.random()*30,(Math.random()-.5)*60,-30-Math.random()*40,.6,'90,80,160',3,'spark');
    for(let i=0;i<n;i++)FX73.push({k:'ns144',t:0,dl:i*.09,l:.3,i,tick:f=>{if(f.hit)return;f.hit=1;const e=L.length?L[i%L.length]:null,side=i%2?1:-1;f.side=side;
      f.x=e?e.x+side*24:P.x+(Math.random()-.5)*200;f.y=e?e.y:P.y+(Math.random()-.5)*120;f.ang=(side>0?Math.PI:0)+(Math.random()-.5)*1.2;
-     if(e)hurtE(e,2.2,{kb:60,ult:1,col:'#c8d0ff'});tone(1500,500,.12,'square',.03);addStreak(px,py-16,f.x,f.y-16,'140,120,255',.25,12);
+     if(e)hurtE(e,2.2,{kb:60,ult:1,col:'#c8d0ff'});ULTSND208.hit();addStreak(px,py-16,f.x,f.y-16,'140,120,255',.25,12);
      addG(f.x,f.y,side>0?'l':'r',{l:.38,a:.95,at:.55,tint:tintOf('ninja'),glow:'140,120,255'});px=f.x;py=f.y;
      for(let k=0;k<8;k++)rfxP(f.x-side*10,f.y-18,(Math.random()-.5)*140,(Math.random()-.5)*90-20,.4,'190,180,255',2,'spark')}});
    FX73.push({k:'nx',t:0,dl:1.0,l:.6,tick:f=>{if(f.hit)return;f.hit=1;HIDE=0;addStreak(px,py-16,P.x,P.y-16,'140,120,255',.3,14);
-     enemies().filter(e=>!e.dead&&Math.hypot(e.x-P.x,e.y-P.y)<170).forEach(e=>hurtE(e,6,{kb:300,stun:1,ult:1,col:'#ffffff'}));shake(7,.4);try{boom(1)}catch(e){}
+     enemies().filter(e=>!e.dead&&Math.hypot(e.x-P.x,e.y-P.y)<170).forEach(e=>hurtE(e,6,{kb:300,stun:1,ult:1,col:'#ffffff'}));shake(7,.4);ULTSND208.end();
      try{RFX.push({k:'ring',x:P.x,y:P.y,t:0,l:.6,rgb:'140,150,255',s:180})}catch(e){}for(let k=0;k<40;k++){const a=Math.random()*6.28,s=60+Math.random()*200;rfxP(P.x,P.y-14,Math.cos(a)*s,Math.sin(a)*s*.55-40,.7,'200,200,255',2.4,'spark')}}})}}}catch(e){console.warn('ult143',e)}
 // ---------- 4) ร่างแยกเงา = เงานินจาจริง ----------
 {const _md=minDraw;minDraw=function(o,t){try{const S=o&&o.S;if(S&&(S===MSPEC.shade46||S.n==='ร่างแยกเงา')){const fade=Math.min(1,(o.l-o.t)/1.5)*(1-(o.born||0)*.8);

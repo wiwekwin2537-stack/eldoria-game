@@ -13,8 +13,8 @@ menuEl.innerHTML='<b>⚙️ ตั้งค่าเกม</b>'
  +`<label>ความโปร่งใส<input type="range" min="0.2" max="1" step=".05" value="${SET.joyOp}" data-n="joyOp"></label>`
  +`<label>ดันสุดขอบ = วิ่ง<input type="checkbox" data-c="joyRun" ${SET.joyRun?'checked':''}></label></div>`
  +`<label>ปุ่มวิ่งคีย์บอร์ด<select data-s="runKey"><option value="ctrl">Ctrl</option><option value="c">C</option></select></label>`
- +'<b class="sec">🔊 เสียง / ภาพ</b>'+[['master','เสียงรวม'],['music','ดนตรี'],['sfx','เอฟเฟกต์'],['voice','เสียงพูด']].map(([k,n])=>`<label>${n}<input type="range" min="0" max="1" step=".05" value="${SET[k]}" data-k="${k}"></label>`).join('')
- +[['chant','เสียงร่ายสกิล'],['minimap','แผนที่วงกลม'],['grass','หญ้าโยกตามลม'],['grade','แสงเงา/โทนภาพ'],['fps','แสดง FPS']].map(([k,n])=>`<label>${n}<input type="checkbox" data-c="${k}" ${SET[k]?'checked':''}></label>`).join('')
+ +'<b class="sec">🔊 เสียง / ภาพ</b>'+[['master','เสียงรวม'],['music','ดนตรี'],['sfx','เอฟเฟกต์'],['voice','เสียงพากย์เควส']].map(([k,n])=>`<label>${n}<input type="range" min="0" max="1" step=".05" value="${SET[k]}" data-k="${k}"></label>`).join('')
+ +[['minimap','แผนที่วงกลม'],['grass','หญ้าโยกตามลม'],['grade','แสงเงา/โทนภาพ'],['fps','แสดง FPS']].map(([k,n])=>`<label>${n}<input type="checkbox" data-c="${k}" ${SET[k]?'checked':''}></label>`).join('')
  +`<label>ความละเอียด<select data-r><option value="1">ปกติ</option><option value="1.5">สูง</option><option value="2">สูงมาก</option></select></label>`
  +`<button class="mini" id="fsb">⛶ เต็มจอ</button><button class="mini" id="dbg">📍 โชว์พิกัดต้นไม้</button><button class="mini" id="cp">📋 คัดลอกพิกัด</button><button class="mini" id="resume">▶ เล่นต่อ</button><small>เดิน WASD/ลูกศร · <b>Shift</b> พุ่ง (ใช้มานา) · <b>Ctrl</b> วิ่ง · J โจมตี/ใช้ของ · E คุย/เปิดประตู · 4/T ม้วนวาปกลับเมือง · 1/2/3/Q เปลี่ยนของ · I กระเป๋า · M เสียง · Esc เมนู</small>`;
 document.getElementById('wrap').appendChild(menuEl);menuEl.querySelector('[data-r]').value=String(SET.res);for(const s of menuEl.querySelectorAll('[data-s]'))s.value=SET[s.dataset.s];

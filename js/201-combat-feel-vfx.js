@@ -246,7 +246,6 @@ if(typeof castUlt==='function'){
   const r=_cu201.apply(this,arguments);
   try{
    if(!was&&typeof ULT!=='undefined'&&ULT.cast){
-    sfx('ult');
     feedback('heavy',P.x,P.y-14,{rgb:VXB.CLSC[P.cls]});
    }
   }catch(e){}

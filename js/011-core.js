@@ -16,6 +16,7 @@ function auInit(){if(AU.c)return;try{
  AU.mu=C.createGain();AU.mu.connect(AU.duck);
  AU.am=C.createGain();AU.am.connect(AU.m);
  AU.vo=C.createGain();AU.vo.connect(AU.m);/* v5.114 ช่องเสียงพูด (206) */
+ AU.ul=C.createGain();AU.ul.connect(AU.m);/* v5.115 ช่องเสียงท่าไม้ตาย (208) */
  const b=C.createBuffer(1,C.sampleRate*2,C.sampleRate),d=b.getChannelData(0);
  for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;AU.nb=b;
  auVol();ambStart();setInterval(musicTick,420);setTimeout(birdTick,2500);
@@ -33,6 +34,7 @@ function auVol(){if(!AU.c)return;
  AU.mu.gain.setTargetAtTime(sq(SET.music)*.55,t,.03);
  AU.am.gain.setTargetAtTime(.55,t,.04);
  AU.vo.gain.setTargetAtTime(sq(SET.voice)*1.5,t,.02);
+ AU.ul.gain.setTargetAtTime(sq(SET.sfx)*1.2,t,.02);
 }
 
 function duckMusic(depth,dur){

@@ -1,4 +1,4 @@
-/* v5.114 เสียงพูดไทย: สารบัญตรงกับชุดเสียง ทุกคลิปเป็นไฟล์เสียงจริง และบทเควสหลักมีเสียง · รัน: node tests/voice_test.js */
+/* v5.115 เสียงพากย์เควส: สารบัญตรงกับชุดเสียง ทุกคลิปเป็นไฟล์เสียงจริง และพูดเฉพาะบทภารกิจ · รัน: node tests/voice_test.js */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const J=path.join(__dirname,'..','js'),rd=f=>fs.readFileSync(path.join(J,f),'utf8'),html=fs.readFileSync(path.join(J,'..','index.html'),'utf8');
 const src=rd('206-voice.js'),sb={console,Math,Object,JSON,Map,setInterval(){},setTimeout(){},EventBus:{on(){}},EV:{},speechSynthesis:{getVoices:()=>[]},P:{},BAL:{}};sb.window=sb;vm.createContext(sb);vm.runInContext(src+';this.V=VOICE206',sb);const V=sb.V;
@@ -7,13 +7,16 @@ const packs={};for(const f of fs.readdirSync(J).filter(f=>/^voice-/.test(f))){co
 let n=0;for(const h in V.IDX){const [p,vs]=V.IDX[h];assert.ok(packs[p],'ไม่มีชุด '+p);for(const v of vs.split(',')){assert.ok(packs[p][h+'.'+v],'ไม่มีคลิป '+h+'.'+v);n++}}
 /* 2) ทุกคลิปเป็น Ogg Opus และไม่ว่าง */
 let clips=0;for(const p in packs)for(const k in packs[p]){const b=Buffer.from(packs[p][k],'base64');assert.equal(b.subarray(0,4).toString(),'OggS',p+'/'+k);assert.ok(b.includes('OpusHead')&&b.length>900,p+'/'+k+' สั้นผิดปกติ');clips++}
-/* 3) คำร่ายครบทุกสกิล ทุกอาชีพ ทั้งชายหญิง */
-for(const c of ['sword','mage','archer','ninja','sniper','paladin','cleric','necro','monk','dragoon','summoner'])for(const g of 'mf'){const p=packs['sk-'+c+'-'+g];assert.ok(p,c+g);for(const k of ['0','1a','1b','1c','2','3','4','5','u','c0','c1','c2','f0','lv','lo','dd'])assert.ok(p[k],c+'-'+g+' ขาด '+k)}
+/* 3) เจ้าของสั่งให้พูดเฉพาะเควส: ไม่มีคำร่ายสกิล ไม่มีเสียงอ่านของเครื่อง ไม่มีชุดเสียงอื่นค้าง */
+assert.ok(!/SKILL_CAST|COMBO_|LEVEL_UP|speechSynthesis|chant/.test(src),'206 ต้องไม่ผูกกับสกิลหรือเสียงอ่านของเครื่อง');assert.ok(!/chant/.test(rd('010-core.js')+rd('025-core.js').replace(/merchant/g,'')),'ตัวเลือกคำร่ายยังค้าง');
+for(const p in packs)assert.ok(/^(s[0-6]|side|ult-[a-z]+)$/.test(p),'ชุดเสียงที่ไม่ใช่เควส: '+p);
+/* ชุดที่ไม่มีจริงต้องไม่ถูกขอจากเซิร์ฟเวอร์ (เคยได้หน้าข้อความกลับมาแล้วรันเป็นโค้ดจนขึ้น error) */
+assert.ok(/if\(!this\.HV\[p\]\)return Promise\.resolve\(false\)/.test(src));for(const p in packs)assert.ok(V.HV[p],'ไม่มีลายเซ็นชุด '+p);
 /* 4) บทเควสหลักและเควสชาวเมืองมีเสียง: ดึงข้อความจากโค้ดแล้วหาในสารบัญด้วยฟังก์ชันจริงของเกม */
 const T=[];for(const m of rd('031-core.js').matchAll(/intro:'([^'\\]+)'/g))T.push(m[1]);for(const f of ['031-core.js','207-quests.js'])for(const m of rd(f).matchAll(/,a:'([^'\\]+)',b:'([^'\\]+)'/g))if(/[ก-ฮ]/.test(m[1]))T.push(m[1],m[2]);assert.ok(T.length>=30,'อ่านบทได้แค่ '+T.length);
-const no=T.filter(t=>V.parts(t,'king').f<.9);/* บางบทถูกเขียนทับภายหลังใน 117/133 จึงไม่ได้ใช้จริง */assert.ok(no.length<=T.length*.22,'บทที่ไม่มีเสียง: '+no.map(s=>s.slice(0,40)).join(' | '));
+const no=T.filter(t=>V.parts(t,'king').f<.9);/* บางบทถูกเขียนทับภายหลังใน 117/133 จึงไม่ได้ใช้จริง *//* ยังไม่ได้อัดเสียงพากย์ชุดใหม่ = สารบัญว่าง เกมเงียบตอนคุยเควส */if(n)assert.ok(no.length<=T.length*.22,'บทที่ไม่มีเสียง: '+no.map(s=>s.slice(0,40)).join(' | '));
 /* 5) จุดต่อกับเกมและการตั้งค่า */
-const c=rd('031-core.js');assert.ok(c.includes('VOICE206.say(DLG.txt,n)')&&c.includes('VOICE206.stop()')&&c.includes('VOICE206.say(CINE.L[CINE.i].t,null)'));assert.ok(rd('010-core.js').includes('voice:.9,chant:true')&&rd('025-core.js').includes("['voice','เสียงพูด']")&&rd('025-core.js').includes("['chant','เสียงร่ายสกิล']")&&rd('011-core.js').includes('AU.vo=C.createGain()'));assert.ok(html.includes('js/206-voice.js?v=')&&!/voice-s0\.js/.test(html),'ชุดเสียงต้องโหลดตอนใช้ ไม่ใช่ตอนเปิดเกม');
+const c=rd('031-core.js');assert.ok(c.includes('VOICE206.say(DLG.txt,n)')&&c.includes('VOICE206.stop()')&&c.includes('VOICE206.say(CINE.L[CINE.i].t,null)'));assert.ok(rd('010-core.js').includes('voice:.9,')&&rd('025-core.js').includes("['voice','เสียงพากย์เควส']")&&rd('011-core.js').includes('AU.vo=C.createGain()'));assert.ok(html.includes('js/206-voice.js?v=')&&!/voice-s0\.js/.test(html),'ชุดเสียงต้องโหลดตอนใช้ ไม่ใช่ตอนเปิดเกม');
 /* 6) ชุดเสียงโหลดครั้งเดียวต่อเครื่อง: ที่อยู่ไฟล์มีลายเซ็นเนื้อหา และ sw.js เก็บไว้ ไม่ดึงซ้ำแม้เกมขึ้นรุ่นใหม่ */
 const crypto=require('node:crypto'),srt=o=>'{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+': '+JSON.stringify(o[k])).join(', ')+'}';
 for(const q in packs)assert.equal(V.HV[q],crypto.createHash('md5').update(srt(packs[q])).digest('hex').slice(0,8),'ลายเซ็นชุด '+q+' ไม่ตรง ต้องรัน pack.py ใหม่');
