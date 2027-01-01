@@ -24,7 +24,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           pip install -q numpy scipy soundfile
-          mkdir -p /tmp/l && cd /tmp/l && gh release download -R ggml-org/llama.cpp -p '*bin-ubuntu-x64.*' && ls && (tar xf *.tar.gz 2>/dev/null || unzip -q *.zip) && find . -name llama-server
+          mkdir -p /tmp/l && cd /tmp/l
+          for T in $(gh release list -R ggml-org/llama.cpp -L 12 --json tagName --jq '.[].tagName'); do
+            A=$(gh release view $T -R ggml-org/llama.cpp --json assets --jq '.assets[].name' | grep -i ubuntu | grep -i x64 | grep -v -i 'vulkan\|rocm\|cuda\|sycl\|openvino\|hip' | head -1)
+            echo "$T $A"; [ -n "$A" ] && gh release download $T -R ggml-org/llama.cpp -p "$A" && break
+          done
+          ls; (tar xf *.tar.* 2>/dev/null || unzip -q *.zip); find . -name llama-server
       - name: Listen
         run: |
           python lab/real.py || true
