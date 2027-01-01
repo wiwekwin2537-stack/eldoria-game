@@ -1,0 +1,56 @@
+name: voice-ear
+on:
+  push:
+    branches: [voice-lab]
+    paths: ['lab/ear.txt']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  ear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Get the listening model
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install -q numpy scipy soundfile
+          mkdir -p /tmp/l && cd /tmp/l && gh release download -R ggml-org/llama.cpp -p '*bin-ubuntu-x64.*' && ls && (tar xf *.tar.gz 2>/dev/null || unzip -q *.zip) && find . -name llama-server
+      - name: Listen
+        run: |
+          python lab/real.py || true
+          S=$(find /tmp/l -name llama-server | head -1); chmod +x $S
+          LD_LIBRARY_PATH=$(dirname $S) nohup $S -hf ggml-org/Qwen2.5-Omni-7B-GGUF -c 4096 -t 4 --port 8080 > /tmp/server.log 2>&1 &
+          python lab/ear.py ${{ matrix.shard }} 6; tail -5 /tmp/server.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ear-${{ matrix.shard }}
+          path: out/ear-*.jsonl
+          if-no-files-found: ignore
+          retention-days: 1
+  collect:
+    needs: ear
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: voice-lab
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ear-*
+          merge-multiple: true
+          path: ear/
+      - run: |
+          git config user.name voice-lab; git config user.email voice-lab@users.noreply.github.com
+          git add -A ear; git commit -qm "voice-lab: what the listening model heard" || true; git pull -q --rebase origin voice-lab; git push -q origin HEAD:voice-lab
