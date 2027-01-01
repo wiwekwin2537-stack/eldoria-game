@@ -1,0 +1,25 @@
+name: voice-lab-partial
+on:
+  push:
+    branches: [voice-lab]
+    paths: ['lab/partial.txt']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  take:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: voice-lab
+      - name: Take the clips that are ready
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R=$(cat lab/partial.txt); mkdir -p /tmp/p out
+          gh run download "$R" -D /tmp/p || true
+          find /tmp/p -type f -exec cp {} out/ \;
+          ls out | wc -l
+          git config user.name voice-lab; git config user.email voice-lab@users.noreply.github.com
+          git add -A out; git commit -qm "voice-lab: clips ready so far"; git pull -q --rebase origin voice-lab; git push -q origin HEAD:voice-lab
