@@ -1,4268 +1,1058 @@
 [
 {
-"id": "17wcrk.king-1",
-"group": "17wcrk.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "สง่างาม อบอุ่น ยินดีต้อนรับ พูดช้าๆ",
-"text": "เจ้าคือผู้ที่เทพธิดาเลือก… ข้า อัลดริคที่สาม ขอต้อนรับ",
-"ref": "lab/ref/king.flac",
-"seed": 596
-},
-{
-"id": "17wcrk.king-2",
-"group": "17wcrk.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "สง่างาม อบอุ่น ยินดีต้อนรับ พูดช้าๆ",
-"text": "เจ้าคือผู้ที่เทพธิดาเลือก… ข้า อัลดริคที่สาม ขอต้อนรับ",
-"ref": "lab/ref/king.flac",
-"seed": 609
-},
-{
-"id": "17wcrk.king-3",
-"group": "17wcrk.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "สง่างาม อบอุ่น ยินดีต้อนรับ พูดช้าๆ",
-"text": "เจ้าคือผู้ที่เทพธิดาเลือก… ข้า อัลดริคที่สาม ขอต้อนรับ",
-"ref": "lab/ref/king.flac",
-"seed": 622
-},
-{
-"id": "ix4z5k.king-1",
-"group": "ix4z5k.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้า หนักใจ กังวล",
-"text": "ผลึกอรุณที่ปกป้องแผ่นดินถูกทำลาย เศษทั้งห้าตกไปอยู่ในเหมืองที่เต็มไปด้วยอสูร",
-"ref": "lab/ref/king.flac",
-"seed": 605
-},
-{
-"id": "ix4z5k.king-2",
-"group": "ix4z5k.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้า หนักใจ กังวล",
-"text": "ผลึกอรุณที่ปกป้องแผ่นดินถูกทำลาย เศษทั้งห้าตกไปอยู่ในเหมืองที่เต็มไปด้วยอสูร",
-"ref": "lab/ref/king.flac",
-"seed": 618
-},
-{
-"id": "ix4z5k.king-3",
-"group": "ix4z5k.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้า หนักใจ กังวล",
-"text": "ผลึกอรุณที่ปกป้องแผ่นดินถูกทำลาย เศษทั้งห้าตกไปอยู่ในเหมืองที่เต็มไปด้วยอสูร",
-"ref": "lab/ref/king.flac",
-"seed": 631
-},
-{
-"id": "zmqn3g.king-1",
-"group": "zmqn3g.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เมตตา ภูมิใจ หนักแน่น",
-"text": "รับดาบ ขวาน และที่ขุดแร่เหล่านี้ไว้, มันคือของขวัญจากราชวงศ์",
-"ref": "lab/ref/king.flac",
-"seed": 329
-},
-{
-"id": "zmqn3g.king-2",
-"group": "zmqn3g.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เมตตา ภูมิใจ หนักแน่น",
-"text": "รับดาบ ขวาน และที่ขุดแร่เหล่านี้ไว้, มันคือของขวัญจากราชวงศ์",
-"ref": "lab/ref/king.flac",
-"seed": 342
-},
-{
-"id": "zmqn3g.king-3",
-"group": "zmqn3g.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เมตตา ภูมิใจ หนักแน่น",
-"text": "รับดาบ ขวาน และที่ขุดแร่เหล่านี้ไว้, มันคือของขวัญจากราชวงศ์",
-"ref": "lab/ref/king.flac",
-"seed": 355
-},
-{
-"id": "1w1d931.king-1",
-"group": "1w1d931.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "กังวลใจ แล้วออกคำสั่งหนักแน่น",
-"text": "สไลม์ล้นทุ่งหญ้านอกเมือง ชาวนาเดือดร้อนนัก ไปกำจัดพวกมันสัก แปด ตัว แล้วกลับมารายงานข้า",
-"ref": "lab/ref/king.flac",
-"seed": 468
-},
-{
-"id": "1w1d931.king-2",
-"group": "1w1d931.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "กังวลใจ แล้วออกคำสั่งหนักแน่น",
-"text": "สไลม์ล้นทุ่งหญ้านอกเมือง ชาวนาเดือดร้อนนัก ไปกำจัดพวกมันสัก แปด ตัว แล้วกลับมารายงานข้า",
-"ref": "lab/ref/king.flac",
-"seed": 481
-},
-{
-"id": "1w1d931.king-3",
-"group": "1w1d931.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "กังวลใจ แล้วออกคำสั่งหนักแน่น",
-"text": "สไลม์ล้นทุ่งหญ้านอกเมือง ชาวนาเดือดร้อนนัก ไปกำจัดพวกมันสัก แปด ตัว แล้วกลับมารายงานข้า",
-"ref": "lab/ref/king.flac",
-"seed": 494
-},
-{
-"id": "1w5sixt.king-1",
-"group": "1w5sixt.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ชอบใจ หัวเราะเบาๆ อบอุ่น",
-"text": "ฝีมือไม่เลว! ชาวนาฝากขอบใจเจ้ามาด้วย",
-"ref": "lab/ref/king.flac",
-"seed": 472
-},
-{
-"id": "1w5sixt.king-2",
-"group": "1w5sixt.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ชอบใจ หัวเราะเบาๆ อบอุ่น",
-"text": "ฝีมือไม่เลว! ชาวนาฝากขอบใจเจ้ามาด้วย",
-"ref": "lab/ref/king.flac",
-"seed": 485
-},
-{
-"id": "1w5sixt.king-3",
-"group": "1w5sixt.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ชอบใจ หัวเราะเบาๆ อบอุ่น",
-"text": "ฝีมือไม่เลว! ชาวนาฝากขอบใจเจ้ามาด้วย",
-"ref": "lab/ref/king.flac",
-"seed": 498
-},
-{
-"id": "xs8vil.king-1",
-"group": "xs8vil.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง เป็นห่วง",
-"text": "อาวุธเริ่มต้นสู้อสูรในเหมืองไม่ไหวแล้ว! ไปหาบอริน หนวดเหล็ก ที่โรงตีเหล็ก รับตำราช่าง แล้วคราฟอาวุธเซ็ตพฤกษาโบราณด้วยมือเจ้าเอง",
-"ref": "lab/ref/king.flac",
-"seed": 926
-},
-{
-"id": "xs8vil.king-2",
-"group": "xs8vil.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง เป็นห่วง",
-"text": "อาวุธเริ่มต้นสู้อสูรในเหมืองไม่ไหวแล้ว! ไปหาบอริน หนวดเหล็ก ที่โรงตีเหล็ก รับตำราช่าง แล้วคราฟอาวุธเซ็ตพฤกษาโบราณด้วยมือเจ้าเอง",
-"ref": "lab/ref/king.flac",
-"seed": 939
-},
-{
-"id": "xs8vil.king-3",
-"group": "xs8vil.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง เป็นห่วง",
-"text": "อาวุธเริ่มต้นสู้อสูรในเหมืองไม่ไหวแล้ว! ไปหาบอริน หนวดเหล็ก ที่โรงตีเหล็ก รับตำราช่าง แล้วคราฟอาวุธเซ็ตพฤกษาโบราณด้วยมือเจ้าเอง",
-"ref": "lab/ref/king.flac",
-"seed": 952
-},
-{
-"id": "1rtt3zu.king-1",
-"group": "1rtt3zu.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "พอใจ ชื่นชม หนักแน่น",
-"text": "อาวุธดี! ผู้กล้าที่ดีต้องรู้จักดูแลอาวุธของตน",
-"ref": "lab/ref/king.flac",
-"seed": 316
-},
-{
-"id": "1rtt3zu.king-2",
-"group": "1rtt3zu.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "พอใจ ชื่นชม หนักแน่น",
-"text": "อาวุธดี! ผู้กล้าที่ดีต้องรู้จักดูแลอาวุธของตน",
-"ref": "lab/ref/king.flac",
-"seed": 329
-},
-{
-"id": "1rtt3zu.king-3",
-"group": "1rtt3zu.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "พอใจ ชื่นชม หนักแน่น",
-"text": "อาวุธดี! ผู้กล้าที่ดีต้องรู้จักดูแลอาวุธของตน",
-"ref": "lab/ref/king.flac",
-"seed": 342
-},
-{
-"id": "239qwp.king-1",
-"group": "239qwp.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "สุขุม ชวนให้ตื่นเต้น",
-"text": "ปรมาจารย์อาชีพที่จัตุรัสรอคนอย่างเจ้าอยู่ เมื่อถึง เลเวลสิบ จงไปเลือกทางของตน, มีให้เลือกถึง สิบเอ็ด อาชีพ ตั้งแต่นักรบ จอมเวท นักธนู ไปจนถึงนินจาและนักอัญเชิญ",
-"ref": "lab/ref/king.flac",
-"seed": 728
-},
-{
-"id": "239qwp.king-2",
-"group": "239qwp.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "สุขุม ชวนให้ตื่นเต้น",
-"text": "ปรมาจารย์อาชีพที่จัตุรัสรอคนอย่างเจ้าอยู่ เมื่อถึง เลเวลสิบ จงไปเลือกทางของตน, มีให้เลือกถึง สิบเอ็ด อาชีพ ตั้งแต่นักรบ จอมเวท นักธนู ไปจนถึงนินจาและนักอัญเชิญ",
-"ref": "lab/ref/king.flac",
-"seed": 741
-},
-{
-"id": "239qwp.king-3",
-"group": "239qwp.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "สุขุม ชวนให้ตื่นเต้น",
-"text": "ปรมาจารย์อาชีพที่จัตุรัสรอคนอย่างเจ้าอยู่ เมื่อถึง เลเวลสิบ จงไปเลือกทางของตน, มีให้เลือกถึง สิบเอ็ด อาชีพ ตั้งแต่นักรบ จอมเวท นักธนู ไปจนถึงนินจาและนักอัญเชิญ",
-"ref": "lab/ref/king.flac",
-"seed": 754
-},
-{
-"id": "a2o5mj.king-1",
-"group": "a2o5mj.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ภูมิใจ ให้กำลังใจ",
-"text": "เส้นทางของเจ้าชัดเจนแล้ว จงฝึกฝนให้ถึงที่สุด",
-"ref": "lab/ref/king.flac",
-"seed": 108
-},
-{
-"id": "a2o5mj.king-2",
-"group": "a2o5mj.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ภูมิใจ ให้กำลังใจ",
-"text": "เส้นทางของเจ้าชัดเจนแล้ว จงฝึกฝนให้ถึงที่สุด",
-"ref": "lab/ref/king.flac",
-"seed": 121
-},
-{
-"id": "a2o5mj.king-3",
-"group": "a2o5mj.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ภูมิใจ ให้กำลังใจ",
-"text": "เส้นทางของเจ้าชัดเจนแล้ว จงฝึกฝนให้ถึงที่สุด",
-"ref": "lab/ref/king.flac",
-"seed": 134
-},
-{
-"id": "pvf7n6.king-1",
-"group": "pvf7n6.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ลึกลับ หวาดระแวง เสียงเบา",
-"text": "ประตูดันเจี้ยนใต้ทุ่งหญ้าส่งเสียงกระซิบทุกคืน ลงไปสำรวจให้ถึงชั้นห้า แล้วบอกข้าว่าเห็นอะไร",
-"ref": "lab/ref/king.flac",
-"seed": 643
-},
-{
-"id": "pvf7n6.king-2",
-"group": "pvf7n6.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ลึกลับ หวาดระแวง เสียงเบา",
-"text": "ประตูดันเจี้ยนใต้ทุ่งหญ้าส่งเสียงกระซิบทุกคืน ลงไปสำรวจให้ถึงชั้นห้า แล้วบอกข้าว่าเห็นอะไร",
-"ref": "lab/ref/king.flac",
-"seed": 656
-},
-{
-"id": "pvf7n6.king-3",
-"group": "pvf7n6.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ลึกลับ หวาดระแวง เสียงเบา",
-"text": "ประตูดันเจี้ยนใต้ทุ่งหญ้าส่งเสียงกระซิบทุกคืน ลงไปสำรวจให้ถึงชั้นห้า แล้วบอกข้าว่าเห็นอะไร",
-"ref": "lab/ref/king.flac",
-"seed": 669
-},
-{
-"id": "1rvd51v.king-1",
-"group": "1rvd51v.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งเครียด กังวล",
-"text": "เงามืดกำลังขยับตัว… เราต้องรวบรวมเศษผลึกก่อนมันจะแข็งแกร่ง",
-"ref": "lab/ref/king.flac",
-"seed": 318
-},
-{
-"id": "1rvd51v.king-2",
-"group": "1rvd51v.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งเครียด กังวล",
-"text": "เงามืดกำลังขยับตัว… เราต้องรวบรวมเศษผลึกก่อนมันจะแข็งแกร่ง",
-"ref": "lab/ref/king.flac",
-"seed": 331
-},
-{
-"id": "1rvd51v.king-3",
-"group": "1rvd51v.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งเครียด กังวล",
-"text": "เงามืดกำลังขยับตัว… เราต้องรวบรวมเศษผลึกก่อนมันจะแข็งแกร่ง",
-"ref": "lab/ref/king.flac",
-"seed": 344
-},
-{
-"id": "1adp5b1.king-1",
-"group": "1adp5b1.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตื่นตัว ดุดัน เร่งเร้า",
-"text": "เศษผลึกชิ้นแรกอยู่ในเหมืองเหล็กร้าง โกเลมสนิมยักษ์กลืนมันเข้าไป! ไปเอาคืนมา",
-"ref": "lab/ref/king.flac",
-"seed": 685
-},
-{
-"id": "1adp5b1.king-2",
-"group": "1adp5b1.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตื่นตัว ดุดัน เร่งเร้า",
-"text": "เศษผลึกชิ้นแรกอยู่ในเหมืองเหล็กร้าง โกเลมสนิมยักษ์กลืนมันเข้าไป! ไปเอาคืนมา",
-"ref": "lab/ref/king.flac",
-"seed": 698
-},
-{
-"id": "1adp5b1.king-3",
-"group": "1adp5b1.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตื่นตัว ดุดัน เร่งเร้า",
-"text": "เศษผลึกชิ้นแรกอยู่ในเหมืองเหล็กร้าง โกเลมสนิมยักษ์กลืนมันเข้าไป! ไปเอาคืนมา",
-"ref": "lab/ref/king.flac",
-"seed": 711
-},
-{
-"id": "ahvc2r.king-1",
-"group": "ahvc2r.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ซาบซึ้งใจ อบอุ่น คิดถึงวันเก่า",
-"text": "เศษผลึกชิ้นแรก! แสงของมันยังอบอุ่นเหมือนวันวาน",
-"ref": "lab/ref/king.flac",
-"seed": 655
-},
-{
-"id": "ahvc2r.king-2",
-"group": "ahvc2r.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ซาบซึ้งใจ อบอุ่น คิดถึงวันเก่า",
-"text": "เศษผลึกชิ้นแรก! แสงของมันยังอบอุ่นเหมือนวันวาน",
-"ref": "lab/ref/king.flac",
-"seed": 668
-},
-{
-"id": "ahvc2r.king-3",
-"group": "ahvc2r.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ซาบซึ้งใจ อบอุ่น คิดถึงวันเก่า",
-"text": "เศษผลึกชิ้นแรก! แสงของมันยังอบอุ่นเหมือนวันวาน",
-"ref": "lab/ref/king.flac",
-"seed": 681
-},
-{
-"id": "ztke4b.king-1",
-"group": "ztke4b.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "อบอุ่น สอนสั่ง",
-"text": "ผู้กล้าไม่อาจสู้เพียงลำพัง ไปช่วยงานกิลด์นักผจญภัยสัก สาม งาน ไอริสจะคอยดูแลเจ้า",
-"ref": "lab/ref/king.flac",
-"seed": 575
-},
-{
-"id": "ztke4b.king-2",
-"group": "ztke4b.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "อบอุ่น สอนสั่ง",
-"text": "ผู้กล้าไม่อาจสู้เพียงลำพัง ไปช่วยงานกิลด์นักผจญภัยสัก สาม งาน ไอริสจะคอยดูแลเจ้า",
-"ref": "lab/ref/king.flac",
-"seed": 588
-},
-{
-"id": "ztke4b.king-3",
-"group": "ztke4b.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "อบอุ่น สอนสั่ง",
-"text": "ผู้กล้าไม่อาจสู้เพียงลำพัง ไปช่วยงานกิลด์นักผจญภัยสัก สาม งาน ไอริสจะคอยดูแลเจ้า",
-"ref": "lab/ref/king.flac",
-"seed": 601
-},
-{
-"id": "q845bb.king-1",
-"group": "q845bb.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ภูมิใจ ยิ้มแย้ม",
-"text": "กิลด์ชื่นชมเจ้ามาก ชื่อเสียงของเจ้าเริ่มขจรขจาย",
-"ref": "lab/ref/king.flac",
-"seed": 103
-},
-{
-"id": "q845bb.king-2",
-"group": "q845bb.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ภูมิใจ ยิ้มแย้ม",
-"text": "กิลด์ชื่นชมเจ้ามาก ชื่อเสียงของเจ้าเริ่มขจรขจาย",
-"ref": "lab/ref/king.flac",
-"seed": 116
-},
-{
-"id": "q845bb.king-3",
-"group": "q845bb.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ภูมิใจ ยิ้มแย้ม",
-"text": "กิลด์ชื่นชมเจ้ามาก ชื่อเสียงของเจ้าเริ่มขจรขจาย",
-"ref": "lab/ref/king.flac",
-"seed": 129
-},
-{
-"id": "mzj3ey.king-1",
-"group": "mzj3ey.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง เตือนภัย",
-"text": "เศษชิ้นที่สองหลอมรวมกับลาวาในถ้ำทองแดง ด้วงยักษ์เฝ้ามันไว้ จงระวังเปลวไฟ",
-"ref": "lab/ref/king.flac",
-"seed": 891
-},
-{
-"id": "mzj3ey.king-2",
-"group": "mzj3ey.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง เตือนภัย",
-"text": "เศษชิ้นที่สองหลอมรวมกับลาวาในถ้ำทองแดง ด้วงยักษ์เฝ้ามันไว้ จงระวังเปลวไฟ",
-"ref": "lab/ref/king.flac",
-"seed": 904
-},
-{
-"id": "mzj3ey.king-3",
-"group": "mzj3ey.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง เตือนภัย",
-"text": "เศษชิ้นที่สองหลอมรวมกับลาวาในถ้ำทองแดง ด้วงยักษ์เฝ้ามันไว้ จงระวังเปลวไฟ",
-"ref": "lab/ref/king.flac",
-"seed": 917
-},
-{
-"id": "bgcbu0.king-1",
-"group": "bgcbu0.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดีใจ มีความหวัง",
-"text": "สองชิ้นแล้ว! ปราสาทเริ่มสว่างขึ้นในยามค่ำ",
-"ref": "lab/ref/king.flac",
-"seed": 899
-},
-{
-"id": "bgcbu0.king-2",
-"group": "bgcbu0.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดีใจ มีความหวัง",
-"text": "สองชิ้นแล้ว! ปราสาทเริ่มสว่างขึ้นในยามค่ำ",
-"ref": "lab/ref/king.flac",
-"seed": 912
-},
-{
-"id": "bgcbu0.king-3",
-"group": "bgcbu0.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดีใจ มีความหวัง",
-"text": "สองชิ้นแล้ว! ปราสาทเริ่มสว่างขึ้นในยามค่ำ",
-"ref": "lab/ref/king.flac",
-"seed": 925
-},
-{
-"id": "tmoxux.king-1",
-"group": "tmoxux.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ลึกลับ น่ากลัว เสียงต่ำ",
-"text": "นักบวชเห็นนิมิต, เงาแห่งห้วงลึกกำลังรวบรวมพลังที่ก้นดันเจี้ยน ลงไปให้ลึกกว่าเดิม",
-"ref": "lab/ref/king.flac",
-"seed": 527
-},
-{
-"id": "tmoxux.king-2",
-"group": "tmoxux.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ลึกลับ น่ากลัว เสียงต่ำ",
-"text": "นักบวชเห็นนิมิต, เงาแห่งห้วงลึกกำลังรวบรวมพลังที่ก้นดันเจี้ยน ลงไปให้ลึกกว่าเดิม",
-"ref": "lab/ref/king.flac",
-"seed": 540
-},
-{
-"id": "tmoxux.king-3",
-"group": "tmoxux.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ลึกลับ น่ากลัว เสียงต่ำ",
-"text": "นักบวชเห็นนิมิต, เงาแห่งห้วงลึกกำลังรวบรวมพลังที่ก้นดันเจี้ยน ลงไปให้ลึกกว่าเดิม",
-"ref": "lab/ref/king.flac",
-"seed": 553
-},
-{
-"id": "1cjet45.king-1",
-"group": "1cjet45.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "หนักใจ แล้วอบอุ่นภูมิใจ",
-"text": "ยิ่งลึกยิ่งมืด… แต่เจ้ากลับมาได้เสมอ",
-"ref": "lab/ref/king.flac",
-"seed": 763
-},
-{
-"id": "1cjet45.king-2",
-"group": "1cjet45.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "หนักใจ แล้วอบอุ่นภูมิใจ",
-"text": "ยิ่งลึกยิ่งมืด… แต่เจ้ากลับมาได้เสมอ",
-"ref": "lab/ref/king.flac",
-"seed": 776
-},
-{
-"id": "1cjet45.king-3",
-"group": "1cjet45.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "หนักใจ แล้วอบอุ่นภูมิใจ",
-"text": "ยิ่งลึกยิ่งมืด… แต่เจ้ากลับมาได้เสมอ",
-"ref": "lab/ref/king.flac",
-"seed": 789
-},
-{
-"id": "4t0bk2.king-1",
-"group": "4t0bk2.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งขรึม จริงจัง",
-"text": "เศษชิ้นที่สามแช่แข็งอยู่ในถ้ำเงิน ฝูงหมาป่าน้ำแข็งเฝ้ามันไว้",
-"ref": "lab/ref/king.flac",
-"seed": 259
-},
-{
-"id": "4t0bk2.king-2",
-"group": "4t0bk2.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งขรึม จริงจัง",
-"text": "เศษชิ้นที่สามแช่แข็งอยู่ในถ้ำเงิน ฝูงหมาป่าน้ำแข็งเฝ้ามันไว้",
-"ref": "lab/ref/king.flac",
-"seed": 272
-},
-{
-"id": "4t0bk2.king-3",
-"group": "4t0bk2.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งขรึม จริงจัง",
-"text": "เศษชิ้นที่สามแช่แข็งอยู่ในถ้ำเงิน ฝูงหมาป่าน้ำแข็งเฝ้ามันไว้",
-"ref": "lab/ref/king.flac",
-"seed": 285
-},
-{
-"id": "1ynv4tv.king-1",
-"group": "1ynv4tv.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตื่นเต้น ดีใจ ศรัทธา",
-"text": "สามชิ้น! เจ้าคือความหวังของแผ่นดินโดยแท้",
-"ref": "lab/ref/king.flac",
-"seed": 562
-},
-{
-"id": "1ynv4tv.king-2",
-"group": "1ynv4tv.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตื่นเต้น ดีใจ ศรัทธา",
-"text": "สามชิ้น! เจ้าคือความหวังของแผ่นดินโดยแท้",
-"ref": "lab/ref/king.flac",
-"seed": 575
-},
-{
-"id": "1ynv4tv.king-3",
-"group": "1ynv4tv.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตื่นเต้น ดีใจ ศรัทธา",
-"text": "สามชิ้น! เจ้าคือความหวังของแผ่นดินโดยแท้",
-"ref": "lab/ref/king.flac",
-"seed": 588
-},
-{
-"id": "10bxsnj.king-1",
-"group": "10bxsnj.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งขรึม ยิ่งใหญ่ ออกคำสั่ง",
-"text": "ฟาโรห์โกเลมทองคำตื่นจากหลับใหลเพราะเศษผลึกชิ้นที่สี่ จงทำให้มันหลับอีกครั้ง",
-"ref": "lab/ref/king.flac",
-"seed": 323
-},
-{
-"id": "10bxsnj.king-2",
-"group": "10bxsnj.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งขรึม ยิ่งใหญ่ ออกคำสั่ง",
-"text": "ฟาโรห์โกเลมทองคำตื่นจากหลับใหลเพราะเศษผลึกชิ้นที่สี่ จงทำให้มันหลับอีกครั้ง",
-"ref": "lab/ref/king.flac",
-"seed": 336
-},
-{
-"id": "10bxsnj.king-3",
-"group": "10bxsnj.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งขรึม ยิ่งใหญ่ ออกคำสั่ง",
-"text": "ฟาโรห์โกเลมทองคำตื่นจากหลับใหลเพราะเศษผลึกชิ้นที่สี่ จงทำให้มันหลับอีกครั้ง",
-"ref": "lab/ref/king.flac",
-"seed": 349
-},
-{
-"id": "1i4l9io.king-1",
-"group": "1i4l9io.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตื่นเต้น ลุ้นระทึก",
-"text": "สี่ชิ้น… เหลือเพียงชิ้นสุดท้าย",
-"ref": "lab/ref/king.flac",
-"seed": 964
-},
-{
-"id": "1i4l9io.king-2",
-"group": "1i4l9io.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตื่นเต้น ลุ้นระทึก",
-"text": "สี่ชิ้น… เหลือเพียงชิ้นสุดท้าย",
-"ref": "lab/ref/king.flac",
-"seed": 977
-},
-{
-"id": "1i4l9io.king-3",
-"group": "1i4l9io.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตื่นเต้น ลุ้นระทึก",
-"text": "สี่ชิ้น… เหลือเพียงชิ้นสุดท้าย",
-"ref": "lab/ref/king.flac",
-"seed": 990
-},
-{
-"id": "hiuu6m.king-1",
-"group": "hiuu6m.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง เข้มงวด ท้าทาย",
-"text": "ก่อนเผชิญมังกร เจ้าต้องแข็งแกร่งกว่านี้ ห้าสิบชั้นแห่งความมืดคือบททดสอบ",
-"ref": "lab/ref/king.flac",
-"seed": 789
-},
-{
-"id": "hiuu6m.king-2",
-"group": "hiuu6m.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง เข้มงวด ท้าทาย",
-"text": "ก่อนเผชิญมังกร เจ้าต้องแข็งแกร่งกว่านี้ ห้าสิบชั้นแห่งความมืดคือบททดสอบ",
-"ref": "lab/ref/king.flac",
-"seed": 802
-},
-{
-"id": "hiuu6m.king-3",
-"group": "hiuu6m.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง เข้มงวด ท้าทาย",
-"text": "ก่อนเผชิญมังกร เจ้าต้องแข็งแกร่งกว่านี้ ห้าสิบชั้นแห่งความมืดคือบททดสอบ",
-"ref": "lab/ref/king.flac",
-"seed": 815
-},
-{
-"id": "1pu5jlr.king-1",
-"group": "1pu5jlr.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ภูมิใจ ซาบซึ้ง",
-"text": "เจ้าผ่านครึ่งทางของห้วงลึกแล้ว ข้าภูมิใจในตัวเจ้า",
-"ref": "lab/ref/king.flac",
-"seed": 245
-},
-{
-"id": "1pu5jlr.king-2",
-"group": "1pu5jlr.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ภูมิใจ ซาบซึ้ง",
-"text": "เจ้าผ่านครึ่งทางของห้วงลึกแล้ว ข้าภูมิใจในตัวเจ้า",
-"ref": "lab/ref/king.flac",
-"seed": 258
-},
-{
-"id": "1pu5jlr.king-3",
-"group": "1pu5jlr.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ภูมิใจ ซาบซึ้ง",
-"text": "เจ้าผ่านครึ่งทางของห้วงลึกแล้ว ข้าภูมิใจในตัวเจ้า",
-"ref": "lab/ref/king.flac",
-"seed": 271
-},
-{
-"id": "pq1xi9.king-1",
-"group": "pq1xi9.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้า เห็นใจ หนักแน่น",
-"text": "เศษสุดท้ายอยู่ในอกของมังกรคริสตัล… มันเคยเป็นผู้พิทักษ์ผลึกก่อนถูกเงามืดครอบงำ",
-"ref": "lab/ref/king.flac",
-"seed": 449
-},
-{
-"id": "pq1xi9.king-2",
-"group": "pq1xi9.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้า เห็นใจ หนักแน่น",
-"text": "เศษสุดท้ายอยู่ในอกของมังกรคริสตัล… มันเคยเป็นผู้พิทักษ์ผลึกก่อนถูกเงามืดครอบงำ",
-"ref": "lab/ref/king.flac",
-"seed": 462
-},
-{
-"id": "pq1xi9.king-3",
-"group": "pq1xi9.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้า เห็นใจ หนักแน่น",
-"text": "เศษสุดท้ายอยู่ในอกของมังกรคริสตัล… มันเคยเป็นผู้พิทักษ์ผลึกก่อนถูกเงามืดครอบงำ",
-"ref": "lab/ref/king.flac",
-"seed": 475
-},
-{
-"id": "hnogbm.king-1",
-"group": "hnogbm.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดีใจ แล้วเปลี่ยนเป็นกังวล",
-"text": "ห้าชิ้นครบแล้ว! แต่ผลึกยังไม่ส่องแสง… เงาแห่งห้วงลึกยังมีชีวิตอยู่ที่ชั้นร้อย",
-"ref": "lab/ref/king.flac",
-"seed": 963
-},
-{
-"id": "hnogbm.king-2",
-"group": "hnogbm.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดีใจ แล้วเปลี่ยนเป็นกังวล",
-"text": "ห้าชิ้นครบแล้ว! แต่ผลึกยังไม่ส่องแสง… เงาแห่งห้วงลึกยังมีชีวิตอยู่ที่ชั้นร้อย",
-"ref": "lab/ref/king.flac",
-"seed": 976
-},
-{
-"id": "hnogbm.king-3",
-"group": "hnogbm.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดีใจ แล้วเปลี่ยนเป็นกังวล",
-"text": "ห้าชิ้นครบแล้ว! แต่ผลึกยังไม่ส่องแสง… เงาแห่งห้วงลึกยังมีชีวิตอยู่ที่ชั้นร้อย",
-"ref": "lab/ref/king.flac",
-"seed": 989
-},
-{
-"id": "1ky5s9r.king-1",
-"group": "1ky5s9r.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งเครียด น่าสะพรึง หนักแน่น",
-"text": "เศษผลึกทั้งห้าเผยความจริง… ผู้ทำลายผลึกอรุณคือ เงาแห่งห้วงลึก ที่หลับใหลอยู่ใต้ชั้นที่ร้อย มันแข็งแกร่งกว่าทุกสิ่งที่เจ้าเคยเผชิญ, เตรียมตัวให้พร้อม ตีบวกอาวุธ ใส่รูน และพกยาให้เต็มกระเป๋า",
-"ref": "lab/ref/king.flac",
-"seed": 69
-},
-{
-"id": "1ky5s9r.king-2",
-"group": "1ky5s9r.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งเครียด น่าสะพรึง หนักแน่น",
-"text": "เศษผลึกทั้งห้าเผยความจริง… ผู้ทำลายผลึกอรุณคือ เงาแห่งห้วงลึก ที่หลับใหลอยู่ใต้ชั้นที่ร้อย มันแข็งแกร่งกว่าทุกสิ่งที่เจ้าเคยเผชิญ, เตรียมตัวให้พร้อม ตีบวกอาวุธ ใส่รูน และพกยาให้เต็มกระเป๋า",
-"ref": "lab/ref/king.flac",
-"seed": 82
-},
-{
-"id": "1ky5s9r.king-3",
-"group": "1ky5s9r.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งเครียด น่าสะพรึง หนักแน่น",
-"text": "เศษผลึกทั้งห้าเผยความจริง… ผู้ทำลายผลึกอรุณคือ เงาแห่งห้วงลึก ที่หลับใหลอยู่ใต้ชั้นที่ร้อย มันแข็งแกร่งกว่าทุกสิ่งที่เจ้าเคยเผชิญ, เตรียมตัวให้พร้อม ตีบวกอาวุธ ใส่รูน และพกยาให้เต็มกระเป๋า",
-"ref": "lab/ref/king.flac",
-"seed": 95
-},
-{
-"id": "1fqsn5.king-1",
-"group": "1fqsn5.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตกตะลึง ทึ่ง ซาบซึ้งใจ",
-"text": "เจ้า… ปราบเงาแห่งห้วงลึกได้จริงๆ! แสงอรุณกลับคืนสู่แผ่นดินแล้ว",
-"ref": "lab/ref/king.flac",
-"seed": 878
-},
-{
-"id": "1fqsn5.king-2",
-"group": "1fqsn5.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตกตะลึง ทึ่ง ซาบซึ้งใจ",
-"text": "เจ้า… ปราบเงาแห่งห้วงลึกได้จริงๆ! แสงอรุณกลับคืนสู่แผ่นดินแล้ว",
-"ref": "lab/ref/king.flac",
-"seed": 891
-},
-{
-"id": "1fqsn5.king-3",
-"group": "1fqsn5.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตกตะลึง ทึ่ง ซาบซึ้งใจ",
-"text": "เจ้า… ปราบเงาแห่งห้วงลึกได้จริงๆ! แสงอรุณกลับคืนสู่แผ่นดินแล้ว",
-"ref": "lab/ref/king.flac",
-"seed": 904
-},
-{
-"id": "12az25q.king-1",
-"group": "12az25q.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "สง่างาม เป็นทางการ ภูมิใจ",
-"text": "ข้าในนามแห่งเอลโดเรีย ขอมอบ บ้านของผู้กล้า หลังคาเขียว มุมซ้ายบนของเมือง ให้แก่เจ้า",
-"ref": "lab/ref/king.flac",
-"seed": 394
-},
-{
-"id": "12az25q.king-2",
-"group": "12az25q.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "สง่างาม เป็นทางการ ภูมิใจ",
-"text": "ข้าในนามแห่งเอลโดเรีย ขอมอบ บ้านของผู้กล้า หลังคาเขียว มุมซ้ายบนของเมือง ให้แก่เจ้า",
-"ref": "lab/ref/king.flac",
-"seed": 407
-},
-{
-"id": "12az25q.king-3",
-"group": "12az25q.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "สง่างาม เป็นทางการ ภูมิใจ",
-"text": "ข้าในนามแห่งเอลโดเรีย ขอมอบ บ้านของผู้กล้า หลังคาเขียว มุมซ้ายบนของเมือง ให้แก่เจ้า",
-"ref": "lab/ref/king.flac",
-"seed": 420
-},
-{
-"id": "8w37t1.king-1",
-"group": "8w37t1.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "อบอุ่น อ่อนโยน มีความสุข",
-"text": "จงซ่อมแซมบ้านหลังนั้นแล้วพักผ่อนอย่างสงบสุข, และเมื่อเจ้าแข็งแกร่งพอ ถนนทางตะวันออกของเมืองจะพาเจ้าไปสู่ดินแดนใหม่",
-"ref": "lab/ref/king.flac",
-"seed": 569
-},
-{
-"id": "8w37t1.king-2",
-"group": "8w37t1.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "อบอุ่น อ่อนโยน มีความสุข",
-"text": "จงซ่อมแซมบ้านหลังนั้นแล้วพักผ่อนอย่างสงบสุข, และเมื่อเจ้าแข็งแกร่งพอ ถนนทางตะวันออกของเมืองจะพาเจ้าไปสู่ดินแดนใหม่",
-"ref": "lab/ref/king.flac",
-"seed": 582
-},
-{
-"id": "8w37t1.king-3",
-"group": "8w37t1.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "อบอุ่น อ่อนโยน มีความสุข",
-"text": "จงซ่อมแซมบ้านหลังนั้นแล้วพักผ่อนอย่างสงบสุข, และเมื่อเจ้าแข็งแกร่งพอ ถนนทางตะวันออกของเมืองจะพาเจ้าไปสู่ดินแดนใหม่",
-"ref": "lab/ref/king.flac",
-"seed": 595
-},
-{
-"id": "193o7rr.king-1",
-"group": "193o7rr.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตกใจ หวาดหวั่น จริงจัง",
-"text": "หลังเงาแห่งห้วงลึกถูกผนึก หอคอยดำทะมึนก็ผุดขึ้นกลางฟ้า… มีบางสิ่งเรียกพลังจากเศษเงาที่เหลืออยู่ ไปสำรวจสามชั้นแรกให้ข้าที",
-"ref": "lab/ref/king.flac",
-"seed": 639
-},
-{
-"id": "193o7rr.king-2",
-"group": "193o7rr.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตกใจ หวาดหวั่น จริงจัง",
-"text": "หลังเงาแห่งห้วงลึกถูกผนึก หอคอยดำทะมึนก็ผุดขึ้นกลางฟ้า… มีบางสิ่งเรียกพลังจากเศษเงาที่เหลืออยู่ ไปสำรวจสามชั้นแรกให้ข้าที",
-"ref": "lab/ref/king.flac",
-"seed": 652
-},
-{
-"id": "193o7rr.king-3",
-"group": "193o7rr.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตกใจ หวาดหวั่น จริงจัง",
-"text": "หลังเงาแห่งห้วงลึกถูกผนึก หอคอยดำทะมึนก็ผุดขึ้นกลางฟ้า… มีบางสิ่งเรียกพลังจากเศษเงาที่เหลืออยู่ ไปสำรวจสามชั้นแรกให้ข้าที",
-"ref": "lab/ref/king.flac",
-"seed": 665
-},
-{
-"id": "qqe7tq.king-1",
-"group": "qqe7tq.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "สะเทือนใจ เศร้า",
-"text": "หอคอยนั้นสร้างจากเงาที่เจ้าผนึกไว้… ผู้เฝ้าแต่ละชั้นคือเสี้ยววิญญาณของผู้กล้าที่เคยพ่ายแพ้",
-"ref": "lab/ref/king.flac",
-"seed": 761
-},
-{
-"id": "qqe7tq.king-2",
-"group": "qqe7tq.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "สะเทือนใจ เศร้า",
-"text": "หอคอยนั้นสร้างจากเงาที่เจ้าผนึกไว้… ผู้เฝ้าแต่ละชั้นคือเสี้ยววิญญาณของผู้กล้าที่เคยพ่ายแพ้",
-"ref": "lab/ref/king.flac",
-"seed": 774
-},
-{
-"id": "qqe7tq.king-3",
-"group": "qqe7tq.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "สะเทือนใจ เศร้า",
-"text": "หอคอยนั้นสร้างจากเงาที่เจ้าผนึกไว้… ผู้เฝ้าแต่ละชั้นคือเสี้ยววิญญาณของผู้กล้าที่เคยพ่ายแพ้",
-"ref": "lab/ref/king.flac",
-"seed": 787
-},
-{
-"id": "ldzdbc.king-1",
-"group": "ldzdbc.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง เป็นห่วง",
-"text": "เจ้าต้องการพันธมิตร และเสบียงที่มากกว่านี้ ไปที่ตลาดกลางเถิด",
-"ref": "lab/ref/king.flac",
-"seed": 813
-},
-{
-"id": "ldzdbc.king-2",
-"group": "ldzdbc.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง เป็นห่วง",
-"text": "เจ้าต้องการพันธมิตร และเสบียงที่มากกว่านี้ ไปที่ตลาดกลางเถิด",
-"ref": "lab/ref/king.flac",
-"seed": 826
-},
-{
-"id": "ldzdbc.king-3",
-"group": "ldzdbc.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง เป็นห่วง",
-"text": "เจ้าต้องการพันธมิตร และเสบียงที่มากกว่านี้ ไปที่ตลาดกลางเถิด",
-"ref": "lab/ref/king.flac",
-"seed": 839
-},
-{
-"id": "18ulosp.king-1",
-"group": "18ulosp.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "กระตือรือร้น มีความหวัง",
-"text": "พ่อค้าจากทุกสารทิศมารวมตัวที่ตลาดกลาง เพราะได้ข่าวว่าหอคอยจะปล่อยสมบัติออกมา จงไปแลกเปลี่ยนกับผู้กล้าคนอื่นให้ได้สักครั้ง",
-"ref": "lab/ref/king.flac",
-"seed": 630
-},
-{
-"id": "18ulosp.king-2",
-"group": "18ulosp.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "กระตือรือร้น มีความหวัง",
-"text": "พ่อค้าจากทุกสารทิศมารวมตัวที่ตลาดกลาง เพราะได้ข่าวว่าหอคอยจะปล่อยสมบัติออกมา จงไปแลกเปลี่ยนกับผู้กล้าคนอื่นให้ได้สักครั้ง",
-"ref": "lab/ref/king.flac",
-"seed": 643
-},
-{
-"id": "18ulosp.king-3",
-"group": "18ulosp.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "กระตือรือร้น มีความหวัง",
-"text": "พ่อค้าจากทุกสารทิศมารวมตัวที่ตลาดกลาง เพราะได้ข่าวว่าหอคอยจะปล่อยสมบัติออกมา จงไปแลกเปลี่ยนกับผู้กล้าคนอื่นให้ได้สักครั้ง",
-"ref": "lab/ref/king.flac",
-"seed": 656
-},
-{
-"id": "u0eprl.king-1",
-"group": "u0eprl.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "พอใจ ยินดี",
-"text": "ดี! การค้าทำให้เอลโดเรียแข็งแกร่ง",
-"ref": "lab/ref/king.flac",
-"seed": 24
-},
-{
-"id": "u0eprl.king-2",
-"group": "u0eprl.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "พอใจ ยินดี",
-"text": "ดี! การค้าทำให้เอลโดเรียแข็งแกร่ง",
-"ref": "lab/ref/king.flac",
-"seed": 37
-},
-{
-"id": "u0eprl.king-3",
-"group": "u0eprl.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "พอใจ ยินดี",
-"text": "ดี! การค้าทำให้เอลโดเรียแข็งแกร่ง",
-"ref": "lab/ref/king.flac",
-"seed": 50
-},
-{
-"id": "4zr59y.king-1",
-"group": "4zr59y.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตกใจ ตึงเครียด เตือนภัย",
-"text": "แต่ข่าวร้ายมาถึงแล้ว… บนยอดเขาไฟ มหาอสูรอัคคีตื่นขึ้นจากพลังหอคอย มันจะปรากฏตอนเที่ยงและสองทุ่ม",
-"ref": "lab/ref/king.flac",
-"seed": 502
-},
-{
-"id": "4zr59y.king-2",
-"group": "4zr59y.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตกใจ ตึงเครียด เตือนภัย",
-"text": "แต่ข่าวร้ายมาถึงแล้ว… บนยอดเขาไฟ มหาอสูรอัคคีตื่นขึ้นจากพลังหอคอย มันจะปรากฏตอนเที่ยงและสองทุ่ม",
-"ref": "lab/ref/king.flac",
-"seed": 515
-},
-{
-"id": "4zr59y.king-3",
-"group": "4zr59y.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตกใจ ตึงเครียด เตือนภัย",
-"text": "แต่ข่าวร้ายมาถึงแล้ว… บนยอดเขาไฟ มหาอสูรอัคคีตื่นขึ้นจากพลังหอคอย มันจะปรากฏตอนเที่ยงและสองทุ่ม",
-"ref": "lab/ref/king.flac",
-"seed": 528
-},
-{
-"id": "1w9tt0v.king-1",
-"group": "1w9tt0v.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ปลุกใจ ดุดัน เสียงดังก้อง",
-"text": "มหาอสูรอัคคีเอลโดเรียแข็งแกร่งเกินกว่าใครคนเดียวจะรับไหว รวมพลผู้กล้าทุกคนที่ลานบอสโลก แล้วปราบมันให้ได้!",
-"ref": "lab/ref/king.flac",
-"seed": 476
-},
-{
-"id": "1w9tt0v.king-2",
-"group": "1w9tt0v.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ปลุกใจ ดุดัน เสียงดังก้อง",
-"text": "มหาอสูรอัคคีเอลโดเรียแข็งแกร่งเกินกว่าใครคนเดียวจะรับไหว รวมพลผู้กล้าทุกคนที่ลานบอสโลก แล้วปราบมันให้ได้!",
-"ref": "lab/ref/king.flac",
-"seed": 489
-},
-{
-"id": "1w9tt0v.king-3",
-"group": "1w9tt0v.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ปลุกใจ ดุดัน เสียงดังก้อง",
-"text": "มหาอสูรอัคคีเอลโดเรียแข็งแกร่งเกินกว่าใครคนเดียวจะรับไหว รวมพลผู้กล้าทุกคนที่ลานบอสโลก แล้วปราบมันให้ได้!",
-"ref": "lab/ref/king.flac",
-"seed": 502
-},
-{
-"id": "17nfr2v.king-1",
-"group": "17nfr2v.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดีใจสุดๆ แล้วเริ่มกังวล",
-"text": "พวกเจ้าทำได้! เปลวไฟของมันดับลง แต่เถ้าถ่านลอยกลับไปที่ยอดหอคอย…",
-"ref": "lab/ref/king.flac",
-"seed": 587
-},
-{
-"id": "17nfr2v.king-2",
-"group": "17nfr2v.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดีใจสุดๆ แล้วเริ่มกังวล",
-"text": "พวกเจ้าทำได้! เปลวไฟของมันดับลง แต่เถ้าถ่านลอยกลับไปที่ยอดหอคอย…",
-"ref": "lab/ref/king.flac",
-"seed": 600
-},
-{
-"id": "17nfr2v.king-3",
-"group": "17nfr2v.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดีใจสุดๆ แล้วเริ่มกังวล",
-"text": "พวกเจ้าทำได้! เปลวไฟของมันดับลง แต่เถ้าถ่านลอยกลับไปที่ยอดหอคอย…",
-"ref": "lab/ref/king.flac",
-"seed": 613
-},
-{
-"id": "1ahds42.king-1",
-"group": "1ahds42.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งขรึม ดุดัน",
-"text": "ผู้บงการตัวจริงรออยู่บนชั้นสูงสุด จงเตรียมอาวุธที่ดีที่สุดของเจ้า",
-"ref": "lab/ref/king.flac",
-"seed": 689
-},
-{
-"id": "1ahds42.king-2",
-"group": "1ahds42.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งขรึม ดุดัน",
-"text": "ผู้บงการตัวจริงรออยู่บนชั้นสูงสุด จงเตรียมอาวุธที่ดีที่สุดของเจ้า",
-"ref": "lab/ref/king.flac",
-"seed": 702
-},
-{
-"id": "1ahds42.king-3",
-"group": "1ahds42.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งขรึม ดุดัน",
-"text": "ผู้บงการตัวจริงรออยู่บนชั้นสูงสุด จงเตรียมอาวุธที่ดีที่สุดของเจ้า",
-"ref": "lab/ref/king.flac",
-"seed": 715
-},
-{
-"id": "lptlke.king-1",
-"group": "lptlke.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "น่าเกรงขาม ท้าทาย ปลุกใจ",
-"text": "สิบสองชั้นแห่งความสิ้นหวัง ผู้บงการเงาชื่อ มหาทรราช รออยู่ที่ยอด จงพิสูจน์ว่าแสงอรุณยังไม่ดับ",
-"ref": "lab/ref/king.flac",
-"seed": 242
-},
-{
-"id": "lptlke.king-2",
-"group": "lptlke.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "น่าเกรงขาม ท้าทาย ปลุกใจ",
-"text": "สิบสองชั้นแห่งความสิ้นหวัง ผู้บงการเงาชื่อ มหาทรราช รออยู่ที่ยอด จงพิสูจน์ว่าแสงอรุณยังไม่ดับ",
-"ref": "lab/ref/king.flac",
-"seed": 255
-},
-{
-"id": "lptlke.king-3",
-"group": "lptlke.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "น่าเกรงขาม ท้าทาย ปลุกใจ",
-"text": "สิบสองชั้นแห่งความสิ้นหวัง ผู้บงการเงาชื่อ มหาทรราช รออยู่ที่ยอด จงพิสูจน์ว่าแสงอรุณยังไม่ดับ",
-"ref": "lab/ref/king.flac",
-"seed": 268
-},
-{
-"id": "ncvmv6.king-1",
-"group": "ncvmv6.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งอก ยินดี",
-"text": "มหาทรราชล่มสลาย หอคอยสั่นสะเทือนและกลายเป็นหอคอยแห่งการฝึกฝนของผู้กล้า",
-"ref": "lab/ref/king.flac",
-"seed": 374
-},
-{
-"id": "ncvmv6.king-2",
-"group": "ncvmv6.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งอก ยินดี",
-"text": "มหาทรราชล่มสลาย หอคอยสั่นสะเทือนและกลายเป็นหอคอยแห่งการฝึกฝนของผู้กล้า",
-"ref": "lab/ref/king.flac",
-"seed": 387
-},
-{
-"id": "ncvmv6.king-3",
-"group": "ncvmv6.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งอก ยินดี",
-"text": "มหาทรราชล่มสลาย หอคอยสั่นสะเทือนและกลายเป็นหอคอยแห่งการฝึกฝนของผู้กล้า",
-"ref": "lab/ref/king.flac",
-"seed": 400
-},
-{
-"id": "74nwaw.king-1",
-"group": "74nwaw.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ยกย่อง ภูมิใจ ยิ่งใหญ่",
-"text": "ชื่อของเจ้าจะถูกจารึกไว้ในประวัติศาสตร์เอลโดเรียตลอดไป ผู้พิชิตยอดหอคอย!",
-"ref": "lab/ref/king.flac",
-"seed": 279
-},
-{
-"id": "74nwaw.king-2",
-"group": "74nwaw.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ยกย่อง ภูมิใจ ยิ่งใหญ่",
-"text": "ชื่อของเจ้าจะถูกจารึกไว้ในประวัติศาสตร์เอลโดเรียตลอดไป ผู้พิชิตยอดหอคอย!",
-"ref": "lab/ref/king.flac",
-"seed": 292
-},
-{
-"id": "74nwaw.king-3",
-"group": "74nwaw.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ยกย่อง ภูมิใจ ยิ่งใหญ่",
-"text": "ชื่อของเจ้าจะถูกจารึกไว้ในประวัติศาสตร์เอลโดเรียตลอดไป ผู้พิชิตยอดหอคอย!",
-"ref": "lab/ref/king.flac",
-"seed": 305
-},
-{
-"id": "1wwxbju.king-1",
-"group": "1wwxbju.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ลึกลับ หวาดระแวง กังวล",
-"text": "ยอดหอคอยสงบลงแล้ว แต่ทุกคืนแท่นผนึกอสูรในหอผนึกกลางเมืองสั่นสะเทือน… อสูรทั้งหกที่ถูกผนึกไว้ตั้งแต่ยุคก่อนกำลังตื่น ไปทดสอบผนึกด้วยการปราบมันสักตัว",
-"ref": "lab/ref/king.flac",
-"seed": 499
-},
-{
-"id": "1wwxbju.king-2",
-"group": "1wwxbju.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ลึกลับ หวาดระแวง กังวล",
-"text": "ยอดหอคอยสงบลงแล้ว แต่ทุกคืนแท่นผนึกอสูรในหอผนึกกลางเมืองสั่นสะเทือน… อสูรทั้งหกที่ถูกผนึกไว้ตั้งแต่ยุคก่อนกำลังตื่น ไปทดสอบผนึกด้วยการปราบมันสักตัว",
-"ref": "lab/ref/king.flac",
-"seed": 512
-},
-{
-"id": "1wwxbju.king-3",
-"group": "1wwxbju.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ลึกลับ หวาดระแวง กังวล",
-"text": "ยอดหอคอยสงบลงแล้ว แต่ทุกคืนแท่นผนึกอสูรในหอผนึกกลางเมืองสั่นสะเทือน… อสูรทั้งหกที่ถูกผนึกไว้ตั้งแต่ยุคก่อนกำลังตื่น ไปทดสอบผนึกด้วยการปราบมันสักตัว",
-"ref": "lab/ref/king.flac",
-"seed": 525
-},
-{
-"id": "ssvvzq.king-1",
-"group": "ssvvzq.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งใจ แล้วหวั่นใจ",
-"text": "ผนึกยังแข็งแรง… แต่ข้าเห็นรอยร้าวสีม่วงบนแท่นหิน",
-"ref": "lab/ref/king.flac",
-"seed": 451
-},
-{
-"id": "ssvvzq.king-2",
-"group": "ssvvzq.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งใจ แล้วหวั่นใจ",
-"text": "ผนึกยังแข็งแรง… แต่ข้าเห็นรอยร้าวสีม่วงบนแท่นหิน",
-"ref": "lab/ref/king.flac",
-"seed": 464
-},
-{
-"id": "ssvvzq.king-3",
-"group": "ssvvzq.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งใจ แล้วหวั่นใจ",
-"text": "ผนึกยังแข็งแรง… แต่ข้าเห็นรอยร้าวสีม่วงบนแท่นหิน",
-"ref": "lab/ref/king.flac",
-"seed": 477
-},
-{
-"id": "s0rren.king-1",
-"group": "s0rren.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง เร่งเร้า",
-"text": "นักบวชบอกว่าอสูรที่เพ่นพ่านทั่วแผ่นดินคอยกัดกินพลังของผนึก, ต้องกวาดล้างพวกมันเสียก่อน",
-"ref": "lab/ref/king.flac",
-"seed": 436
-},
-{
-"id": "s0rren.king-2",
-"group": "s0rren.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง เร่งเร้า",
-"text": "นักบวชบอกว่าอสูรที่เพ่นพ่านทั่วแผ่นดินคอยกัดกินพลังของผนึก, ต้องกวาดล้างพวกมันเสียก่อน",
-"ref": "lab/ref/king.flac",
-"seed": 449
-},
-{
-"id": "s0rren.king-3",
-"group": "s0rren.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง เร่งเร้า",
-"text": "นักบวชบอกว่าอสูรที่เพ่นพ่านทั่วแผ่นดินคอยกัดกินพลังของผนึก, ต้องกวาดล้างพวกมันเสียก่อน",
-"ref": "lab/ref/king.flac",
-"seed": 462
-},
-{
-"id": "15h65nz.king-1",
-"group": "15h65nz.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งเครียด ออกคำสั่งหนักแน่น",
-"text": "อสูรที่หลุดออกมาจากรอยร้าวของผนึกกระจายไปทั่วแผ่นดิน ทั้งในเหมือง ในป่า และใต้ดันเจี้ยน ยิ่งพวกมันมาก ผนึกยิ่งอ่อนแรง, ออกไปกวาดล้างพวกมันให้ได้ แปดสิบ ตัว",
-"ref": "lab/ref/king.flac",
-"seed": 509
-},
-{
-"id": "15h65nz.king-2",
-"group": "15h65nz.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งเครียด ออกคำสั่งหนักแน่น",
-"text": "อสูรที่หลุดออกมาจากรอยร้าวของผนึกกระจายไปทั่วแผ่นดิน ทั้งในเหมือง ในป่า และใต้ดันเจี้ยน ยิ่งพวกมันมาก ผนึกยิ่งอ่อนแรง, ออกไปกวาดล้างพวกมันให้ได้ แปดสิบ ตัว",
-"ref": "lab/ref/king.flac",
-"seed": 522
-},
-{
-"id": "15h65nz.king-3",
-"group": "15h65nz.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งเครียด ออกคำสั่งหนักแน่น",
-"text": "อสูรที่หลุดออกมาจากรอยร้าวของผนึกกระจายไปทั่วแผ่นดิน ทั้งในเหมือง ในป่า และใต้ดันเจี้ยน ยิ่งพวกมันมาก ผนึกยิ่งอ่อนแรง, ออกไปกวาดล้างพวกมันให้ได้ แปดสิบ ตัว",
-"ref": "lab/ref/king.flac",
-"seed": 535
-},
-{
-"id": "ypjfd4.king-1",
-"group": "ypjfd4.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตื่นเต้น ดีใจ มีความหวัง",
-"text": "ดูสิ! รอยร้าวบนแท่นผนึกเริ่มเลือนลง แผ่นดินที่ปลอดอสูรส่งพลังกลับไปจริงๆ",
-"ref": "lab/ref/king.flac",
-"seed": 131
-},
-{
-"id": "ypjfd4.king-2",
-"group": "ypjfd4.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตื่นเต้น ดีใจ มีความหวัง",
-"text": "ดูสิ! รอยร้าวบนแท่นผนึกเริ่มเลือนลง แผ่นดินที่ปลอดอสูรส่งพลังกลับไปจริงๆ",
-"ref": "lab/ref/king.flac",
-"seed": 144
-},
-{
-"id": "ypjfd4.king-3",
-"group": "ypjfd4.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตื่นเต้น ดีใจ มีความหวัง",
-"text": "ดูสิ! รอยร้าวบนแท่นผนึกเริ่มเลือนลง แผ่นดินที่ปลอดอสูรส่งพลังกลับไปจริงๆ",
-"ref": "lab/ref/king.flac",
-"seed": 157
-},
-{
-"id": "83r6a5.king-1",
-"group": "83r6a5.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งขรึม เตือนสติ",
-"text": "แต่ศึกที่จะมาถึงต้องการอาวุธที่แข็งแกร่งยิ่งกว่านี้",
-"ref": "lab/ref/king.flac",
-"seed": 546
-},
-{
-"id": "83r6a5.king-2",
-"group": "83r6a5.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งขรึม เตือนสติ",
-"text": "แต่ศึกที่จะมาถึงต้องการอาวุธที่แข็งแกร่งยิ่งกว่านี้",
-"ref": "lab/ref/king.flac",
-"seed": 559
-},
-{
-"id": "83r6a5.king-3",
-"group": "83r6a5.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งขรึม เตือนสติ",
-"text": "แต่ศึกที่จะมาถึงต้องการอาวุธที่แข็งแกร่งยิ่งกว่านี้",
-"ref": "lab/ref/king.flac",
-"seed": 572
-},
-{
-"id": "199tavw.king-1",
-"group": "199tavw.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง เป็นห่วง เตือนด้วยความหวังดี",
-"text": "ช่างหนวดเหล็กบอกว่าอาวุธทั่วไปทำร้ายอสูรในผนึกไม่ได้ ต้องตีบวกให้ถึง บวกสิบ เสียก่อน, ระวังนะ ตีบวกอาจแหก แหกครบสามครั้งของจะพัง แต่บอรินซ่อมให้ได้",
-"ref": "lab/ref/king.flac",
-"seed": 645
-},
-{
-"id": "199tavw.king-2",
-"group": "199tavw.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง เป็นห่วง เตือนด้วยความหวังดี",
-"text": "ช่างหนวดเหล็กบอกว่าอาวุธทั่วไปทำร้ายอสูรในผนึกไม่ได้ ต้องตีบวกให้ถึง บวกสิบ เสียก่อน, ระวังนะ ตีบวกอาจแหก แหกครบสามครั้งของจะพัง แต่บอรินซ่อมให้ได้",
-"ref": "lab/ref/king.flac",
-"seed": 658
-},
-{
-"id": "199tavw.king-3",
-"group": "199tavw.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง เป็นห่วง เตือนด้วยความหวังดี",
-"text": "ช่างหนวดเหล็กบอกว่าอาวุธทั่วไปทำร้ายอสูรในผนึกไม่ได้ ต้องตีบวกให้ถึง บวกสิบ เสียก่อน, ระวังนะ ตีบวกอาจแหก แหกครบสามครั้งของจะพัง แต่บอรินซ่อมให้ได้",
-"ref": "lab/ref/king.flac",
-"seed": 671
-},
-{
-"id": "10z6e34.king-1",
-"group": "10z6e34.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ทึ่ง ตื่นเต้น ภูมิใจ",
-"text": "อาวุธเล่มนี้สะท้อนแสงอรุณ! ช่างหนวดเหล็กภูมิใจในตัวเจ้ามาก",
-"ref": "lab/ref/king.flac",
-"seed": 347
-},
-{
-"id": "10z6e34.king-2",
-"group": "10z6e34.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ทึ่ง ตื่นเต้น ภูมิใจ",
-"text": "อาวุธเล่มนี้สะท้อนแสงอรุณ! ช่างหนวดเหล็กภูมิใจในตัวเจ้ามาก",
-"ref": "lab/ref/king.flac",
-"seed": 360
-},
-{
-"id": "10z6e34.king-3",
-"group": "10z6e34.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ทึ่ง ตื่นเต้น ภูมิใจ",
-"text": "อาวุธเล่มนี้สะท้อนแสงอรุณ! ช่างหนวดเหล็กภูมิใจในตัวเจ้ามาก",
-"ref": "lab/ref/king.flac",
-"seed": 373
-},
-{
-"id": "143z37.king-1",
-"group": "143z37.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง เป็นห่วง",
-"text": "อสูรตัวต่อไปแข็งแกร่งเกินกว่าจะสู้คนเดียว จงหาพวกพ้อง",
-"ref": "lab/ref/king.flac",
-"seed": 459
-},
-{
-"id": "143z37.king-2",
-"group": "143z37.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง เป็นห่วง",
-"text": "อสูรตัวต่อไปแข็งแกร่งเกินกว่าจะสู้คนเดียว จงหาพวกพ้อง",
-"ref": "lab/ref/king.flac",
-"seed": 472
-},
-{
-"id": "143z37.king-3",
-"group": "143z37.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง เป็นห่วง",
-"text": "อสูรตัวต่อไปแข็งแกร่งเกินกว่าจะสู้คนเดียว จงหาพวกพ้อง",
-"ref": "lab/ref/king.flac",
-"seed": 485
-},
-{
-"id": "1npuqxm.king-1",
-"group": "1npuqxm.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง ปลุกใจ",
-"text": "อสูรที่หลุดจากรอยร้าวผนึกไปซ่อนในป่าลึก มันแข็งแกร่งขึ้นทุกครั้งที่มีผู้กล้าเข้าใกล้ ชวนสหายจาก ผู้คน ตั้งปาร์ตี้ แล้วปราบมันให้ได้สามตัว",
-"ref": "lab/ref/king.flac",
-"seed": 168
-},
-{
-"id": "1npuqxm.king-2",
-"group": "1npuqxm.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง ปลุกใจ",
-"text": "อสูรที่หลุดจากรอยร้าวผนึกไปซ่อนในป่าลึก มันแข็งแกร่งขึ้นทุกครั้งที่มีผู้กล้าเข้าใกล้ ชวนสหายจาก ผู้คน ตั้งปาร์ตี้ แล้วปราบมันให้ได้สามตัว",
-"ref": "lab/ref/king.flac",
-"seed": 181
-},
-{
-"id": "1npuqxm.king-3",
-"group": "1npuqxm.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง ปลุกใจ",
-"text": "อสูรที่หลุดจากรอยร้าวผนึกไปซ่อนในป่าลึก มันแข็งแกร่งขึ้นทุกครั้งที่มีผู้กล้าเข้าใกล้ ชวนสหายจาก ผู้คน ตั้งปาร์ตี้ แล้วปราบมันให้ได้สามตัว",
-"ref": "lab/ref/king.flac",
-"seed": 194
-},
-{
-"id": "1xcp8bs.king-1",
-"group": "1xcp8bs.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ชื่นชม ดีใจ",
-"text": "ฝีมือการร่วมรบของพวกเจ้าไร้ที่ติ!",
-"ref": "lab/ref/king.flac",
-"seed": 515
-},
-{
-"id": "1xcp8bs.king-2",
-"group": "1xcp8bs.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ชื่นชม ดีใจ",
-"text": "ฝีมือการร่วมรบของพวกเจ้าไร้ที่ติ!",
-"ref": "lab/ref/king.flac",
-"seed": 528
-},
-{
-"id": "1xcp8bs.king-3",
-"group": "1xcp8bs.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ชื่นชม ดีใจ",
-"text": "ฝีมือการร่วมรบของพวกเจ้าไร้ที่ติ!",
-"ref": "lab/ref/king.flac",
-"seed": 541
-},
-{
-"id": "tcnwlz.king-1",
-"group": "tcnwlz.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ระแวง ลึกลับ เสียงเบาลง",
-"text": "จากร่างอสูรมีเศษเงาไหลกลับลงไปใต้ดิน… ลึกลงไปในห้วงลึกที่เราคิดว่าผนึกไปแล้ว",
-"ref": "lab/ref/king.flac",
-"seed": 166
-},
-{
-"id": "tcnwlz.king-2",
-"group": "tcnwlz.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ระแวง ลึกลับ เสียงเบาลง",
-"text": "จากร่างอสูรมีเศษเงาไหลกลับลงไปใต้ดิน… ลึกลงไปในห้วงลึกที่เราคิดว่าผนึกไปแล้ว",
-"ref": "lab/ref/king.flac",
-"seed": 179
-},
-{
-"id": "tcnwlz.king-3",
-"group": "tcnwlz.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ระแวง ลึกลับ เสียงเบาลง",
-"text": "จากร่างอสูรมีเศษเงาไหลกลับลงไปใต้ดิน… ลึกลงไปในห้วงลึกที่เราคิดว่าผนึกไปแล้ว",
-"ref": "lab/ref/king.flac",
-"seed": 192
-},
-{
-"id": "12cwdsh.king-1",
-"group": "12cwdsh.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งเครียด น่ากลัว",
-"text": "เงาไม่ได้ตายไปพร้อมเงาแห่งห้วงลึก มันไหลลึกลงไปกว่าชั้นร้อย ลงไปให้ถึงชั้นร้อยห้าสิบ แล้วตามรอยมันไป",
-"ref": "lab/ref/king.flac",
-"seed": 396
-},
-{
-"id": "12cwdsh.king-2",
-"group": "12cwdsh.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งเครียด น่ากลัว",
-"text": "เงาไม่ได้ตายไปพร้อมเงาแห่งห้วงลึก มันไหลลึกลงไปกว่าชั้นร้อย ลงไปให้ถึงชั้นร้อยห้าสิบ แล้วตามรอยมันไป",
-"ref": "lab/ref/king.flac",
-"seed": 409
-},
-{
-"id": "12cwdsh.king-3",
-"group": "12cwdsh.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งเครียด น่ากลัว",
-"text": "เงาไม่ได้ตายไปพร้อมเงาแห่งห้วงลึก มันไหลลึกลงไปกว่าชั้นร้อย ลงไปให้ถึงชั้นร้อยห้าสิบ แล้วตามรอยมันไป",
-"ref": "lab/ref/king.flac",
-"seed": 422
-},
-{
-"id": "14a8vuo.king-1",
-"group": "14a8vuo.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตกตะลึง หวาดหวั่น",
-"text": "ที่ชั้นร้อยห้าสิบ เจ้าพบตราประทับของ จักรพรรดิเงา สลักไว้บนกำแพง…",
-"ref": "lab/ref/king.flac",
-"seed": 466
-},
-{
-"id": "14a8vuo.king-2",
-"group": "14a8vuo.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตกตะลึง หวาดหวั่น",
-"text": "ที่ชั้นร้อยห้าสิบ เจ้าพบตราประทับของ จักรพรรดิเงา สลักไว้บนกำแพง…",
-"ref": "lab/ref/king.flac",
-"seed": 479
-},
-{
-"id": "14a8vuo.king-3",
-"group": "14a8vuo.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตกตะลึง หวาดหวั่น",
-"text": "ที่ชั้นร้อยห้าสิบ เจ้าพบตราประทับของ จักรพรรดิเงา สลักไว้บนกำแพง…",
-"ref": "lab/ref/king.flac",
-"seed": 492
-},
-{
-"id": "govuuo.king-1",
-"group": "govuuo.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตื่นตระหนก เร่งเร้า",
-"text": "มันคือผู้ที่ถูกผนึกไว้ในแท่นผนึกอสูรตัวสุดท้าย! เราต้องทำให้ผนึกอีกห้าตัวอ่อนแรงลงก่อน มันจึงจะยอมปรากฏ",
-"ref": "lab/ref/king.flac",
-"seed": 707
-},
-{
-"id": "govuuo.king-2",
-"group": "govuuo.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตื่นตระหนก เร่งเร้า",
-"text": "มันคือผู้ที่ถูกผนึกไว้ในแท่นผนึกอสูรตัวสุดท้าย! เราต้องทำให้ผนึกอีกห้าตัวอ่อนแรงลงก่อน มันจึงจะยอมปรากฏ",
-"ref": "lab/ref/king.flac",
-"seed": 720
-},
-{
-"id": "govuuo.king-3",
-"group": "govuuo.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตื่นตระหนก เร่งเร้า",
-"text": "มันคือผู้ที่ถูกผนึกไว้ในแท่นผนึกอสูรตัวสุดท้าย! เราต้องทำให้ผนึกอีกห้าตัวอ่อนแรงลงก่อน มันจึงจะยอมปรากฏ",
-"ref": "lab/ref/king.flac",
-"seed": 733
-},
-{
-"id": "1a11f8j.king-1",
-"group": "1a11f8j.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ปลุกใจ ท้าทาย ดุดัน",
-"text": "จงท้าทายผู้เฝ้าผนึกให้ครบสามตน, ราชาพฤกษาหนาม นาคราช หมาป่าเหมันต์ หรือใครก็ได้, ยิ่งผนึกอื่นอ่อนแรง จักรพรรดิเงายิ่งถูกบังคับให้ตื่น",
-"ref": "lab/ref/king.flac",
-"seed": 673
-},
-{
-"id": "1a11f8j.king-2",
-"group": "1a11f8j.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ปลุกใจ ท้าทาย ดุดัน",
-"text": "จงท้าทายผู้เฝ้าผนึกให้ครบสามตน, ราชาพฤกษาหนาม นาคราช หมาป่าเหมันต์ หรือใครก็ได้, ยิ่งผนึกอื่นอ่อนแรง จักรพรรดิเงายิ่งถูกบังคับให้ตื่น",
-"ref": "lab/ref/king.flac",
-"seed": 686
-},
-{
-"id": "1a11f8j.king-3",
-"group": "1a11f8j.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ปลุกใจ ท้าทาย ดุดัน",
-"text": "จงท้าทายผู้เฝ้าผนึกให้ครบสามตน, ราชาพฤกษาหนาม นาคราช หมาป่าเหมันต์ หรือใครก็ได้, ยิ่งผนึกอื่นอ่อนแรง จักรพรรดิเงายิ่งถูกบังคับให้ตื่น",
-"ref": "lab/ref/king.flac",
-"seed": 699
-},
-{
-"id": "1yvm7zd.king-1",
-"group": "1yvm7zd.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งใจ แต่น่าขนลุก",
-"text": "สามผนึกสงบลงด้วยมือเจ้า แท่นผนึกตัวสุดท้ายเริ่มส่องแสงสีดำ",
-"ref": "lab/ref/king.flac",
-"seed": 570
-},
-{
-"id": "1yvm7zd.king-2",
-"group": "1yvm7zd.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งใจ แต่น่าขนลุก",
-"text": "สามผนึกสงบลงด้วยมือเจ้า แท่นผนึกตัวสุดท้ายเริ่มส่องแสงสีดำ",
-"ref": "lab/ref/king.flac",
-"seed": 583
-},
-{
-"id": "1yvm7zd.king-3",
-"group": "1yvm7zd.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งใจ แต่น่าขนลุก",
-"text": "สามผนึกสงบลงด้วยมือเจ้า แท่นผนึกตัวสุดท้ายเริ่มส่องแสงสีดำ",
-"ref": "lab/ref/king.flac",
-"seed": 596
-},
-{
-"id": "fff5z5.king-1",
-"group": "fff5z5.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตกใจ เตือนภัย",
-"text": "มันส่งเปลวไฟโลกออกมาอีกครั้งเพื่อทดสอบพวกเรา!",
-"ref": "lab/ref/king.flac",
-"seed": 68
-},
-{
-"id": "fff5z5.king-2",
-"group": "fff5z5.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตกใจ เตือนภัย",
-"text": "มันส่งเปลวไฟโลกออกมาอีกครั้งเพื่อทดสอบพวกเรา!",
-"ref": "lab/ref/king.flac",
-"seed": 81
-},
-{
-"id": "fff5z5.king-3",
-"group": "fff5z5.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตกใจ เตือนภัย",
-"text": "มันส่งเปลวไฟโลกออกมาอีกครั้งเพื่อทดสอบพวกเรา!",
-"ref": "lab/ref/king.flac",
-"seed": 94
-},
-{
-"id": "o6ysov.king-1",
-"group": "o6ysov.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โกรธ ดุดัน ปลุกใจ",
-"text": "จักรพรรดิเงาปลุกมหาอสูรอัคคีขึ้นมาซ้ำแล้วซ้ำเล่า รวมพลผู้กล้าทั้งแผ่นดินที่ประตูมิติบอสโลก แล้วดับไฟของมันให้ได้สามครั้ง",
-"ref": "lab/ref/king.flac",
-"seed": 460
-},
-{
-"id": "o6ysov.king-2",
-"group": "o6ysov.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โกรธ ดุดัน ปลุกใจ",
-"text": "จักรพรรดิเงาปลุกมหาอสูรอัคคีขึ้นมาซ้ำแล้วซ้ำเล่า รวมพลผู้กล้าทั้งแผ่นดินที่ประตูมิติบอสโลก แล้วดับไฟของมันให้ได้สามครั้ง",
-"ref": "lab/ref/king.flac",
-"seed": 473
-},
-{
-"id": "o6ysov.king-3",
-"group": "o6ysov.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โกรธ ดุดัน ปลุกใจ",
-"text": "จักรพรรดิเงาปลุกมหาอสูรอัคคีขึ้นมาซ้ำแล้วซ้ำเล่า รวมพลผู้กล้าทั้งแผ่นดินที่ประตูมิติบอสโลก แล้วดับไฟของมันให้ได้สามครั้ง",
-"ref": "lab/ref/king.flac",
-"seed": 486
-},
-{
-"id": "4ly110.king-1",
-"group": "4ly110.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งอก ดีใจ",
-"text": "ไฟโลกดับลงเป็นครั้งที่สาม เถ้าถ่านไม่ลอยกลับไปที่หอคอยอีกแล้ว",
-"ref": "lab/ref/king.flac",
-"seed": 1002
-},
-{
-"id": "4ly110.king-2",
-"group": "4ly110.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งอก ดีใจ",
-"text": "ไฟโลกดับลงเป็นครั้งที่สาม เถ้าถ่านไม่ลอยกลับไปที่หอคอยอีกแล้ว",
-"ref": "lab/ref/king.flac",
-"seed": 1015
-},
-{
-"id": "4ly110.king-3",
-"group": "4ly110.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งอก ดีใจ",
-"text": "ไฟโลกดับลงเป็นครั้งที่สาม เถ้าถ่านไม่ลอยกลับไปที่หอคอยอีกแล้ว",
-"ref": "lab/ref/king.flac",
-"seed": 1028
-},
-{
-"id": "1eyc8k0.king-1",
-"group": "1eyc8k0.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "มุ่งมั่น หนักแน่น",
-"text": "เหลือเพียงขั้นสุดท้าย, ลงไปที่ชั้นสองร้อยเพื่อทำลายแหล่งพลังของมัน",
-"ref": "lab/ref/king.flac",
-"seed": 850
-},
-{
-"id": "1eyc8k0.king-2",
-"group": "1eyc8k0.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "มุ่งมั่น หนักแน่น",
-"text": "เหลือเพียงขั้นสุดท้าย, ลงไปที่ชั้นสองร้อยเพื่อทำลายแหล่งพลังของมัน",
-"ref": "lab/ref/king.flac",
-"seed": 863
-},
-{
-"id": "1eyc8k0.king-3",
-"group": "1eyc8k0.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "มุ่งมั่น หนักแน่น",
-"text": "เหลือเพียงขั้นสุดท้าย, ลงไปที่ชั้นสองร้อยเพื่อทำลายแหล่งพลังของมัน",
-"ref": "lab/ref/king.flac",
-"seed": 876
-},
-{
-"id": "v9l1qr.king-1",
-"group": "v9l1qr.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดุดัน มุ่งมั่น ออกคำสั่ง",
-"text": "ที่ชั้นสองร้อยคือบัลลังก์ที่จักรพรรดิเงาใช้ดูดพลังจากใต้พิภพ ทำลายมันเสีย แล้วมันจะไม่มีที่ซ่อนอีกต่อไป",
-"ref": "lab/ref/king.flac",
-"seed": 654
-},
-{
-"id": "v9l1qr.king-2",
-"group": "v9l1qr.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดุดัน มุ่งมั่น ออกคำสั่ง",
-"text": "ที่ชั้นสองร้อยคือบัลลังก์ที่จักรพรรดิเงาใช้ดูดพลังจากใต้พิภพ ทำลายมันเสีย แล้วมันจะไม่มีที่ซ่อนอีกต่อไป",
-"ref": "lab/ref/king.flac",
-"seed": 667
-},
-{
-"id": "v9l1qr.king-3",
-"group": "v9l1qr.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดุดัน มุ่งมั่น ออกคำสั่ง",
-"text": "ที่ชั้นสองร้อยคือบัลลังก์ที่จักรพรรดิเงาใช้ดูดพลังจากใต้พิภพ ทำลายมันเสีย แล้วมันจะไม่มีที่ซ่อนอีกต่อไป",
-"ref": "lab/ref/king.flac",
-"seed": 680
-},
-{
-"id": "1o5wgvn.king-1",
-"group": "1o5wgvn.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "สะใจ ตื่นเต้น",
-"text": "บัลลังก์เงาแตกสลาย! เสียงคำรามดังก้องมาจากแท่นผนึกอสูร",
-"ref": "lab/ref/king.flac",
-"seed": 184
-},
-{
-"id": "1o5wgvn.king-2",
-"group": "1o5wgvn.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "สะใจ ตื่นเต้น",
-"text": "บัลลังก์เงาแตกสลาย! เสียงคำรามดังก้องมาจากแท่นผนึกอสูร",
-"ref": "lab/ref/king.flac",
-"seed": 197
-},
-{
-"id": "1o5wgvn.king-3",
-"group": "1o5wgvn.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "สะใจ ตื่นเต้น",
-"text": "บัลลังก์เงาแตกสลาย! เสียงคำรามดังก้องมาจากแท่นผนึกอสูร",
-"ref": "lab/ref/king.flac",
-"seed": 210
-},
-{
-"id": "1n8mlet.king-1",
-"group": "1n8mlet.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "หนักแน่น ปลุกใจ",
-"text": "จักรพรรดิเงาไม่มีที่หนีแล้ว จงไปปิดตำนานของมันด้วยมือเจ้าเอง",
-"ref": "lab/ref/king.flac",
-"seed": 151
-},
-{
-"id": "1n8mlet.king-2",
-"group": "1n8mlet.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "หนักแน่น ปลุกใจ",
-"text": "จักรพรรดิเงาไม่มีที่หนีแล้ว จงไปปิดตำนานของมันด้วยมือเจ้าเอง",
-"ref": "lab/ref/king.flac",
-"seed": 164
-},
-{
-"id": "1n8mlet.king-3",
-"group": "1n8mlet.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "หนักแน่น ปลุกใจ",
-"text": "จักรพรรดิเงาไม่มีที่หนีแล้ว จงไปปิดตำนานของมันด้วยมือเจ้าเอง",
-"ref": "lab/ref/king.flac",
-"seed": 177
-},
-{
-"id": "i0vjz7.king-1",
-"group": "i0vjz7.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง ดุดัน ปลุกใจก่อนออกศึก",
-"text": "นี่คือศึกสุดท้ายแห่งภาคนี้ จักรพรรดิเงา, ผู้อยู่เบื้องหลังเงาแห่งห้วงลึกและมหาทรราช, รออยู่ในแท่นผนึก จงผนึกมันให้สิ้นซาก!",
-"ref": "lab/ref/king.flac",
-"seed": 441
-},
-{
-"id": "i0vjz7.king-2",
-"group": "i0vjz7.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง ดุดัน ปลุกใจก่อนออกศึก",
-"text": "นี่คือศึกสุดท้ายแห่งภาคนี้ จักรพรรดิเงา, ผู้อยู่เบื้องหลังเงาแห่งห้วงลึกและมหาทรราช, รออยู่ในแท่นผนึก จงผนึกมันให้สิ้นซาก!",
-"ref": "lab/ref/king.flac",
-"seed": 454
-},
-{
-"id": "i0vjz7.king-3",
-"group": "i0vjz7.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง ดุดัน ปลุกใจก่อนออกศึก",
-"text": "นี่คือศึกสุดท้ายแห่งภาคนี้ จักรพรรดิเงา, ผู้อยู่เบื้องหลังเงาแห่งห้วงลึกและมหาทรราช, รออยู่ในแท่นผนึก จงผนึกมันให้สิ้นซาก!",
-"ref": "lab/ref/king.flac",
-"seed": 467
-},
-{
-"id": "3aq9hb.king-1",
-"group": "3aq9hb.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งอก ซาบซึ้ง เสียงเบา",
-"text": "จักรพรรดิเงาสลายเป็นแสงอรุณ… ผนึกทั้งหกกลับมาสงบนิ่ง",
-"ref": "lab/ref/king.flac",
-"seed": 299
-},
-{
-"id": "3aq9hb.king-2",
-"group": "3aq9hb.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งอก ซาบซึ้ง เสียงเบา",
-"text": "จักรพรรดิเงาสลายเป็นแสงอรุณ… ผนึกทั้งหกกลับมาสงบนิ่ง",
-"ref": "lab/ref/king.flac",
-"seed": 312
-},
-{
-"id": "3aq9hb.king-3",
-"group": "3aq9hb.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งอก ซาบซึ้ง เสียงเบา",
-"text": "จักรพรรดิเงาสลายเป็นแสงอรุณ… ผนึกทั้งหกกลับมาสงบนิ่ง",
-"ref": "lab/ref/king.flac",
-"seed": 325
-},
-{
-"id": "a8fim5.king-1",
-"group": "a8fim5.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "สง่างาม ยกย่อง ภูมิใจที่สุด",
-"text": "ข้า อัลดริคที่สาม ขอมอบฉายา ผู้ผนึกจักรพรรดิเงา แด่เจ้า, วีรชนแห่งเอลโดเรียตลอดกาล",
-"ref": "lab/ref/king.flac",
-"seed": 315
-},
-{
-"id": "a8fim5.king-2",
-"group": "a8fim5.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "สง่างาม ยกย่อง ภูมิใจที่สุด",
-"text": "ข้า อัลดริคที่สาม ขอมอบฉายา ผู้ผนึกจักรพรรดิเงา แด่เจ้า, วีรชนแห่งเอลโดเรียตลอดกาล",
-"ref": "lab/ref/king.flac",
-"seed": 328
-},
-{
-"id": "a8fim5.king-3",
-"group": "a8fim5.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "สง่างาม ยกย่อง ภูมิใจที่สุด",
-"text": "ข้า อัลดริคที่สาม ขอมอบฉายา ผู้ผนึกจักรพรรดิเงา แด่เจ้า, วีรชนแห่งเอลโดเรียตลอดกาล",
-"ref": "lab/ref/king.flac",
-"seed": 341
-},
-{
-"id": "mwd2r3.king-1",
-"group": "mwd2r3.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เป็นห่วง จริงจัง ฝากความหวัง",
-"text": "จักรพรรดิเงาถูกผนึกแล้ว… แต่เงาของมันแตกเป็นห้าเสี่ยง หนีไปซ่อนในดันเจี้ยนใต้ นครวารีอัสตรา เมืองแห่งดันเจี้ยนโพ้นทะเลตะวันออก, ออกประตูขวาของเมือง เดินตามถนนตะวันออกไปถึงท่าเรือ แล้วให้ลุงบรอมคนเรือพาข้ามทะเลไปพบผู้บัญชาการไลอ้อส",
-"ref": "lab/ref/king.flac",
-"seed": 777
-},
-{
-"id": "mwd2r3.king-2",
-"group": "mwd2r3.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เป็นห่วง จริงจัง ฝากความหวัง",
-"text": "จักรพรรดิเงาถูกผนึกแล้ว… แต่เงาของมันแตกเป็นห้าเสี่ยง หนีไปซ่อนในดันเจี้ยนใต้ นครวารีอัสตรา เมืองแห่งดันเจี้ยนโพ้นทะเลตะวันออก, ออกประตูขวาของเมือง เดินตามถนนตะวันออกไปถึงท่าเรือ แล้วให้ลุงบรอมคนเรือพาข้ามทะเลไปพบผู้บัญชาการไลอ้อส",
-"ref": "lab/ref/king.flac",
-"seed": 790
-},
-{
-"id": "mwd2r3.king-3",
-"group": "mwd2r3.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เป็นห่วง จริงจัง ฝากความหวัง",
-"text": "จักรพรรดิเงาถูกผนึกแล้ว… แต่เงาของมันแตกเป็นห้าเสี่ยง หนีไปซ่อนในดันเจี้ยนใต้ นครวารีอัสตรา เมืองแห่งดันเจี้ยนโพ้นทะเลตะวันออก, ออกประตูขวาของเมือง เดินตามถนนตะวันออกไปถึงท่าเรือ แล้วให้ลุงบรอมคนเรือพาข้ามทะเลไปพบผู้บัญชาการไลอ้อส",
-"ref": "lab/ref/king.flac",
-"seed": 803
-},
-{
-"id": "18260zo.lion-1",
-"group": "18260zo.lion-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ยินดีต้อนรับ สง่างาม หนักแน่น",
-"text": "ยินดีต้อนรับสู่นครวารี ผู้กล้าจากเอลโดเรีย! ข้าคือไลอ้อส ผู้บัญชาการแห่งเมืองนี้",
-"ref": "lab/ref/lion.flac",
-"seed": 602
-},
-{
-"id": "18260zo.lion-2",
-"group": "18260zo.lion-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ยินดีต้อนรับ สง่างาม หนักแน่น",
-"text": "ยินดีต้อนรับสู่นครวารี ผู้กล้าจากเอลโดเรีย! ข้าคือไลอ้อส ผู้บัญชาการแห่งเมืองนี้",
-"ref": "lab/ref/lion.flac",
-"seed": 615
-},
-{
-"id": "18260zo.lion-3",
-"group": "18260zo.lion-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ยินดีต้อนรับ สง่างาม หนักแน่น",
-"text": "ยินดีต้อนรับสู่นครวารี ผู้กล้าจากเอลโดเรีย! ข้าคือไลอ้อส ผู้บัญชาการแห่งเมืองนี้",
-"ref": "lab/ref/lion.flac",
-"seed": 628
-},
-{
-"id": "phdzu9.lion-1",
-"group": "phdzu9.lion-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งเครียด กังวล",
-"text": "เศษเงาทั้งห้าสิงอยู่ในบอสของดันเจี้ยนทางเหนือ ทุกครั้งที่มันแข็งแกร่งขึ้น ทะเลรอบเมืองก็ยิ่งมืดลง",
-"ref": "lab/ref/lion.flac",
-"seed": 137
-},
-{
-"id": "phdzu9.lion-2",
-"group": "phdzu9.lion-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งเครียด กังวล",
-"text": "เศษเงาทั้งห้าสิงอยู่ในบอสของดันเจี้ยนทางเหนือ ทุกครั้งที่มันแข็งแกร่งขึ้น ทะเลรอบเมืองก็ยิ่งมืดลง",
-"ref": "lab/ref/lion.flac",
-"seed": 150
-},
-{
-"id": "phdzu9.lion-3",
-"group": "phdzu9.lion-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เคร่งเครียด กังวล",
-"text": "เศษเงาทั้งห้าสิงอยู่ในบอสของดันเจี้ยนทางเหนือ ทุกครั้งที่มันแข็งแกร่งขึ้น ทะเลรอบเมืองก็ยิ่งมืดลง",
-"ref": "lab/ref/lion.flac",
-"seed": 163
-},
-{
-"id": "o72rk3.lion-1",
-"group": "o72rk3.lion-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้า เห็นใจ ขอร้อง",
-"text": "เศษเงาชิ้นแรกแช่แข็งหัวใจของราชินีหิมะ เธอเคยปกป้องเมืองนี้ ตอนนี้กลับขังทุกอย่างไว้ในน้ำแข็ง ปลดปล่อยเธอเสีย",
-"ref": "lab/ref/lion.flac",
-"seed": 464
-},
-{
-"id": "o72rk3.lion-2",
-"group": "o72rk3.lion-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้า เห็นใจ ขอร้อง",
-"text": "เศษเงาชิ้นแรกแช่แข็งหัวใจของราชินีหิมะ เธอเคยปกป้องเมืองนี้ ตอนนี้กลับขังทุกอย่างไว้ในน้ำแข็ง ปลดปล่อยเธอเสีย",
-"ref": "lab/ref/lion.flac",
-"seed": 477
-},
-{
-"id": "o72rk3.lion-3",
-"group": "o72rk3.lion-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้า เห็นใจ ขอร้อง",
-"text": "เศษเงาชิ้นแรกแช่แข็งหัวใจของราชินีหิมะ เธอเคยปกป้องเมืองนี้ ตอนนี้กลับขังทุกอย่างไว้ในน้ำแข็ง ปลดปล่อยเธอเสีย",
-"ref": "lab/ref/lion.flac",
-"seed": 490
-},
-{
-"id": "o72rk3.king-1",
-"group": "o72rk3.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้า เห็นใจ ขอร้อง",
-"text": "เศษเงาชิ้นแรกแช่แข็งหัวใจของราชินีหิมะ เธอเคยปกป้องเมืองนี้ ตอนนี้กลับขังทุกอย่างไว้ในน้ำแข็ง ปลดปล่อยเธอเสีย",
-"ref": "lab/ref/king.flac",
-"seed": 464
-},
-{
-"id": "o72rk3.king-2",
-"group": "o72rk3.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้า เห็นใจ ขอร้อง",
-"text": "เศษเงาชิ้นแรกแช่แข็งหัวใจของราชินีหิมะ เธอเคยปกป้องเมืองนี้ ตอนนี้กลับขังทุกอย่างไว้ในน้ำแข็ง ปลดปล่อยเธอเสีย",
-"ref": "lab/ref/king.flac",
-"seed": 477
-},
-{
-"id": "o72rk3.king-3",
-"group": "o72rk3.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้า เห็นใจ ขอร้อง",
-"text": "เศษเงาชิ้นแรกแช่แข็งหัวใจของราชินีหิมะ เธอเคยปกป้องเมืองนี้ ตอนนี้กลับขังทุกอย่างไว้ในน้ำแข็ง ปลดปล่อยเธอเสีย",
-"ref": "lab/ref/king.flac",
-"seed": 490
-},
-{
-"id": "1pch88c.lion-1",
-"group": "1pch88c.lion-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งอก อ่อนโยน",
-"text": "น้ำแข็งในถ้ำละลาย เสียงร้องไห้ของราชินีเงียบลงแล้ว",
-"ref": "lab/ref/lion.flac",
-"seed": 227
-},
-{
-"id": "1pch88c.lion-2",
-"group": "1pch88c.lion-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งอก อ่อนโยน",
-"text": "น้ำแข็งในถ้ำละลาย เสียงร้องไห้ของราชินีเงียบลงแล้ว",
-"ref": "lab/ref/lion.flac",
-"seed": 240
-},
-{
-"id": "1pch88c.lion-3",
-"group": "1pch88c.lion-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งอก อ่อนโยน",
-"text": "น้ำแข็งในถ้ำละลาย เสียงร้องไห้ของราชินีเงียบลงแล้ว",
-"ref": "lab/ref/lion.flac",
-"seed": 253
-},
-{
-"id": "1pch88c.king-1",
-"group": "1pch88c.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งอก อ่อนโยน",
-"text": "น้ำแข็งในถ้ำละลาย เสียงร้องไห้ของราชินีเงียบลงแล้ว",
-"ref": "lab/ref/king.flac",
-"seed": 227
-},
-{
-"id": "1pch88c.king-2",
-"group": "1pch88c.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งอก อ่อนโยน",
-"text": "น้ำแข็งในถ้ำละลาย เสียงร้องไห้ของราชินีเงียบลงแล้ว",
-"ref": "lab/ref/king.flac",
-"seed": 240
-},
-{
-"id": "1pch88c.king-3",
-"group": "1pch88c.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งอก อ่อนโยน",
-"text": "น้ำแข็งในถ้ำละลาย เสียงร้องไห้ของราชินีเงียบลงแล้ว",
-"ref": "lab/ref/king.flac",
-"seed": 253
-},
-{
-"id": "lbkj9b.lion-1",
-"group": "lbkj9b.lion-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตกใจ เร่งเร้า",
-"text": "เศษเงาหนีไปที่หนองเห็ดพิษ… มันกำลังกินพลังชีวิตของผืนป่า",
-"ref": "lab/ref/lion.flac",
-"seed": 726
-},
-{
-"id": "lbkj9b.lion-2",
-"group": "lbkj9b.lion-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตกใจ เร่งเร้า",
-"text": "เศษเงาหนีไปที่หนองเห็ดพิษ… มันกำลังกินพลังชีวิตของผืนป่า",
-"ref": "lab/ref/lion.flac",
-"seed": 739
-},
-{
-"id": "lbkj9b.lion-3",
-"group": "lbkj9b.lion-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตกใจ เร่งเร้า",
-"text": "เศษเงาหนีไปที่หนองเห็ดพิษ… มันกำลังกินพลังชีวิตของผืนป่า",
-"ref": "lab/ref/lion.flac",
-"seed": 752
-},
-{
-"id": "lbkj9b.king-1",
-"group": "lbkj9b.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตกใจ เร่งเร้า",
-"text": "เศษเงาหนีไปที่หนองเห็ดพิษ… มันกำลังกินพลังชีวิตของผืนป่า",
-"ref": "lab/ref/king.flac",
-"seed": 726
-},
-{
-"id": "lbkj9b.king-2",
-"group": "lbkj9b.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตกใจ เร่งเร้า",
-"text": "เศษเงาหนีไปที่หนองเห็ดพิษ… มันกำลังกินพลังชีวิตของผืนป่า",
-"ref": "lab/ref/king.flac",
-"seed": 739
-},
-{
-"id": "lbkj9b.king-3",
-"group": "lbkj9b.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตกใจ เร่งเร้า",
-"text": "เศษเงาหนีไปที่หนองเห็ดพิษ… มันกำลังกินพลังชีวิตของผืนป่า",
-"ref": "lab/ref/king.flac",
-"seed": 752
-},
-{
-"id": "16bfdjc.lion-1",
-"group": "16bfdjc.lion-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตึงเครียด เร่งด่วน",
-"text": "สปอร์สีม่วงลอยข้ามทะเลมาถึงท่าเรือแล้ว ราชาเห็ดยักษ์ที่ถูกเงาสิงกำลังขยายอาณาจักรพิษ หยุดมันก่อนเมืองจะป่วยทั้งเมือง",
-"ref": "lab/ref/lion.flac",
-"seed": 539
-},
-{
-"id": "16bfdjc.lion-2",
-"group": "16bfdjc.lion-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตึงเครียด เร่งด่วน",
-"text": "สปอร์สีม่วงลอยข้ามทะเลมาถึงท่าเรือแล้ว ราชาเห็ดยักษ์ที่ถูกเงาสิงกำลังขยายอาณาจักรพิษ หยุดมันก่อนเมืองจะป่วยทั้งเมือง",
-"ref": "lab/ref/lion.flac",
-"seed": 552
-},
-{
-"id": "16bfdjc.lion-3",
-"group": "16bfdjc.lion-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตึงเครียด เร่งด่วน",
-"text": "สปอร์สีม่วงลอยข้ามทะเลมาถึงท่าเรือแล้ว ราชาเห็ดยักษ์ที่ถูกเงาสิงกำลังขยายอาณาจักรพิษ หยุดมันก่อนเมืองจะป่วยทั้งเมือง",
-"ref": "lab/ref/lion.flac",
-"seed": 565
-},
-{
-"id": "16bfdjc.king-1",
-"group": "16bfdjc.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตึงเครียด เร่งด่วน",
-"text": "สปอร์สีม่วงลอยข้ามทะเลมาถึงท่าเรือแล้ว ราชาเห็ดยักษ์ที่ถูกเงาสิงกำลังขยายอาณาจักรพิษ หยุดมันก่อนเมืองจะป่วยทั้งเมือง",
-"ref": "lab/ref/king.flac",
-"seed": 539
-},
-{
-"id": "16bfdjc.king-2",
-"group": "16bfdjc.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตึงเครียด เร่งด่วน",
-"text": "สปอร์สีม่วงลอยข้ามทะเลมาถึงท่าเรือแล้ว ราชาเห็ดยักษ์ที่ถูกเงาสิงกำลังขยายอาณาจักรพิษ หยุดมันก่อนเมืองจะป่วยทั้งเมือง",
-"ref": "lab/ref/king.flac",
-"seed": 552
-},
-{
-"id": "16bfdjc.king-3",
-"group": "16bfdjc.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตึงเครียด เร่งด่วน",
-"text": "สปอร์สีม่วงลอยข้ามทะเลมาถึงท่าเรือแล้ว ราชาเห็ดยักษ์ที่ถูกเงาสิงกำลังขยายอาณาจักรพิษ หยุดมันก่อนเมืองจะป่วยทั้งเมือง",
-"ref": "lab/ref/king.flac",
-"seed": 565
-},
-{
-"id": "1vyf5ue.lion-1",
-"group": "1vyf5ue.lion-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดีใจ ขอบคุณ",
-"text": "อากาศในเมืองสดชื่นขึ้นทันที! หมอยาเซลีนขอบคุณเจ้ามาก",
-"ref": "lab/ref/lion.flac",
-"seed": 465
-},
-{
-"id": "1vyf5ue.lion-2",
-"group": "1vyf5ue.lion-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดีใจ ขอบคุณ",
-"text": "อากาศในเมืองสดชื่นขึ้นทันที! หมอยาเซลีนขอบคุณเจ้ามาก",
-"ref": "lab/ref/lion.flac",
-"seed": 478
-},
-{
-"id": "1vyf5ue.lion-3",
-"group": "1vyf5ue.lion-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดีใจ ขอบคุณ",
-"text": "อากาศในเมืองสดชื่นขึ้นทันที! หมอยาเซลีนขอบคุณเจ้ามาก",
-"ref": "lab/ref/lion.flac",
-"seed": 491
-},
-{
-"id": "1vyf5ue.king-1",
-"group": "1vyf5ue.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดีใจ ขอบคุณ",
-"text": "อากาศในเมืองสดชื่นขึ้นทันที! หมอยาเซลีนขอบคุณเจ้ามาก",
-"ref": "lab/ref/king.flac",
-"seed": 465
-},
-{
-"id": "1vyf5ue.king-2",
-"group": "1vyf5ue.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดีใจ ขอบคุณ",
-"text": "อากาศในเมืองสดชื่นขึ้นทันที! หมอยาเซลีนขอบคุณเจ้ามาก",
-"ref": "lab/ref/king.flac",
-"seed": 478
-},
-{
-"id": "1vyf5ue.king-3",
-"group": "1vyf5ue.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดีใจ ขอบคุณ",
-"text": "อากาศในเมืองสดชื่นขึ้นทันที! หมอยาเซลีนขอบคุณเจ้ามาก",
-"ref": "lab/ref/king.flac",
-"seed": 491
-},
-{
-"id": "1r1kctd.lion-1",
-"group": "1r1kctd.lion-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เตือนภัย ดุดัน",
-"text": "แต่ป้อมเพลิงทางตะวันออกลุกโชนขึ้น, แม่ทัพเพลิงอสูรกำลังรวมกองทัพ",
-"ref": "lab/ref/lion.flac",
-"seed": 288
-},
-{
-"id": "1r1kctd.lion-2",
-"group": "1r1kctd.lion-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เตือนภัย ดุดัน",
-"text": "แต่ป้อมเพลิงทางตะวันออกลุกโชนขึ้น, แม่ทัพเพลิงอสูรกำลังรวมกองทัพ",
-"ref": "lab/ref/lion.flac",
-"seed": 301
-},
-{
-"id": "1r1kctd.lion-3",
-"group": "1r1kctd.lion-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เตือนภัย ดุดัน",
-"text": "แต่ป้อมเพลิงทางตะวันออกลุกโชนขึ้น, แม่ทัพเพลิงอสูรกำลังรวมกองทัพ",
-"ref": "lab/ref/lion.flac",
-"seed": 314
-},
-{
-"id": "1r1kctd.king-1",
-"group": "1r1kctd.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เตือนภัย ดุดัน",
-"text": "แต่ป้อมเพลิงทางตะวันออกลุกโชนขึ้น, แม่ทัพเพลิงอสูรกำลังรวมกองทัพ",
-"ref": "lab/ref/king.flac",
-"seed": 288
-},
-{
-"id": "1r1kctd.king-2",
-"group": "1r1kctd.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เตือนภัย ดุดัน",
-"text": "แต่ป้อมเพลิงทางตะวันออกลุกโชนขึ้น, แม่ทัพเพลิงอสูรกำลังรวมกองทัพ",
-"ref": "lab/ref/king.flac",
-"seed": 301
-},
-{
-"id": "1r1kctd.king-3",
-"group": "1r1kctd.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เตือนภัย ดุดัน",
-"text": "แต่ป้อมเพลิงทางตะวันออกลุกโชนขึ้น, แม่ทัพเพลิงอสูรกำลังรวมกองทัพ",
-"ref": "lab/ref/king.flac",
-"seed": 314
-},
-{
-"id": "7erxxp.lion-1",
-"group": "7erxxp.lion-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ปลุกใจ ดุดัน",
-"text": "แม่ทัพเพลิงอสูรรับเศษเงาเข้าไปในดาบของมัน ถ้ามันบุกนครวารีได้ เมืองท่าทั้งเมืองจะกลายเป็นเถ้า เจ้าคือกำแพงสุดท้ายของเรา",
-"ref": "lab/ref/lion.flac",
-"seed": 643
-},
-{
-"id": "7erxxp.lion-2",
-"group": "7erxxp.lion-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ปลุกใจ ดุดัน",
-"text": "แม่ทัพเพลิงอสูรรับเศษเงาเข้าไปในดาบของมัน ถ้ามันบุกนครวารีได้ เมืองท่าทั้งเมืองจะกลายเป็นเถ้า เจ้าคือกำแพงสุดท้ายของเรา",
-"ref": "lab/ref/lion.flac",
-"seed": 656
-},
-{
-"id": "7erxxp.lion-3",
-"group": "7erxxp.lion-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ปลุกใจ ดุดัน",
-"text": "แม่ทัพเพลิงอสูรรับเศษเงาเข้าไปในดาบของมัน ถ้ามันบุกนครวารีได้ เมืองท่าทั้งเมืองจะกลายเป็นเถ้า เจ้าคือกำแพงสุดท้ายของเรา",
-"ref": "lab/ref/lion.flac",
-"seed": 669
-},
-{
-"id": "7erxxp.king-1",
-"group": "7erxxp.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ปลุกใจ ดุดัน",
-"text": "แม่ทัพเพลิงอสูรรับเศษเงาเข้าไปในดาบของมัน ถ้ามันบุกนครวารีได้ เมืองท่าทั้งเมืองจะกลายเป็นเถ้า เจ้าคือกำแพงสุดท้ายของเรา",
-"ref": "lab/ref/king.flac",
-"seed": 643
-},
-{
-"id": "7erxxp.king-2",
-"group": "7erxxp.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ปลุกใจ ดุดัน",
-"text": "แม่ทัพเพลิงอสูรรับเศษเงาเข้าไปในดาบของมัน ถ้ามันบุกนครวารีได้ เมืองท่าทั้งเมืองจะกลายเป็นเถ้า เจ้าคือกำแพงสุดท้ายของเรา",
-"ref": "lab/ref/king.flac",
-"seed": 656
-},
-{
-"id": "7erxxp.king-3",
-"group": "7erxxp.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ปลุกใจ ดุดัน",
-"text": "แม่ทัพเพลิงอสูรรับเศษเงาเข้าไปในดาบของมัน ถ้ามันบุกนครวารีได้ เมืองท่าทั้งเมืองจะกลายเป็นเถ้า เจ้าคือกำแพงสุดท้ายของเรา",
-"ref": "lab/ref/king.flac",
-"seed": 669
-},
-{
-"id": "1oahzpp.lion-1",
-"group": "1oahzpp.lion-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ภูมิใจ โล่งอก หนักแน่น",
-"text": "ไฟในป้อมมอดลงแล้ว… ทหารทั้งเมืองโห่ร้องชื่อของเจ้า",
-"ref": "lab/ref/lion.flac",
-"seed": 189
-},
-{
-"id": "1oahzpp.lion-2",
-"group": "1oahzpp.lion-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ภูมิใจ โล่งอก หนักแน่น",
-"text": "ไฟในป้อมมอดลงแล้ว… ทหารทั้งเมืองโห่ร้องชื่อของเจ้า",
-"ref": "lab/ref/lion.flac",
-"seed": 202
-},
-{
-"id": "1oahzpp.lion-3",
-"group": "1oahzpp.lion-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ภูมิใจ โล่งอก หนักแน่น",
-"text": "ไฟในป้อมมอดลงแล้ว… ทหารทั้งเมืองโห่ร้องชื่อของเจ้า",
-"ref": "lab/ref/lion.flac",
-"seed": 215
-},
-{
-"id": "1oahzpp.king-1",
-"group": "1oahzpp.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ภูมิใจ โล่งอก หนักแน่น",
-"text": "ไฟในป้อมมอดลงแล้ว… ทหารทั้งเมืองโห่ร้องชื่อของเจ้า",
-"ref": "lab/ref/king.flac",
-"seed": 189
-},
-{
-"id": "1oahzpp.king-2",
-"group": "1oahzpp.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ภูมิใจ โล่งอก หนักแน่น",
-"text": "ไฟในป้อมมอดลงแล้ว… ทหารทั้งเมืองโห่ร้องชื่อของเจ้า",
-"ref": "lab/ref/king.flac",
-"seed": 202
-},
-{
-"id": "1oahzpp.king-3",
-"group": "1oahzpp.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ภูมิใจ โล่งอก หนักแน่น",
-"text": "ไฟในป้อมมอดลงแล้ว… ทหารทั้งเมืองโห่ร้องชื่อของเจ้า",
-"ref": "lab/ref/king.flac",
-"seed": 215
-},
-{
-"id": "1olgn9z.lion-1",
-"group": "1olgn9z.lion-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ชื่นชม จริงจัง",
-"text": "ข้าว่าเจ้าถึงเวลาต้องมีอาวุธที่คู่ควรกับนครวารีแล้ว",
-"ref": "lab/ref/lion.flac",
-"seed": 200
-},
-{
-"id": "1olgn9z.lion-2",
-"group": "1olgn9z.lion-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ชื่นชม จริงจัง",
-"text": "ข้าว่าเจ้าถึงเวลาต้องมีอาวุธที่คู่ควรกับนครวารีแล้ว",
-"ref": "lab/ref/lion.flac",
-"seed": 213
-},
-{
-"id": "1olgn9z.lion-3",
-"group": "1olgn9z.lion-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ชื่นชม จริงจัง",
-"text": "ข้าว่าเจ้าถึงเวลาต้องมีอาวุธที่คู่ควรกับนครวารีแล้ว",
-"ref": "lab/ref/lion.flac",
-"seed": 226
-},
-{
-"id": "1olgn9z.king-1",
-"group": "1olgn9z.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ชื่นชม จริงจัง",
-"text": "ข้าว่าเจ้าถึงเวลาต้องมีอาวุธที่คู่ควรกับนครวารีแล้ว",
-"ref": "lab/ref/king.flac",
-"seed": 200
-},
-{
-"id": "1olgn9z.king-2",
-"group": "1olgn9z.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ชื่นชม จริงจัง",
-"text": "ข้าว่าเจ้าถึงเวลาต้องมีอาวุธที่คู่ควรกับนครวารีแล้ว",
-"ref": "lab/ref/king.flac",
-"seed": 213
-},
-{
-"id": "1olgn9z.king-3",
-"group": "1olgn9z.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ชื่นชม จริงจัง",
-"text": "ข้าว่าเจ้าถึงเวลาต้องมีอาวุธที่คู่ควรกับนครวารีแล้ว",
-"ref": "lab/ref/king.flac",
-"seed": 226
-},
-{
-"id": "131rk4m.lion-1",
-"group": "131rk4m.lion-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง ท้าทาย",
-"text": "เศษเงาที่เหลือแข็งแกร่งเกินกว่าอุปกรณ์จากแผ่นดินเก่าจะรับไหว ตามล่าชุดและอาวุธที่หลับใหลในดันเจี้ยนนครวารี, ยิ่งใส่ครบชุด พลังพิเศษยิ่งตื่น",
-"ref": "lab/ref/lion.flac",
-"seed": 421
-},
-{
-"id": "131rk4m.lion-2",
-"group": "131rk4m.lion-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง ท้าทาย",
-"text": "เศษเงาที่เหลือแข็งแกร่งเกินกว่าอุปกรณ์จากแผ่นดินเก่าจะรับไหว ตามล่าชุดและอาวุธที่หลับใหลในดันเจี้ยนนครวารี, ยิ่งใส่ครบชุด พลังพิเศษยิ่งตื่น",
-"ref": "lab/ref/lion.flac",
-"seed": 434
-},
-{
-"id": "131rk4m.lion-3",
-"group": "131rk4m.lion-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง ท้าทาย",
-"text": "เศษเงาที่เหลือแข็งแกร่งเกินกว่าอุปกรณ์จากแผ่นดินเก่าจะรับไหว ตามล่าชุดและอาวุธที่หลับใหลในดันเจี้ยนนครวารี, ยิ่งใส่ครบชุด พลังพิเศษยิ่งตื่น",
-"ref": "lab/ref/lion.flac",
-"seed": 447
-},
-{
-"id": "131rk4m.king-1",
-"group": "131rk4m.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง ท้าทาย",
-"text": "เศษเงาที่เหลือแข็งแกร่งเกินกว่าอุปกรณ์จากแผ่นดินเก่าจะรับไหว ตามล่าชุดและอาวุธที่หลับใหลในดันเจี้ยนนครวารี, ยิ่งใส่ครบชุด พลังพิเศษยิ่งตื่น",
-"ref": "lab/ref/king.flac",
-"seed": 421
-},
-{
-"id": "131rk4m.king-2",
-"group": "131rk4m.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง ท้าทาย",
-"text": "เศษเงาที่เหลือแข็งแกร่งเกินกว่าอุปกรณ์จากแผ่นดินเก่าจะรับไหว ตามล่าชุดและอาวุธที่หลับใหลในดันเจี้ยนนครวารี, ยิ่งใส่ครบชุด พลังพิเศษยิ่งตื่น",
-"ref": "lab/ref/king.flac",
-"seed": 434
-},
-{
-"id": "131rk4m.king-3",
-"group": "131rk4m.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง ท้าทาย",
-"text": "เศษเงาที่เหลือแข็งแกร่งเกินกว่าอุปกรณ์จากแผ่นดินเก่าจะรับไหว ตามล่าชุดและอาวุธที่หลับใหลในดันเจี้ยนนครวารี, ยิ่งใส่ครบชุด พลังพิเศษยิ่งตื่น",
-"ref": "lab/ref/king.flac",
-"seed": 447
-},
-{
-"id": "x30aqd.lion-1",
-"group": "x30aqd.lion-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ทึ่ง ตื่นเต้น",
-"text": "ชุดนี้… มันเรืองแสงตอบรับพลังของเจ้า!",
-"ref": "lab/ref/lion.flac",
-"seed": 18
-},
-{
-"id": "x30aqd.lion-2",
-"group": "x30aqd.lion-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ทึ่ง ตื่นเต้น",
-"text": "ชุดนี้… มันเรืองแสงตอบรับพลังของเจ้า!",
-"ref": "lab/ref/lion.flac",
-"seed": 31
-},
-{
-"id": "x30aqd.lion-3",
-"group": "x30aqd.lion-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ทึ่ง ตื่นเต้น",
-"text": "ชุดนี้… มันเรืองแสงตอบรับพลังของเจ้า!",
-"ref": "lab/ref/lion.flac",
-"seed": 44
-},
-{
-"id": "x30aqd.king-1",
-"group": "x30aqd.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ทึ่ง ตื่นเต้น",
-"text": "ชุดนี้… มันเรืองแสงตอบรับพลังของเจ้า!",
-"ref": "lab/ref/king.flac",
-"seed": 18
-},
-{
-"id": "x30aqd.king-2",
-"group": "x30aqd.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ทึ่ง ตื่นเต้น",
-"text": "ชุดนี้… มันเรืองแสงตอบรับพลังของเจ้า!",
-"ref": "lab/ref/king.flac",
-"seed": 31
-},
-{
-"id": "x30aqd.king-3",
-"group": "x30aqd.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ทึ่ง ตื่นเต้น",
-"text": "ชุดนี้… มันเรืองแสงตอบรับพลังของเจ้า!",
-"ref": "lab/ref/king.flac",
-"seed": 44
-},
-{
-"id": "1bygqg5.lion-1",
-"group": "1bygqg5.lion-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "หนักแน่น ปลุกใจ",
-"text": "ตอนนี้เจ้าพร้อมลงสู่ใต้ทะเลแล้ว, วิหารใต้สมุทรรออยู่",
-"ref": "lab/ref/lion.flac",
-"seed": 742
-},
-{
-"id": "1bygqg5.lion-2",
-"group": "1bygqg5.lion-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "หนักแน่น ปลุกใจ",
-"text": "ตอนนี้เจ้าพร้อมลงสู่ใต้ทะเลแล้ว, วิหารใต้สมุทรรออยู่",
-"ref": "lab/ref/lion.flac",
-"seed": 755
-},
-{
-"id": "1bygqg5.lion-3",
-"group": "1bygqg5.lion-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "หนักแน่น ปลุกใจ",
-"text": "ตอนนี้เจ้าพร้อมลงสู่ใต้ทะเลแล้ว, วิหารใต้สมุทรรออยู่",
-"ref": "lab/ref/lion.flac",
-"seed": 768
-},
-{
-"id": "1bygqg5.king-1",
-"group": "1bygqg5.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "หนักแน่น ปลุกใจ",
-"text": "ตอนนี้เจ้าพร้อมลงสู่ใต้ทะเลแล้ว, วิหารใต้สมุทรรออยู่",
-"ref": "lab/ref/king.flac",
-"seed": 742
-},
-{
-"id": "1bygqg5.king-2",
-"group": "1bygqg5.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "หนักแน่น ปลุกใจ",
-"text": "ตอนนี้เจ้าพร้อมลงสู่ใต้ทะเลแล้ว, วิหารใต้สมุทรรออยู่",
-"ref": "lab/ref/king.flac",
-"seed": 755
-},
-{
-"id": "1bygqg5.king-3",
-"group": "1bygqg5.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "หนักแน่น ปลุกใจ",
-"text": "ตอนนี้เจ้าพร้อมลงสู่ใต้ทะเลแล้ว, วิหารใต้สมุทรรออยู่",
-"ref": "lab/ref/king.flac",
-"seed": 768
-},
-{
-"id": "1ejnpxu.lion-1",
-"group": "1ejnpxu.lion-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้า เห็นใจ จริงจัง",
-"text": "นครวารีเคยจมอยู่ใต้ทะเล อสรพิษแห่งสมุทรคือผู้พิทักษ์เมืองเก่า แต่ตอนนี้เศษเงาบิดเบือนมันจนคลั่ง ลงไปในวิหาร คืนความสงบให้ทะเล",
-"ref": "lab/ref/lion.flac",
-"seed": 835
-},
-{
-"id": "1ejnpxu.lion-2",
-"group": "1ejnpxu.lion-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้า เห็นใจ จริงจัง",
-"text": "นครวารีเคยจมอยู่ใต้ทะเล อสรพิษแห่งสมุทรคือผู้พิทักษ์เมืองเก่า แต่ตอนนี้เศษเงาบิดเบือนมันจนคลั่ง ลงไปในวิหาร คืนความสงบให้ทะเล",
-"ref": "lab/ref/lion.flac",
-"seed": 848
-},
-{
-"id": "1ejnpxu.lion-3",
-"group": "1ejnpxu.lion-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้า เห็นใจ จริงจัง",
-"text": "นครวารีเคยจมอยู่ใต้ทะเล อสรพิษแห่งสมุทรคือผู้พิทักษ์เมืองเก่า แต่ตอนนี้เศษเงาบิดเบือนมันจนคลั่ง ลงไปในวิหาร คืนความสงบให้ทะเล",
-"ref": "lab/ref/lion.flac",
-"seed": 861
-},
-{
-"id": "1ejnpxu.king-1",
-"group": "1ejnpxu.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้า เห็นใจ จริงจัง",
-"text": "นครวารีเคยจมอยู่ใต้ทะเล อสรพิษแห่งสมุทรคือผู้พิทักษ์เมืองเก่า แต่ตอนนี้เศษเงาบิดเบือนมันจนคลั่ง ลงไปในวิหาร คืนความสงบให้ทะเล",
-"ref": "lab/ref/king.flac",
-"seed": 835
-},
-{
-"id": "1ejnpxu.king-2",
-"group": "1ejnpxu.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้า เห็นใจ จริงจัง",
-"text": "นครวารีเคยจมอยู่ใต้ทะเล อสรพิษแห่งสมุทรคือผู้พิทักษ์เมืองเก่า แต่ตอนนี้เศษเงาบิดเบือนมันจนคลั่ง ลงไปในวิหาร คืนความสงบให้ทะเล",
-"ref": "lab/ref/king.flac",
-"seed": 848
-},
-{
-"id": "1ejnpxu.king-3",
-"group": "1ejnpxu.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้า เห็นใจ จริงจัง",
-"text": "นครวารีเคยจมอยู่ใต้ทะเล อสรพิษแห่งสมุทรคือผู้พิทักษ์เมืองเก่า แต่ตอนนี้เศษเงาบิดเบือนมันจนคลั่ง ลงไปในวิหาร คืนความสงบให้ทะเล",
-"ref": "lab/ref/king.flac",
-"seed": 861
-},
-{
-"id": "v52caw.lion-1",
-"group": "v52caw.lion-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งใจ มีความสุข",
-"text": "คลื่นสงบลงแล้ว เรือประมงกลับออกทะเลได้อีกครั้ง",
-"ref": "lab/ref/lion.flac",
-"seed": 491
-},
-{
-"id": "v52caw.lion-2",
-"group": "v52caw.lion-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งใจ มีความสุข",
-"text": "คลื่นสงบลงแล้ว เรือประมงกลับออกทะเลได้อีกครั้ง",
-"ref": "lab/ref/lion.flac",
-"seed": 504
-},
-{
-"id": "v52caw.lion-3",
-"group": "v52caw.lion-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งใจ มีความสุข",
-"text": "คลื่นสงบลงแล้ว เรือประมงกลับออกทะเลได้อีกครั้ง",
-"ref": "lab/ref/lion.flac",
-"seed": 517
-},
-{
-"id": "v52caw.king-1",
-"group": "v52caw.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งใจ มีความสุข",
-"text": "คลื่นสงบลงแล้ว เรือประมงกลับออกทะเลได้อีกครั้ง",
-"ref": "lab/ref/king.flac",
-"seed": 491
-},
-{
-"id": "v52caw.king-2",
-"group": "v52caw.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งใจ มีความสุข",
-"text": "คลื่นสงบลงแล้ว เรือประมงกลับออกทะเลได้อีกครั้ง",
-"ref": "lab/ref/king.flac",
-"seed": 504
-},
-{
-"id": "v52caw.king-3",
-"group": "v52caw.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งใจ มีความสุข",
-"text": "คลื่นสงบลงแล้ว เรือประมงกลับออกทะเลได้อีกครั้ง",
-"ref": "lab/ref/king.flac",
-"seed": 517
-},
-{
-"id": "163y5m5.lion-1",
-"group": "163y5m5.lion-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ลุ้นระทึก เร่งเร้า",
-"text": "เศษเงาชิ้นสุดท้ายหนีขึ้นไปบนฟ้า… สู่หอดาราร่วง",
-"ref": "lab/ref/lion.flac",
-"seed": 531
-},
-{
-"id": "163y5m5.lion-2",
-"group": "163y5m5.lion-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ลุ้นระทึก เร่งเร้า",
-"text": "เศษเงาชิ้นสุดท้ายหนีขึ้นไปบนฟ้า… สู่หอดาราร่วง",
-"ref": "lab/ref/lion.flac",
-"seed": 544
-},
-{
-"id": "163y5m5.lion-3",
-"group": "163y5m5.lion-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ลุ้นระทึก เร่งเร้า",
-"text": "เศษเงาชิ้นสุดท้ายหนีขึ้นไปบนฟ้า… สู่หอดาราร่วง",
-"ref": "lab/ref/lion.flac",
-"seed": 557
-},
-{
-"id": "163y5m5.king-1",
-"group": "163y5m5.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ลุ้นระทึก เร่งเร้า",
-"text": "เศษเงาชิ้นสุดท้ายหนีขึ้นไปบนฟ้า… สู่หอดาราร่วง",
-"ref": "lab/ref/king.flac",
-"seed": 531
-},
-{
-"id": "163y5m5.king-2",
-"group": "163y5m5.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ลุ้นระทึก เร่งเร้า",
-"text": "เศษเงาชิ้นสุดท้ายหนีขึ้นไปบนฟ้า… สู่หอดาราร่วง",
-"ref": "lab/ref/king.flac",
-"seed": 544
-},
-{
-"id": "163y5m5.king-3",
-"group": "163y5m5.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ลุ้นระทึก เร่งเร้า",
-"text": "เศษเงาชิ้นสุดท้ายหนีขึ้นไปบนฟ้า… สู่หอดาราร่วง",
-"ref": "lab/ref/king.flac",
-"seed": 557
-},
-{
-"id": "53ut05.lion-1",
-"group": "53ut05.lion-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "น่าสะพรึง ยิ่งใหญ่ ปลุกใจ",
-"text": "เทพดาราร่วงคือดาวที่ตกลงมาเมื่อพันปีก่อน เศษเงาสุดท้ายเข้าสิงมัน ถ้ามันตื่นเต็มที่ ท้องฟ้าทั้งผืนจะดับมืด, นี่คือศึกใหญ่ที่สุดของนครวารี",
-"ref": "lab/ref/lion.flac",
-"seed": 649
-},
-{
-"id": "53ut05.lion-2",
-"group": "53ut05.lion-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "น่าสะพรึง ยิ่งใหญ่ ปลุกใจ",
-"text": "เทพดาราร่วงคือดาวที่ตกลงมาเมื่อพันปีก่อน เศษเงาสุดท้ายเข้าสิงมัน ถ้ามันตื่นเต็มที่ ท้องฟ้าทั้งผืนจะดับมืด, นี่คือศึกใหญ่ที่สุดของนครวารี",
-"ref": "lab/ref/lion.flac",
-"seed": 662
-},
-{
-"id": "53ut05.lion-3",
-"group": "53ut05.lion-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "น่าสะพรึง ยิ่งใหญ่ ปลุกใจ",
-"text": "เทพดาราร่วงคือดาวที่ตกลงมาเมื่อพันปีก่อน เศษเงาสุดท้ายเข้าสิงมัน ถ้ามันตื่นเต็มที่ ท้องฟ้าทั้งผืนจะดับมืด, นี่คือศึกใหญ่ที่สุดของนครวารี",
-"ref": "lab/ref/lion.flac",
-"seed": 675
-},
-{
-"id": "53ut05.king-1",
-"group": "53ut05.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "น่าสะพรึง ยิ่งใหญ่ ปลุกใจ",
-"text": "เทพดาราร่วงคือดาวที่ตกลงมาเมื่อพันปีก่อน เศษเงาสุดท้ายเข้าสิงมัน ถ้ามันตื่นเต็มที่ ท้องฟ้าทั้งผืนจะดับมืด, นี่คือศึกใหญ่ที่สุดของนครวารี",
-"ref": "lab/ref/king.flac",
-"seed": 649
-},
-{
-"id": "53ut05.king-2",
-"group": "53ut05.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "น่าสะพรึง ยิ่งใหญ่ ปลุกใจ",
-"text": "เทพดาราร่วงคือดาวที่ตกลงมาเมื่อพันปีก่อน เศษเงาสุดท้ายเข้าสิงมัน ถ้ามันตื่นเต็มที่ ท้องฟ้าทั้งผืนจะดับมืด, นี่คือศึกใหญ่ที่สุดของนครวารี",
-"ref": "lab/ref/king.flac",
-"seed": 662
-},
-{
-"id": "53ut05.king-3",
-"group": "53ut05.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "น่าสะพรึง ยิ่งใหญ่ ปลุกใจ",
-"text": "เทพดาราร่วงคือดาวที่ตกลงมาเมื่อพันปีก่อน เศษเงาสุดท้ายเข้าสิงมัน ถ้ามันตื่นเต็มที่ ท้องฟ้าทั้งผืนจะดับมืด, นี่คือศึกใหญ่ที่สุดของนครวารี",
-"ref": "lab/ref/king.flac",
-"seed": 675
-},
-{
-"id": "1uji4kc.lion-1",
-"group": "1uji4kc.lion-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดีใจสุดๆ ตะโกนก้อง",
-"text": "ดวงดาวกลับมาส่องสว่างเหนือนครวารี! เงาทั้งห้าสลายไปหมดแล้ว",
-"ref": "lab/ref/lion.flac",
-"seed": 414
-},
-{
-"id": "1uji4kc.lion-2",
-"group": "1uji4kc.lion-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดีใจสุดๆ ตะโกนก้อง",
-"text": "ดวงดาวกลับมาส่องสว่างเหนือนครวารี! เงาทั้งห้าสลายไปหมดแล้ว",
-"ref": "lab/ref/lion.flac",
-"seed": 427
-},
-{
-"id": "1uji4kc.lion-3",
-"group": "1uji4kc.lion-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดีใจสุดๆ ตะโกนก้อง",
-"text": "ดวงดาวกลับมาส่องสว่างเหนือนครวารี! เงาทั้งห้าสลายไปหมดแล้ว",
-"ref": "lab/ref/lion.flac",
-"seed": 440
-},
-{
-"id": "1uji4kc.king-1",
-"group": "1uji4kc.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดีใจสุดๆ ตะโกนก้อง",
-"text": "ดวงดาวกลับมาส่องสว่างเหนือนครวารี! เงาทั้งห้าสลายไปหมดแล้ว",
-"ref": "lab/ref/king.flac",
-"seed": 414
-},
-{
-"id": "1uji4kc.king-2",
-"group": "1uji4kc.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดีใจสุดๆ ตะโกนก้อง",
-"text": "ดวงดาวกลับมาส่องสว่างเหนือนครวารี! เงาทั้งห้าสลายไปหมดแล้ว",
-"ref": "lab/ref/king.flac",
-"seed": 427
-},
-{
-"id": "1uji4kc.king-3",
-"group": "1uji4kc.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดีใจสุดๆ ตะโกนก้อง",
-"text": "ดวงดาวกลับมาส่องสว่างเหนือนครวารี! เงาทั้งห้าสลายไปหมดแล้ว",
-"ref": "lab/ref/king.flac",
-"seed": 440
-},
-{
-"id": "1fq34sv.lion-1",
-"group": "1fq34sv.lion-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง ท้าทาย",
-"text": "เหลือเพียงสิ่งเดียว, จงฝึกฝนจนถึงขีดสุดของมนุษย์",
-"ref": "lab/ref/lion.flac",
-"seed": 878
-},
-{
-"id": "1fq34sv.lion-2",
-"group": "1fq34sv.lion-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง ท้าทาย",
-"text": "เหลือเพียงสิ่งเดียว, จงฝึกฝนจนถึงขีดสุดของมนุษย์",
-"ref": "lab/ref/lion.flac",
-"seed": 891
-},
-{
-"id": "1fq34sv.lion-3",
-"group": "1fq34sv.lion-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง ท้าทาย",
-"text": "เหลือเพียงสิ่งเดียว, จงฝึกฝนจนถึงขีดสุดของมนุษย์",
-"ref": "lab/ref/lion.flac",
-"seed": 904
-},
-{
-"id": "1fq34sv.king-1",
-"group": "1fq34sv.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง ท้าทาย",
-"text": "เหลือเพียงสิ่งเดียว, จงฝึกฝนจนถึงขีดสุดของมนุษย์",
-"ref": "lab/ref/king.flac",
-"seed": 878
-},
-{
-"id": "1fq34sv.king-2",
-"group": "1fq34sv.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง ท้าทาย",
-"text": "เหลือเพียงสิ่งเดียว, จงฝึกฝนจนถึงขีดสุดของมนุษย์",
-"ref": "lab/ref/king.flac",
-"seed": 891
-},
-{
-"id": "1fq34sv.king-3",
-"group": "1fq34sv.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง ท้าทาย",
-"text": "เหลือเพียงสิ่งเดียว, จงฝึกฝนจนถึงขีดสุดของมนุษย์",
-"ref": "lab/ref/king.flac",
-"seed": 904
-},
-{
-"id": "1x98g05.lion-1",
-"group": "1x98g05.lion-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ท้าทาย ยกย่อง",
-"text": "ไม่มีผู้ใดในแผ่นดินเคยไปถึงระดับสองร้อย จงฟาร์มดันเจี้ยนนครวารีต่อไป แล้วกลับมาหาข้าเมื่อเจ้ากลายเป็นตำนาน",
-"ref": "lab/ref/lion.flac",
-"seed": 512
-},
-{
-"id": "1x98g05.lion-2",
-"group": "1x98g05.lion-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ท้าทาย ยกย่อง",
-"text": "ไม่มีผู้ใดในแผ่นดินเคยไปถึงระดับสองร้อย จงฟาร์มดันเจี้ยนนครวารีต่อไป แล้วกลับมาหาข้าเมื่อเจ้ากลายเป็นตำนาน",
-"ref": "lab/ref/lion.flac",
-"seed": 525
-},
-{
-"id": "1x98g05.lion-3",
-"group": "1x98g05.lion-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ท้าทาย ยกย่อง",
-"text": "ไม่มีผู้ใดในแผ่นดินเคยไปถึงระดับสองร้อย จงฟาร์มดันเจี้ยนนครวารีต่อไป แล้วกลับมาหาข้าเมื่อเจ้ากลายเป็นตำนาน",
-"ref": "lab/ref/lion.flac",
-"seed": 538
-},
-{
-"id": "1x98g05.king-1",
-"group": "1x98g05.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ท้าทาย ยกย่อง",
-"text": "ไม่มีผู้ใดในแผ่นดินเคยไปถึงระดับสองร้อย จงฟาร์มดันเจี้ยนนครวารีต่อไป แล้วกลับมาหาข้าเมื่อเจ้ากลายเป็นตำนาน",
-"ref": "lab/ref/king.flac",
-"seed": 512
-},
-{
-"id": "1x98g05.king-2",
-"group": "1x98g05.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ท้าทาย ยกย่อง",
-"text": "ไม่มีผู้ใดในแผ่นดินเคยไปถึงระดับสองร้อย จงฟาร์มดันเจี้ยนนครวารีต่อไป แล้วกลับมาหาข้าเมื่อเจ้ากลายเป็นตำนาน",
-"ref": "lab/ref/king.flac",
-"seed": 525
-},
-{
-"id": "1x98g05.king-3",
-"group": "1x98g05.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ท้าทาย ยกย่อง",
-"text": "ไม่มีผู้ใดในแผ่นดินเคยไปถึงระดับสองร้อย จงฟาร์มดันเจี้ยนนครวารีต่อไป แล้วกลับมาหาข้าเมื่อเจ้ากลายเป็นตำนาน",
-"ref": "lab/ref/king.flac",
-"seed": 538
-},
-{
-"id": "1vjkmqv.lion-1",
-"group": "1vjkmqv.lion-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตะโกนยกย่อง ภูมิใจที่สุด",
-"text": "เจ้าคือผู้กล้าระดับสองร้อยคนแรก! ข้า ไลอ้อส ขอมอบฉายา ตำนานแห่งนครวารี",
-"ref": "lab/ref/lion.flac",
-"seed": 450
-},
-{
-"id": "1vjkmqv.lion-2",
-"group": "1vjkmqv.lion-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตะโกนยกย่อง ภูมิใจที่สุด",
-"text": "เจ้าคือผู้กล้าระดับสองร้อยคนแรก! ข้า ไลอ้อส ขอมอบฉายา ตำนานแห่งนครวารี",
-"ref": "lab/ref/lion.flac",
-"seed": 463
-},
-{
-"id": "1vjkmqv.lion-3",
-"group": "1vjkmqv.lion-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตะโกนยกย่อง ภูมิใจที่สุด",
-"text": "เจ้าคือผู้กล้าระดับสองร้อยคนแรก! ข้า ไลอ้อส ขอมอบฉายา ตำนานแห่งนครวารี",
-"ref": "lab/ref/lion.flac",
-"seed": 476
-},
-{
-"id": "j0mxmm.lion-1",
-"group": "j0mxmm.lion-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ครุ่นคิด ชวนฝัน",
-"text": "ทะเลกว้างใหญ่กว่าที่เราคิด… ได้ยินว่ามีแผ่นดินใหม่รอเจ้าอยู่อีกฟาก",
-"ref": "lab/ref/lion.flac",
-"seed": 731
-},
-{
-"id": "j0mxmm.lion-2",
-"group": "j0mxmm.lion-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ครุ่นคิด ชวนฝัน",
-"text": "ทะเลกว้างใหญ่กว่าที่เราคิด… ได้ยินว่ามีแผ่นดินใหม่รอเจ้าอยู่อีกฟาก",
-"ref": "lab/ref/lion.flac",
-"seed": 744
-},
-{
-"id": "j0mxmm.lion-3",
-"group": "j0mxmm.lion-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ครุ่นคิด ชวนฝัน",
-"text": "ทะเลกว้างใหญ่กว่าที่เราคิด… ได้ยินว่ามีแผ่นดินใหม่รอเจ้าอยู่อีกฟาก",
-"ref": "lab/ref/lion.flac",
-"seed": 757
-},
-{
-"id": "j0mxmm.king-1",
-"group": "j0mxmm.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ครุ่นคิด ชวนฝัน",
-"text": "ทะเลกว้างใหญ่กว่าที่เราคิด… ได้ยินว่ามีแผ่นดินใหม่รอเจ้าอยู่อีกฟาก",
-"ref": "lab/ref/king.flac",
-"seed": 731
-},
-{
-"id": "j0mxmm.king-2",
-"group": "j0mxmm.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ครุ่นคิด ชวนฝัน",
-"text": "ทะเลกว้างใหญ่กว่าที่เราคิด… ได้ยินว่ามีแผ่นดินใหม่รอเจ้าอยู่อีกฟาก",
-"ref": "lab/ref/king.flac",
-"seed": 744
-},
-{
-"id": "j0mxmm.king-3",
-"group": "j0mxmm.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ครุ่นคิด ชวนฝัน",
-"text": "ทะเลกว้างใหญ่กว่าที่เราคิด… ได้ยินว่ามีแผ่นดินใหม่รอเจ้าอยู่อีกฟาก",
-"ref": "lab/ref/king.flac",
-"seed": 757
-},
-{
-"id": "31cr2r.king-1",
-"group": "31cr2r.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "อบอุ่น ผ่อนคลาย มีความสุข",
-"text": "เอลโดเรียสงบสุขแล้ว เจ้าจะสำรวจ ตีบวก ตกแต่งบ้าน หรือท้าดันเจี้ยนต่อก็ได้ตามใจ, ประตูปราสาทเปิดต้อนรับเจ้าเสมอ",
-"ref": "lab/ref/king.flac",
-"seed": 958
-},
-{
-"id": "31cr2r.king-2",
-"group": "31cr2r.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "อบอุ่น ผ่อนคลาย มีความสุข",
-"text": "เอลโดเรียสงบสุขแล้ว เจ้าจะสำรวจ ตีบวก ตกแต่งบ้าน หรือท้าดันเจี้ยนต่อก็ได้ตามใจ, ประตูปราสาทเปิดต้อนรับเจ้าเสมอ",
-"ref": "lab/ref/king.flac",
-"seed": 971
-},
-{
-"id": "31cr2r.king-3",
-"group": "31cr2r.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "อบอุ่น ผ่อนคลาย มีความสุข",
-"text": "เอลโดเรียสงบสุขแล้ว เจ้าจะสำรวจ ตีบวก ตกแต่งบ้าน หรือท้าดันเจี้ยนต่อก็ได้ตามใจ, ประตูปราสาทเปิดต้อนรับเจ้าเสมอ",
-"ref": "lab/ref/king.flac",
-"seed": 984
-},
-{
-"id": "1j7n92x.king-1",
-"group": "1j7n92x.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "อบอุ่น มั่นใจ",
-"text": "ข้าเชื่อมั่นในตัวเจ้า",
-"ref": "lab/ref/king.flac",
-"seed": 1003
-},
-{
-"id": "1j7n92x.king-2",
-"group": "1j7n92x.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "อบอุ่น มั่นใจ",
-"text": "ข้าเชื่อมั่นในตัวเจ้า",
-"ref": "lab/ref/king.flac",
-"seed": 1016
-},
-{
-"id": "1j7n92x.king-3",
-"group": "1j7n92x.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "อบอุ่น มั่นใจ",
-"text": "ข้าเชื่อมั่นในตัวเจ้า",
-"ref": "lab/ref/king.flac",
-"seed": 1029
-},
-{
-"id": "itis78.king-1",
-"group": "itis78.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เป็นห่วง จริงจัง",
-"text": "อย่าประมาทนะ ผู้กล้า",
-"ref": "lab/ref/king.flac",
-"seed": 475
-},
-{
-"id": "itis78.king-2",
-"group": "itis78.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เป็นห่วง จริงจัง",
-"text": "อย่าประมาทนะ ผู้กล้า",
-"ref": "lab/ref/king.flac",
-"seed": 488
-},
-{
-"id": "itis78.king-3",
-"group": "itis78.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เป็นห่วง จริงจัง",
-"text": "อย่าประมาทนะ ผู้กล้า",
-"ref": "lab/ref/king.flac",
-"seed": 501
-},
-{
-"id": "1nnxyhj.king-1",
-"group": "1nnxyhj.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "หนักแน่น เมตตา",
-"text": "กลับมาเมื่อสำเร็จแล้ว",
-"ref": "lab/ref/king.flac",
-"seed": 166
-},
-{
-"id": "1nnxyhj.king-2",
-"group": "1nnxyhj.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "หนักแน่น เมตตา",
-"text": "กลับมาเมื่อสำเร็จแล้ว",
-"ref": "lab/ref/king.flac",
-"seed": 179
-},
-{
-"id": "1nnxyhj.king-3",
-"group": "1nnxyhj.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "หนักแน่น เมตตา",
-"text": "กลับมาเมื่อสำเร็จแล้ว",
-"ref": "lab/ref/king.flac",
-"seed": 192
-},
-{
-"id": "3efuda.king-1",
-"group": "3efuda.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ซาบซึ้งใจ อบอุ่น",
-"text": "เอลโดเรียสงบสุขได้เพราะเจ้า ผู้กล้า",
-"ref": "lab/ref/king.flac",
-"seed": 432
-},
-{
-"id": "3efuda.king-2",
-"group": "3efuda.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ซาบซึ้งใจ อบอุ่น",
-"text": "เอลโดเรียสงบสุขได้เพราะเจ้า ผู้กล้า",
-"ref": "lab/ref/king.flac",
-"seed": 445
-},
-{
-"id": "3efuda.king-3",
-"group": "3efuda.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ซาบซึ้งใจ อบอุ่น",
-"text": "เอลโดเรียสงบสุขได้เพราะเจ้า ผู้กล้า",
-"ref": "lab/ref/king.flac",
-"seed": 458
-},
-{
-"id": "r0qspf.king-1",
-"group": "r0qspf.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ทึ่ง ชื่นชม",
-"text": "ข้าได้ยินว่าเจ้ายังท้าทายห้วงลึกอยู่เสมอ",
-"ref": "lab/ref/king.flac",
-"seed": 136
-},
-{
-"id": "r0qspf.king-2",
-"group": "r0qspf.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ทึ่ง ชื่นชม",
-"text": "ข้าได้ยินว่าเจ้ายังท้าทายห้วงลึกอยู่เสมอ",
-"ref": "lab/ref/king.flac",
-"seed": 149
-},
-{
-"id": "r0qspf.king-3",
-"group": "r0qspf.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ทึ่ง ชื่นชม",
-"text": "ข้าได้ยินว่าเจ้ายังท้าทายห้วงลึกอยู่เสมอ",
-"ref": "lab/ref/king.flac",
-"seed": 162
-},
-{
-"id": "8j2dg6.king-1",
-"group": "8j2dg6.king-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "อบอุ่น ใจดี",
-"text": "ประตูปราสาทเปิดต้อนรับเจ้าเสมอ",
-"ref": "lab/ref/king.flac",
-"seed": 100
-},
-{
-"id": "8j2dg6.king-2",
-"group": "8j2dg6.king-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "อบอุ่น ใจดี",
-"text": "ประตูปราสาทเปิดต้อนรับเจ้าเสมอ",
-"ref": "lab/ref/king.flac",
-"seed": 113
-},
-{
-"id": "8j2dg6.king-3",
-"group": "8j2dg6.king-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "อบอุ่น ใจดี",
-"text": "ประตูปราสาทเปิดต้อนรับเจ้าเสมอ",
-"ref": "lab/ref/king.flac",
-"seed": 126
-},
-{
-"id": "1gov1qy.narr-1",
-"group": "1gov1qy.narr-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เล่านิทานโบราณ อบอุ่น ลึกลับ พูดช้าๆ",
-"text": "กาลครั้งหนึ่ง… อาณาจักรเอลโดเรียสงบสุขภายใต้แสงของ ผลึกอรุณ ที่ประดิษฐานอยู่ใต้ปราสาท",
-"ref": "lab/ref/narr.flac",
-"seed": 912
-},
-{
-"id": "1gov1qy.narr-2",
-"group": "1gov1qy.narr-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เล่านิทานโบราณ อบอุ่น ลึกลับ พูดช้าๆ",
-"text": "กาลครั้งหนึ่ง… อาณาจักรเอลโดเรียสงบสุขภายใต้แสงของ ผลึกอรุณ ที่ประดิษฐานอยู่ใต้ปราสาท",
-"ref": "lab/ref/narr.flac",
-"seed": 925
-},
-{
-"id": "1gov1qy.narr-3",
-"group": "1gov1qy.narr-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เล่านิทานโบราณ อบอุ่น ลึกลับ พูดช้าๆ",
-"text": "กาลครั้งหนึ่ง… อาณาจักรเอลโดเรียสงบสุขภายใต้แสงของ ผลึกอรุณ ที่ประดิษฐานอยู่ใต้ปราสาท",
-"ref": "lab/ref/narr.flac",
-"seed": 938
-},
-{
-"id": "15opb4u.narr-1",
-"group": "15opb4u.narr-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "น่ากลัว ลึกลับ ตึงเครียด",
-"text": "แต่ในคืนเดือนดับ เงามืดจากห้วงลึกใต้พิภพได้ทำลายผลึก, เศษผลึกทั้งห้ากระเด็นไปตกในเหมืองทั้งห้าของแผ่นดิน",
-"ref": "lab/ref/narr.flac",
-"seed": 516
-},
-{
-"id": "15opb4u.narr-2",
-"group": "15opb4u.narr-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "น่ากลัว ลึกลับ ตึงเครียด",
-"text": "แต่ในคืนเดือนดับ เงามืดจากห้วงลึกใต้พิภพได้ทำลายผลึก, เศษผลึกทั้งห้ากระเด็นไปตกในเหมืองทั้งห้าของแผ่นดิน",
-"ref": "lab/ref/narr.flac",
-"seed": 529
-},
-{
-"id": "15opb4u.narr-3",
-"group": "15opb4u.narr-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "น่ากลัว ลึกลับ ตึงเครียด",
-"text": "แต่ในคืนเดือนดับ เงามืดจากห้วงลึกใต้พิภพได้ทำลายผลึก, เศษผลึกทั้งห้ากระเด็นไปตกในเหมืองทั้งห้าของแผ่นดิน",
-"ref": "lab/ref/narr.flac",
-"seed": 542
-},
-{
-"id": "yxelmt.narr-1",
-"group": "yxelmt.narr-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตื่นตระหนก อันตราย เร่งเร้า",
-"text": "สัตว์ประหลาดที่ได้รับพลังเศษผลึกเริ่มคลุ้มคลั่ง สไลม์ล้นทุ่ง และประตูดันเจี้ยนร้อยชั้นใต้ทุ่งหญ้าก็เปิดออก…",
-"ref": "lab/ref/narr.flac",
-"seed": 414
-},
-{
-"id": "yxelmt.narr-2",
-"group": "yxelmt.narr-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตื่นตระหนก อันตราย เร่งเร้า",
-"text": "สัตว์ประหลาดที่ได้รับพลังเศษผลึกเริ่มคลุ้มคลั่ง สไลม์ล้นทุ่ง และประตูดันเจี้ยนร้อยชั้นใต้ทุ่งหญ้าก็เปิดออก…",
-"ref": "lab/ref/narr.flac",
-"seed": 427
-},
-{
-"id": "yxelmt.narr-3",
-"group": "yxelmt.narr-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตื่นตระหนก อันตราย เร่งเร้า",
-"text": "สัตว์ประหลาดที่ได้รับพลังเศษผลึกเริ่มคลุ้มคลั่ง สไลม์ล้นทุ่ง และประตูดันเจี้ยนร้อยชั้นใต้ทุ่งหญ้าก็เปิดออก…",
-"ref": "lab/ref/narr.flac",
-"seed": 440
-},
-{
-"id": "7hmwaq.narr-1",
-"group": "7hmwaq.narr-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ลึกลับ เสียงเบา น่าขนลุก",
-"text": "เจ้า… ผู้ตื่นขึ้นในวิหารแห่งแสงโดยไร้ความทรงจำ คือผู้ที่เทพธิดาเลือก",
-"ref": "lab/ref/narr.flac",
-"seed": 746
-},
-{
-"id": "7hmwaq.narr-2",
-"group": "7hmwaq.narr-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ลึกลับ เสียงเบา น่าขนลุก",
-"text": "เจ้า… ผู้ตื่นขึ้นในวิหารแห่งแสงโดยไร้ความทรงจำ คือผู้ที่เทพธิดาเลือก",
-"ref": "lab/ref/narr.flac",
-"seed": 759
-},
-{
-"id": "7hmwaq.narr-3",
-"group": "7hmwaq.narr-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ลึกลับ เสียงเบา น่าขนลุก",
-"text": "เจ้า… ผู้ตื่นขึ้นในวิหารแห่งแสงโดยไร้ความทรงจำ คือผู้ที่เทพธิดาเลือก",
-"ref": "lab/ref/narr.flac",
-"seed": 772
-},
-{
-"id": "1bzmp74.narr-1",
-"group": "1bzmp74.narr-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ยิ่งใหญ่ ปลุกใจ",
-"text": "จงไปเข้าเฝ้า พระราชาอัลดริค ที่ปราสาทกลางเมือง, ตำนานของเจ้าเริ่มต้นที่นี่",
-"ref": "lab/ref/narr.flac",
-"seed": 743
-},
-{
-"id": "1bzmp74.narr-2",
-"group": "1bzmp74.narr-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ยิ่งใหญ่ ปลุกใจ",
-"text": "จงไปเข้าเฝ้า พระราชาอัลดริค ที่ปราสาทกลางเมือง, ตำนานของเจ้าเริ่มต้นที่นี่",
-"ref": "lab/ref/narr.flac",
-"seed": 756
-},
-{
-"id": "1bzmp74.narr-3",
-"group": "1bzmp74.narr-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ยิ่งใหญ่ ปลุกใจ",
-"text": "จงไปเข้าเฝ้า พระราชาอัลดริค ที่ปราสาทกลางเมือง, ตำนานของเจ้าเริ่มต้นที่นี่",
-"ref": "lab/ref/narr.flac",
-"seed": 769
-},
-{
-"id": "1lytpq0.narr-1",
-"group": "1lytpq0.narr-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ปลื้มปีติ ยิ่งใหญ่ สว่างไสว",
-"text": "เศษผลึกทั้งห้ากลับมารวมเป็นหนึ่ง แสงอรุณสาดส่องทั่วเอลโดเรียอีกครั้ง",
-"ref": "lab/ref/narr.flac",
-"seed": 105
-},
-{
-"id": "1lytpq0.narr-2",
-"group": "1lytpq0.narr-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ปลื้มปีติ ยิ่งใหญ่ สว่างไสว",
-"text": "เศษผลึกทั้งห้ากลับมารวมเป็นหนึ่ง แสงอรุณสาดส่องทั่วเอลโดเรียอีกครั้ง",
-"ref": "lab/ref/narr.flac",
-"seed": 118
-},
-{
-"id": "1lytpq0.narr-3",
-"group": "1lytpq0.narr-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ปลื้มปีติ ยิ่งใหญ่ สว่างไสว",
-"text": "เศษผลึกทั้งห้ากลับมารวมเป็นหนึ่ง แสงอรุณสาดส่องทั่วเอลโดเรียอีกครั้ง",
-"ref": "lab/ref/narr.flac",
-"seed": 131
-},
-{
-"id": "16eq5fl.narr-1",
-"group": "16eq5fl.narr-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งใจ แล้วทิ้งท้ายน่ากลัว",
-"text": "เงาแห่งห้วงลึกที่ชั้นร้อยถูกผนึกกลับคืน… อย่างน้อยก็ในตอนนี้",
-"ref": "lab/ref/narr.flac",
-"seed": 542
-},
-{
-"id": "16eq5fl.narr-2",
-"group": "16eq5fl.narr-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งใจ แล้วทิ้งท้ายน่ากลัว",
-"text": "เงาแห่งห้วงลึกที่ชั้นร้อยถูกผนึกกลับคืน… อย่างน้อยก็ในตอนนี้",
-"ref": "lab/ref/narr.flac",
-"seed": 555
-},
-{
-"id": "16eq5fl.narr-3",
-"group": "16eq5fl.narr-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งใจ แล้วทิ้งท้ายน่ากลัว",
-"text": "เงาแห่งห้วงลึกที่ชั้นร้อยถูกผนึกกลับคืน… อย่างน้อยก็ในตอนนี้",
-"ref": "lab/ref/narr.flac",
-"seed": 568
-},
-{
-"id": "1wen4d3.narr-1",
-"group": "1wen4d3.narr-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ยกย่อง ภูมิใจ",
-"text": "ชื่อของเจ้าถูกจารึกไว้ในหอประวัติศาสตร์, ผู้กล้าแห่งเอลโดเรีย",
-"ref": "lab/ref/narr.flac",
-"seed": 481
-},
-{
-"id": "1wen4d3.narr-2",
-"group": "1wen4d3.narr-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ยกย่อง ภูมิใจ",
-"text": "ชื่อของเจ้าถูกจารึกไว้ในหอประวัติศาสตร์, ผู้กล้าแห่งเอลโดเรีย",
-"ref": "lab/ref/narr.flac",
-"seed": 494
-},
-{
-"id": "1wen4d3.narr-3",
-"group": "1wen4d3.narr-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ยกย่อง ภูมิใจ",
-"text": "ชื่อของเจ้าถูกจารึกไว้ในหอประวัติศาสตร์, ผู้กล้าแห่งเอลโดเรีย",
-"ref": "lab/ref/narr.flac",
-"seed": 507
-},
-{
-"id": "a5eyor.narr-1",
-"group": "a5eyor.narr-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ชวนตื่นเต้น มีความหวัง",
-"text": "แต่การผจญภัยไม่มีวันจบ… ดันเจี้ยน เควสกิลด์ และศัตรูที่แข็งแกร่งขึ้นยังรอเจ้าอยู่",
-"ref": "lab/ref/narr.flac",
-"seed": 206
-},
-{
-"id": "a5eyor.narr-2",
-"group": "a5eyor.narr-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ชวนตื่นเต้น มีความหวัง",
-"text": "แต่การผจญภัยไม่มีวันจบ… ดันเจี้ยน เควสกิลด์ และศัตรูที่แข็งแกร่งขึ้นยังรอเจ้าอยู่",
-"ref": "lab/ref/narr.flac",
-"seed": 219
-},
-{
-"id": "a5eyor.narr-3",
-"group": "a5eyor.narr-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ชวนตื่นเต้น มีความหวัง",
-"text": "แต่การผจญภัยไม่มีวันจบ… ดันเจี้ยน เควสกิลด์ และศัตรูที่แข็งแกร่งขึ้นยังรอเจ้าอยู่",
-"ref": "lab/ref/narr.flac",
-"seed": 232
-},
-{
-"id": "1tiz88g.bruno-1",
-"group": "1tiz88g.bruno-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ร้อนใจ ขอร้อง คล่องแคล่ว",
-"text": "ช่วงนี้ยาขายดี เจลสไลม์ไม่พอทำยาเลย ช่วยหามาให้หน่อยสิ",
-"ref": "lab/ref/bruno.flac",
-"seed": 377
-},
-{
-"id": "1tiz88g.bruno-2",
-"group": "1tiz88g.bruno-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ร้อนใจ ขอร้อง คล่องแคล่ว",
-"text": "ช่วงนี้ยาขายดี เจลสไลม์ไม่พอทำยาเลย ช่วยหามาให้หน่อยสิ",
-"ref": "lab/ref/bruno.flac",
-"seed": 390
-},
-{
-"id": "1tiz88g.bruno-3",
-"group": "1tiz88g.bruno-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ร้อนใจ ขอร้อง คล่องแคล่ว",
-"text": "ช่วงนี้ยาขายดี เจลสไลม์ไม่พอทำยาเลย ช่วยหามาให้หน่อยสิ",
-"ref": "lab/ref/bruno.flac",
-"seed": 403
-},
-{
-"id": "xcqnb2.bruno-1",
-"group": "xcqnb2.bruno-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดีใจ ร่าเริง โล่งอก",
-"text": "ขอบใจมาก! นี่ค่าตอบแทน",
-"ref": "lab/ref/bruno.flac",
-"seed": 368
-},
-{
-"id": "xcqnb2.bruno-2",
-"group": "xcqnb2.bruno-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดีใจ ร่าเริง โล่งอก",
-"text": "ขอบใจมาก! นี่ค่าตอบแทน",
-"ref": "lab/ref/bruno.flac",
-"seed": 381
-},
-{
-"id": "xcqnb2.bruno-3",
-"group": "xcqnb2.bruno-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ดีใจ ร่าเริง โล่งอก",
-"text": "ขอบใจมาก! นี่ค่าตอบแทน",
-"ref": "lab/ref/bruno.flac",
-"seed": 394
-},
-{
-"id": "kr6bbl.tim-1",
-"group": "kr6bbl.tim-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้า อ้อนวอน",
-"text": "แม่ป่วยอยากกินแอปเปิ้ล… พี่ช่วยหน่อยได้ไหม",
-"ref": "lab/ref/tim.flac",
-"seed": 989
-},
-{
-"id": "kr6bbl.tim-2",
-"group": "kr6bbl.tim-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้า อ้อนวอน",
-"text": "แม่ป่วยอยากกินแอปเปิ้ล… พี่ช่วยหน่อยได้ไหม",
-"ref": "lab/ref/tim.flac",
-"seed": 1002
-},
-{
-"id": "kr6bbl.tim-3",
-"group": "kr6bbl.tim-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้า อ้อนวอน",
-"text": "แม่ป่วยอยากกินแอปเปิ้ล… พี่ช่วยหน่อยได้ไหม",
-"ref": "lab/ref/tim.flac",
-"seed": 1015
-},
-{
-"id": "114yqqu.tim-1",
-"group": "114yqqu.tim-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ร่าเริง ตื่นเต้น ดีใจอย่างเห็นได้ชัด",
-"text": "เย้! ขอบคุณนะพี่ แม่ต้องดีใจแน่ๆ",
-"ref": "lab/ref/tim.flac",
-"seed": 352
-},
-{
-"id": "114yqqu.tim-2",
-"group": "114yqqu.tim-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ร่าเริง ตื่นเต้น ดีใจอย่างเห็นได้ชัด",
-"text": "เย้! ขอบคุณนะพี่ แม่ต้องดีใจแน่ๆ",
-"ref": "lab/ref/tim.flac",
-"seed": 365
-},
-{
-"id": "114yqqu.tim-3",
-"group": "114yqqu.tim-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ร่าเริง ตื่นเต้น ดีใจอย่างเห็นได้ชัด",
-"text": "เย้! ขอบคุณนะพี่ แม่ต้องดีใจแน่ๆ",
-"ref": "lab/ref/tim.flac",
-"seed": 378
-},
-{
-"id": "19fn14z.dork-1",
-"group": "19fn14z.dork-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เสียงดังฟังชัด เป็นกันเอง",
-"text": "เตาข้าว่างอยู่ ขาดแร่เหล็กมาหลอม ช่วยขุดมาให้ที",
-"ref": "lab/ref/dork.flac",
-"seed": 651
-},
-{
-"id": "19fn14z.dork-2",
-"group": "19fn14z.dork-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เสียงดังฟังชัด เป็นกันเอง",
-"text": "เตาข้าว่างอยู่ ขาดแร่เหล็กมาหลอม ช่วยขุดมาให้ที",
-"ref": "lab/ref/dork.flac",
-"seed": 664
-},
-{
-"id": "19fn14z.dork-3",
-"group": "19fn14z.dork-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เสียงดังฟังชัด เป็นกันเอง",
-"text": "เตาข้าว่างอยู่ ขาดแร่เหล็กมาหลอม ช่วยขุดมาให้ที",
-"ref": "lab/ref/dork.flac",
-"seed": 677
-},
-{
-"id": "poi9yu.dork-1",
-"group": "poi9yu.dork-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ชอบใจ เสียงดังฟังชัด ภูมิใจ",
-"text": "แร่ดีมาก! เอาหินเสริมพลังไปใช้ตีบวกเถอะ",
-"ref": "lab/ref/dork.flac",
-"seed": 394
-},
-{
-"id": "poi9yu.dork-2",
-"group": "poi9yu.dork-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ชอบใจ เสียงดังฟังชัด ภูมิใจ",
-"text": "แร่ดีมาก! เอาหินเสริมพลังไปใช้ตีบวกเถอะ",
-"ref": "lab/ref/dork.flac",
-"seed": 407
-},
-{
-"id": "poi9yu.dork-3",
-"group": "poi9yu.dork-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ชอบใจ เสียงดังฟังชัด ภูมิใจ",
-"text": "แร่ดีมาก! เอาหินเสริมพลังไปใช้ตีบวกเถอะ",
-"ref": "lab/ref/dork.flac",
-"seed": 420
-},
-{
-"id": "thdd7w.drunk-1",
-"group": "thdd7w.drunk-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "คนเมา พูดยานคาง อ้อนๆ",
-"text": "ฮึก… อยากกินปลาดุกย่างแกล้มจัง ใครก็ได้ตกมาให้ที",
-"ref": "lab/ref/drunk.flac",
-"seed": 336
-},
-{
-"id": "thdd7w.drunk-2",
-"group": "thdd7w.drunk-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "คนเมา พูดยานคาง อ้อนๆ",
-"text": "ฮึก… อยากกินปลาดุกย่างแกล้มจัง ใครก็ได้ตกมาให้ที",
-"ref": "lab/ref/drunk.flac",
-"seed": 349
-},
-{
-"id": "thdd7w.drunk-3",
-"group": "thdd7w.drunk-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "คนเมา พูดยานคาง อ้อนๆ",
-"text": "ฮึก… อยากกินปลาดุกย่างแกล้มจัง ใครก็ได้ตกมาให้ที",
-"ref": "lab/ref/drunk.flac",
-"seed": 362
-},
-{
-"id": "1tqvae3.drunk-1",
-"group": "1tqvae3.drunk-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "คนเมาอารมณ์ดี หัวเราะ พูดยานคาง",
-"text": "อร่อยแน่นอน! เอ้า ยามานาไว้ใช้",
-"ref": "lab/ref/drunk.flac",
-"seed": 385
-},
-{
-"id": "1tqvae3.drunk-2",
-"group": "1tqvae3.drunk-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "คนเมาอารมณ์ดี หัวเราะ พูดยานคาง",
-"text": "อร่อยแน่นอน! เอ้า ยามานาไว้ใช้",
-"ref": "lab/ref/drunk.flac",
-"seed": 398
-},
-{
-"id": "1tqvae3.drunk-3",
-"group": "1tqvae3.drunk-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "คนเมาอารมณ์ดี หัวเราะ พูดยานคาง",
-"text": "อร่อยแน่นอน! เอ้า ยามานาไว้ใช้",
-"ref": "lab/ref/drunk.flac",
-"seed": 411
-},
-{
-"id": "1j51sxx.villf-1",
-"group": "1j51sxx.villf-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "กังวลใจ ร้อนรน อ้อนวอน",
-"text": "สไลม์บุกไร่ข้าทุกคืน ช่วยกำจัดสัก ยี่สิบห้า ตัวได้ไหม",
-"ref": "lab/ref/villf.flac",
-"seed": 1001
-},
-{
-"id": "1j51sxx.villf-2",
-"group": "1j51sxx.villf-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "กังวลใจ ร้อนรน อ้อนวอน",
-"text": "สไลม์บุกไร่ข้าทุกคืน ช่วยกำจัดสัก ยี่สิบห้า ตัวได้ไหม",
-"ref": "lab/ref/villf.flac",
-"seed": 1014
-},
-{
-"id": "1j51sxx.villf-3",
-"group": "1j51sxx.villf-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "กังวลใจ ร้อนรน อ้อนวอน",
-"text": "สไลม์บุกไร่ข้าทุกคืน ช่วยกำจัดสัก ยี่สิบห้า ตัวได้ไหม",
-"ref": "lab/ref/villf.flac",
-"seed": 1027
-},
-{
-"id": "zs4zqs.villf-1",
-"group": "zs4zqs.villf-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งอก ดีใจ ซาบซึ้ง",
-"text": "ไร่ข้าปลอดภัยแล้ว ขอบคุณมากผู้กล้า!",
-"ref": "lab/ref/villf.flac",
-"seed": 523
-},
-{
-"id": "zs4zqs.villf-2",
-"group": "zs4zqs.villf-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งอก ดีใจ ซาบซึ้ง",
-"text": "ไร่ข้าปลอดภัยแล้ว ขอบคุณมากผู้กล้า!",
-"ref": "lab/ref/villf.flac",
-"seed": 536
-},
-{
-"id": "zs4zqs.villf-3",
-"group": "zs4zqs.villf-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งอก ดีใจ ซาบซึ้ง",
-"text": "ไร่ข้าปลอดภัยแล้ว ขอบคุณมากผู้กล้า!",
-"ref": "lab/ref/villf.flac",
-"seed": 549
-},
-{
-"id": "voif1i.kane-1",
-"group": "voif1i.kane-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "อยากรู้อยากเห็น กระตือรือร้น",
-"text": "ข้าอยากรู้ว่าชั้นที่ สิบห้า ของดันเจี้ยนมีอะไร เล่าให้ข้าฟังทีสิ",
-"ref": "lab/ref/kane.flac",
-"seed": 194
-},
-{
-"id": "voif1i.kane-2",
-"group": "voif1i.kane-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "อยากรู้อยากเห็น กระตือรือร้น",
-"text": "ข้าอยากรู้ว่าชั้นที่ สิบห้า ของดันเจี้ยนมีอะไร เล่าให้ข้าฟังทีสิ",
-"ref": "lab/ref/kane.flac",
-"seed": 207
-},
-{
-"id": "voif1i.kane-3",
-"group": "voif1i.kane-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "อยากรู้อยากเห็น กระตือรือร้น",
-"text": "ข้าอยากรู้ว่าชั้นที่ สิบห้า ของดันเจี้ยนมีอะไร เล่าให้ข้าฟังทีสิ",
-"ref": "lab/ref/kane.flac",
-"seed": 220
-},
-{
-"id": "7y3kmh.kane-1",
-"group": "7y3kmh.kane-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตกใจ ทึ่ง ตื่นเต้นมาก",
-"text": "ไม่น่าเชื่อ! เจ้ากล้ามากจริงๆ",
-"ref": "lab/ref/kane.flac",
-"seed": 342
-},
-{
-"id": "7y3kmh.kane-2",
-"group": "7y3kmh.kane-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตกใจ ทึ่ง ตื่นเต้นมาก",
-"text": "ไม่น่าเชื่อ! เจ้ากล้ามากจริงๆ",
-"ref": "lab/ref/kane.flac",
-"seed": 355
-},
-{
-"id": "7y3kmh.kane-3",
-"group": "7y3kmh.kane-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตกใจ ทึ่ง ตื่นเต้นมาก",
-"text": "ไม่น่าเชื่อ! เจ้ากล้ามากจริงๆ",
-"ref": "lab/ref/kane.flac",
-"seed": 368
-},
-{
-"id": "1r1wk1u.guard-1",
-"group": "1r1wk1u.guard-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง รายงานด่วน",
-"text": "รายงานจากเหมืองทองแดง, ด้วงยักษ์อาละวาด ช่วยจัดการที",
-"ref": "lab/ref/guard.flac",
-"seed": 288
-},
-{
-"id": "1r1wk1u.guard-2",
-"group": "1r1wk1u.guard-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง รายงานด่วน",
-"text": "รายงานจากเหมืองทองแดง, ด้วงยักษ์อาละวาด ช่วยจัดการที",
-"ref": "lab/ref/guard.flac",
-"seed": 301
-},
-{
-"id": "1r1wk1u.guard-3",
-"group": "1r1wk1u.guard-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง รายงานด่วน",
-"text": "รายงานจากเหมืองทองแดง, ด้วงยักษ์อาละวาด ช่วยจัดการที",
-"ref": "lab/ref/guard.flac",
-"seed": 314
-},
-{
-"id": "1gq28ij.guard-1",
-"group": "1gq28ij.guard-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง หนักแน่น ภูมิใจ",
-"text": "ทางการขอขอบคุณ นี่รางวัลจากกองทัพ",
-"ref": "lab/ref/guard.flac",
-"seed": 914
-},
-{
-"id": "1gq28ij.guard-2",
-"group": "1gq28ij.guard-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง หนักแน่น ภูมิใจ",
-"text": "ทางการขอขอบคุณ นี่รางวัลจากกองทัพ",
-"ref": "lab/ref/guard.flac",
-"seed": 927
-},
-{
-"id": "1gq28ij.guard-3",
-"group": "1gq28ij.guard-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "จริงจัง หนักแน่น ภูมิใจ",
-"text": "ทางการขอขอบคุณ นี่รางวัลจากกองทัพ",
-"ref": "lab/ref/guard.flac",
-"seed": 940
-},
-{
-"id": "1e9nmpg.farmer-1",
-"group": "1e9nmpg.farmer-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "กังวลใจ อ้อนวอน",
-"text": "ยุ้งฉางข้าผุหมดแล้ว หน้าฝนนี้ข้าวจะเปียกหมด ช่วยหาไม้มาให้ข้าซ่อมทีเถอะ",
-"ref": "lab/ref/farmer.flac",
-"seed": 825
-},
-{
-"id": "1e9nmpg.farmer-2",
-"group": "1e9nmpg.farmer-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "กังวลใจ อ้อนวอน",
-"text": "ยุ้งฉางข้าผุหมดแล้ว หน้าฝนนี้ข้าวจะเปียกหมด ช่วยหาไม้มาให้ข้าซ่อมทีเถอะ",
-"ref": "lab/ref/farmer.flac",
-"seed": 838
-},
-{
-"id": "1e9nmpg.farmer-3",
-"group": "1e9nmpg.farmer-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "กังวลใจ อ้อนวอน",
-"text": "ยุ้งฉางข้าผุหมดแล้ว หน้าฝนนี้ข้าวจะเปียกหมด ช่วยหาไม้มาให้ข้าซ่อมทีเถอะ",
-"ref": "lab/ref/farmer.flac",
-"seed": 851
-},
-{
-"id": "10hfr15.farmer-1",
-"group": "10hfr15.farmer-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งอก ดีใจ ซาบซึ้ง",
-"text": "ยุ้งฉางแข็งแรงแล้ว ขอบใจมากนะผู้กล้า!",
-"ref": "lab/ref/farmer.flac",
-"seed": 329
-},
-{
-"id": "10hfr15.farmer-2",
-"group": "10hfr15.farmer-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งอก ดีใจ ซาบซึ้ง",
-"text": "ยุ้งฉางแข็งแรงแล้ว ขอบใจมากนะผู้กล้า!",
-"ref": "lab/ref/farmer.flac",
-"seed": 342
-},
-{
-"id": "10hfr15.farmer-3",
-"group": "10hfr15.farmer-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "โล่งอก ดีใจ ซาบซึ้ง",
-"text": "ยุ้งฉางแข็งแรงแล้ว ขอบใจมากนะผู้กล้า!",
-"ref": "lab/ref/farmer.flac",
-"seed": 355
-},
-{
-"id": "mgoh7d.mali-1",
-"group": "mgoh7d.mali-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ร่าเริง ร้อนใจนิดๆ",
-"text": "งานเทศกาลใกล้แล้ว แผงฉันยังขาดปลานิลสดๆ อยู่เลยจ้า",
-"ref": "lab/ref/mali.flac",
-"seed": 212
-},
-{
-"id": "mgoh7d.mali-2",
-"group": "mgoh7d.mali-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ร่าเริง ร้อนใจนิดๆ",
-"text": "งานเทศกาลใกล้แล้ว แผงฉันยังขาดปลานิลสดๆ อยู่เลยจ้า",
-"ref": "lab/ref/mali.flac",
-"seed": 225
-},
-{
-"id": "mgoh7d.mali-3",
-"group": "mgoh7d.mali-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ร่าเริง ร้อนใจนิดๆ",
-"text": "งานเทศกาลใกล้แล้ว แผงฉันยังขาดปลานิลสดๆ อยู่เลยจ้า",
-"ref": "lab/ref/mali.flac",
-"seed": 238
-},
-{
-"id": "c2u6mg.mali-1",
-"group": "c2u6mg.mali-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ร่าเริง สดใส ใจดี",
-"text": "ปลาสดมาก! เอาเค้กไปกินนะจ๊ะ",
-"ref": "lab/ref/mali.flac",
-"seed": 712
-},
-{
-"id": "c2u6mg.mali-2",
-"group": "c2u6mg.mali-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ร่าเริง สดใส ใจดี",
-"text": "ปลาสดมาก! เอาเค้กไปกินนะจ๊ะ",
-"ref": "lab/ref/mali.flac",
-"seed": 725
-},
-{
-"id": "c2u6mg.mali-3",
-"group": "c2u6mg.mali-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ร่าเริง สดใส ใจดี",
-"text": "ปลาสดมาก! เอาเค้กไปกินนะจ๊ะ",
-"ref": "lab/ref/mali.flac",
-"seed": 738
-},
-{
-"id": "vuyxuu.lily-1",
-"group": "vuyxuu.lily-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้าเล็กน้อย อ่อนโยน",
-"text": "อยากทำอาหารเช้าให้คุณแม่ แต่ไปซื้อขนมปังไม่ทันเลย…",
-"ref": "lab/ref/lily.flac",
-"seed": 426
-},
-{
-"id": "vuyxuu.lily-2",
-"group": "vuyxuu.lily-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้าเล็กน้อย อ่อนโยน",
-"text": "อยากทำอาหารเช้าให้คุณแม่ แต่ไปซื้อขนมปังไม่ทันเลย…",
-"ref": "lab/ref/lily.flac",
-"seed": 439
-},
-{
-"id": "vuyxuu.lily-3",
-"group": "vuyxuu.lily-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้าเล็กน้อย อ่อนโยน",
-"text": "อยากทำอาหารเช้าให้คุณแม่ แต่ไปซื้อขนมปังไม่ทันเลย…",
-"ref": "lab/ref/lily.flac",
-"seed": 452
-},
-{
-"id": "1ffjuol.lily-1",
-"group": "1ffjuol.lily-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เขินอาย อ่อนโยน ซาบซึ้งใจ",
-"text": "ขอบคุณนะ… คุณใจดีจัง",
-"ref": "lab/ref/lily.flac",
-"seed": 867
-},
-{
-"id": "1ffjuol.lily-2",
-"group": "1ffjuol.lily-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เขินอาย อ่อนโยน ซาบซึ้งใจ",
-"text": "ขอบคุณนะ… คุณใจดีจัง",
-"ref": "lab/ref/lily.flac",
-"seed": 880
-},
-{
-"id": "1ffjuol.lily-3",
-"group": "1ffjuol.lily-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เขินอาย อ่อนโยน ซาบซึ้งใจ",
-"text": "ขอบคุณนะ… คุณใจดีจัง",
-"ref": "lab/ref/lily.flac",
-"seed": 893
-},
-{
-"id": "dfc1jn.ceros-1",
-"group": "dfc1jn.ceros-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "สุขุม ลึกลับ สอนสั่ง",
-"text": "คนใช้สกิลเป็นมีมาก แต่คนต่อท่าเป็นมีน้อยนัก ไปใช้ท่าคอมโบของอาชีพเจ้าให้ข้าเห็นสัก สาม ครั้ง",
-"ref": "lab/ref/ceros.flac",
-"seed": 464
-},
-{
-"id": "dfc1jn.ceros-2",
-"group": "dfc1jn.ceros-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "สุขุม ลึกลับ สอนสั่ง",
-"text": "คนใช้สกิลเป็นมีมาก แต่คนต่อท่าเป็นมีน้อยนัก ไปใช้ท่าคอมโบของอาชีพเจ้าให้ข้าเห็นสัก สาม ครั้ง",
-"ref": "lab/ref/ceros.flac",
-"seed": 477
-},
-{
-"id": "dfc1jn.ceros-3",
-"group": "dfc1jn.ceros-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "สุขุม ลึกลับ สอนสั่ง",
-"text": "คนใช้สกิลเป็นมีมาก แต่คนต่อท่าเป็นมีน้อยนัก ไปใช้ท่าคอมโบของอาชีพเจ้าให้ข้าเห็นสัก สาม ครั้ง",
-"ref": "lab/ref/ceros.flac",
-"seed": 490
-},
-{
-"id": "47rihd.ceros-1",
-"group": "47rihd.ceros-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "พอใจ สุขุม ลึกลับ",
-"text": "งดงาม! จำจังหวะนั้นไว้ แล้วเจ้าจะไม่แพ้ใคร",
-"ref": "lab/ref/ceros.flac",
-"seed": 491
-},
-{
-"id": "47rihd.ceros-2",
-"group": "47rihd.ceros-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "พอใจ สุขุม ลึกลับ",
-"text": "งดงาม! จำจังหวะนั้นไว้ แล้วเจ้าจะไม่แพ้ใคร",
-"ref": "lab/ref/ceros.flac",
-"seed": 504
-},
-{
-"id": "47rihd.ceros-3",
-"group": "47rihd.ceros-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "พอใจ สุขุม ลึกลับ",
-"text": "งดงาม! จำจังหวะนั้นไว้ แล้วเจ้าจะไม่แพ้ใคร",
-"ref": "lab/ref/ceros.flac",
-"seed": 517
-},
-{
-"id": "7a4axg.mew-1",
-"group": "7a4axg.mew-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ร่าเริง ตื่นเต้น อ้อน",
-"text": "หนูอยากเห็นพี่ล้มมอนต่อกัน สิบห้า ตัวไม่หยุดเลย ทำได้ไหมคะ",
-"ref": "lab/ref/mew.flac",
-"seed": 476
-},
-{
-"id": "7a4axg.mew-2",
-"group": "7a4axg.mew-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ร่าเริง ตื่นเต้น อ้อน",
-"text": "หนูอยากเห็นพี่ล้มมอนต่อกัน สิบห้า ตัวไม่หยุดเลย ทำได้ไหมคะ",
-"ref": "lab/ref/mew.flac",
-"seed": 489
-},
-{
-"id": "7a4axg.mew-3",
-"group": "7a4axg.mew-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ร่าเริง ตื่นเต้น อ้อน",
-"text": "หนูอยากเห็นพี่ล้มมอนต่อกัน สิบห้า ตัวไม่หยุดเลย ทำได้ไหมคะ",
-"ref": "lab/ref/mew.flac",
-"seed": 502
-},
-{
-"id": "1gd8zgz.mew-1",
-"group": "1gd8zgz.mew-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตื่นเต้น ดีใจสุดๆ ร่าเริง",
-"text": "เย้! พี่เก่งที่สุดในโลกเลย เอายาไปนะคะ",
-"ref": "lab/ref/mew.flac",
-"seed": 901
-},
-{
-"id": "1gd8zgz.mew-2",
-"group": "1gd8zgz.mew-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตื่นเต้น ดีใจสุดๆ ร่าเริง",
-"text": "เย้! พี่เก่งที่สุดในโลกเลย เอายาไปนะคะ",
-"ref": "lab/ref/mew.flac",
-"seed": 914
-},
-{
-"id": "1gd8zgz.mew-3",
-"group": "1gd8zgz.mew-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ตื่นเต้น ดีใจสุดๆ ร่าเริง",
-"text": "เย้! พี่เก่งที่สุดในโลกเลย เอายาไปนะคะ",
-"ref": "lab/ref/mew.flac",
-"seed": 927
-},
-{
-"id": "jqlblw.priest-1",
-"group": "jqlblw.priest-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้า เป็นห่วง ขอร้อง",
-"text": "ข้าได้ยินเสียงวิญญาณร้องขอความช่วยเหลือจากดันเจี้ยนชั้นที่ แปด เจ้าช่วยไปปลดปล่อยพวกเขาได้ไหม",
-"ref": "lab/ref/priest.flac",
-"seed": 669
-},
-{
-"id": "jqlblw.priest-2",
-"group": "jqlblw.priest-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้า เป็นห่วง ขอร้อง",
-"text": "ข้าได้ยินเสียงวิญญาณร้องขอความช่วยเหลือจากดันเจี้ยนชั้นที่ แปด เจ้าช่วยไปปลดปล่อยพวกเขาได้ไหม",
-"ref": "lab/ref/priest.flac",
-"seed": 682
-},
-{
-"id": "jqlblw.priest-3",
-"group": "jqlblw.priest-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "เศร้า เป็นห่วง ขอร้อง",
-"text": "ข้าได้ยินเสียงวิญญาณร้องขอความช่วยเหลือจากดันเจี้ยนชั้นที่ แปด เจ้าช่วยไปปลดปล่อยพวกเขาได้ไหม",
-"ref": "lab/ref/priest.flac",
-"seed": 695
-},
-{
-"id": "ijfvre.priest-1",
-"group": "ijfvre.priest-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "สงบ อ่อนโยน ให้พร",
-"text": "เสียงร้องไห้เงียบลงแล้ว ขอแสงแห่งเทพธิดาคุ้มครองเจ้า",
-"ref": "lab/ref/priest.flac",
-"seed": 112
-},
-{
-"id": "ijfvre.priest-2",
-"group": "ijfvre.priest-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "สงบ อ่อนโยน ให้พร",
-"text": "เสียงร้องไห้เงียบลงแล้ว ขอแสงแห่งเทพธิดาคุ้มครองเจ้า",
-"ref": "lab/ref/priest.flac",
-"seed": 125
-},
-{
-"id": "ijfvre.priest-3",
-"group": "ijfvre.priest-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "สงบ อ่อนโยน ให้พร",
-"text": "เสียงร้องไห้เงียบลงแล้ว ขอแสงแห่งเทพธิดาคุ้มครองเจ้า",
-"ref": "lab/ref/priest.flac",
-"seed": 138
-},
-{
-"id": "1lr43zs.grandpa-1",
-"group": "1lr43zs.grandpa-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ภูมิใจ คุยโว เล่าเรื่องสนุก",
-"text": "สมัยหนุ่มๆ ตาฟันปิดคอมโบทีเดียวหมาป่าล้มทั้งฝูง เจ้าลองทำให้ตาดูสัก ห้า ครั้งสิ",
-"ref": "lab/ref/grandpa.flac",
-"seed": 98
-},
-{
-"id": "1lr43zs.grandpa-2",
-"group": "1lr43zs.grandpa-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ภูมิใจ คุยโว เล่าเรื่องสนุก",
-"text": "สมัยหนุ่มๆ ตาฟันปิดคอมโบทีเดียวหมาป่าล้มทั้งฝูง เจ้าลองทำให้ตาดูสัก ห้า ครั้งสิ",
-"ref": "lab/ref/grandpa.flac",
-"seed": 111
-},
-{
-"id": "1lr43zs.grandpa-3",
-"group": "1lr43zs.grandpa-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "ภูมิใจ คุยโว เล่าเรื่องสนุก",
-"text": "สมัยหนุ่มๆ ตาฟันปิดคอมโบทีเดียวหมาป่าล้มทั้งฝูง เจ้าลองทำให้ตาดูสัก ห้า ครั้งสิ",
-"ref": "lab/ref/grandpa.flac",
-"seed": 124
-},
-{
-"id": "uatgni.grandpa-1",
-"group": "uatgni.grandpa-1",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "หัวเราะ อารมณ์ดี ใจดี",
-"text": "ฮ่าๆ เห็นแล้วนึกถึงตัวเองตอนหนุ่ม เอานี่ไปใช้เถอะหลาน",
-"ref": "lab/ref/grandpa.flac",
-"seed": 399
-},
-{
-"id": "uatgni.grandpa-2",
-"group": "uatgni.grandpa-2",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "หัวเราะ อารมณ์ดี ใจดี",
-"text": "ฮ่าๆ เห็นแล้วนึกถึงตัวเองตอนหนุ่ม เอานี่ไปใช้เถอะหลาน",
-"ref": "lab/ref/grandpa.flac",
-"seed": 412
-},
-{
-"id": "uatgni.grandpa-3",
-"group": "uatgni.grandpa-3",
-"model": "pythainlp/MaFaiTTS-v1",
-"how": "หัวเราะ อารมณ์ดี ใจดี",
-"text": "ฮ่าๆ เห็นแล้วนึกถึงตัวเองตอนหนุ่ม เอานี่ไปใช้เถอะหลาน",
-"ref": "lab/ref/grandpa.flac",
-"seed": 425
+"steps": 14,
+"max_len": 420,
+"id": "B.tim.a.1",
+"group": "B.tim.a.1",
+"model": "openbmb/VoxCPM2",
+"how": "A seven-year-old boy sobbing and sniffling, voice trembling and breaking, begging a stranger for help, out of breath from crying",
+"text": "ฮึก… พี่ครับ… แม่… แม่ผมไม่สบายอะ… แม่อยากกินแอปเปิ้ล… แต่ผมหาไม่ได้เลย… ฮือ… พี่ช่วยผมหน่อยได้ไหม… นะพี่ นะ…",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.tim.a.2",
+"group": "B.tim.a.2",
+"model": "openbmb/VoxCPM2",
+"how": "A seven-year-old boy sobbing and sniffling, voice trembling and breaking, begging a stranger for help, out of breath from crying",
+"text": "ฮึก… พี่ครับ… แม่… แม่ผมไม่สบายอะ… แม่อยากกินแอปเปิ้ล… แต่ผมหาไม่ได้เลย… ฮือ… พี่ช่วยผมหน่อยได้ไหม… นะพี่ นะ…",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.tim.a.1",
+"group": "M.tim.a.1",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "เด็กผู้ชายอายุ 7 ขวบ ร้องไห้สะอึกสะอื้น เสียงสั่นเครือ ขาดเป็นห้วงๆ อ้อนวอนขอความช่วยเหลือ",
+"text": "ฮึก… พี่ครับ… แม่… แม่ผมไม่สบายอะ… แม่อยากกินแอปเปิ้ล… แต่ผมหาไม่ได้เลย… ฮือ… พี่ช่วยผมหน่อยได้ไหม… นะพี่ นะ…",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.tim.a.2",
+"group": "M.tim.a.2",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "เด็กผู้ชายอายุ 7 ขวบ ร้องไห้สะอึกสะอื้น เสียงสั่นเครือ ขาดเป็นห้วงๆ อ้อนวอนขอความช่วยเหลือ",
+"text": "ฮึก… พี่ครับ… แม่… แม่ผมไม่สบายอะ… แม่อยากกินแอปเปิ้ล… แต่ผมหาไม่ได้เลย… ฮือ… พี่ช่วยผมหน่อยได้ไหม… นะพี่ นะ…",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.tim.a.1",
+"group": "Z.tim.a.1",
+"model": "openbmb/VoxCPM2",
+"how": "A seven-year-old boy sobbing and sniffling, voice trembling and breaking, begging a stranger for help, out of breath from crying",
+"text": "呜……哥哥……妈妈……妈妈她生病了……她想吃苹果……可是我找不到……呜呜……哥哥你帮帮我好不好……求求你了……",
+"seed": 19,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.tim.a.2",
+"group": "Z.tim.a.2",
+"model": "openbmb/VoxCPM2",
+"how": "A seven-year-old boy sobbing and sniffling, voice trembling and breaking, begging a stranger for help, out of breath from crying",
+"text": "呜……哥哥……妈妈……妈妈她生病了……她想吃苹果……可是我找不到……呜呜……哥哥你帮帮我好不好……求求你了……",
+"seed": 38,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.tim.b.1",
+"group": "B.tim.b.1",
+"model": "openbmb/VoxCPM2",
+"how": "A seven-year-old boy bursting with joy, shouting and jumping, calling out to his mother from far away, breathless with excitement",
+"text": "หา! ได้มาจริงๆ เหรอพี่! เย้! เย้ๆๆ! ขอบคุณนะพี่! แม่! แม่จ๋า! ดูสิ ได้แอปเปิ้ลแล้ว!",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.tim.b.2",
+"group": "B.tim.b.2",
+"model": "openbmb/VoxCPM2",
+"how": "A seven-year-old boy bursting with joy, shouting and jumping, calling out to his mother from far away, breathless with excitement",
+"text": "หา! ได้มาจริงๆ เหรอพี่! เย้! เย้ๆๆ! ขอบคุณนะพี่! แม่! แม่จ๋า! ดูสิ ได้แอปเปิ้ลแล้ว!",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.tim.b.1",
+"group": "M.tim.b.1",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "เด็กผู้ชายอายุ 7 ขวบ ดีใจสุดขีด กระโดดโลดเต้น ตะโกนเรียกแม่เสียงดัง หัวเราะ",
+"text": "หา! ได้มาจริงๆ เหรอพี่! เย้! เย้ๆๆ! ขอบคุณนะพี่! แม่! แม่จ๋า! ดูสิ ได้แอปเปิ้ลแล้ว!",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.tim.b.2",
+"group": "M.tim.b.2",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "เด็กผู้ชายอายุ 7 ขวบ ดีใจสุดขีด กระโดดโลดเต้น ตะโกนเรียกแม่เสียงดัง หัวเราะ",
+"text": "หา! ได้มาจริงๆ เหรอพี่! เย้! เย้ๆๆ! ขอบคุณนะพี่! แม่! แม่จ๋า! ดูสิ ได้แอปเปิ้ลแล้ว!",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.tim.b.1",
+"group": "Z.tim.b.1",
+"model": "openbmb/VoxCPM2",
+"how": "A seven-year-old boy bursting with joy, shouting and jumping, calling out to his mother from far away, breathless with excitement",
+"text": "啊！真的吗！太好了太好了！谢谢哥哥！妈妈！妈妈你快看！我拿到苹果啦！哈哈哈！",
+"seed": 19,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.tim.b.2",
+"group": "Z.tim.b.2",
+"model": "openbmb/VoxCPM2",
+"how": "A seven-year-old boy bursting with joy, shouting and jumping, calling out to his mother from far away, breathless with excitement",
+"text": "啊！真的吗！太好了太好了！谢谢哥哥！妈妈！妈妈你快看！我拿到苹果啦！哈哈哈！",
+"seed": 38,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.drunk.a.1",
+"group": "B.drunk.a.1",
+"model": "openbmb/VoxCPM2",
+"how": "A very drunk middle-aged man slurring his words, hiccupping, swaying, dragging vowels, rambling to a friend in a tavern",
+"text": "เอิ๊ก… เฮ้ย น้อง… น้องๆ มานี่ มานี่… พี่อยากกินปลาดุกย่างว่ะ… ตกมาให้พี่หน่อยดิ… นะ… น้า… เอิ๊ก…",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.drunk.a.2",
+"group": "B.drunk.a.2",
+"model": "openbmb/VoxCPM2",
+"how": "A very drunk middle-aged man slurring his words, hiccupping, swaying, dragging vowels, rambling to a friend in a tavern",
+"text": "เอิ๊ก… เฮ้ย น้อง… น้องๆ มานี่ มานี่… พี่อยากกินปลาดุกย่างว่ะ… ตกมาให้พี่หน่อยดิ… นะ… น้า… เอิ๊ก…",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.drunk.a.1",
+"group": "M.drunk.a.1",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "ผู้ชายวัยกลางคนเมาหนัก พูดลิ้นพันกัน ยานคาง สะอึก โอนเอน บ่นพึมพำในร้านเหล้า",
+"text": "เอิ๊ก… เฮ้ย น้อง… น้องๆ มานี่ มานี่… พี่อยากกินปลาดุกย่างว่ะ… ตกมาให้พี่หน่อยดิ… นะ… น้า… เอิ๊ก…",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.drunk.a.2",
+"group": "M.drunk.a.2",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "ผู้ชายวัยกลางคนเมาหนัก พูดลิ้นพันกัน ยานคาง สะอึก โอนเอน บ่นพึมพำในร้านเหล้า",
+"text": "เอิ๊ก… เฮ้ย น้อง… น้องๆ มานี่ มานี่… พี่อยากกินปลาดุกย่างว่ะ… ตกมาให้พี่หน่อยดิ… นะ… น้า… เอิ๊ก…",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.drunk.a.1",
+"group": "Z.drunk.a.1",
+"model": "openbmb/VoxCPM2",
+"how": "A very drunk middle-aged man slurring his words, hiccupping, swaying, dragging vowels, rambling to a friend in a tavern",
+"text": "嗝……哎，兄弟……你过来，过来……我跟你说啊……我想吃烤鱼……你给我钓一条呗……嗝……好不好嘛……",
+"seed": 19,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.drunk.a.2",
+"group": "Z.drunk.a.2",
+"model": "openbmb/VoxCPM2",
+"how": "A very drunk middle-aged man slurring his words, hiccupping, swaying, dragging vowels, rambling to a friend in a tavern",
+"text": "嗝……哎，兄弟……你过来，过来……我跟你说啊……我想吃烤鱼……你给我钓一条呗……嗝……好不好嘛……",
+"seed": 38,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.drunk.b.1",
+"group": "B.drunk.b.1",
+"model": "openbmb/VoxCPM2",
+"how": "A drunk middle-aged man roaring with laughter, slapping the table, loud and delighted, slurring",
+"text": "โอ้โห! ตัวเบ้อเริ่มเลยเว้ย! ฮ่าๆๆๆ! สุดยอดว่ะน้อง! เอ้าๆ เอายานี่ไป เอาไปๆ ฮ่าๆๆ!",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.drunk.b.2",
+"group": "B.drunk.b.2",
+"model": "openbmb/VoxCPM2",
+"how": "A drunk middle-aged man roaring with laughter, slapping the table, loud and delighted, slurring",
+"text": "โอ้โห! ตัวเบ้อเริ่มเลยเว้ย! ฮ่าๆๆๆ! สุดยอดว่ะน้อง! เอ้าๆ เอายานี่ไป เอาไปๆ ฮ่าๆๆ!",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.drunk.b.1",
+"group": "M.drunk.b.1",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "ผู้ชายวัยกลางคนเมาเหล้า หัวเราะลั่น เสียงดัง ดีใจมาก ตบโต๊ะ",
+"text": "โอ้โห! ตัวเบ้อเริ่มเลยเว้ย! ฮ่าๆๆๆ! สุดยอดว่ะน้อง! เอ้าๆ เอายานี่ไป เอาไปๆ ฮ่าๆๆ!",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.drunk.b.2",
+"group": "M.drunk.b.2",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "ผู้ชายวัยกลางคนเมาเหล้า หัวเราะลั่น เสียงดัง ดีใจมาก ตบโต๊ะ",
+"text": "โอ้โห! ตัวเบ้อเริ่มเลยเว้ย! ฮ่าๆๆๆ! สุดยอดว่ะน้อง! เอ้าๆ เอายานี่ไป เอาไปๆ ฮ่าๆๆ!",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.drunk.b.1",
+"group": "Z.drunk.b.1",
+"model": "openbmb/VoxCPM2",
+"how": "A drunk middle-aged man roaring with laughter, slapping the table, loud and delighted, slurring",
+"text": "哇！这么大一条！哈哈哈哈哈！兄弟你太厉害了！来来来，这个给你，拿着拿着！哈哈哈！",
+"seed": 19,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.drunk.b.2",
+"group": "Z.drunk.b.2",
+"model": "openbmb/VoxCPM2",
+"how": "A drunk middle-aged man roaring with laughter, slapping the table, loud and delighted, slurring",
+"text": "哇！这么大一条！哈哈哈哈哈！兄弟你太厉害了！来来来，这个给你，拿着拿着！哈哈哈！",
+"seed": 38,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.mali.a.1",
+"group": "B.mali.a.1",
+"model": "openbmb/VoxCPM2",
+"how": "A loud, bubbly Thai market woman calling out to a customer, flustered and panicking but friendly, talking fast with exaggerated ups and downs",
+"text": "อุ๊ยน้องๆ! แวะก่อนๆ! โอ๊ยตายแล้วเนี่ย งานเทศกาลจะถึงอยู่แล้ว แผงพี่ยังไม่มีปลานิลเลยสักตัว! ช่วยหามาให้หน่อยสิจ๊ะ น้า!",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.mali.a.2",
+"group": "B.mali.a.2",
+"model": "openbmb/VoxCPM2",
+"how": "A loud, bubbly Thai market woman calling out to a customer, flustered and panicking but friendly, talking fast with exaggerated ups and downs",
+"text": "อุ๊ยน้องๆ! แวะก่อนๆ! โอ๊ยตายแล้วเนี่ย งานเทศกาลจะถึงอยู่แล้ว แผงพี่ยังไม่มีปลานิลเลยสักตัว! ช่วยหามาให้หน่อยสิจ๊ะ น้า!",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.mali.a.1",
+"group": "M.mali.a.1",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "แม่ค้าตลาดสด เสียงดัง เจื้อยแจ้ว พูดเร็ว ร้อนรน โวยวายแบบเป็นกันเอง เรียกลูกค้า",
+"text": "อุ๊ยน้องๆ! แวะก่อนๆ! โอ๊ยตายแล้วเนี่ย งานเทศกาลจะถึงอยู่แล้ว แผงพี่ยังไม่มีปลานิลเลยสักตัว! ช่วยหามาให้หน่อยสิจ๊ะ น้า!",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.mali.a.2",
+"group": "M.mali.a.2",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "แม่ค้าตลาดสด เสียงดัง เจื้อยแจ้ว พูดเร็ว ร้อนรน โวยวายแบบเป็นกันเอง เรียกลูกค้า",
+"text": "อุ๊ยน้องๆ! แวะก่อนๆ! โอ๊ยตายแล้วเนี่ย งานเทศกาลจะถึงอยู่แล้ว แผงพี่ยังไม่มีปลานิลเลยสักตัว! ช่วยหามาให้หน่อยสิจ๊ะ น้า!",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.mali.a.1",
+"group": "Z.mali.a.1",
+"model": "openbmb/VoxCPM2",
+"how": "A loud, bubbly Thai market woman calling out to a customer, flustered and panicking but friendly, talking fast with exaggerated ups and downs",
+"text": "哎哟小兄弟！快过来快过来！哎呀完蛋了完蛋了！节日马上就到了，我摊子上一条鱼都没有！你快帮我找找嘛，好不好呀！",
+"seed": 19,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.mali.a.2",
+"group": "Z.mali.a.2",
+"model": "openbmb/VoxCPM2",
+"how": "A loud, bubbly Thai market woman calling out to a customer, flustered and panicking but friendly, talking fast with exaggerated ups and downs",
+"text": "哎哟小兄弟！快过来快过来！哎呀完蛋了完蛋了！节日马上就到了，我摊子上一条鱼都没有！你快帮我找找嘛，好不好呀！",
+"seed": 38,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.mali.b.1",
+"group": "B.mali.b.1",
+"model": "openbmb/VoxCPM2",
+"how": "A bubbly market woman squealing with surprise and giggling, delighted, talking fast",
+"text": "ว้าย! ตัวเบ้อเริ่มเลย! ยังดิ้นอยู่เลยเนี่ย! คิกๆๆ! ขอบใจนะจ๊ะคนเก่ง! เอ้าๆ เอาเค้กไปกิน!",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.mali.b.2",
+"group": "B.mali.b.2",
+"model": "openbmb/VoxCPM2",
+"how": "A bubbly market woman squealing with surprise and giggling, delighted, talking fast",
+"text": "ว้าย! ตัวเบ้อเริ่มเลย! ยังดิ้นอยู่เลยเนี่ย! คิกๆๆ! ขอบใจนะจ๊ะคนเก่ง! เอ้าๆ เอาเค้กไปกิน!",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.mali.b.1",
+"group": "M.mali.b.1",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "แม่ค้าตลาดสด ร้องวี้ดว้ายตกใจ ดีใจ หัวเราะคิกคัก พูดเร็ว",
+"text": "ว้าย! ตัวเบ้อเริ่มเลย! ยังดิ้นอยู่เลยเนี่ย! คิกๆๆ! ขอบใจนะจ๊ะคนเก่ง! เอ้าๆ เอาเค้กไปกิน!",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.mali.b.2",
+"group": "M.mali.b.2",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "แม่ค้าตลาดสด ร้องวี้ดว้ายตกใจ ดีใจ หัวเราะคิกคัก พูดเร็ว",
+"text": "ว้าย! ตัวเบ้อเริ่มเลย! ยังดิ้นอยู่เลยเนี่ย! คิกๆๆ! ขอบใจนะจ๊ะคนเก่ง! เอ้าๆ เอาเค้กไปกิน!",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.mali.b.1",
+"group": "Z.mali.b.1",
+"model": "openbmb/VoxCPM2",
+"how": "A bubbly market woman squealing with surprise and giggling, delighted, talking fast",
+"text": "哇呀！这么大一条！还在跳呢！嘻嘻嘻！谢谢你呀小帅哥！来来来，这个蛋糕拿去吃！",
+"seed": 19,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.mali.b.2",
+"group": "Z.mali.b.2",
+"model": "openbmb/VoxCPM2",
+"how": "A bubbly market woman squealing with surprise and giggling, delighted, talking fast",
+"text": "哇呀！这么大一条！还在跳呢！嘻嘻嘻！谢谢你呀小帅哥！来来来，这个蛋糕拿去吃！",
+"seed": 38,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.guard.a.1",
+"group": "B.guard.a.1",
+"model": "openbmb/VoxCPM2",
+"how": "A wounded soldier running in, panting heavily, shouting desperately over the noise of battle, terrified and urgent",
+"text": "แฮ่ก… แฮ่ก… เจ้า! เจ้านั่นแหละ! เหมืองทองแดงแตกแล้ว! ด้วงยักษ์มันอาละวาดไปทั่ว! คนของข้าเอาไม่อยู่! เร็วเข้า! ไปช่วยที!",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.guard.a.2",
+"group": "B.guard.a.2",
+"model": "openbmb/VoxCPM2",
+"how": "A wounded soldier running in, panting heavily, shouting desperately over the noise of battle, terrified and urgent",
+"text": "แฮ่ก… แฮ่ก… เจ้า! เจ้านั่นแหละ! เหมืองทองแดงแตกแล้ว! ด้วงยักษ์มันอาละวาดไปทั่ว! คนของข้าเอาไม่อยู่! เร็วเข้า! ไปช่วยที!",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.guard.a.1",
+"group": "M.guard.a.1",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "ทหารวิ่งหน้าตั้งมา หอบหายใจแรง ตะโกนลั่นอย่างตื่นตระหนก เร่งเร้า สู้เสียงการรบ",
+"text": "แฮ่ก… แฮ่ก… เจ้า! เจ้านั่นแหละ! เหมืองทองแดงแตกแล้ว! ด้วงยักษ์มันอาละวาดไปทั่ว! คนของข้าเอาไม่อยู่! เร็วเข้า! ไปช่วยที!",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.guard.a.2",
+"group": "M.guard.a.2",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "ทหารวิ่งหน้าตั้งมา หอบหายใจแรง ตะโกนลั่นอย่างตื่นตระหนก เร่งเร้า สู้เสียงการรบ",
+"text": "แฮ่ก… แฮ่ก… เจ้า! เจ้านั่นแหละ! เหมืองทองแดงแตกแล้ว! ด้วงยักษ์มันอาละวาดไปทั่ว! คนของข้าเอาไม่อยู่! เร็วเข้า! ไปช่วยที!",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.guard.a.1",
+"group": "Z.guard.a.1",
+"model": "openbmb/VoxCPM2",
+"how": "A wounded soldier running in, panting heavily, shouting desperately over the noise of battle, terrified and urgent",
+"text": "哈……哈……你！就是你！铜矿失守了！那些大甲虫发疯了！我的人快顶不住了！快！快去帮忙啊！",
+"seed": 19,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.guard.a.2",
+"group": "Z.guard.a.2",
+"model": "openbmb/VoxCPM2",
+"how": "A wounded soldier running in, panting heavily, shouting desperately over the noise of battle, terrified and urgent",
+"text": "哈……哈……你！就是你！铜矿失守了！那些大甲虫发疯了！我的人快顶不住了！快！快去帮忙啊！",
+"seed": 38,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.guard.b.1",
+"group": "B.guard.b.1",
+"model": "openbmb/VoxCPM2",
+"how": "An exhausted soldier sighing with huge relief, laughing weakly, voice cracking with emotion, grateful to a comrade",
+"text": "เฮ้อ… รอดแล้ว… รอดแล้วโว้ย! ถ้าไม่ได้เจ้านะ พวกข้าตายกันหมดแน่… ขอบใจจริงๆ ว่ะเพื่อน",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.guard.b.2",
+"group": "B.guard.b.2",
+"model": "openbmb/VoxCPM2",
+"how": "An exhausted soldier sighing with huge relief, laughing weakly, voice cracking with emotion, grateful to a comrade",
+"text": "เฮ้อ… รอดแล้ว… รอดแล้วโว้ย! ถ้าไม่ได้เจ้านะ พวกข้าตายกันหมดแน่… ขอบใจจริงๆ ว่ะเพื่อน",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.guard.b.1",
+"group": "M.guard.b.1",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "ทหารเหนื่อยล้า ถอนหายใจยาวอย่างโล่งอก หัวเราะแห้งๆ เสียงสั่นด้วยความซาบซึ้ง",
+"text": "เฮ้อ… รอดแล้ว… รอดแล้วโว้ย! ถ้าไม่ได้เจ้านะ พวกข้าตายกันหมดแน่… ขอบใจจริงๆ ว่ะเพื่อน",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.guard.b.2",
+"group": "M.guard.b.2",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "ทหารเหนื่อยล้า ถอนหายใจยาวอย่างโล่งอก หัวเราะแห้งๆ เสียงสั่นด้วยความซาบซึ้ง",
+"text": "เฮ้อ… รอดแล้ว… รอดแล้วโว้ย! ถ้าไม่ได้เจ้านะ พวกข้าตายกันหมดแน่… ขอบใจจริงๆ ว่ะเพื่อน",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.guard.b.1",
+"group": "Z.guard.b.1",
+"model": "openbmb/VoxCPM2",
+"how": "An exhausted soldier sighing with huge relief, laughing weakly, voice cracking with emotion, grateful to a comrade",
+"text": "呼……得救了……得救了！要不是你……我们今天全都得死在那儿……谢了……真的谢了，兄弟……",
+"seed": 19,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.guard.b.2",
+"group": "Z.guard.b.2",
+"model": "openbmb/VoxCPM2",
+"how": "An exhausted soldier sighing with huge relief, laughing weakly, voice cracking with emotion, grateful to a comrade",
+"text": "呼……得救了……得救了！要不是你……我们今天全都得死在那儿……谢了……真的谢了，兄弟……",
+"seed": 38,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.grandpa.a.1",
+"group": "B.grandpa.a.1",
+"model": "openbmb/VoxCPM2",
+"how": "A mischievous raspy old man bragging about his youth, chuckling, wheezing, acting out the sword swing, teasing a kid",
+"text": "หึๆๆ… เอ็งรู้ไหมไอ้หนู… สมัยตาหนุ่มๆ นะ ฟันฉับเดียว! หมาป่าล้มทั้งฝูงเลยโว้ย! ฮ่าๆๆ! ไม่เชื่อล่ะสิ! เอ้า ไหนลองทำให้ตาดูซิ!",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.grandpa.a.2",
+"group": "B.grandpa.a.2",
+"model": "openbmb/VoxCPM2",
+"how": "A mischievous raspy old man bragging about his youth, chuckling, wheezing, acting out the sword swing, teasing a kid",
+"text": "หึๆๆ… เอ็งรู้ไหมไอ้หนู… สมัยตาหนุ่มๆ นะ ฟันฉับเดียว! หมาป่าล้มทั้งฝูงเลยโว้ย! ฮ่าๆๆ! ไม่เชื่อล่ะสิ! เอ้า ไหนลองทำให้ตาดูซิ!",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.grandpa.a.1",
+"group": "M.grandpa.a.1",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "คุณปู่ชราเสียงแหบพร่า ขี้โม้ หัวเราะหึๆ เล่าอวดอย่างออกรส หยอกล้อเด็ก",
+"text": "หึๆๆ… เอ็งรู้ไหมไอ้หนู… สมัยตาหนุ่มๆ นะ ฟันฉับเดียว! หมาป่าล้มทั้งฝูงเลยโว้ย! ฮ่าๆๆ! ไม่เชื่อล่ะสิ! เอ้า ไหนลองทำให้ตาดูซิ!",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.grandpa.a.2",
+"group": "M.grandpa.a.2",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "คุณปู่ชราเสียงแหบพร่า ขี้โม้ หัวเราะหึๆ เล่าอวดอย่างออกรส หยอกล้อเด็ก",
+"text": "หึๆๆ… เอ็งรู้ไหมไอ้หนู… สมัยตาหนุ่มๆ นะ ฟันฉับเดียว! หมาป่าล้มทั้งฝูงเลยโว้ย! ฮ่าๆๆ! ไม่เชื่อล่ะสิ! เอ้า ไหนลองทำให้ตาดูซิ!",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.grandpa.a.1",
+"group": "Z.grandpa.a.1",
+"model": "openbmb/VoxCPM2",
+"how": "A mischievous raspy old man bragging about his youth, chuckling, wheezing, acting out the sword swing, teasing a kid",
+"text": "嘿嘿嘿……小子，你知道不……想当年啊，爷爷我一刀下去！唰！一群狼全趴下了！哈哈哈哈！不信是吧！来，你耍给爷爷看看！",
+"seed": 19,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.grandpa.a.2",
+"group": "Z.grandpa.a.2",
+"model": "openbmb/VoxCPM2",
+"how": "A mischievous raspy old man bragging about his youth, chuckling, wheezing, acting out the sword swing, teasing a kid",
+"text": "嘿嘿嘿……小子，你知道不……想当年啊，爷爷我一刀下去！唰！一群狼全趴下了！哈哈哈哈！不信是吧！来，你耍给爷爷看看！",
+"seed": 38,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.grandpa.b.1",
+"group": "B.grandpa.b.1",
+"model": "openbmb/VoxCPM2",
+"how": "A raspy old man roaring with laughter, proud and delighted, then coughing, voice full of warmth",
+"text": "โอ้โห! ฮ่าๆๆๆ! เออ! มันต้องอย่างงี้สิวะ! เห็นแล้วคิดถึงตอนหนุ่มๆ เลยโว้ย! แค่กๆ… เอ้า เอาไปหลานตา",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.grandpa.b.2",
+"group": "B.grandpa.b.2",
+"model": "openbmb/VoxCPM2",
+"how": "A raspy old man roaring with laughter, proud and delighted, then coughing, voice full of warmth",
+"text": "โอ้โห! ฮ่าๆๆๆ! เออ! มันต้องอย่างงี้สิวะ! เห็นแล้วคิดถึงตอนหนุ่มๆ เลยโว้ย! แค่กๆ… เอ้า เอาไปหลานตา",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.grandpa.b.1",
+"group": "M.grandpa.b.1",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "คุณปู่ชราหัวเราะลั่นชอบใจ ภูมิใจมาก แล้วไอแค่กๆ เสียงแหบพร่า อบอุ่น",
+"text": "โอ้โห! ฮ่าๆๆๆ! เออ! มันต้องอย่างงี้สิวะ! เห็นแล้วคิดถึงตอนหนุ่มๆ เลยโว้ย! แค่กๆ… เอ้า เอาไปหลานตา",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.grandpa.b.2",
+"group": "M.grandpa.b.2",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "คุณปู่ชราหัวเราะลั่นชอบใจ ภูมิใจมาก แล้วไอแค่กๆ เสียงแหบพร่า อบอุ่น",
+"text": "โอ้โห! ฮ่าๆๆๆ! เออ! มันต้องอย่างงี้สิวะ! เห็นแล้วคิดถึงตอนหนุ่มๆ เลยโว้ย! แค่กๆ… เอ้า เอาไปหลานตา",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.grandpa.b.1",
+"group": "Z.grandpa.b.1",
+"model": "openbmb/VoxCPM2",
+"how": "A raspy old man roaring with laughter, proud and delighted, then coughing, voice full of warmth",
+"text": "哎哟！哈哈哈哈！对！就是这样！看得我都想起年轻的时候喽！咳咳……来，拿去，乖孙子！",
+"seed": 19,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.grandpa.b.2",
+"group": "Z.grandpa.b.2",
+"model": "openbmb/VoxCPM2",
+"how": "A raspy old man roaring with laughter, proud and delighted, then coughing, voice full of warmth",
+"text": "哎哟！哈哈哈哈！对！就是这样！看得我都想起年轻的时候喽！咳咳……来，拿去，乖孙子！",
+"seed": 38,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.lily.a.1",
+"group": "B.lily.a.1",
+"model": "openbmb/VoxCPM2",
+"how": "A shy young woman speaking softly and hesitantly, stumbling over her words, sighing, close to tears, embarrassed",
+"text": "เอ่อ… คือ… ขอโทษนะคะ… ฉันอยากทำอาหารเช้าให้คุณแม่น่ะค่ะ… แต่ตื่นสาย… ไปซื้อขนมปังไม่ทันเลย… เฮ้อ… ทำยังไงดีคะเนี่ย…",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.lily.a.2",
+"group": "B.lily.a.2",
+"model": "openbmb/VoxCPM2",
+"how": "A shy young woman speaking softly and hesitantly, stumbling over her words, sighing, close to tears, embarrassed",
+"text": "เอ่อ… คือ… ขอโทษนะคะ… ฉันอยากทำอาหารเช้าให้คุณแม่น่ะค่ะ… แต่ตื่นสาย… ไปซื้อขนมปังไม่ทันเลย… เฮ้อ… ทำยังไงดีคะเนี่ย…",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.lily.a.1",
+"group": "M.lily.a.1",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "หญิงสาวขี้อาย พูดเบาๆ ตะกุกตะกัก ลังเล ถอนหายใจ เกือบจะร้องไห้ เขินอาย",
+"text": "เอ่อ… คือ… ขอโทษนะคะ… ฉันอยากทำอาหารเช้าให้คุณแม่น่ะค่ะ… แต่ตื่นสาย… ไปซื้อขนมปังไม่ทันเลย… เฮ้อ… ทำยังไงดีคะเนี่ย…",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.lily.a.2",
+"group": "M.lily.a.2",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "หญิงสาวขี้อาย พูดเบาๆ ตะกุกตะกัก ลังเล ถอนหายใจ เกือบจะร้องไห้ เขินอาย",
+"text": "เอ่อ… คือ… ขอโทษนะคะ… ฉันอยากทำอาหารเช้าให้คุณแม่น่ะค่ะ… แต่ตื่นสาย… ไปซื้อขนมปังไม่ทันเลย… เฮ้อ… ทำยังไงดีคะเนี่ย…",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.lily.a.1",
+"group": "Z.lily.a.1",
+"model": "openbmb/VoxCPM2",
+"how": "A shy young woman speaking softly and hesitantly, stumbling over her words, sighing, close to tears, embarrassed",
+"text": "那个……不好意思……我……我想给妈妈做早饭……可是我起晚了……面包都没来得及买……唉……怎么办呀……",
+"seed": 19,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.lily.a.2",
+"group": "Z.lily.a.2",
+"model": "openbmb/VoxCPM2",
+"how": "A shy young woman speaking softly and hesitantly, stumbling over her words, sighing, close to tears, embarrassed",
+"text": "那个……不好意思……我……我想给妈妈做早饭……可是我起晚了……面包都没来得及买……唉……怎么办呀……",
+"seed": 38,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.lily.b.1",
+"group": "B.lily.b.1",
+"model": "openbmb/VoxCPM2",
+"how": "A shy young woman gasping softly in surprise, giggling bashfully, whispering thanks, smiling as she speaks",
+"text": "อ๊ะ… ให้ฉันเหรอคะ… คุณ… คุณใจดีจังเลยค่ะ… ฮิๆ… ขอบคุณนะคะ…",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.lily.b.2",
+"group": "B.lily.b.2",
+"model": "openbmb/VoxCPM2",
+"how": "A shy young woman gasping softly in surprise, giggling bashfully, whispering thanks, smiling as she speaks",
+"text": "อ๊ะ… ให้ฉันเหรอคะ… คุณ… คุณใจดีจังเลยค่ะ… ฮิๆ… ขอบคุณนะคะ…",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.lily.b.1",
+"group": "M.lily.b.1",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "หญิงสาวขี้อาย ตกใจเบาๆ หัวเราะเขินๆ พูดเสียงเบา ยิ้มไปพูดไป ซาบซึ้ง",
+"text": "อ๊ะ… ให้ฉันเหรอคะ… คุณ… คุณใจดีจังเลยค่ะ… ฮิๆ… ขอบคุณนะคะ…",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.lily.b.2",
+"group": "M.lily.b.2",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "หญิงสาวขี้อาย ตกใจเบาๆ หัวเราะเขินๆ พูดเสียงเบา ยิ้มไปพูดไป ซาบซึ้ง",
+"text": "อ๊ะ… ให้ฉันเหรอคะ… คุณ… คุณใจดีจังเลยค่ะ… ฮิๆ… ขอบคุณนะคะ…",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.lily.b.1",
+"group": "Z.lily.b.1",
+"model": "openbmb/VoxCPM2",
+"how": "A shy young woman gasping softly in surprise, giggling bashfully, whispering thanks, smiling as she speaks",
+"text": "啊……给我的吗……你……你人真好……嘻嘻……谢谢你……",
+"seed": 19,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.lily.b.2",
+"group": "Z.lily.b.2",
+"model": "openbmb/VoxCPM2",
+"how": "A shy young woman gasping softly in surprise, giggling bashfully, whispering thanks, smiling as she speaks",
+"text": "啊……给我的吗……你……你人真好……嘻嘻……谢谢你……",
+"seed": 38,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.king.a.1",
+"group": "B.king.a.1",
+"model": "openbmb/VoxCPM2",
+"how": "An old king devastated by terrible news, voice low and trembling, long heavy sigh, struggling to hold back tears, speaking haltingly",
+"text": "ไม่… เป็นไปไม่ได้… ผลึกอรุณ… แตกไปแล้วเรอะ… เฮ้อ… ข้าผิดเอง… ผู้กล้า… เจ้าเป็นความหวังเดียวของเราแล้ว…",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.king.a.2",
+"group": "B.king.a.2",
+"model": "openbmb/VoxCPM2",
+"how": "An old king devastated by terrible news, voice low and trembling, long heavy sigh, struggling to hold back tears, speaking haltingly",
+"text": "ไม่… เป็นไปไม่ได้… ผลึกอรุณ… แตกไปแล้วเรอะ… เฮ้อ… ข้าผิดเอง… ผู้กล้า… เจ้าเป็นความหวังเดียวของเราแล้ว…",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.king.a.1",
+"group": "M.king.a.1",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "พระราชาชรา ช็อกกับข่าวร้าย เสียงทุ้มต่ำสั่นเครือ ถอนหายใจยาว กลั้นน้ำตา พูดขาดเป็นช่วงๆ",
+"text": "ไม่… เป็นไปไม่ได้… ผลึกอรุณ… แตกไปแล้วเรอะ… เฮ้อ… ข้าผิดเอง… ผู้กล้า… เจ้าเป็นความหวังเดียวของเราแล้ว…",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.king.a.2",
+"group": "M.king.a.2",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "พระราชาชรา ช็อกกับข่าวร้าย เสียงทุ้มต่ำสั่นเครือ ถอนหายใจยาว กลั้นน้ำตา พูดขาดเป็นช่วงๆ",
+"text": "ไม่… เป็นไปไม่ได้… ผลึกอรุณ… แตกไปแล้วเรอะ… เฮ้อ… ข้าผิดเอง… ผู้กล้า… เจ้าเป็นความหวังเดียวของเราแล้ว…",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.king.a.1",
+"group": "Z.king.a.1",
+"model": "openbmb/VoxCPM2",
+"how": "An old king devastated by terrible news, voice low and trembling, long heavy sigh, struggling to hold back tears, speaking haltingly",
+"text": "不……不可能……水晶……碎了？……唉……是我的错……勇者……你是我们唯一的希望了……",
+"seed": 19,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.king.a.2",
+"group": "Z.king.a.2",
+"model": "openbmb/VoxCPM2",
+"how": "An old king devastated by terrible news, voice low and trembling, long heavy sigh, struggling to hold back tears, speaking haltingly",
+"text": "不……不可能……水晶……碎了？……唉……是我的错……勇者……你是我们唯一的希望了……",
+"seed": 38,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.king.b.1",
+"group": "B.king.b.1",
+"model": "openbmb/VoxCPM2",
+"how": "An old warrior king roaring a battle cry at the top of his lungs, furious and thunderous, rallying an army",
+"text": "มันอยู่ตรงนั้น! จักรพรรดิเงา! ไป! บุกเข้าไปเลยผู้กล้า! ปิดตำนานของมันซะ! เพื่อเอลโดเรีย!!",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.king.b.2",
+"group": "B.king.b.2",
+"model": "openbmb/VoxCPM2",
+"how": "An old warrior king roaring a battle cry at the top of his lungs, furious and thunderous, rallying an army",
+"text": "มันอยู่ตรงนั้น! จักรพรรดิเงา! ไป! บุกเข้าไปเลยผู้กล้า! ปิดตำนานของมันซะ! เพื่อเอลโดเรีย!!",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.king.b.1",
+"group": "M.king.b.1",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "พระราชานักรบคำรามปลุกใจสุดเสียง ดุดัน เดือดดาล ตะโกนสั่งบุกหน้ากองทัพ",
+"text": "มันอยู่ตรงนั้น! จักรพรรดิเงา! ไป! บุกเข้าไปเลยผู้กล้า! ปิดตำนานของมันซะ! เพื่อเอลโดเรีย!!",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.king.b.2",
+"group": "M.king.b.2",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "พระราชานักรบคำรามปลุกใจสุดเสียง ดุดัน เดือดดาล ตะโกนสั่งบุกหน้ากองทัพ",
+"text": "มันอยู่ตรงนั้น! จักรพรรดิเงา! ไป! บุกเข้าไปเลยผู้กล้า! ปิดตำนานของมันซะ! เพื่อเอลโดเรีย!!",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.king.b.1",
+"group": "Z.king.b.1",
+"model": "openbmb/VoxCPM2",
+"how": "An old warrior king roaring a battle cry at the top of his lungs, furious and thunderous, rallying an army",
+"text": "它就在那里！暗影皇帝！冲！给我冲！勇者！终结它的传说！为了艾尔多利亚！！",
+"seed": 19,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.king.b.2",
+"group": "Z.king.b.2",
+"model": "openbmb/VoxCPM2",
+"how": "An old warrior king roaring a battle cry at the top of his lungs, furious and thunderous, rallying an army",
+"text": "它就在那里！暗影皇帝！冲！给我冲！勇者！终结它的传说！为了艾尔多利亚！！",
+"seed": 38,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.mew.a.1",
+"group": "B.mew.a.1",
+"model": "openbmb/VoxCPM2",
+"how": "A hyperactive six-year-old girl tugging at someone's sleeve, squealing, making sword sound effects, begging excitedly",
+"text": "พี่คะๆๆ! หนูอยากดูพี่ตีมอนอะ! เอาแบบ… ฟิ้ว! ฉับ! ล้มหมดเลยสิบห้าตัว! ได้ไหมคะ! นะๆๆ! น้า!",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.mew.a.2",
+"group": "B.mew.a.2",
+"model": "openbmb/VoxCPM2",
+"how": "A hyperactive six-year-old girl tugging at someone's sleeve, squealing, making sword sound effects, begging excitedly",
+"text": "พี่คะๆๆ! หนูอยากดูพี่ตีมอนอะ! เอาแบบ… ฟิ้ว! ฉับ! ล้มหมดเลยสิบห้าตัว! ได้ไหมคะ! นะๆๆ! น้า!",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.mew.a.1",
+"group": "M.mew.a.1",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "เด็กผู้หญิงอายุ 6 ขวบ ซน ตื่นเต้นมาก ร้องกรี๊ดกร๊าด ทำเสียงฟันดาบ อ้อนรัวๆ",
+"text": "พี่คะๆๆ! หนูอยากดูพี่ตีมอนอะ! เอาแบบ… ฟิ้ว! ฉับ! ล้มหมดเลยสิบห้าตัว! ได้ไหมคะ! นะๆๆ! น้า!",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.mew.a.2",
+"group": "M.mew.a.2",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "เด็กผู้หญิงอายุ 6 ขวบ ซน ตื่นเต้นมาก ร้องกรี๊ดกร๊าด ทำเสียงฟันดาบ อ้อนรัวๆ",
+"text": "พี่คะๆๆ! หนูอยากดูพี่ตีมอนอะ! เอาแบบ… ฟิ้ว! ฉับ! ล้มหมดเลยสิบห้าตัว! ได้ไหมคะ! นะๆๆ! น้า!",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.mew.a.1",
+"group": "Z.mew.a.1",
+"model": "openbmb/VoxCPM2",
+"how": "A hyperactive six-year-old girl tugging at someone's sleeve, squealing, making sword sound effects, begging excitedly",
+"text": "哥哥哥哥！我想看你打怪兽！就是那种……咻！唰！一下子倒一大片！好不好嘛！好不好嘛！求你啦！",
+"seed": 19,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.mew.a.2",
+"group": "Z.mew.a.2",
+"model": "openbmb/VoxCPM2",
+"how": "A hyperactive six-year-old girl tugging at someone's sleeve, squealing, making sword sound effects, begging excitedly",
+"text": "哥哥哥哥！我想看你打怪兽！就是那种……咻！唰！一下子倒一大片！好不好嘛！好不好嘛！求你啦！",
+"seed": 38,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.mew.b.1",
+"group": "B.mew.b.1",
+"model": "openbmb/VoxCPM2",
+"how": "A six-year-old girl squealing and laughing with pure delight, clapping, shouting",
+"text": "ว้าวววว! สุดยอดไปเลย! พี่เก่งที่สุดในโลกเลยอะ! ฮ่าๆๆ! เอาอีกๆ!",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "B.mew.b.2",
+"group": "B.mew.b.2",
+"model": "openbmb/VoxCPM2",
+"how": "A six-year-old girl squealing and laughing with pure delight, clapping, shouting",
+"text": "ว้าวววว! สุดยอดไปเลย! พี่เก่งที่สุดในโลกเลยอะ! ฮ่าๆๆ! เอาอีกๆ!",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.mew.b.1",
+"group": "M.mew.b.1",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "เด็กผู้หญิงอายุ 6 ขวบ กรี๊ดดีใจ หัวเราะร่า ตบมือ ตะโกน",
+"text": "ว้าวววว! สุดยอดไปเลย! พี่เก่งที่สุดในโลกเลยอะ! ฮ่าๆๆ! เอาอีกๆ!",
+"seed": 17,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "M.mew.b.2",
+"group": "M.mew.b.2",
+"model": "pythainlp/MaFaiTTS-v1",
+"how": "เด็กผู้หญิงอายุ 6 ขวบ กรี๊ดดีใจ หัวเราะร่า ตบมือ ตะโกน",
+"text": "ว้าวววว! สุดยอดไปเลย! พี่เก่งที่สุดในโลกเลยอะ! ฮ่าๆๆ! เอาอีกๆ!",
+"seed": 34,
+"cfg": 1.6
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.mew.b.1",
+"group": "Z.mew.b.1",
+"model": "openbmb/VoxCPM2",
+"how": "A six-year-old girl squealing and laughing with pure delight, clapping, shouting",
+"text": "哇——！太厉害啦！哥哥你是全世界最厉害的！哈哈哈！再来一次再来一次！",
+"seed": 19,
+"cfg": 1.8
+},
+{
+"steps": 14,
+"max_len": 420,
+"id": "Z.mew.b.2",
+"group": "Z.mew.b.2",
+"model": "openbmb/VoxCPM2",
+"how": "A six-year-old girl squealing and laughing with pure delight, clapping, shouting",
+"text": "哇——！太厉害啦！哥哥你是全世界最厉害的！哈哈哈！再来一次再来一次！",
+"seed": 38,
+"cfg": 1.8
 }
 ]

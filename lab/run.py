@@ -16,10 +16,18 @@ J = json.load(open('lab/jobs.json', encoding='utf-8'))
 groups = {}
 for j in J:
     groups.setdefault(j.get('group') or j['id'], []).append(j)
+size = lambda g: sum(len(j['text']) + 25 for j in groups[g])
+# each runner loads one model only: split the runners between models by amount of work
+models = sorted({j['model'] for j in J})
+work = {m: sum(size(g) for g in groups if groups[g][0]['model'] == m) for m in models}
+left, seats = n, {}
+for i, m in enumerate(models):
+    k = left if i == len(models) - 1 else max(1, min(left - (len(models) - 1 - i), round(n * work[m] / sum(work.values()))))
+    seats[m] = range(n - left, n - left + k); left -= k
 load = [0] * n
 mine = []
-for g in sorted(groups, key=lambda g: (-sum(len(j['text']) + 25 for j in groups[g]), g)):
-    k = load.index(min(load)); load[k] += sum(len(j['text']) + 25 for j in groups[g])
+for g in sorted(groups, key=lambda g: (-size(g), g)):
+    k = min(seats[groups[g][0]['model']], key=lambda k: load[k]); load[k] += size(g)
     if k == s:
         mine += groups[g]
 mine.sort(key=lambda j: (j['model'], j.get('group') or j['id'], j.get('order', 0)))
