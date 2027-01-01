@@ -27,7 +27,7 @@ jobs:
           pip install -q torchcodec==0.10.0 transformers==5.3.0 voxcpm soundfile
           python -c "import torch; print(torch.__version__, torch.get_num_threads())"
       - name: Make clips
-        run: LIMIT=1260 python lab/run.py ${{ matrix.shard }} 19
+        run: LIMIT=3500 python lab/run.py ${{ matrix.shard }} 19
       - uses: actions/upload-artifact@v4
         if: always()
         with:
