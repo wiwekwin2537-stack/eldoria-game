@@ -64,8 +64,7 @@ const TIRED8={on:false,msgT:0};
   ctx.save();ctx.fillStyle='#9fd8ff';for(let i=0;i<3;i++){const ph=(t*1.3+i*.34)%1;ctx.globalAlpha=1-ph;const x=P.x+(i-1)*9+Math.sin(t*3+i)*2,y=P.y-50+ph*14;ctx.beginPath();ctx.moveTo(x,y-4);ctx.quadraticCurveTo(x+3,y,x,y+2);ctx.quadraticCurveTo(x-3,y,x,y-4);ctx.fill()}ctx.restore()}}
 // ---------- 8) สกิลต่อกันเร็วเกิน → ต้องรอท่าก่อนหน้าจบ (v5.114: 0.34 วิ / ท่าต่อเนื่อง 0.26 วิ · กดก่อนเวลาไม่หาย 123 จองไว้ให้) ----------
 window.SKLOCK32={until:0};
-{const _us=useSkill;useSkill=function(i){const now=performance.now();if(now<SKLOCK32.until&&!PAUSED)return;const mp0=P.mp,cd0=(CS&&CS.cd?CS.cd.slice():[]);_us(i);
-  let did=P.mp<mp0-.01;if(!did&&CS&&CS.cd)did=CS.cd.some((v,k)=>v>(cd0[k]||0)+.05);if(did)SKLOCK32.until=now+((i===1&&CS&&CS.step>0)?260:340)}}
+{const _us=useSkill;useSkill=function(i){const now=performance.now();if(now<SKLOCK32.until&&!PAUSED)return;const n0=CS.n;_us(i);if(CS.n!==n0)SKLOCK32.until=now+((i===1&&CS.step>0)?260:340)}}
 // ---------- 9) อัลติเก็บเต็มค้างไม่ได้ ----------
 setInterval(()=>{try{if(typeof ULT==='undefined'||P.dead)return;
   if(ULT.v>=100&&!ULT.cast){ULT.full=(ULT.full||0)+1;if(ULT.full>=120){ULT.v=70;ULT.full=0;say('⚡ พลังอัลติเมทรั่วไหลเพราะเก็บไว้นานเกินไป (เหลือ 70%) — ใช้ในการต่อสู้จะคุ้มกว่า')}}else ULT.full=0;

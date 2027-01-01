@@ -10,8 +10,8 @@ const MAP55={sword:['stomp','slash3','spin','dash','guard','overhead'],mage:['ca
  dragoon:['thrust','stomp','dive','throw','guard','dive'],summoner:['cast','cast','castup','castup','cast','castup']};
 const DUR55={jabs:.62,palm:.5,bigpunch:.85,slash:.32,slash3:.42,overhead:.55,spin:.6,thrust:.55,stomp:.55,dive:.8,cast:.5,castup:.6,shoot:.32,throw:.35,guard:.5,dash:.3};
 const poseStart55=(k)=>{if(!k)return;POSE55.k=k;POSE55.t=0;POSE55.l=DUR55[k]||.4;POSE55.dir=P.dir;POSE55.seed=Math.random()*9};window.poseStart55=poseStart55;
-{const _us=useSkill;useSkill=function(i){const cd0=CS.cd.slice(),mp0=P.mp;const r=_us.apply(this,arguments);try{const cast=P.mp<mp0-.01||CS.cd.some((v,k)=>v>(cd0[k]||0)+.05);
-  if(cast&&!P.dead){const L=MAP55[P.cls];poseStart55(L?L[i]:null)}}catch(e){}return r};window.useSkill=useSkill}
+{const _us=useSkill;useSkill=function(i){const n0=CS.n,r=_us.apply(this,arguments);try{
+  if(CS.n!==n0&&!P.dead){const L=MAP55[P.cls];poseStart55(L?L[i]:null)}}catch(e){}return r};window.useSkill=useSkill}
 // ลูกแสงกลม ๆ ของหมัดพันครั้งเดิม → ไม่วาดแล้ว (ใช้หมัดจริงแทน)
 try{if(window.E25){const _p=E25.push;E25.push=function(...a){for(const o of a)if(o&&o.k==='fist'&&!o.rx52&&P.cls==='monk')o.k='fist55';return _p.apply(this,a)}}}catch(e){}
 const DV55={l:[-1,0],r:[1,0],u:[0,-1],d:[0,1]};

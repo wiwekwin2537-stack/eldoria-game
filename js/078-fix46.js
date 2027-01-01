@@ -192,8 +192,8 @@ NEWSK.summoner=[
  return d}}
 // ---------- หลังร่ายสกิล: พาสซีฟที่ผูกกับการร่าย ----------
 const ICE46=['วาร์ปเวท','คุกน้ำแข็ง'],FIRE46=['วงแหวนเพลิง','พายุอุกกาบาต'],HEAL46=['แสงรักษา','ชำระล้าง','ระฆังสวรรค์'];
-{const _us=useSkill;useSkill=function(i){const cd0=CS.cd.slice(),mp0=P.mp,step0=CS.step;B46.st.markReset=0;const r=_us(i);try{
- const cast=P.mp<mp0-.01||CS.cd.some((v,k)=>v>(cd0[k]||0)+.05);if(!cast)return r;
+{const _us=useSkill;useSkill=function(i){const n0=CS.n,mp0=P.mp,step0=CS.step;B46.st.markReset=0;const r=_us(i);try{
+ if(CS.n===n0)return r;
  const c=P.cls,S=(CSKILLS[c]||[])[i]||{},now=performance.now(),spent=mp0-P.mp;B46.skT=1.4;B46.cast=i;B46.st.flowDone=0;B46.st.pheal=0;
  if(c==='ninja'&&i===3&&B46.st.markReset){CS.cd[3]=0}
  // นักดาบ Lv.70 ต่อดาบ: จบดาบสามจังหวะ → สกิลอื่น -2 วิ

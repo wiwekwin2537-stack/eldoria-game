@@ -81,7 +81,8 @@ function pickTarget33(m){let best=null,bd=(P.dead||P.hp<=0)?1e9:Math.hypot(P.x-m
   netSend({t:'sx',k:'mh',to:o.id,dmg:Math.round(dmg),kbm:kbm||1,msg:msg||'',x:Math.round(src&&src.x||0),y:Math.round(src&&src.y||0),nm:src&&src.nm||'',boss:!!(src&&src.boss)});return}
   return _zh(src,dmg,kbm,msg)}}
 // ---------- ตีมอน: บันทึกดาเมจของเรา · คนดูส่งดาเมจไปให้โฮสต์ ----------
-{const _h=hurtE;hurtE=function(e,mult,o){if(!e||e.pvp7||!e.F)return _h(e,mult,o);const hp0=e.hp;const r=_h(e,mult,o);const dmg=typeof r==='number'&&r>0?r:Math.max(0,hp0-e.hp);
+/* v5.118 ตีทีเดียวตาย: มอนตายตั้งแต่ใน _h ต้องนับว่าเราตีไว้ก่อน ไม่งั้นคนคุมมอนที่มีเพื่อนอยู่ในแมพฆ่าด้วยสกิลแล้วไม่ได้ XP กับของ */
+{const _h=hurtE;hurtE=function(e,mult,o){if(!e||e.pvp7||!e.F)return _h(e,mult,o);const hp0=e.hp,had=e.my33||0;let r;if(e.uid&&!(had>0))e.my33=.001;try{r=_h(e,mult,o)}finally{if(e.my33===.001)e.my33=0}const dmg=typeof r==='number'&&r>0?r:Math.max(0,hp0-e.hp);
   if(dmg>0&&e.uid){e.my33=(e.my33||0)+dmg;if(W33.mode==='mirror')netSend({t:'sx',k:'md',to:W33.host,uid:e.uid,dmg:Math.round(dmg),cr:r>0&&dmg>0&&o&&o.crit?1:0,stun:o&&o.stun||0})}return r}}
 /* W33 mobKill authority gate consolidated into js/031-core.js */
 // รางวัล XP ให้สมาชิกปาร์ตี้ที่อยู่ใกล้ แม้ไม่ได้ตี (ครึ่งหนึ่ง)

@@ -16,7 +16,7 @@ const SUP52={'paladin:4':{r:170,dr:.15,dur:10,lab:'✨ ออร่าศัก�
 const out52=[];
 // สกิลช่อง 4–6 ต้องถืออาวุธอาชีพเหมือนช่อง 1–3 (เดิมช่อง 4–6 ร่ายได้แม้ไม่ถืออาวุธ — ไม่เป็นระบบเดียวกัน)
 {const _us=useSkill;useSkill=function(i){try{if(i>=3&&P.cls!=='none'&&!P.dead&&typeof wKind==='function'&&NEEDW[P.cls]&&wKind()!==NEEDW[P.cls]){say('ต้องถือ'+WNAME[NEEDW[P.cls]]+'เพื่อใช้สกิล'+CLS[P.cls].n);sfx('thud');return}}catch(e){}return _us.apply(this,arguments)};window.useSkill=useSkill}
-{const _us=useSkill;useSkill=function(i){const cd0=CS.cd.slice(),mp0=P.mp;const r=_us.apply(this,arguments);try{const cast=P.mp<mp0-.01||CS.cd.some((v,k)=>v>(cd0[k]||0)+.05);
+{const _us=useSkill;useSkill=function(i){const n0=CS.n;const r=_us.apply(this,arguments);try{const cast=CS.n!==n0;
   const s=SUP52[P.cls+':'+i];if(cast&&s&&typeof PTY35!=='undefined'&&PTY35.mem&&PTY35.mem.length>1)out52.push({c:P.cls+':'+i,x:Math.round(P.x),y:Math.round(P.y),nm:P.name||''})}catch(e){}return r};window.useSkill=useSkill}
 setInterval(()=>{try{if(!(Q52.n.length||out52.length))return;if(!okSend52()){Q52.n.length=0;out52.length=0;return}
  netSend({t:'sx',k:'fx',v:[],p:[],e:[],n:Q52.n.splice(0),sup:out52.splice(0)})}catch(e){}},100);

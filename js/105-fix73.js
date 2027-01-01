@@ -11,8 +11,8 @@ const learned73=i=>{try{return i<3||(window.bought56?bought56(i):true)}catch(e){
 function sspTier73(i){const S=(CSKILLS[P.cls]||[])[i];if(!S||i<3||!learned73(i))return 0;let t=0;for(let k=0;k<3;k++)if(P.lv>=Math.min(150,S.lv+SSP73[k].d))t=k+1;return t}
 window.sspTier73=sspTier73;window.SKM73=1;
 {const _us=useSkill;useSkill=function(i){const t=(i>=3&&P.cls!=='none'&&!P.dead)?sspTier73(i):0;if(!t)return _us.apply(this,arguments);
-  const cd0=CS.cd[i]||0,mp0=P.mp,m=1+(t>=1?.15:0)+(t>=3?.15:0),o0=window.SKM73;window.SKM73=m;let r;try{r=_us.apply(this,arguments)}finally{window.SKM73=o0}
-  try{const cast=(CS.cd[i]||0)>cd0+.01;if(cast){if(t>=2)CS.cd[i]*=.85;if(t>=3&&P.mp<mp0)P.mp=Math.min(BAL.mp,P.mp+(mp0-P.mp)*.2)}}catch(e){}return r};window.useSkill=useSkill}
+  const n0=CS.n,mp0=P.mp,m=1+(t>=1?.15:0)+(t>=3?.15:0),o0=window.SKM73;window.SKM73=m;let r;try{r=_us.apply(this,arguments)}finally{window.SKM73=o0}
+  try{if(CS.n!==n0){if(t>=2)CS.cd[i]*=.85;if(t>=3&&P.mp<mp0)P.mp=Math.min(BAL.mp,P.mp+(mp0-P.mp)*.2)}}catch(e){}return r};window.useSkill=useSkill}
 {const _h=hurtE;hurtE=function(e,mult,o){if(window.SKM73!==1&&!(o&&o.ult)&&isFinite(mult))mult*=window.SKM73;return _h.call(this,e,mult,o)};window.hurtE=hurtE}
 {const _sh=shoot;shoot=function(kind,o){if(window.SKM73!==1&&o&&isFinite(o.mult))o=Object.assign({},o,{mult:o.mult*window.SKM73});return _sh.apply(this,[kind,o])};window.shoot=shoot}
 {const _sm=summon;summon=function(k,n){const n0=MIN.length,r=_sm.apply(this,arguments);try{if(window.SKM73!==1)for(let j=n0;j<MIN.length;j++){const m=MIN[j];if(m&&m.hp){m.hp=Math.round(m.hp*window.SKM73);if(m.mhp)m.mhp=Math.round(m.mhp*window.SKM73)}}}catch(e){}return r};window.summon=summon}

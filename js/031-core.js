@@ -2106,17 +2106,9 @@ const CSKILLS={
   {n:'ยิงกระจาย',e:'🎯',lv:5,price:150,mp:12,cd:5,d:'ยิงธนู 5 ดอกเป็นรูปพัด ดอกละ ×0.9'},
   {n:'ธนูวิญญาณ',e:'💫',lv:15,price:600,mp:[8,10,18],cd:9,steps:3,d:'① ธนูทะลวงทะลุทุกตัว ×1.5 → ② ตีลังกาถอยหลังพร้อมยิง ×1.2 → ③ ธนูระเบิดวงกว้าง ×2.6 + มึนงง'},
   {n:'ฝนธนู',e:'🌧️',lv:30,price:2000,mp:45,cd:24,d:'ห่าธนูตกใส่บริเวณด้านหน้า 3 วิ ดาเมจต่อเนื่อง'}]};
-const CS={cd:[0,0,0],step:0,win:0};
+/* n = นับทุกครั้งที่ร่ายติดจริง (v5.118) ทุกชั้นที่ต้องรู้ว่า "ร่ายติดไหม" เทียบเลขนี้ ไม่เดาจากมานา เพราะคอมโบคืนมานาได้มากกว่าที่จ่าย */
+const CS={cd:[0,0,0],step:0,win:0,n:0};
 function cskMp(S,step){return Array.isArray(S.mp)?S.mp[step]:S.mp}
-useSkill=function(i){if(PAUSED||DOORA.k||P.dead)return;if(typeof FISH!=='undefined'&&FISH.st)return;
- if(P.cls==='none'){say('🔰 ยังไม่มีอาชีพ — ไปคุยกับปรมาจารย์อาชีพที่จัตุรัสกลางเมือง');return}
- const S=CSKILLS[P.cls][i];if(!CSK[P.cls][i]){say('🔒 ยังไม่ได้เรียนสกิล'+S.n+' (Lv.'+S.lv+') — เรียนได้ที่ร้านสกิล');return}
- if(D&&(D.town||D.shop)){say('ใช้สกิลต่อสู้ในเมืองไม่ได้');return}
- const chain=S.steps&&CS.step>0&&i===1;if(!chain&&CS.cd[i]>0)return;if(P.stun>0||P.dash>0)return;
- const st=chain?CS.step:0,mp=cskMp(S,st);if(P.mp<mp){say('💧 มานาไม่พอ (ต้องใช้ '+mp+')');sfx('thud');return}
- P.mp-=mp;if(P.recall>0)cancelRecall('ใช้สกิล — การวาปถูกยกเลิก');P.at=-1;
- if(S.steps){CS.step=st+1;CS.win=1.8;if(CS.step>=3){CS.step=0;CS.win=0;CS.cd[i]=S.cd}}else CS.cd[i]=S.cd;
- SKFN[P.cls][i](st);P.draw=true;if(P.armor.sword)P.tool='sword'};
 const SKFN={
  sword:[
   ()=>{P.jump={t:0,l:.55,land:false};P.stun=.6;sks('0','dash');shake(2,.1)},
@@ -2306,7 +2298,7 @@ useSkill=function(i){if(PAUSED||DOORA.k||P.dead)return;if(FISH.st)return;const L
  const heal=P.cls==='none'&&i===2;if(!heal&&D&&(D.town||D.shop)){say('ใช้สกิลต่อสู้ในเมืองไม่ได้');return}if(heal&&P.hp>=BAL.hp){say('เลือดเต็มอยู่แล้ว');return}
  const chain=S.steps&&CS.step>0&&i===1;if(!chain&&CS.cd[i]>0)return;if(P.stun>0||P.dash>0)return;
  const st=chain?CS.step:0,mp=cskMp(S,st);if(P.mp<mp){say('💧 มานาไม่พอ (ต้องใช้ '+mp+')');sfx('thud');return}
- P.mp-=mp;if(P.recall>0)cancelRecall('ใช้สกิล — การวาปถูกยกเลิก');P.at=-1;P.bas70=-1;/* v5.71: ใช้สกิล = ยกเลิกยิงปกติที่ค้างอยู่ */
+ P.mp-=mp;CS.n++;if(P.recall>0)cancelRecall('ใช้สกิล — การวาปถูกยกเลิก');P.at=-1;P.bas70=-1;/* v5.71: ใช้สกิล = ยกเลิกยิงปกติที่ค้างอยู่ */
  if(S.steps){CS.step=st+1;CS.win=1.8;if(CS.step>=3){CS.step=0;CS.win=0;CS.cd[i]=S.cd}}else CS.cd[i]=S.cd;
  if(P.cls!=='none'){castBanner(S.n+(S.steps?' '+['Ⅰ','Ⅱ','Ⅲ'][st]:''),CLS[P.cls].col,i===2);if(i===2){flash(CLS[P.cls].col,.12);shake(4,.3)}}
  SKFN[P.cls][i](st);if(!heal)P.draw=true;if(P.armor.sword)P.tool='sword'};
@@ -2994,7 +2986,7 @@ function runeHitFx(e,el,big){const R=RUNE_EL[el],y=e.y-(e.F?18*(e.sc||1):14),n=b
   else if(el==='blood')rfxP(e.x,y,Math.cos(a)*s*.5,Math.sin(a)*s*.5,.7,R.rgb,2.5,'home');
   else rfxP(e.x,y,Math.cos(a)*s,Math.sin(a)*s,.3,R.rgb2,2,'spark')}
  rfxP(e.x,y,0,0,.3,R.rgb,big?34:24,'ring')}
-function runeDmg(e,d,col,tag){if(e.dead)return;e.hp-=d;if(d>0)noteBossFight(e);e.hurt=Math.max(e.hurt||0,.08);dmgTxt(e.x+(Math.random()-.5)*12,e.y-(e.F?30*(e.sc||1):28),tag+d,col);
+function runeDmg(e,d,col,tag){if(e.dead)return;e.hp-=d;if(d>0){noteBossFight(e);if(e.uid&&typeof W33!=='undefined'&&W33.mode==='host')e.my33=(e.my33||0)+d/* สายฟ้ารูนกระโดดไปฆ่าตัวอื่น ก็นับว่าเราฆ่า */}e.hurt=Math.max(e.hurt||0,.08);dmgTxt(e.x+(Math.random()-.5)*12,e.y-(e.F?30*(e.sc||1):28),tag+d,col);
  if(e.hp<=0&&!e.dead){if(e.F)mobKill(e);else{e.dead=true;sfx('splat');dropLoot(e.x,e.y,e)}}}
 function runeProc(e,soft){if(!e||e.dead||!P.armor.sword)return;const rk=RUNES[P.armor.sword],r=runeOf(rk);if(!r)return;const L=ENH[P.armor.sword]||0,ch=(.14+.07*r.g+.01*L)*(soft?.5:1);
  if(Math.random()>ch)return;const a=clsAtk(),R=RUNE_EL[r.el];runeHitFx(e,r.el,r.g>=3);
@@ -3389,7 +3381,7 @@ function flkPre(){if(!enemies().some(e=>!e.dead&&Math.hypot(e.x-P.x,e.y-P.y)<330
   if(!skOwned(i)){say('🔒 '+S.n+' ปลดล็อกที่ Lv.'+S.lv);sfx('thud');return}if(D&&(D.town||D.shop)){say('ใช้สกิลต่อสู้ในเมืองไม่ได้');return}
   if(CS.cd[i]>0||P.stun>0&&!FLK.on||P.dash>0||FLK.on)return;const x=PTX(),mp=Math.round(S.mp*(1-x.mpc));if(P.mp<mp){say('💧 มานาไม่พอ (ต้องใช้ '+mp+')');sfx('thud');return}
   if(P.cls==='sword'&&!P.armor.sword){say('ต้องมีอาวุธก่อน');return}
-  const r=NEWSK[P.cls][i-3]();if(r===false)return;P.mp-=mp;CS.cd[i]=S.cd*(1-x.cdr);if(P.recall>0)cancelRecall('ใช้สกิล — การวาปถูกยกเลิก');P.draw=true;if(P.armor.sword)P.tool='sword'}}
+  const r=NEWSK[P.cls][i-3]();if(r===false)return;P.mp-=mp;CS.n++;CS.cd[i]=S.cd*(1-x.cdr);if(P.recall>0)cancelRecall('ใช้สกิล — การวาปถูกยกเลิก');P.draw=true;if(P.armor.sword)P.tool='sword'}}
 // ยิงกระจาย + กระสุนเพิ่ม · โซ่สายฟ้า + วาป
 {const A=SKFN.archer,f0=A[0];A[0]=st=>{f0(st);const n=PTX().proj;if(n){const dv=aimDir(320),a0=Math.atan2(dv[1],dv[0]);for(let i=0;i<n;i++){const a=a0+(i%2?1:-1)*(.17*(3+(i>>1)));shoot('arrow',{dv:[Math.cos(a),Math.sin(a)],sp:560,range:330,mult:.9})}}}}
 // ---------- แถบสกิล 4 ช่อง (เลือกได้) ----------
@@ -3486,7 +3478,7 @@ function accLogout(){const leave=()=>{try{sessionStorage.removeItem('fm_acct')}c
 
 // ---------------- 2) หน้าเริ่มเกม ----------------
 const titleEl=document.createElement('div');titleEl.id='title';document.body.appendChild(titleEl);
-titleEl.innerHTML='<canvas class="bg"></canvas><div class="tw"><div class="logo"><svg viewBox="0 0 96 96" aria-hidden="true"><defs><radialGradient id="tg0" cx="50%" cy="42%" r="58%"><stop offset="0%" stop-color="#1b2d56"/><stop offset="100%" stop-color="#070a18"/></radialGradient><linearGradient id="tg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff4b8"/><stop offset="50%" stop-color="#e8b83a"/><stop offset="100%" stop-color="#8c5412"/></linearGradient><linearGradient id="tg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c6f4ff"/><stop offset="45%" stop-color="#3ca4ff"/><stop offset="100%" stop-color="#10368c"/></linearGradient></defs><rect width="96" height="96" rx="22" fill="url(#tg0)" stroke="url(#tg1)" stroke-width="3"/><path d="M16 54 L26 26 L38 40 L48 18 L58 40 L70 26 L80 54 L68 74 L48 80 L28 74 Z" fill="none" stroke="url(#tg1)" stroke-width="4" stroke-linejoin="round"/><polygon points="48,22 64,48 48,76 32,48" fill="url(#tg2)" stroke="#fff6d0" stroke-width="2"/><polygon points="48,26 57,48 48,68 48,26" fill="rgba(255,255,255,.32)"/></svg><h1>ตำนานเอลโดเรีย</h1><p>ELDORIA CHRONICLES</p></div><div class="panel" id="tpan"></div></div><div class="ver">v5.117</div>';
+titleEl.innerHTML='<canvas class="bg"></canvas><div class="tw"><div class="logo"><svg viewBox="0 0 96 96" aria-hidden="true"><defs><radialGradient id="tg0" cx="50%" cy="42%" r="58%"><stop offset="0%" stop-color="#1b2d56"/><stop offset="100%" stop-color="#070a18"/></radialGradient><linearGradient id="tg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff4b8"/><stop offset="50%" stop-color="#e8b83a"/><stop offset="100%" stop-color="#8c5412"/></linearGradient><linearGradient id="tg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c6f4ff"/><stop offset="45%" stop-color="#3ca4ff"/><stop offset="100%" stop-color="#10368c"/></linearGradient></defs><rect width="96" height="96" rx="22" fill="url(#tg0)" stroke="url(#tg1)" stroke-width="3"/><path d="M16 54 L26 26 L38 40 L48 18 L58 40 L70 26 L80 54 L68 74 L48 80 L28 74 Z" fill="none" stroke="url(#tg1)" stroke-width="4" stroke-linejoin="round"/><polygon points="48,22 64,48 48,76 32,48" fill="url(#tg2)" stroke="#fff6d0" stroke-width="2"/><polygon points="48,26 57,48 48,68 48,26" fill="rgba(255,255,255,.32)"/></svg><h1>ตำนานเอลโดเรีย</h1><p>ELDORIA CHRONICLES</p></div><div class="panel" id="tpan"></div></div><div class="ver">v5.118</div>';
 const tCv=titleEl.querySelector('canvas'),tK=tCv.getContext('2d');
 const TST=Array.from({length:110},()=>({x:Math.random(),y:Math.random()*.65,s:Math.random()*1.6+.3,p:Math.random()*6})),TMOTE=Array.from({length:40},()=>({x:Math.random(),y:Math.random(),v:.02+Math.random()*.05,s:Math.random()*2+1,p:Math.random()*6}));
 function titleDraw(now){if(titleEl.hidden)return;requestAnimationFrame(titleDraw);const W=tCv.width=tCv.clientWidth,H=tCv.height=tCv.clientHeight,t=now/1000,k=tK;
@@ -4304,7 +4296,7 @@ const SIDE=[{npc:'พ่อค้า',id:'s1',t:'เจลสไลม์ด่�
  {npc:'เด็กน้อย',id:'s2',t:'แอปเปิ้ลให้แม่',d:'นำแอปเปิ้ล 5 ลูกมาให้',item:{apple:5},rw:{coin:120,hpp:2},lv:1,a:'ฮึก… พี่ครับ… แม่… แม่ผมไม่สบายอะ… แม่อยากกินแอปเปิ้ล… แต่ผมหาไม่ได้เลย… ฮือ… พี่ช่วยผมหน่อยได้ไหม… นะพี่ นะ…',b:'หา! ได้มาจริงๆ เหรอพี่! เย้! เย้ๆๆ! ขอบคุณนะพี่! แม่! แม่จ๋า! ดูสิ ได้แอปเปิ้ลแล้ว!'},
  {npc:'ช่างตีเหล็ก',id:'s3',t:'แร่เหล็กล็อตใหญ่',d:'นำแร่เหล็ก 20 ก้อนมาให้',item:{iron:20},rw:{coin:400,estone:2},lv:8,a:'เฮ้ย! มาพอดีเลย! เตาข้าร้อนฉ่าเลยเนี่ย แต่ไม่มีแร่เหล็กจะหลอม! โธ่เว้ย… ช่วยไปขุดมาให้ข้าทีสิวะ!',b:'โอ้โห! แร่สวยมาก! แบบนี้สิวะ! ฮ่าๆๆ! เอ้า เอาหินเสริมพลังไป เอาไปตีบวกซะ!'},
  {npc:'นักดื่ม',id:'s4',t:'ปลาดุกแกล้มเหล้า',d:'นำปลาดุก 3 ตัวมาให้',item:{catfish:3},rw:{coin:350,mpp:3},lv:5,a:'เอิ๊ก… เฮ้ย น้อง… น้องๆ มานี่ มานี่… พี่อยากกินปลาดุกย่างว่ะ… ตกมาให้พี่หน่อยดิ… นะ… น้า… เอิ๊ก…',b:'โอ้โห! ตัวเบ้อเริ่มเลยเว้ย! ฮ่าๆๆๆ! สุดยอดว่ะน้อง! เอ้าๆ เอายานี่ไป เอาไปๆ ฮ่าๆๆ!'},
- {npc:'ชาวบ้าน',id:'s5',t:'กำจัดสไลม์ป่า',d:'กำจัดสไลม์ 25 ตัว',kill:{slime:25},rw:{coin:300,xp:300},lv:3,a:'ช่วยด้วย! ช่วยด้วยเถอะ! สไลม์มันบุกไร่ข้าทุกคืนเลย! ข้าไม่ได้หลับได้นอนมาหลายวันแล้ว… ช่วยกำจัดมันสัก 25 ตัวทีได้ไหม… นะ…',b:'ไร่ข้า… ไร่ข้าปลอดภัยแล้ว! ฮือ… ขอบคุณนะ… ขอบคุณมากจริงๆ ผู้กล้า!'},
+ {npc:'ชาวบ้าน',id:'s5',t:'กำจัดสไลม์ป่า',d:'กำจัดสไลม์ 25 ตัว',kill:{slime:25},rw:{coin:300,xp:300},lv:3,a:'ช่วยด้วย! ช่วยด้วยเถอะ! สไลม์มันบุกไร่ข้าทุกคืนเลย! ข้าไม่ได้หลับได้นอนมาหลายวันแล้ว… ช่วยกำจัดมันสัก 25 ตัวทีได้ไหม… นะ…',b:'ไร่ของข้า… ไร่ของข้าปลอดภัยแล้ว! ฮือ… ขอบคุณนะ… ขอบคุณมากจริงๆ ผู้กล้า!'},
  {npc:'นักเดินทาง',id:'s6',t:'สำรวจห้วงลึก',d:'พิชิตดันเจี้ยนชั้น 15',dg:15,rw:{coin:900,bless:1},lv:15,a:'นี่ๆ เจ้า! ข้าอยากรู้มากเลยว่า… ดันเจี้ยนชั้น 15 น่ะมันมีอะไร! แต่ข้าไม่กล้าลงไปเองอะ… แหะๆ… เจ้าไปดูแล้วมาเล่าให้ข้าฟังหน่อยสิ!',b:'จริงดิ!? เจ้าลงไปมาจริงๆ เหรอ!? โหหห! สุดยอด! เล่ามาๆ เล่าให้หมดเลย!'},
  {npc:'ทหารยาม',id:'s7',t:'ภัยจากเหมืองทองแดง',d:'ปราบบอสเหมืองทองแดง',boss:'copper',rw:{coin:1800,estone:4},lv:25,a:'แฮ่ก… แฮ่ก… เจ้า! เจ้านั่นแหละ! เหมืองทองแดงแตกแล้ว! ด้วงยักษ์มันอาละวาดไปทั่ว! คนของข้าเอาไม่อยู่! เร็วเข้า! ไปช่วยที!',b:'เฮ้อ… รอดแล้ว… รอดแล้วโว้ย! ถ้าไม่ได้เจ้านะ พวกข้าตายกันหมดแน่… ขอบใจจริงๆ ว่ะเพื่อน'},
  {npc:'ชาวนา',id:'s8',t:'ข้าวสาลีหน้าแล้ง',d:'นำข้าวสาลี 20 รวงมาให้ (ปลูกในที่ดินผู้กล้า)',item:{wheat:20},rw:{coin:900,hay:10},lv:1,home:1,a:'ปีนี้แล้งหนัก ข้าวสาลีไม่พอทำขนมปัง เจ้าปลูกได้ไหม',b:'ทุ่งทองของเจ้าช่วยทั้งหมู่บ้านเลย!'},
@@ -5959,9 +5951,9 @@ const MSK7={need:[0,10,30,70,150,300],dmg:.06,cd:.04,mp:.04};
 let MSKD7={};try{MSKD7=JSON.parse(localStorage.getItem('fm_msk7')||'{}')||{}}catch(e){}
 const mskKey7=i=>P.cls+':'+i,mskUses7=i=>MSKD7[mskKey7(i)]|0,mskLv7=i=>{const u=mskUses7(i);let l=0;for(let k=1;k<MSK7.need.length;k++)if(u>=MSK7.need[k])l=k;return l};
 function mskSave7(){try{localStorage.setItem('fm_msk7',JSON.stringify(MSKD7))}catch(e){}}
-{const _us=useSkill;useSkill=function(i){if(P.cls==='none')return _us(i);const L=mskLv7(i),cd0=CS.cd[i],mp0=P.mp,j0=P.jump;const prev=window.CURSK7;window.CURSK7=L?{m:1+MSK7.dmg*L}:null;
+{const _us=useSkill;useSkill=function(i){if(P.cls==='none')return _us(i);const L=mskLv7(i),cd0=CS.cd[i],mp0=P.mp,j0=P.jump,n0=CS.n;const prev=window.CURSK7;window.CURSK7=L?{m:1+MSK7.dmg*L}:null;
   try{_us(i)}finally{window.CURSK7=prev}
-  const cast=CS.cd[i]>cd0+.01||P.mp<mp0-.01;if(!cast)return;
+  if(CS.n===n0)return;
   if(L){if(CS.cd[i]>cd0+.01)CS.cd[i]*=1-MSK7.cd*L;const sp=mp0-P.mp;if(sp>0)P.mp=Math.min(BAL.mp,P.mp+sp*MSK7.mp*L);if(P.jump&&P.jump!==j0)P.jump.mm7=1+MSK7.dmg*L}
   const k=mskKey7(i),l0=mskLv7(i);MSKD7[k]=(MSKD7[k]|0)+1;mskSave7();const l1=mskLv7(i);
   if(l1>l0){const S=CSKILLS[P.cls]&&CSKILLS[P.cls][i];say('🎯 ชำนาญสกิล '+(S?S.n:'')+' ขึ้นเป็นขั้น '+l1+'!');sfx('gem')}}}
@@ -6638,7 +6630,7 @@ window.DGMAX7=DGMAX7;window.dgMobs7=dgMobs7;window.dgLv7=dgLv7;window.dgBossOf7=
 // =====================================================================
 (()=>{
  const resetCast=()=>{try{P.cast=0;P.stun=Math.min(P.stun||0,.15);if(typeof FLK!=='undefined'&&FLK.on){FLK.on=false}}catch(e){}};
- const _us=useSkill;useSkill=function(i){const cd0=(CS.cd||[])[i],mp0=P.mp;return Guard.run('useSkill',()=>{const r=_us(i);const cast=(CS.cd||[])[i]!==cd0||P.mp<mp0;const S=(CSKILLS[P.cls]||[])[i];
+ const _us=useSkill;useSkill=function(i){const n0=CS.n;return Guard.run('useSkill',()=>{const r=_us(i),cast=CS.n!==n0;const S=(CSKILLS[P.cls]||[])[i];
    EventBus.emit(cast?EV.SKILL_CAST:EV.SKILL_FAILED,{i,name:S&&S.n,cls:P.cls});return r},'isCasting',resetCast)};
  window.useSkill=useSkill;
  const _cu=castUlt;castUlt=function(){return Guard.run('castUlt',()=>{const was=!!ULT.cast;const r=_cu.apply(this,arguments);if(!was&&ULT.cast)EventBus.emit(EV.SKILL_CAST,{ult:true,cls:P.cls});return r},'isCasting',()=>{try{ULT.cast=null;ultOv.classList.remove('on')}catch(_){}resetCast()})};

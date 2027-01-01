@@ -20,7 +20,7 @@ try{if(netOk10()&&!ON10.auth)setTimeout(auth10,300)}catch(e){}
 // ---------- รับข้อความจากเซิร์ฟเวอร์ ----------
 {const _nm=netMsg;netMsg=function(d){const r=_nm(d);try{
   if(d.t==='snap'){for(const s of d.ps){const o=NET.others.get(s.id);if(o){o.fx=s.fx||null;o.stl=s.stl||null}}}
-  else if(d.t==='auth_no'){ON10.auth=false;if(window.ONL32)ONL32.kick('บัญชีนี้เปลี่ยนการเข้าสู่ระบบแล้ว กรุณาล็อกอินใหม่')}
+  else if(d.t==='auth_no'){ON10.auth=false;if(window.ONL32)ONL32.kick('บัญชีนี้เปิดเล่นในแท็บ หน้าต่าง หรืออุปกรณ์อื่นแล้ว กรุณาล็อกอินใหม่เพื่อเล่นที่นี่')}
   else if(d.t==='auth_ok'){ON10.auth=true;ON10.gm=!!d.gm;ws10({t:'wbq'})}
   else if(d.t==='mail')mail10(d.list||[]);
   else if(d.t==='wb')wbMsg10(d);

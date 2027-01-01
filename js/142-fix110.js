@@ -42,7 +42,7 @@ function skill110(dist){if(!CF.skill||P.cls==='none'||performance.now()<A2.skT)r
    for(const i of bar){const S=L[i];if(!S||!/รักษา|ฟื้นฟู|เยียวยา|ฮีล/.test(S.n+' '+(S.d||'')))continue;if(skOwned(i)&&!((CS.cd[i]||0)>0)&&P.mp>=cskMp(S,0)){try{useSkill(i)}catch(e){}if((CS.cd[i]||0)>0)return}}}}catch(e){}
  try{if(dist<=(isRng()?220:110)&&typeof ULT!=='undefined'&&ULT.v>=100&&!ULT.cast){castUlt();return}}catch(e){}// อัลติเมทเต็ม = ใช้เลย
  for(const i of bar){const S=L[i];if(!S)continue;if(/วาร์ป/.test(S.n))continue;/* สกิลวาร์ปล้วน ๆ ไม่ใช้ตอนออโต้ (เดิมวาร์ปมั่วทั้งแมพ) */try{if(!skOwned(i))continue;if((CS.cd[i]||0)>0)continue;if(P.cls!=='none'&&wKind()!==NEEDW[P.cls])return;const mp=cskMp(S,0);if(P.mp<mp)continue;}catch(e){continue}
-  if(dist>(isRng()?220:90))continue;const nw=performance.now();A2.fl=A2.fl||{};if(A2.fl[i]>nw)continue;const mp0=P.mp;try{useSkill(i)}catch(e){}if((CS.cd[i]||0)<=0&&P.mp>=mp0){A2.fl[i]=nw+3000;continue}return}}
+  if(dist>(isRng()?220:90))continue;const nw=performance.now();A2.fl=A2.fl||{};if(A2.fl[i]>nw)continue;const n0=CS.n;try{useSkill(i)}catch(e){}if(CS.n===n0){A2.fl[i]=nw+3000;continue}return}}
 // ตีโดยไม่ไปกด "คุย/ใช้" ของที่อยู่ใกล้ (ป้ายประตูแมพ/NPC) — เดิม attack() เรียก interact() ก่อน ทำให้ออโต้ไปเปิดเมนูประตูแมพค้าง
 function atk110(){const si=interact;interact=function(){return false};try{attack(true)}finally{interact=si}}
 // ---------- ติ๊กหลัก ----------

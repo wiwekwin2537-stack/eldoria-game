@@ -28,9 +28,9 @@ function cast94(x,y,cls,i,dir,o){const I=info94(cls,i),dv=DIRV[dir]||[0,1],c=VXB
  else if(I.ty==='summon'){const tx=x+dv[0]*46,ty=y+dv[1]*36;A(SKFX.GLY[cls]||'glyphN',tx,ty,{g:1,l:1.1,sx:.6,sy:.3,vr:1.5,k:'hold'});A('pillar',tx,ty-62,{sx:.8,sy:.8})}
  return I}
 window.cast94=cast94;
-// ใช้สกิลสำเร็จ (มานาลด) → เอฟเฟกต์ + บอกคนอื่น
-{const _us=useSkill;useSkill=function(i){const mp0=P.mp,cd0=JSON.stringify((window.CS&&CS.cd)||[]);const r=_us.apply(this,arguments);
-  try{if(P.mp<mp0-.5||JSON.stringify((window.CS&&CS.cd)||[])!==cd0){V94.last=performance.now();
+// ใช้สกิลสำเร็จ → เอฟเฟกต์ + บอกคนอื่น
+{const _us=useSkill;useSkill=function(i){const n0=CS.n,r=_us.apply(this,arguments);
+  try{if(CS.n!==n0){V94.last=performance.now();
     try{if(NET.on&&NET.others&&NET.others.size)netSend({t:'sx',k:'fx',v:[],p:[],e:[],v94:[P.cls||'none',i|0,P.dir]})}catch(e){}}}catch(e){}
   return r};window.useSkill=useSkill}
 {const _o=onSx33;onSx33=function(d){try{if(d&&d.k==='fx'&&Array.isArray(d.v94)&&d.sc===netScene()){const o=NET.others.get(d.from);

@@ -22,10 +22,10 @@ function check(name, cond) {
 }
 
 // 1. Version & script registration consistency
-check('index.html title is v5.117', html.includes('<title>ตำนานเอลโดเรีย v5.117</title>'));
-check('sw.js cache is eldoria-v5117', sw.includes("const C='eldoria-v5117'"));
+check('index.html title is v5.118', html.includes('<title>ตำนานเอลโดเรีย v5.118</title>'));
+check('sw.js cache is eldoria-v5118', sw.includes("const C='eldoria-v5118'"));
 check('No stale ?v=5109 query strings left in index.html', !html.includes('?v=5109'));
-for (const s of ['js/200-ui-hud-craft.js?v=5117', 'js/201-combat-feel-vfx.js?v=5117', 'js/202-monster-boss-craft.js?v=5117']) {
+for (const s of ['js/200-ui-hud-craft.js?v=5118', 'js/201-combat-feel-vfx.js?v=5118', 'js/202-monster-boss-craft.js?v=5118']) {
   check('index.html loads ' + s, html.includes(s));
 }
 check('020-core culls TOWNPROPS using x0/y0/w/h (Tower & house roofs visible)', read('js/020-core.js').includes('s.prop?visible(s.x0,s.y0,s.w,s.h'));
@@ -67,7 +67,7 @@ check('All art loaders are pureCode 100% stubs', ['js/011-item-art.js', 'js/012-
 check('058-fix27 & 172-fix145 have ZERO live main-canvas ctx.filter', !read('js/058-fix27.js').includes('ctx.filter=') && !read('js/172-fix145.js').includes('ctx.filter='));
 check('031-core caches mob nameplates (MOBLBL_SPR)', f031.includes('MOBLBL_SPR') && f031.includes('getMobLblSpr'));
 
-// 7. v5.117 รูปไอเท็ม/ชุด/มอน/ชาวเมือง/เมือง วาดด้วยโค้ดล้วน และไฟล์รูปชุดเก่า (203) ไม่ถูกโหลดแล้ว
+// 7. v5.118 รูปไอเท็ม/ชุด/มอน/ชาวเมือง/เมือง วาดด้วยโค้ดล้วน และไฟล์รูปชุดเก่า (203) ไม่ถูกโหลดแล้ว
 check('203-realistic-icons is retired (not loaded)', !html.includes('203-realistic-icons.js'));
 for (const f of ['024-item-icons', '024-gear-icons', '024-monster-art', '024-npc-art', '012-town-deco', '205-combo-chain', '206-voice', '207-quests']) {
   check('index.html loads ' + f, new RegExp('js/' + f + '\\.js\\?v=\\d+').test(html));

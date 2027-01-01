@@ -15,7 +15,7 @@ const Q91={i:-1,t:0,last:-1,ct:0};window.Q91=Q91;
 const posing91=()=>{try{const n=performance.now();return (P.stun>0||P.dash>0)&&n-Q91.ct<1500||n<SKLOCK32.until}catch(e){return false}};
 const near91=i=>(i===1&&CS.step>0)||!((CS.cd||[])[i]>.9);
 {const _us=useSkill;useSkill=function(i){try{if(posing91()&&!P.dead&&!PAUSED){if(near91(i)){Q91.i=i;Q91.t=performance.now()}return}}catch(e){}
-  const cd0=(CS.cd||[]).slice(),mp0=P.mp;const r=_us.apply(this,arguments);try{if(P.mp<mp0-.01||(CS.cd||[]).some((v,k)=>v>(cd0[k]||0)+.05)){Q91.last=i;Q91.ct=performance.now()}}catch(e){}return r};window.useSkill=useSkill}
+  const n0=CS.n,r=_us.apply(this,arguments);try{if(CS.n!==n0){Q91.last=i;Q91.ct=performance.now()}}catch(e){}return r};window.useSkill=useSkill}
 // เกมเดิมมีหน่วงหลังท่าจบอีกเล็กน้อย → ลองร่ายซ้ำทุก 40ms จนสำเร็จ หรือครบ 1.3 วินับจากที่กด
 setInterval(()=>{try{if(Q91.i<0)return;if(performance.now()-Q91.t>1300){Q91.i=-1;return}if(!posing91()&&(CS.step>0&&Q91.i===1||!((CS.cd||[])[Q91.i]>0))){const i=Q91.i,ct=Q91.ct;Q91.i=-1;useSkill(i);if(Q91.ct===ct&&Q91.i<0){Q91.i=i}}}catch(e){Q91.i=-1}},33);
 // ---------- ข้อ 73 ตรากิลด์ ----------

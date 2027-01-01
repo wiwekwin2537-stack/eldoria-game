@@ -1,5 +1,5 @@
 /* เกมหน่วง (v5.77): ทุ่งสังหารมอนเยอะ → ป้ายชื่อ/เลเวลมอน (strokeText+fillText) ต้องไม่วาดทุกตัวทุกเฟรม
-   เช็ก: มอน 150 ตัวบนจอ → strokeText ต่อเฟรม ≤ 90 (โค้ดเดิม ~155) · มอน ≤ 40 ตัว → ป้ายครบทุกตัวเหมือนเดิม · หลอดเลือดยังวาดทุกตัว
+   เช็ก: มอน 150 ตัวบนจอ → strokeText ต่อเฟรม ≤ 90 (โค้ดเดิม ~155) · มอน ≤ 40 ตัว → ป้ายครบทุกตัว (v5.110 ป้ายเป็นภาพแคช MOBLBL_SPR จึงนับจากภาพที่วาด) · หลอดเลือดยังวาดทุกตัว
    รัน: NODE_PATH=/opt/npm-tools/node_modules ELD_CHROMIUM=... node tests/mob_label_perf_browser_test.js   (พอร์ต ENV ELD_TEST_PORT ค่าเริ่ม 8846) */
 const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),{spawn}=require('node:child_process'),{chromium}=require('playwright');
 const PORT=process.env.ELD_TEST_PORT||'8846',base='http://127.0.0.1:'+PORT;
@@ -23,12 +23,13 @@ try{await new Promise(r=>server.stdout.once('data',r));
  const frame=N=>p.evaluate(N=>{PAUSED=true;const Zd=D.zone.Zd;D.mobs=[];const vw=VW/Z,vh=VH/Z;let k=0,g=0;
   while(k<N&&g<50000){g++;const x=P.x+(Math.random()-.5)*vw*.8,y=P.y+(Math.random()-.5)*vh*.7;if(zHit(x,y))continue;const [f,nm,col]=Zd.mobs[k%Zd.mobs.length];
    const m=mkMob(f,nm,col,150+k%9,x,y,{elite:false});m.r93=1;m.aggro=0;m.st='idle';m.hp=Math.round(m.max*.5);D.mobs.push(m);k++}
-  const pr=CanvasRenderingContext2D.prototype,O={},C={};for(const f of ['strokeText','fillRect']){O[f]=pr[f];pr[f]=function(){if(this===ctx)C[f]=(C[f]||0)+1;return O[f].apply(this,arguments)}}
+  const pr=CanvasRenderingContext2D.prototype,O={},C={};const sheets=()=>new Set([...MOBLBL_SPR.values()].map(s=>s.cv));for(const f of ['strokeText','fillRect','drawImage']){O[f]=pr[f];pr[f]=function(im){if(this===ctx){C[f]=(C[f]||0)+1;if(f==='drawImage'&&sheets().has(im))C.label=(C.label||0)+1}return O[f].apply(this,arguments)}}
   try{draw()}finally{for(const f in O)pr[f]=O[f];PAUSED=false}
-  return {mobs:D.mobs.length,strokeText:C.strokeText||0,fillRect:C.fillRect||0}},N);
+  return {mobs:D.mobs.length,strokeText:C.strokeText||0,fillRect:C.fillRect||0,label:C.label||0,cap:MOBLBL.max}},N);
  const few=await frame(30),many=await frame(150);console.log('30 mobs:',few,' 150 mobs:',many);
  assert.equal(few.mobs,30);assert.equal(many.mobs,150);
- assert.ok(few.strokeText>=30,'มอน ≤40 ตัว ต้องมีป้ายชื่อครบทุกตัวเหมือนเดิม (strokeText '+few.strokeText+')');
+ assert.ok(few.label>=30,'มอน ≤40 ตัว ต้องมีป้ายชื่อครบทุกตัว (ได้ '+few.label+')');
+ assert.ok(many.label>0&&many.label<=many.cap+10,'มอน 150 ตัว ป้ายชื่อต้องไม่เกินเพดาน '+many.cap+' (ได้ '+many.label+')');
  assert.ok(many.strokeText<=90,'มอน 150 ตัว: strokeText ต่อเฟรมต้อง ≤ 90 (ได้ '+many.strokeText+') — ป้ายชื่อมอนวาดทุกตัวทุกเฟรม = เกมหน่วง');
  assert.ok(many.fillRect>=many.mobs*2,'หลอดเลือดต้องยังวาดครบทุกตัว (fillRect '+many.fillRect+')');
  assert.deepEqual(errors,[]);console.log('MOB LABEL PERF PASS: 150 mobs strokeText',many.strokeText,'/frame · 30 mobs labels complete');

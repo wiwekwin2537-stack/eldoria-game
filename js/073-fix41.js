@@ -49,8 +49,8 @@ const pas41=lv=>P.cls==='monk'&&P.lv>=lv;
 {const _he=hurtE;hurtE=function(e,mult,o){let m=mult;try{if(pas41(40))m*=1+B41.combo*.01;if(B41.dbl>0&&P.cls==='monk')m*=2}catch(_){}
  const d=_he(e,m,o);try{if(d>0&&pas41(40)){B41.combo=Math.min(30,B41.combo+1);B41.comboT=3;if(B41.combo>=30&&pas41(110)&&!B41.ready){B41.ready=1;say('☸️ ใจอรหันต์พร้อม! สกิลถัดไปแรง ×2')}}}catch(_){}return d}}
 // ---------- ใช้สกิล: รีเซ็ตคูลดาวน์ / จังหวะไหลเวียน / ใจอรหันต์ ----------
-{const _us=useSkill;useSkill=function(i){const cd0=CS.cd.slice(),mp0=P.mp;B41.reset=-1;const r=_us(i);try{
- const cast=P.mp<mp0-.01||CS.cd.some((v,k)=>v>(cd0[k]||0)+.05);
+{const _us=useSkill;useSkill=function(i){const n0=CS.n;B41.reset=-1;const r=_us(i);try{
+ const cast=CS.n!==n0;
  if(cast&&B41.reset===i){CS.cd[i]=0;B41.reset=-1}
  if(cast&&P.cls==='monk'){const now=performance.now();
   if(pas41(110)&&B41.ready){B41.ready=0;B41.combo=0;B41.dbl=1.5;ring25(P.x,P.y,'255,220,120',80,.5);dmgTxt(P.x,P.y-56,'×2!','#ffd27a',true)}
