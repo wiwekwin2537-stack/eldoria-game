@@ -155,13 +155,8 @@ function drawCrop77(t,x,y){const k=t.crop.k,C=CROPS[k];if(!C)return;const s=t.cr
  ctx.restore()}
 {const _dc=drawCrop;drawCrop=function(t,x,y){try{return drawCrop77(t,x,y)}catch(e){return _dc.apply(this,arguments)}};window.drawCrop=drawCrop}
 // ---------- สิ่งก่อสร้างใหม่ (วาด) ----------
-function tree77(b){const F=FT77[b.k],real=HOME.builds.includes(b),g=real?(b.g|0):8,st=Math.min(4,g>>1),ripe=real?(g>=8&&(b.fd|0)>=F.re):true,x=b.x*T+16,y=(b.y+1)*T-4,tm=performance.now()/1000,sw=Math.sin(tm*1.2+b.x)*1.2;
- const H=[6,16,30,44,56][st],R=[0,6,11,17,22][st];shad77(x,y,4+R*.9,3+R*.2);
- if(st===0){ball77(x,y-2,5,'#b88a58','#6a4a28',1.3,.6);ctx.fillStyle='#6a4422';ctx.fillRect(x-1,y-12,2,10);leaf77(x,y-10,6,-.6,GL[0],GL[1],.4);return}
- const tg=ctx.createLinearGradient(x-4,0,x+4,0);tg.addColorStop(0,'#8a5a30');tg.addColorStop(1,'#4a2c14');ctx.fillStyle=tg;const tw=1.5+st*1.2;ctx.beginPath();ctx.moveTo(x-tw,y);ctx.lineTo(x-tw*.6+sw*.3,y-H*.6);ctx.lineTo(x+tw*.6+sw*.3,y-H*.6);ctx.lineTo(x+tw,y);ctx.fill();
- const cy=y-H*.62-R*.4;const blobs=st<2?[[0,0,1]]:[[-.55,.15,.72],[.55,.15,.72],[0,-.35,.85],[0,.1,1]];for(const [dx,dy,s] of blobs)ball77(x+dx*R+sw,cy+dy*R,R*s,st>=3?'#6ac84a':'#8ae060',st>=3?'#1e5a1a':'#2e7a22',1,.9);
- if(st===4&&b.k==='ft_cherry'&&!ripe){ctx.fillStyle='rgba(255,200,220,.9)';for(let i=0;i<9;i++){const a=i*2.4;ctx.beginPath();ctx.arc(x+Math.cos(a)*R*.7+sw,cy+Math.sin(a)*R*.55,1.6,0,7);ctx.fill()}}
- if(st===4&&ripe){for(let i=0;i<7;i++){const a=i*0.9+.3,fx=x+Math.cos(a)*R*.72+sw,fy=cy+Math.sin(a)*R*.55+2;if(b.k==='ft_cherry'){ball77(fx-1.5,fy,2,F.col[0],F.col[1]);ball77(fx+1.5,fy+.5,2,F.col[0],F.col[1])}else ball77(fx,fy,b.k==='ft_mango'?3.4:3,F.col[0],F.col[1],b.k==='ft_mango'?.8:1,b.k==='ft_mango'?1.2:1)}}
+function tree77(b){const F=FT77[b.k],real=HOME.builds.includes(b),g=real?(b.g|0):8,st=Math.min(4,g>>1),ripe=real?(g>=8&&(b.fd|0)>=F.re):true,x=b.x*T+16,y=(b.y+1)*T-4,sc=.72,c=TREEKIT.fruit(b.k,st,ripe);/* ภาพอยู่ที่ TREEKIT · ไหวตามลมจากโคนต้น */
+ TREEKIT.shade(ctx,x,y,sc*[.34,.44,.62,.84,.92][st]);ctx.save();ctx.translate(x,y);ctx.transform(1,0,Math.sin(performance.now()/830+b.x)*.022,1,0,0);ctx.drawImage(c,-40*sc,-94*sc,80*sc,100*sc);ctx.restore();
  if(real&&Math.hypot(P.x-x,P.y-y)<46)homeChip(g<8?'🌳 กำลังโต '+(st+1)+'/5':ripe?'กด E เก็บผล 🧺':'ผลยังไม่สุก',x,y+14)}
 function bld77(b,o){const B=BLD[b.k],x=b.x*T,y=b.y*T,w=B.w*T,h=B.h*T,tm=performance.now()/1000;ctx.save();
  switch(b.k){
@@ -186,16 +181,8 @@ function bld77(b,o){const B=BLD[b.k],x=b.x*T,y=b.y*T,w=B.w*T,h=B.h*T,tm=performa
  ctx.restore()}
 {const _db=drawBuild;drawBuild=function(b,o){try{if(FT77[b.k]){ctx.save();tree77(b);ctx.restore();return}if(['hive77','sty','path77','pfence77','hay77','arch77','wmill77','gazebo77'].includes(b.k)){bld77(b,o);return}}catch(e){try{ctx.restore()}catch(_){}}return _db.apply(this,arguments)};window.drawBuild=drawBuild}
 // ---------- สัตว์ใหม่ (วาด) ----------
-function animal77d(a){const t=performance.now()/1000,x=a.x,y=a.y,f=a.vx<0?-1:1,bob=a.mv?Math.abs(Math.sin(t*8+(a.ph||0)))*2:0;ctx.save();shad77(x,y,a.k==='duck'||a.k==='rabbit'?8:13,4);ctx.translate(x,y-bob);ctx.scale(f,1);
- if(a.k==='duck'){ball77(0,-8,8,'#ffffff','#c8ccd6',1.1,.75);ball77(6,-15,4.5,'#ffffff','#d0d4dc');ctx.fillStyle='#ffa020';ctx.beginPath();ctx.ellipse(11,-14,3.5,1.6,0,0,7);ctx.fill();ctx.fillStyle='#111';ctx.fillRect(7,-16.5,1.6,1.6);ctx.fillStyle='#ffa020';ctx.fillRect(-3,-2,2,2.5);ctx.fillRect(2,-2,2,2.5);ctx.fillStyle='rgba(180,190,210,.8)';ctx.beginPath();ctx.ellipse(-2,-8,5,3,-.3,0,7);ctx.fill()}
- else if(a.k==='rabbit'){ball77(-1,-7,7,'#ffffff','#d8d0d8',1.1,.85);ball77(5,-13,4.6,'#ffffff','#e0d8e0');for(const dx of [3,6]){ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(dx,-22,1.8,5.5,dx===3?-.2:.15,0,7);ctx.fill();ctx.fillStyle='#ffb0c8';ctx.beginPath();ctx.ellipse(dx,-22,.8,3.8,dx===3?-.2:.15,0,7);ctx.fill()}
-  ctx.fillStyle='#d04a6a';ctx.fillRect(8,-14,1.6,1.6);ctx.fillStyle='#ffb0c8';ctx.fillRect(9,-12,1.5,1);ball77(-8,-6,2.6,'#ffffff','#e0e0e0')}
- else if(a.k==='goat'){ball77(0,-14,12,'#f0ece4','#b8b0a0',1.15,.75);ball77(13,-19,5.5,'#f4f0e8','#c0b8a8',.9,1);ctx.strokeStyle='#8a7a60';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(11,-23);ctx.quadraticCurveTo(8,-30,4,-27);ctx.stroke();ctx.fillStyle='#e8e0d0';ctx.beginPath();ctx.moveTo(15,-15);ctx.lineTo(16,-9);ctx.lineTo(13,-14);ctx.fill();
-  ctx.fillStyle='#111';ctx.fillRect(14,-21,1.6,1.6);ctx.fillStyle='#6a5a48';for(const lx of [-8,-3,5,9])ctx.fillRect(lx,-6,2.6,6)}
- else if(a.k==='pig'){ball77(0,-11,10,'#ffc8d0','#e07a90',1.2,.8);ball77(11,-13,5.5,'#ffd0d8','#e88a9a');ctx.fillStyle='#f0909e';ctx.beginPath();ctx.ellipse(16,-12,2.6,2.2,0,0,7);ctx.fill();ctx.fillStyle='#a04a5a';ctx.fillRect(15.5,-12.6,.9,1.2);ctx.fillRect(17,-12.6,.9,1.2);
-  ctx.fillStyle='#111';ctx.fillRect(12,-16,1.6,1.6);ctx.fillStyle='#ffb0bc';ctx.beginPath();ctx.moveTo(8,-18);ctx.lineTo(11,-23);ctx.lineTo(12,-17);ctx.fill();ctx.fillStyle='#e07a90';for(const lx of [-7,-2,4,8])ctx.fillRect(lx,-4,2.6,4);ctx.strokeStyle='#e07a90';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(-12,-13,2,0,5);ctx.stroke()}
- ctx.restore();const A=FA77[a.k];if(a.ready&&(a.k!=='pig'||HOME.day-(a.td===undefined?-9:a.td)>=2)){ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText(IT77[A.pr][1],x,y-30)}else if(a.fed!==HOME.day){ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillText('🌿?',x,y-28)}}
-{const _da=drawAnimal;drawAnimal=function(a){if(a&&FA77[a.k]){try{return animal77d(a)}catch(e){}return}return _da.apply(this,arguments)};window.drawAnimal=drawAnimal}
+/* ภาพเป็ด กระต่าย แพะ หมูอยู่ที่ PETART · ที่นี่เหลือป้ายของพร้อมเก็บ */
+{const _da=drawAnimal;drawAnimal=function(a){const A=a&&FA77[a.k];if(!A)return _da.apply(this,arguments);PETART.draw(a.k,a.x,a.y,a.vx<0?-1:1,!!a.mv,a.ph||0);animTag(a,a.ready&&(a.k!=='pig'||HOME.day-(a.td===undefined?-9:a.td)>=2)?IT77[A.pr][1]:'')};window.drawAnimal=drawAnimal}
 // ---------- ป้ายระดับฟาร์มบนจอ (เฉพาะในที่ดิน) ----------
 {const el=document.createElement('div');el.id='farm77';el.hidden=true;el.style.cssText='position:absolute;left:50%;transform:translateX(-50%);top:calc(6px + var(--st,0px));z-index:14;background:linear-gradient(180deg,rgba(40,70,20,.88),rgba(20,40,10,.88));border:1px solid #9ee86a;border-radius:12px;padding:3px 10px;font:700 12px system-ui,"Noto Sans Thai",sans-serif;color:#eaffd8;pointer-events:auto;cursor:pointer;min-width:150px;text-align:center';
  el.onclick=()=>{try{farmBook77()}catch(e){}};gid('wrap').appendChild(el);
@@ -214,35 +201,35 @@ const B77=(id,cur)=>{const b=STORY.b77||(STORY.b77={});if(b[id]===undefined){b[i
 const enh77=()=>{try{const id=P.armor&&P.armor.sword;return id?(ENH[id]|0):0}catch(e){return 0}};
 const dgm77=()=>Math.max(0,(DG.max|0)-1);
 try{const free=STCH.findIndex(c=>c.free);if(free>0&&!STCH.some(c=>c.ch77)){
- if(!STCH[free].intro)STCH[free].intro='เอลโดเรียสงบสุขแล้ว เจ้าจะสำรวจ ตีบวก ทำฟาร์ม หรือท้าดันเจี้ยนต่อก็ได้ตามใจ — ประตูปราสาทเปิดต้อนรับเจ้าเสมอ';
+ if(!STCH[free].intro)STCH[free].intro='เอลโดเรียสงบสุขแล้ว… จากนี้เจ้าอยากทำอะไรก็ทำเถอะ จะตีบวก แต่งบ้าน หรือลงดันเจี้ยนต่อก็ได้… แล้วแวะมาหาข้าบ้างล่ะ! ประตูปราสาทเปิดรอเจ้าเสมอนะ';
  const L=[
   {ch77:1,id:'lb1',t:'บทที่ 18: เสียงจากแท่นผนึก',d:'ปราบบอสตำนานตัวใดก็ได้ 1 ครั้ง (ประตูหอคอย → แท่นผนึกอสูร)',need:()=>[(STORY.lbn77|0)-B77('lb1',STORY.lbn77|0),1],sat:()=>{STORY.lbn77=(STORY.lbn77|0)+1},
-   intro:'ยอดหอคอยสงบลงแล้ว แต่ทุกคืนแท่นผนึกอสูรใต้หอคอยสั่นสะเทือน… อสูรทั้งหกที่ถูกผนึกไว้ตั้งแต่ยุคก่อนกำลังตื่น ไปทดสอบผนึกด้วยการปราบมันสักตัว',
-   done:['ผนึกยังแข็งแรง… แต่ข้าเห็นรอยร้าวสีม่วงบนแท่นหิน','นักบวชบอกว่าพลังผนึกมาจากผืนดิน — ถ้าผืนดินอ่อนแอ ผนึกก็อ่อนแอ'],rw:{coin:30000,xp:20000,estone:15,bless:3}},
+   intro:'หอคอยเงียบไปแล้วก็จริง… แต่ทุกคืนเลยนะ… แท่นผนึกอสูรในหอผนึกกลางเมืองมันสั่น… อสูรทั้งหกตัวในนั้น… กำลังจะตื่น! เจ้าไปปราบมันสักตัวทีสิ ข้าอยากรู้ว่าผนึกยังไหวอยู่ไหม',
+   done:['เฮ้อ… ผนึกยังแข็งแรงดี… เดี๋ยวนะ… นั่นอะไรน่ะ… รอยร้าว… สีม่วงบนแท่นหินนั่น…','นักบวชบอกว่าพลังผนึกมาจากผืนดิน — ถ้าผืนดินอ่อนแอ ผนึกก็อ่อนแอ'],rw:{coin:30000,xp:20000,estone:15,bless:3}},
   {ch77:1,id:'farm',t:'บทที่ 19: ผืนดินที่ฟื้นคืน',d:'เก็บผลผลิตในที่ดินผู้กล้า 40 ชิ้น (ผัก ผลไม้ ผลผลิตสัตว์ น้ำผึ้ง)',need:()=>[(F77().hv|0)-B77('farm',F77().hv|0),40],sat:()=>{F77().hv=(F77().hv|0)+40},
    intro:'ผืนดินของเจ้าคือหัวใจของผนึก! กลับไปที่ดินผู้กล้า ปลูกผัก เลี้ยงสัตว์ ปลูกต้นไม้ผล ให้แผ่นดินกลับมามีชีวิต แล้วเก็บผลผลิตมาให้ได้ 40 ชิ้น',
-   done:['ดูสิ! รอยร้าวบนแท่นผนึกเริ่มเลือนลง ผืนดินที่อุดมสมบูรณ์ส่งพลังกลับไปจริง ๆ','แต่ศึกที่จะมาถึงต้องการอาวุธที่แข็งแกร่งยิ่งกว่านี้'],rw:{coin:25000,xp:15000,estone:20,scroll:3}},
+   done:['ดูสิ! รอยร้าวบนแท่นผนึกเริ่มเลือนลง ผืนดินที่อุดมสมบูรณ์ส่งพลังกลับไปจริง ๆ','แต่อย่าเพิ่งดีใจไป… ศึกข้างหน้ามันหนักกว่านี้เยอะ… อาวุธที่เจ้ามี… ยังไม่พอหรอกนะ'],rw:{coin:25000,xp:15000,estone:20,scroll:3}},
   {ch77:1,id:'enh',t:'บทที่ 20: ช่างผู้ไม่ยอมแพ้',d:'ตีบวกอาวุธที่ถืออยู่ให้ถึง +10',need:()=>[Math.min(10,enh77()),10],sat:()=>{const id=P.armor.sword;if(id)ENH[id]=Math.max(ENH[id]|0,10)},
-   intro:'ช่างหนวดเหล็กบอกว่าอาวุธทั่วไปทำร้ายอสูรในผนึกไม่ได้ ต้องตีบวกให้ถึง +10 เสียก่อน — ระวังนะ ตีบวกอาจแหก แหกครบสามครั้งของจะพัง แต่บอรินซ่อมให้ได้',
-   done:['อาวุธเล่มนี้สะท้อนแสงอรุณ! ช่างหนวดเหล็กภูมิใจในตัวเจ้ามาก','อสูรตัวต่อไปแข็งแกร่งเกินกว่าจะสู้คนเดียว จงหาพวกพ้อง'],rw:{coin:40000,xp:25000,estone:20,bless:5}},
+   intro:'บอรินเขาบอกว่า อาวุธธรรมดาทำอะไรพวกในผนึกไม่ได้เลย! ต้องตีบวกให้ถึง +10 ก่อน… แต่ระวังนะ มันแหกได้! แหกครบสามครั้งเมื่อไหร่ ของพังเลย… แต่ไม่ต้องร้องไห้ไป บอรินซ่อมให้ได้ ฮ่าๆ',
+   done:['โอ้โห! อาวุธเล่มนี้… มันสะท้อนแสงอรุณเลยนี่! ตาหนวดเหล็กยิ้มไม่หุบเลยนะ รู้ไหม! ฮ่าๆ','แต่ตัวต่อไปน่ะ… เจ้าสู้คนเดียวไม่ไหวหรอก… เชื่อข้าเถอะ ไปหาเพื่อนมาด้วย'],rw:{coin:40000,xp:25000,estone:20,bless:5}},
   {ch77:1,id:'pb',t:'บทที่ 21: สายใยแห่งปาร์ตี้',d:'ปราบอสูรปาร์ตี้ในแมพป่า 3 ตัว (ไปเป็นปาร์ตี้ได้ — เมนู 👥 ปาร์ตี้)',need:()=>[(STORY.pbn77|0)-B77('pb',STORY.pbn77|0),3],sat:()=>{STORY.pbn77=(STORY.pbn77|0)+3},
-   intro:'อสูรที่หลุดจากรอยร้าวผนึกไปซ่อนในป่าลึก มันแข็งแกร่งขึ้นทุกครั้งที่มีผู้กล้าเข้าใกล้ ชวนสหายจาก 🌐 ผู้คน ตั้งปาร์ตี้ แล้วปราบมันให้ได้สามตัว',
-   done:['ฝีมือการร่วมรบของพวกเจ้าไร้ที่ติ!','จากร่างอสูรมีเศษเงาไหลกลับลงไปใต้ดิน… ลึกลงไปในห้วงลึกที่เราคิดว่าผนึกไปแล้ว'],rw:{coin:45000,xp:30000,estone:20,rune:3}},
+   intro:'มันหนีไปซ่อนในป่าลึก! แล้วยิ่งมีผู้กล้าเข้าใกล้… มันก็ยิ่งแข็งแกร่งขึ้นเรื่อยๆ! ไปที่ 🌐 ผู้คน ชวนเพื่อนตั้งปาร์ตี้ แล้วลุยมันให้ได้สามตัวเลย!',
+   done:['สุดยอดไปเลย! พวกเจ้าสู้เข้าขากันขนาดนี้… ข้าเห็นแล้วขนลุกเลย!','เดี๋ยว… ดูที่ตัวมันสิ… มีเงาไหลออกมา… ไหลลงไปใต้ดิน… ลึกลงไปในห้วงลึก… ที่เราคิดว่าผนึกไปแล้ว…'],rw:{coin:45000,xp:30000,estone:20,rune:3}},
   {ch77:1,id:'dg150',t:'บทที่ 22: ห้วงลึกชั้นร้อยห้าสิบ',d:'พิชิตดันเจี้ยนชั้น 150',go:'cave',need:()=>[Math.min(150,dgm77()),150],sat:()=>{DG.max=Math.max(DG.max,151)},
-   intro:'เงาไม่ได้ตายไปพร้อมเงาแห่งห้วงลึก มันไหลลึกลงไปกว่าชั้นร้อย ลงไปให้ถึงชั้นร้อยห้าสิบ แล้วตามรอยมันไป',
-   done:['ที่ชั้นร้อยห้าสิบ เจ้าพบตราประทับของ “จักรพรรดิเงา” สลักไว้บนกำแพง…','มันคือผู้ที่ถูกผนึกไว้ในแท่นผนึกอสูรตัวสุดท้าย! เราต้องทำให้ผนึกอีกห้าตัวอ่อนแรงลงก่อน มันจึงจะยอมปรากฏ'],rw:{coin:60000,xp:45000,estone:25,bless:5}},
+   intro:'มันยังไม่ตาย… เงานั่นมันแค่หนีลงไปลึกกว่าชั้นร้อย… ตามมันไป! ลงไปให้ถึงชั้นร้อยห้าสิบ! อย่าให้มันหนีไปได้อีก!',
+   done:['เจ้าว่าไงนะ… ตราประทับบนกำแพงชั้นร้อยห้าสิบ… เป็นของ “จักรพรรดิเงา” งั้นเรอะ!? ไม่… ไม่จริงน่า…','มันคือตัวที่ถูกผนึกไว้ในแท่นสุดท้ายนั่นไง! แต่มันไม่ยอมโผล่มาง่ายๆ หรอก… เราต้องทำให้ผนึกอีกห้าตัวอ่อนแรงลงก่อน!'],rw:{coin:60000,xp:45000,estone:25,bless:5}},
   {ch77:1,id:'lb3',t:'บทที่ 23: ห้าผนึกแตกร้าว',d:'ปราบบอสตำนานต่างกันให้ครบ 3 ตัว',need:()=>[Math.min(3,Object.keys(STORY.lb77||{}).length),3],sat:()=>{STORY.lb77=Object.assign(STORY.lb77||{},{0:1,1:1,2:1})},
-   intro:'จงท้าทายผู้เฝ้าผนึกให้ครบสามตน — ราชาพฤกษาหนาม นาคราช หมาป่าเหมันต์ หรือใครก็ได้ — ยิ่งผนึกอื่นอ่อนแรง จักรพรรดิเงายิ่งถูกบังคับให้ตื่น',
-   done:['สามผนึกสงบลงด้วยมือเจ้า แท่นผนึกตัวสุดท้ายเริ่มส่องแสงสีดำ','มันส่งเปลวไฟโลกออกมาอีกครั้งเพื่อทดสอบพวกเรา!'],rw:{coin:70000,xp:55000,estone:25,rune:3}},
+   intro:'ไปล้มพวกผู้เฝ้าผนึกมาให้ได้สามตัว! ราชาพฤกษาหนาม นาคราช หมาป่าเหมันต์… ตัวไหนก็ได้! ยิ่งผนึกอ่อนลง… จักรพรรดิเงาก็ยิ่งทนซ่อนอยู่ไม่ได้!',
+   done:['สามตัวแล้ว… เก่งมาก… แต่เจ้าเห็นไหม… แท่นสุดท้ายนั่น… มันเริ่มส่องแสง… แสงสีดำ…','ระวัง! ไฟมาอีกแล้ว! มันปล่อยไฟโลกออกมาอีกแล้ว! มันกำลังลองดีกับพวกเรา!'],rw:{coin:70000,xp:55000,estone:25,rune:3}},
   {ch77:1,id:'wb3',t:'บทที่ 24: ไฟโลกครั้งที่สาม',d:'ร่วมปราบบอสโลก 3 ครั้ง (12:00 / 20:00 · ประตูมิติบอสโลกในทุ่งหญ้า)',need:()=>[(STORY.wbn77|0)-B77('wb3',STORY.wbn77|0),3],sat:()=>{STORY.wbn77=(STORY.wbn77|0)+3},
-   intro:'จักรพรรดิเงาปลุกมหาอสูรอัคคีขึ้นมาซ้ำแล้วซ้ำเล่า รวมพลผู้กล้าทั้งแผ่นดินที่ประตูมิติบอสโลก แล้วดับไฟของมันให้ได้สามครั้ง',
-   done:['ไฟโลกดับลงเป็นครั้งที่สาม เถ้าถ่านไม่ลอยกลับไปที่หอคอยอีกแล้ว','เหลือเพียงขั้นสุดท้าย — ลงไปที่ชั้นสองร้อยเพื่อทำลายแหล่งพลังของมัน'],rw:{coin:80000,xp:65000,estone:30,bless:6}},
+   intro:'ไอ้จักรพรรดิเงา! มันปลุกมหาอสูรอัคคีขึ้นมาไม่หยุดเลย! เรียกผู้กล้ามาให้หมดทั้งแผ่นดิน! ไปที่ประตูมิติบอสโลก! ดับไฟมันให้ได้สามครั้ง! ไป!!',
+   done:['ครั้งที่สาม… ดับแล้ว… ดับแล้วจริงๆ! เฮ้อ… เถ้าถ่านไม่ลอยกลับไปที่หอคอยอีกแล้ว…','เหลืออีกแค่ก้าวเดียว… ลงไปที่ชั้นสองร้อย… แล้วทำลายแหล่งพลังของมันซะ!'],rw:{coin:80000,xp:65000,estone:30,bless:6}},
   {ch77:1,id:'dg200',t:'บทที่ 25: บัลลังก์ใต้ห้วงลึก',d:'พิชิตดันเจี้ยนชั้น 200',go:'cave',need:()=>[Math.min(200,dgm77()),200],sat:()=>{DG.max=Math.max(DG.max,201)},
-   intro:'ที่ชั้นสองร้อยคือบัลลังก์ที่จักรพรรดิเงาใช้ดูดพลังจากใต้พิภพ ทำลายมันเสีย แล้วมันจะไม่มีที่ซ่อนอีกต่อไป',
-   done:['บัลลังก์เงาแตกสลาย! เสียงคำรามดังก้องมาจากแท่นผนึกอสูร','จักรพรรดิเงาไม่มีที่หนีแล้ว จงไปปิดตำนานของมันด้วยมือเจ้าเอง'],rw:{coin:100000,xp:80000,estone:35,rune:3}},
+   intro:'ที่ชั้นสองร้อย… มีบัลลังก์ที่มันใช้ดูดพลังจากใต้พิภพ! พังมันทิ้งซะ! แล้วมันจะไม่มีที่ให้ซ่อนอีกต่อไป!',
+   done:['บัลลังก์พังแล้ว! ฮ่าๆๆ! …ชู่ว… ได้ยินไหม… เสียงคำรามนั่น… มันดังมาจากแท่นผนึก…','มันไม่มีที่หนีแล้ว! ไปเลยผู้กล้า! ไปปิดตำนานของมันด้วยมือของเจ้าเอง!!'],rw:{coin:100000,xp:80000,estone:35,rune:3}},
   {ch77:1,id:'emp',t:'บทที่ 26: ผนึกจักรพรรดิเงา',d:'ปราบจักรพรรดิเงา (บอสตำนานตัวที่ 6 · แท่นผนึกอสูร)',need:()=>[STORY.lb77&&STORY.lb77[5]?1:0,1],sat:()=>{(STORY.lb77||(STORY.lb77={}))[5]=1},
-   intro:'นี่คือศึกสุดท้ายแห่งภาคนี้ จักรพรรดิเงา — ผู้อยู่เบื้องหลังเงาแห่งห้วงลึกและมหาทรราช — รออยู่ในแท่นผนึก จงผนึกมันให้สิ้นซาก!',
-   done:['จักรพรรดิเงาสลายเป็นแสงอรุณ… ผนึกทั้งหกกลับมาสงบนิ่ง','ข้า อัลดริคที่สาม ขอมอบฉายา “ผู้ผนึกจักรพรรดิเงา” แด่เจ้า — วีรชนแห่งเอลโดเรียตลอดกาล'],rw:{coin:150000,xp:120000,estone:50,bless:10,rune:3}}];
+   intro:'นี่คือศึกสุดท้ายแล้ว! จักรพรรดิเงา… ไอ้ตัวที่อยู่เบื้องหลังทุกอย่าง! มันรอเจ้าอยู่ในแท่นผนึก! ไป! บุกเข้าไปเลยผู้กล้า! ผนึกมันให้สิ้นซาก! เพื่อเอลโดเรีย!!',
+   done:['มัน… สลายไปแล้ว… กลายเป็นแสงอรุณไปหมดเลย… เฮ้อ… ผนึกทั้งหก… เงียบสนิทแล้ว…','ข้า… อัลดริคที่สาม… ขอมอบฉายา “ผู้ผนึกจักรพรรดิเงา” ให้แก่เจ้า! วีรชนแห่งเอลโดเรีย… ตลอดกาล!!'],rw:{coin:150000,xp:120000,estone:50,bless:10,rune:3}}];
  STCH.splice(free,0,...L);try{updTrack()}catch(_){}}}catch(e){console.warn('[story77]',e)}
 // ลูกศรนำทาง: บทที่ไปแท่นผนึก/ปาร์ตี้/ฟาร์ม (ถ้าเกมไม่มีจุดนำทาง ก็ไม่แสดง)
 // ฉายาเมื่อจบบท 26

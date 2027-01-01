@@ -25,17 +25,8 @@ function weaponSkin145(){
 window.weaponSkin145=weaponSkin145;
 const fwMine145=()=>{const key=weaponSkin145();return key&&FWPN[key].cls?key:null};
 window.fwMine145=fwMine145;
-/* 2) สีย้อมอาชีพไม่ทับอาวุธแฟชั่น */
-{const _wf=withFlt27;withFlt27=function(fn,self,args){if(weaponSkin145())return fn.apply(self,args);return _wf(fn,self,args)};window.withFlt27=withFlt27}
 /* 1) ท่ายิงเวท/ถือคทา/สะพายหลัง: คทาและเคียวหันถูกทิศทุกสถานะ */
-function scytheFlip145(){const d=P.dir;return window.BACKSW7>0?(d==='l'||d==='u'?-1:1):(d==='r'||d==='u'?-1:1)}
-{const _sa=staffAt7;staffAt7=function(hx,hy,ang,sc){try{if(wKind()==='staff'){const fw=fwMine145(),ac=window.activeWeaponCls?activeWeaponCls():equippedWeapon()?.cls;
-   if(fw){const W=FWPN[fw],t=performance.now()/1000,sx=fw==='w_necro'?scytheFlip145():1;ctx.save();ctx.translate(hx,hy);ctx.rotate(ang);if(sc)ctx.scale(sc,sc);if(sx<0)ctx.scale(-1,1);ctx.drawImage(fashSword(fw),-23,STF_GRIP7,46,46);
-    if(W&&W.glow){ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(0,STF_GRIP7+8,0,0,STF_GRIP7+8,18);g.addColorStop(0,'rgba('+W.glow+','+(.22+.12*Math.sin(t*4))+')');g.addColorStop(1,'rgba('+W.glow+',0)');ctx.fillStyle=g;ctx.fillRect(-18,STF_GRIP7-10,36,36)}ctx.restore();return}
-   if(STAFF25.has(ac)){const sx=ac==='necro'?scytheFlip145():1;ctx.save();ctx.translate(hx,hy);ctx.rotate(ang);if(sc)ctx.scale(sc,sc);if(sx<0)ctx.scale(-1,1);try{wpn25(ac,ctx,weaponTier())}catch(e){}ctx.restore();return}}}catch(e){}
-  return _sa.apply(this,arguments)};window.staffAt7=staffAt7}
-/* 3) คทาแฟชั่นตอนเก็บหลัง */
-{const _ti=toolIcon;toolIcon=function(type,tier,sz){if(type==='axe'||type==='pick'){const art=TOOLART.icon(type,tier);if(art)return art}try{if(window.BACKSW7>0&&type==='staff'&&wKind()==='staff'){const fw=fwMine145();if(fw)return fashSword(fw)}}catch(e){}return _ti.apply(this,arguments)};window.toolIcon=toolIcon}
+/* staffAt7 (031) ใช้ fwMine145 กับ scytheFlip145 */
 /* The back uses the same live weapon renderer as the hand, without thumbnail cropping. */
 function glow145(hx,hy,ang,sc=1){try{const W=wAura(),ac=window.activeWeaponCls?activeWeaponCls():P.cls,len={dragoon:50,ninja:32,paladin:34,monk:9,cleric:40,necro:40,summoner:40}[ac]||30;if(W&&typeof aura151==='function')aura151(hx,hy,ang,len*sc,W)}catch(e){}}
 function bowGlow145(x,y,aim,sc=1){try{const W=wAura();if(!W)return;if(holdsRifle()){aura151(x,y,aim+Math.PI/2,29*sc,W);return}ctx.save();try{ctx.translate(x,y);ctx.rotate(aim);ctx.scale(sc,sc);ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba('+W.rgb+',.26)';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(1,-18);ctx.quadraticCurveTo(16,0,1,18);ctx.stroke();ctx.strokeStyle='rgba('+W.rgb2+',.55)';ctx.lineWidth=1.4;ctx.stroke()}finally{ctx.restore()}const px=-Math.sin(aim)*18*sc,py=Math.cos(aim)*18*sc;auraEmit(x+px,y+py,x-px,y-py,W,DT||0,1)}catch(e){}}
@@ -59,7 +50,7 @@ function back145(x,by,side,f,d){if(!P.armor.sword)return false;const kd=wKind(),
  }finally{Object.assign(P,saved);window.BACKSW7=Math.max(0,(window.BACKSW7|0)-1);ctx.restore()}return true}
 function idlePose145(d,s=0){const f=d==='l'?-1:1,side=d==='l'||d==='r';return{g:side?[f*(10+s*.7),-23+s*.4]:d==='d'?[12,-23+s*.5]:[-12,-25+s*.5],h:side?[-f*3,-13-s]:d==='d'?[-11,-13+s*2]:[11,-13-s*2],a:side?(f>0?.12:Math.PI-.12):d==='d'?.12:Math.PI-.12}}
 function canIdle145(){return P.cls==='archer'&&wKind()==='bow'&&P.draw&&P.tool==='sword'&&!!P.armor.sword&&!P.dead}
-function idle145(x,by,d,top){const q=idlePose145(d,P.mv?Math.sin(P.t):0),S=bowSh7(x,by,d,d==='l'?-1:1),gx=x+q.g[0],gy=by+q.g[1];drawBow6(gx,gy,q.a,weaponTier(),0,false,.78);bowGlow145(gx,gy,q.a,.78);for(const [shoulder,hand,bend] of [[S.bow,q.g,d==='d'?1:-1],[S.dr,q.h,d==='d'?-1:1]]){swArm6(shoulder[0],shoulder[1],x+hand[0],by+hand[1],top,bend);if(!WORLDART.part(7,x+hand[0]-2.5,by+hand[1]-2.5,5,5,d)){ctx.fillStyle='#f1d2b0';ctx.fillRect(x+hand[0]-2.5,by+hand[1]-2.5,5,5)}}P.tip={x:gx,y:gy,t:performance.now()}}
+function idle145(x,by,d,top){const q=idlePose145(d,P.mv?Math.sin(P.t):0),S=bowSh7(x,by,d,d==='l'?-1:1),gx=x+q.g[0],gy=by+q.g[1];drawBow6(gx,gy,q.a,weaponTier(),0,false,.78);bowGlow145(gx,gy,q.a,.78);for(const [shoulder,hand,bend] of [[S.bow,q.g,d==='d'?1:-1],[S.dr,q.h,d==='d'?-1:1]]){swArm6(shoulder[0],shoulder[1],x+hand[0],by+hand[1],top,bend);HEROART.hand(x+hand[0],by+hand[1])}P.tip={x:gx,y:gy,t:performance.now()}}
 window.Grip145={back:back145,glow:glow145,bowGlow:bowGlow145,idlePose:idlePose145,canIdle:canIdle145,idle:idle145};
 function transferWeaponMeta145(oldId,newId){
  if(!oldId||!newId||oldId===newId)return;
@@ -118,8 +109,8 @@ try{if(window.REG136)REG136.push(
  ['อาวุธตอนยิงเวท = อาวุธที่ถือ (แฟชั่น/อาชีพ/สีย้อม)',async()=>{const sv={cls:P.cls,w:P.armor.sword,fw:FASH.wpn},s0=ctx,c=document.createElement('canvas');c.width=c.height=64;document.body.appendChild(c);const k=c.getContext('2d');let bad=null;
    try{ctx=k;const id=['cw_mage5','cw_mage3','cw_mage1','cw_mage0'].find(i=>ITEMS[i]);if(!id)return null;P.cls='mage';P.armor.sword=id;
     FASH.wpn=FWPN.w_mage?'w_mage':null;if(FASH.wpn){let got=null;const di=k.drawImage;k.drawImage=function(img){if(got==null)got=img;return di.apply(this,arguments)};staffAt7(32,40,0,1);k.drawImage=di;if(got!==fashSword('w_mage'))bad='ยิงเวทไม่ใช้คทาแฟชั่น'}
-    if(!bad){FASH.wpn=null;let f=null;const di=k.drawImage;k.drawImage=function(img){if(f==null)f=(img&&img._tinted27)||k.filter;return di.apply(this,arguments)};staffAt7(32,40,0,1);k.drawImage=di;if(cwOld27()&&(!f||f==='none'))bad='ยิงเวทไม่ย้อมสีคทาอาชีพ'}
-    if(!bad&&FWPN.w_sword){P.cls='sword';P.armor.sword=['cw_sword5','cw_sword1'].find(i=>ITEMS[i])||P.armor.sword;FASH.wpn='w_sword';let f='x';withFlt27(()=>{f=k.filter},null,[]);if(f!=='none')bad='สีย้อมอาชีพทับดาบแฟชั่น'}}
+    if(!bad){FASH.wpn=null;const W=HEROART.kindOf(equippedWeapon());if(W!=='cw_'+P.cls)bad='ยิงเวทไม่ใช้คทาอาชีพ '+W}
+    }
    catch(e){bad='error '+e.message}finally{ctx=s0;P.cls=sv.cls;P.armor.sword=sv.w;FASH.wpn=sv.fw;c.remove()}return bad}],
  ['แยกอาวุธ 11 อาชีพครบทุกเทียร์บอส + แฟชั่น 28 ชิ้น + เคียว 4 ทิศ (v5106)',()=>{const sv={cls:P.cls,w:P.armor.sword,fw:FASH.wpn,dir:P.dir,bk:window.BACKSW7};
    try{for(const cl of Object.keys(CW27)){for(const t of [0,5,15,17]){const cid='cw_'+cl+t;if(!ITEMS[cid])return 'ขาดไอเท็มอาวุธอาชีพ '+cid;P.cls=cl;P.armor.sword=cid;if(activeWeaponCls()!==cl)return cid+' activeWeaponCls ไม่ตรง';if(classDropId('sword',t)!==cid)return 'บอสดรอปไม่ตรงอาชีพ '+cl}}

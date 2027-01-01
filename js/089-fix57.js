@@ -12,8 +12,8 @@ const DV57={l:[-1,0],r:[1,0],u:[0,-1],d:[0,1]},clamp57=u=>Math.max(0,Math.min(1,
 function phase57(u){u=clamp57(u);return{u,wind:ease57(u/.26),strike:ease57((u-.26)/.18),recover:ease57((u-.58)/.42),pulse:Math.sin(Math.PI*clamp57((u-.26)/.42))}}
 /* Two fixed-length arm segments keep the wrist and actual weapon grip together. */
 function ik57(sx,sy,hx,hy,bend=1){const dx=hx-sx,dy=hy-sy,d=Math.max(.01,Math.hypot(dx,dy)),r=Math.min(18.6,d),ux=dx/d,uy=dy/d,h=Math.sqrt(Math.max(0,9.5*9.5-r*r/4));return{hx:sx+ux*r,hy:sy+uy*r,ex:sx+ux*r/2-uy*h*bend,ey:sy+uy*r/2+ux*h*bend}}
-function arm57(sx,sy,hx,hy,col,bend){const p=ik57(sx,sy,hx,hy,bend);if(WORLDART.arm(sx,sy,p.ex,p.ey,p.hx,p.hy,col,P.dir))return p;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(p.ex,p.ey);ctx.lineTo(p.hx,p.hy);ctx.strokeStyle='#16161f';ctx.lineWidth=6.5;ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=4.5;ctx.stroke();ctx.restore();return p}
-function hand57(p){if(WORLDART.part(7,p.hx-2.5,p.hy-2.5,5,5))return;ctx.fillStyle='#f1d2b0';ctx.fillRect(Math.round(p.hx)-2.5,Math.round(p.hy)-2.5,5,5)}
+function arm57(sx,sy,hx,hy,col,bend){const p=ik57(sx,sy,hx,hy,bend);HEROART.arm(sx,sy,p.ex,p.ey,p.hx,p.hy,col,P.dir);return p}
+function hand57(p){HEROART.hand(p.hx,p.hy)}
 function bodyOff57(st){const p=phase57(st.t/st.l),v=DV57[st.dir]||DV57.r,k=st.k,magic=k==='cast'||k==='castup';let reach=(-2.5*p.wind+7*p.strike)*(1-p.recover),y=1.8*p.wind*(1-p.strike)+1.5*p.strike*(1-p.recover);if(st.cls==='sniper'&&k==='shoot'&&st.aim){
  const recoil=p.u>=.34&&p.u<.62?Math.sin(Math.PI*(p.u-.34)/.28)*Math.exp(-(p.u-.34)*5):0;
  const settle=p.wind*(1-p.recover);
@@ -28,7 +28,7 @@ function overlay57(st,ox,oy){const p=phase57(st.t/st.l),v=DV57[st.dir]||DV57.r,d
    if(heavy){hx=sx+v[0]*(3+9*p.strike);hy=sy-9*p.wind+20*p.strike}else if(k==='spin'){hx=sx+Math.cos(p.u*6.283)*11;hy=sy+6+Math.sin(p.u*6.283)*8}else if(k==='throw'){hx=sx+v[0]*(-7+21*p.strike);hy=sy-6*p.wind+10*p.strike}else if(guard){hx=sx+v[0]*7;hy=sy+3}else if(k==='jabs'){const jab=Math.max(0,Math.sin(p.u*6*Math.PI));hx=sx+v[0]*(5+12*jab);hy=sy+7+v[1]*8*jab}
    hx+=(sx-hx)*p.recover;hy+=(sy+12-hy)*p.recover;const h=arm57(sx,sy,hx,hy,top,side?f:d==='d'?-1:1),two=P.cls==='dragoon'||P.cls==='paladin',off=arm57(offx,offy,two?h.hx-v[0]*6:offx-v[0]*3, two?h.hy+4:offy+10,top,side?-f:d==='d'?1:-1);
    let blade=heavy?a-1.7+2.7*p.strike:a-1.45+2.7*p.strike;if(k==='thrust')blade=a;if(k==='spin')blade=a+p.u*6.283;if(guard)blade=a-1.1;blade+=(a+.65-blade)*p.recover;
-   if(P.armor.sword){toolSpr(h.hx,h.hy,punch?0:blade+Math.PI/2);if(punch)toolSpr(off.hx,off.hy,0)}hand57(h);hand57(off);
+   if(punch){hand57(h);hand57(off)}if(P.armor.sword){toolSpr(h.hx,h.hy,punch?0:blade+Math.PI/2);if(punch)toolSpr(off.hx,off.hy,0)}if(!punch){hand57(h);hand57(off)}
    if(!punch&&['slash','slash3','spin','overhead','dive','thrust'].includes(k)&&p.u>.26&&p.u<.78){const q=clamp57((p.u-.26)/.52),dir=v[0]<0?-1:1;if(k!=='thrust')arc57(x+v[0]*8,y-19,heavy?58:48,k==='spin'?a+p.u*6.283:a-2.05*dir,dir,q)}
   }
  }finally{Object.assign(P,sv);ctx.restore()}}

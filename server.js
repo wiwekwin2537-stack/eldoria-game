@@ -19,6 +19,7 @@ const WORLD = require('./world');
 const PVP = require('./pvp');
 const PARTY = require('./party');
 const FIELD = require('./field'); /* v5.12 โลกร่วมกัน: ต้นไม้/แร่ เซิร์ฟเวอร์ตัดสิน */
+const BELL = require('./bell'); /* v5.117 หอระฆังเมือง สร้างร่วมกันทั้งเซิร์ฟ */
 const MARKET = require('./market'); /* v5.03 ตลาดกลาง + เทรด */
 const originOk = (o, host) => { if (!o || o === 'null' || o === 'file://') return true; if (!ALLOWED_ORIGINS.length || ALLOWED_ORIGINS.includes(o)) return true; try { return new URL(o).host === host; } catch (e) { return false; } };
 const server = http.createServer((req, res) => {
@@ -63,7 +64,7 @@ const safeScene = sc => /^(town|shop|market|wboss)/.test(sc || '');
 function sanitizeFx(f) { if (!f || typeof f !== 'object') return null; const e = {};
   if (f.e && typeof f.e === 'object') for (const k of ['sword','helm','chest','pants','arm','ring','neck']) if (f.e[k]) e[k] = num(f.e[k], 0, 30) | 0;
   const rn = f.rn && typeof f.rn === 'object' ? { el: clean(f.rn.el, 10), g: num(f.rn.g, 0, 9) | 0 } : null;
-  return { e, rn, fw: clean(f.fw, 16), fb: clean(f.fb, 16), m: clean(f.m, 10), mo: !!f.mo }; }
+  return { e, rn, fw: clean(f.fw, 16), fb: clean(f.fb, 16), m: clean(f.m, 10), mo: !!f.mo, aw: num(f.aw, 0, 35) | 0 }; }
 // v4.63: สมุน (necro/summoner) ให้ผู้เล่นอื่นเห็น — สูงสุด 8 ตัว ตำแหน่งเทียบตัวผู้เล่น
 function sanitizeMn(a) { if (!Array.isArray(a)) return null; const r = []; for (const m of a.slice(0, 8)) { if (!m || typeof m !== 'object' || !/^[a-z0-9]{1,12}$/.test(String(m.k || ''))) continue;
   r.push({ k: String(m.k), x: num(m.x, -600, 600) | 0, y: num(m.y, -600, 600) | 0, f: m.f < 0 ? -1 : 1, m: m.m ? 1 : 0, s: m.s ? 1 : 0, c: Math.round(num(m.c, .3, 3) * 100) / 100 }); } return r.length ? r : null; }
@@ -127,6 +128,7 @@ wss.on('connection', (ws, req) => {
     } else if (PARTY.onMsg(p, d, now)) {
     } else if (MARKET.onMsg(p, d, now)) {
     } else if (FIELD.onMsg(p, d, now)) {
+    } else if (BELL.onMsg(p, d, now)) {
     } else if (!PVP.onMsg(p, d, now)) WORLD.onMsg(p, d, now);
   });
   ws.on('close', () => { MARKET.onClose(p); PARTY.onClose(p); PVP.onClose(p); WORLD.onClose(p); ipCount.set(ip, Math.max(0, (ipCount.get(ip) || 1) - 1)); players.delete(id); broadcast({ t: 'gone', id }); if (p.joined) broadcast({ t: 'sys', txt: p.name + ' ออกจากเกม' }); });
@@ -157,6 +159,7 @@ setInterval(() => { const byScene = new Map(); for (const p of players.values())
   PARTY.cleanHosts(byScene); }, TICK_MS);
 setInterval(() => { for (const p of players.values()) { if (!p.alive) { p.ws.terminate(); continue; } p.alive = false; try { p.ws.ping(); } catch (e) {} } }, 15000);
 WORLD.init({ players, send, broadcast, ACC, clean, num });
+BELL.init({ players, send, broadcast, ACC, clean, num });
 PVP.init({ players, send, broadcast, clean, num });
 PARTY.init({ players, send, clean, num, filt, findByName });
 MARKET.init({ players, send, ACC, clean, num, findByName });

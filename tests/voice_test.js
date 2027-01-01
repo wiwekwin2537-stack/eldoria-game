@@ -9,7 +9,7 @@ let n=0;for(const h in V.IDX){const [p,vs]=V.IDX[h];assert.ok(packs[p],'ไม�
 let clips=0;for(const p in packs)for(const k in packs[p]){const b=Buffer.from(packs[p][k],'base64');assert.equal(b.subarray(0,4).toString(),'OggS',p+'/'+k);assert.ok(b.includes('OpusHead')&&b.length>900,p+'/'+k+' สั้นผิดปกติ');clips++}
 /* 3) เจ้าของสั่งให้พูดเฉพาะเควส: ไม่มีคำร่ายสกิล ไม่มีเสียงอ่านของเครื่อง ไม่มีชุดเสียงอื่นค้าง */
 assert.ok(!/SKILL_CAST|COMBO_|LEVEL_UP|speechSynthesis|chant/.test(src),'206 ต้องไม่ผูกกับสกิลหรือเสียงอ่านของเครื่อง');assert.ok(!/chant/.test(rd('010-core.js')+rd('025-core.js').replace(/merchant/g,'')),'ตัวเลือกคำร่ายยังค้าง');
-for(const p in packs)assert.ok(/^(s[0-6]|side|ult-[a-z]+)$/.test(p),'ชุดเสียงที่ไม่ใช่เควส: '+p);
+for(const p in packs)assert.ok(/^(s[0-6]|side|ult-[a-z]+|sk-[a-z]+)$/.test(p),'ชุดเสียงที่ไม่ใช่เควส: '+p);
 /* ชุดที่ไม่มีจริงต้องไม่ถูกขอจากเซิร์ฟเวอร์ (เคยได้หน้าข้อความกลับมาแล้วรันเป็นโค้ดจนขึ้น error) */
 assert.ok(/if\(!this\.HV\[p\]\)return Promise\.resolve\(false\)/.test(src));for(const p in packs)assert.ok(V.HV[p],'ไม่มีลายเซ็นชุด '+p);
 /* 4) บทเควสหลักและเควสชาวเมืองมีเสียง: ดึงข้อความจากโค้ดแล้วหาในสารบัญด้วยฟังก์ชันจริงของเกม */

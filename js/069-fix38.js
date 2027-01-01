@@ -17,7 +17,7 @@ const ccDone41=()=>{try{return !!(window.SERVER_BOOT&&SERVER_BOOT.ready&&window.
 #cc41 .pv{flex:0 0 38%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0}
 #cc41 .pv h2{margin:0;font-size:17px;color:#ffe9a0;text-align:center}
 #cc41 .stage{position:relative;width:100%;flex:1;min-height:120px;max-height:300px;border-radius:14px;background:radial-gradient(ellipse at 50% 85%,#4a3a6a,#1a1428 70%);border:1px solid rgba(255,255,255,.12);overflow:hidden}
-#cc41 .stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;border:none!important;border-radius:0!important;background:none!important;image-rendering:pixelated}
+#cc41 .stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;border:none!important;border-radius:0!important;background:none!important;image-rendering:auto}
 #cc41 .rot{display:flex;gap:6px}
 #cc41 .rot button,#cc41 .sm{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:10px;border:1.5px solid #8a80c0;background:linear-gradient(180deg,#4a4270,#2a2448);color:#e8e4ff;cursor:pointer}
 #cc41 .fm{flex:1;min-width:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:4px}
@@ -46,8 +46,8 @@ const ccDone41=()=>{try{return !!(window.SERVER_BOOT&&SERVER_BOOT.ready&&window.
 @media (orientation:portrait){#cc41 .box{flex-direction:column;height:100%}#cc41 .pv{flex:0 0 auto}#cc41 .stage{height:30vh;flex:none}}
 @media (max-height:430px){#cc41 .box{padding:8px;gap:8px}#cc41 .pv h2{font-size:14px}#cc41 label{margin:5px 0 3px}#cc41 input{padding:6px 10px;font-size:15px}#cc41 .gd button{padding:6px}#cc41 .go{padding:8px;font-size:15px}#cc41 .sw i{width:22px;height:22px}}
 `;document.head.appendChild(st)}
-function ccDraw41(cv){try{const r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
- const k=cv.getContext('2d'),now=performance.now()/1000;k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,w,h);k.imageSmoothingEnabled=false;
+function ccDraw41(cv){try{const r=cv.getBoundingClientRect(),dpr=Math.min(2.5,window.devicePixelRatio||1),w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ const k=cv.getContext('2d'),now=performance.now()/1000;k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,w,h);k.imageSmoothingQuality='high';
  if(!CC41.hold||now>CC41.hold){CC41.hold=0;CC41.dir=['d','l','u','r'][Math.floor(now/2.4)%4]}
  const walk=Math.floor(now/2.4)%2===0,sc=Math.max(1.4,Math.min(w/70,h/86));
  const sv={ctx,x:P.x,y:P.y,dir:P.dir,mv:P.mv,t:P.t,draw:P.draw,at:P.at,name:P.name,look:P.look8,mo:MOUNT.on};

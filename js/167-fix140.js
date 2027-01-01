@@ -13,6 +13,7 @@ const SYS=[
  {lv:1,ic:'📜',n:'เควสหลัก (เนื้อเรื่อง)',d:'ทำตามแถบภารกิจด้านบน ได้เงิน/XP/ของดีที่สุดในช่วงแรก',go:()=>openJournal()},
  {lv:1,ic:'⭐',n:'อัปค่าพลัง',d:'เลเวลอัปได้แต้ม 3 แต้ม — STR ตีแรง · VIT เลือด · AGI คริ/ธนู · INT เวท',go:()=>openChar()},
  {lv:1,ic:'⚔️',n:'สกิลอาชีพ',d:'เรียนสกิลที่ร้านสกิลในเมือง ปลดล็อกตามเลเวล',go:()=>openSkw('sk')},
+ {lv:1,ic:'🔔',n:'หอระฆังเมือง',d:'ตัดไม้ ขุดหิน มาช่วยกันสร้าง เสร็จแต่ละขั้นทุกคนได้ XP กับดาเมจเพิ่มถาวร · ตีระฆังแล้วทั้งเซิร์ฟได้ XP +20%',go:()=>BELL212.open()},
  {lv:3,ic:'🔨',n:'ตีบวกอาวุธ/ชุด',d:'ที่ทั่งร้านอาวุธ ใช้หินเสริมพลัง (ดรอปดันเจี้ยน) + แร่ + เหรียญ — ค่าพลังขึ้นมากที่สุด',go:()=>{if(D&&D.town)enterShop('gear');else say('ไปที่ร้านอาวุธในเมือง (บอริน หนวดเหล็ก)')}},
  {lv:5,ic:'🗝️',n:'ดันเจี้ยน 100 ชั้น',d:'ถ้ำในทุ่งหญ้า — แหล่งหินเสริมพลัง/อุปกรณ์ · ชั้นละบอส 1 ตัว',go:()=>{say('🗝️ ถ้ำดันเจี้ยนอยู่ในทุ่งหญ้า ทางเหนือของประตูมิติ')}},
  {lv:5,ic:'🌟',n:'ต้นไม้พาสซีฟ',d:'แต้มพาสซีฟได้ตามเลเวล — ดาเมจ/คริ/เลือด เพิ่มถาวร',go:()=>openSkw('pas')},
@@ -29,7 +30,7 @@ const SYS=[
 function next(){const N=[];try{if(P.sp>0)N.push(['⭐','มีแต้มค่าพลังเหลือ '+P.sp+' แต้ม — อัปก่อนออกไปสู้',()=>openChar()])}catch(e){}
  try{const f=typeof ptFree==='function'?ptFree():0;if(f>0)N.push(['🌟','มีแต้มพาสซีฟเหลือ '+f+' แต้ม',()=>openSkw('pas')])}catch(e){}
  try{const c=STCH[STORY.ch];if(c&&STORY.st!=='done')N.push(['📜',(STORY.st==='report'?'กลับไปรายงานพระราชา — ':'')+c.t,()=>openJournal()])}catch(e){}
- try{const w=P.armor&&P.armor.sword,l=w?(ENH[w]|0):0,want=Math.min(15,Math.floor(P.lv/8));if(w&&l<want)N.push(['🔨','อาวุธ +'+l+' ยังต่ำไปสำหรับ Lv.'+P.lv+' (แนะนำ +'+want+')',()=>SYS[3].go()])}catch(e){}
+ try{const w=P.armor&&P.armor.sword,l=w?(ENH[w]|0):0,want=Math.min(15,Math.floor(P.lv/8));if(w&&l<want)N.push(['🔨','อาวุธ +'+l+' ยังต่ำไปสำหรับ Lv.'+P.lv+' (แนะนำ +'+want+')',()=>SYS.find(x=>x.ic==='🔨').go()])}catch(e){}
  try{if((inv.opt111|0)>0)N.push(['🎲','มีหินสุ่มออป '+inv.opt111+' ก้อน — ลองสุ่มออปอาวุธ',()=>toggleBag()])}catch(e){}
  return N.slice(0,4)}
 function render(){const lv=P.lv|0,N=next();let h='<div class="w"><div class="hd"><b>📈 แนะนำการพัฒนา</b><button onclick="p6close(advW140)">✕</button></div><div class="bd">';

@@ -30,9 +30,8 @@ function wing104(type,dir,t,front){const x=P.x,y=P.y-27,mv=P.mv?1:0,fl=Math.sin(
   ctx.restore()};
  if(side)one(-f);else{one(-1);one(1)}
  ctx.restore()}
-HERO_PIPE.add('fix104_wing',{when:()=>{try{const F=FASH.body&&OUTFIT[FASH.body];return !!(F&&F.wing&&!P.dead&&!window.__lbav65)}catch(e){return false}},wrap(next){const F=OUTFIT[FASH.body],t=performance.now()/1000,d=P.dir;
-  if(d!=='u'){try{wing104(F.wing,d,t,false)}catch(e){}return next()}
-  const r=next();try{wing104(F.wing,d,t,true)}catch(e){}return r}});
+/* ปีกอยู่หลังตัว (หันหลัง = อยู่หน้าตัว) ขึ้นขี่แล้วตามตัวขึ้นไป เพื่อนเห็นด้วย */
+HERO_PIPE.addDeco('fix104_wing',{back(F){if(F&&F.wing&&P.dir!=='u'&&!window.__lbav65)wing104(F.wing,P.dir,performance.now()/1000,false)},front(F){if(F&&F.wing&&P.dir==='u'&&!window.__lbav65)wing104(F.wing,'u',performance.now()/1000,true)}});
 // ---------- อาวุธคอสตูมชุดนครวารี ----------
 const W104={
  w2_sword:{cls:'sword',n:'ดาบปีกวายุสวรรค์',glow:'150,220,255',gem:280,d:'ใบดาบกว้างสีฟ้าเงิน การ์ดปีกขนนก ลมหมุนรอบใบ'},
@@ -48,7 +47,7 @@ const W104={
  w2_summoner:{cls:'summoner',n:'ไม้เท้าพฤกษาวิญญาณ',glow:'170,255,140',staff:1,gem:280,d:'กิ่งไม้วิญญาณมีใบไม้เรือง ภูตน้อยบินวน'}};
 for(const k in W104){const s=W104[k];FWPN[k]={n:'🌟 '+s.n,p:30000,b:['#ffffff','#cccccc','#888888'],g:'#e8c14a',glow:s.glow,cls:s.cls,d:s.d+' (เฉพาะ'+((CLS[s.cls]||{}).n||'')+')'};GEMP69['w:'+k]=s.gem}
 const CV104={};
-function cv104(id){if(CV104[id])return CV104[id];const c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d',{willReadFrequently:true});q.lineCap='round';q.lineJoin='round';
+function cv104(id){if(CV104[id])return CV104[id];const c=document.createElement('canvas');c.width=c.height=192;const q=c.getContext('2d');q.scale(3,3);q.lineCap='round';q.lineJoin='round';
  const gr=(x0,y0,x1,y1,cs)=>{const g=q.createLinearGradient(x0,y0,x1,y1);cs.forEach((v,i)=>g.addColorStop(i/(cs.length-1),v));return g};
  const glow=(x,y,r,rgb,a)=>{q.save();q.globalCompositeOperation='lighter';const g=q.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+rgb+','+(a||.8)+')');g.addColorStop(1,'rgba('+rgb+',0)');q.fillStyle=g;q.fillRect(x-r,y-r,r*2,r*2);q.restore()};
  const P_=(pts,f,s,w)=>{q.beginPath();pts.forEach((p,i)=>i?q.lineTo(p[0],p[1]):q.moveTo(p[0],p[1]));q.closePath();if(f){q.fillStyle=f;q.fill()}if(s){q.strokeStyle=s;q.lineWidth=w||1.2;q.stroke()}};
@@ -84,7 +83,7 @@ window.cv104=cv104;
 const w104=()=>W104[window.weaponSkin145?.()]||null;
 {const _fs=fashSword;fashSword=function(id){if(W104[id])return cv104(id);return _fs.apply(this,arguments)};window.fashSword=fashSword}
 {const _ts=toolSpr;toolSpr=function(hx,hy,ang){const S=w104();if(!S||S.cls!==P.cls||P.tool!=='sword'||S.bow||S.rifle){if(S&&S.cls!==P.cls){const sv=FASH.wpn;FASH.wpn=null;try{return _ts.apply(this,arguments)}finally{FASH.wpn=sv}}return _ts.apply(this,arguments)}
-  if(S.staff){const idle=!(window.BACKSW7>0)&&P.at<0;let a=ang;if(idle){const d=P.dir,f=d==='l'?-1:1,s=P.mv?Math.sin(P.t):0;a=(d==='l'||d==='r')?f*(.1+.12*s):(d==='d'?-.06:.06)+.05*s}staffAt7(hx,hy,a);if(idle){const o=orbOf7(hx,hy,a);P.tip={x:o.x,y:o.y,t:performance.now()};ctx.fillStyle='#f1d2b0';ctx.fillRect(hx-3,hy-2.5,6,5)}return}
+  if(S.staff){const idle=!(window.BACKSW7>0)&&P.at<0;let a=ang;if(idle){const d=P.dir,f=d==='l'?-1:1,s=P.mv?Math.sin(P.t):0;a=(d==='l'||d==='r')?f*(.1+.12*s):(d==='d'?-.06:.06)+.05*s}staffAt7(hx,hy,a);if(idle){const o=orbOf7(hx,hy,a);P.tip={x:o.x,y:o.y,t:performance.now()};HEROART.hand(hx,hy)}return}
   const t=performance.now()/1000;ctx.save();ctx.translate(hx,hy);ctx.rotate(S.fist&&P.at<0?0:ang);if(P.dir==='r'&&!S.staff)ctx.scale(-1,1);
   if(S.fist)ctx.drawImage(cv104(FASH.wpn),-12,-15,24,24);else ctx.drawImage(cv104(FASH.wpn),-23,-36,46,46);
   ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(0,S.fist?0:-24,0,0,S.fist?0:-24,S.fist?12:20);g.addColorStop(0,'rgba('+S.glow+','+(.18+.12*Math.sin(t*4))+')');g.addColorStop(1,'rgba('+S.glow+',0)');ctx.fillStyle=g;ctx.fillRect(S.fist?-12:-20,S.fist?-12:-44,S.fist?24:40,S.fist?24:40);ctx.restore();
@@ -105,7 +104,6 @@ function rifle104(x,y,aim,sc){const t=performance.now()/1000;ctx.save();ctx.tran
 {const _db=drawBow6;drawBow6=function(x,y,aim,tier,pull,arrow,sc){const S=w104();if(!S||S.cls!==P.cls||!(S.bow||S.rifle))return _db.apply(this,arguments);
   try{if(S.bow)bow104(x,y,aim,pull,arrow,sc);else rifle104(x,y,aim,sc)}catch(e){return _db.apply(this,arguments)}
   if(Math.random()<.12){try{rfxP(x+(Math.random()-.5)*16,y+(Math.random()-.5)*20,0,-12,.6,S.glow,1.5,'spark')}catch(e){}}};window.drawBow6=drawBow6}
-{const _ti=toolIcon;toolIcon=function(type,tier,sz){if(window.BACKSW7>0&&type==='sword'){const S=w104();if(S&&S.cls===P.cls&&!S.bow&&!S.rifle&&!S.fist)return cv104(FASH.wpn)}return _ti.apply(this,arguments)};window.toolIcon=toolIcon}
 {const _fp=fashPreview;fashPreview=function(kind,id){if(kind!=='body'&&W104[id]){const S=W104[id],c=document.createElement('canvas');c.width=150;c.height=96;const k=c.getContext('2d');const g=k.createRadialGradient(75,50,4,75,50,80);g.addColorStop(0,'rgba('+S.glow+',.55)');g.addColorStop(1,'#1a1428');k.fillStyle=g;k.fillRect(0,0,150,96);
    const sv=ctx;ctx=k;try{if(S.bow)bow104(75,48,0,.3,true,2.1);else if(S.rifle)rifle104(62,48,0,2.4);else{k.save();k.translate(75,48);k.rotate(.7);k.drawImage(cv104(id),-40,-40,80,80);k.restore()}}catch(e){}finally{ctx=sv}return c}return _fp.apply(this,arguments)};window.fashPreview=fashPreview}
 }catch(e){console.warn('fix104',e)}

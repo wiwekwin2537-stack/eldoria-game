@@ -17,7 +17,7 @@ function passiveRegenBlocked(){
 }
 let ctx;const inv={wood:0,ore:0,gel:0,coin:0,ingot:0,bottle:0,hpp:0,mpp:0},keys={},cv=document.getElementById('c');ctx=cv.getContext('2d',{alpha:false});
 const solid=t=>(t===WATER&&!(window.SWIM10&&SWIM10()))||t===ORE||t===DOOR||t===WARP;
-const hit=(x,y)=>{if(D)return dhit(x,y);for(const [a,b] of [[-7,-4],[7,-4],[-7,4],[7,4]]){const tx=Math.floor((x+a)/T),ty=Math.floor((y+b)/T);if(!map[ty]||map[ty][tx]===undefined||solid(map[ty][tx]))return true}return false};
+const hit=(x,y)=>{if(D)return dhit(x,y);if(window.GATHER210&&GATHER210.block(x,y))return true;for(const [a,b] of [[-7,-4],[7,-4],[-7,4],[7,4]]){const tx=Math.floor((x+a)/T),ty=Math.floor((y+b)/T);if(!map[ty]||map[ty][tx]===undefined||solid(map[ty][tx]))return true}return false};
 const DIRV={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
 const target=()=>{const v=DIRV[P.dir];return [Math.floor((P.x+v[0]*20)/T),Math.floor((P.y+v[1]*20)/T)]};
 const JOY={on:false,x:0,y:0,m:0}; // จอยสติ๊กบนจอ: x,y = ทิศ(-1..1) · m = ระยะดัน(0..1)

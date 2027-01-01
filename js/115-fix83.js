@@ -31,11 +31,4 @@ function swing83(m){ // เงื่อนไขและสูตรเดี�
 // โฮสต์ฟันทีเดียวตาย: mobKill ถูกเรียกจากใน updMob ก่อนเราจะได้บันทึก → บันทึกตรงนี้ (เฉพาะเมื่อดาบเพิ่งโดนตัวนี้ในเฟรมนี้จริง)
 /* M83 host one-shot attribution consolidated into js/031-core.js */
 
-// ---------- B) รูปตัวอย่างในร้านสัตว์ ----------
-{const _t=thumbCv;thumbCv=function(k,v){
-  try{if(k==='a'&&!['dog','cat','horse','wolf'].includes(v)){const a=ANIMS.find(q=>q.k===v);
-    if(a&&a.mount&&typeof drawSteed==='function'){const big=typeof MOUNTS!=='undefined'&&MOUNTS[v]&&MOUNTS[v].fly;
-     return thumb(()=>{ctx.translate(0,big?-8:-2);drawSteed(v,0,0,1,false)},140,74,big?.62:.75)}
-    if(a&&a.pet)return thumb(()=>{drawPet({k:v},0,0)},140,74,1.6)}}catch(e){}
-  return _t.apply(this,arguments)};window.thumbCv=thumbCv}
 }catch(e){console.warn('fix83',e)}

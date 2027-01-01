@@ -43,22 +43,15 @@ HERO_PIPE.add('fix15_gate',{when:()=>!!(D&&D.zone&&!D.dg)&&!window.__IN_OTHER8,a
 // ---------- ต้นไม้ประจำแมพ: ตัดด้วยขวาน ----------
 {const _zm=zMine;zMine=function(o){if(OREK[o.kind]&&OREK[o.kind].tree){say('🌳 ต้นไม้ต้องตัดด้วยขวาน (กด 2)');return}return _zm(o)}}
 function chop15(o){const K=OREK[o.kind];if(P.tier.axe<K.req){o.shake=.2;sfx('thud');say('ต้องใช้'+ITEMS['axe'+K.req].name+'ขึ้นไป จึงจะตัด'+K.n+'ได้');return}
- const sh=window.FW&&FW.act(),dm=AXEDMG();if(sh)FW.send('o',o,dm,75);o.hp-=dm;o.shake=.3;sfx('chop');for(let k=0;k<6;k++)fx.push({x:o.x+(Math.random()-.5)*24,y:o.y-16,vx:(Math.random()-.5)*160,vy:-50-Math.random()*80,l:.5,c:K.fx});
+ const sh=window.FW&&FW.act(),dm=GATHER210.dmg(o,AXEDMG());if(sh)FW.send('o',o,dm,75);o.hp-=dm;o.shake=.3;sfx('chop');for(let k=0;k<6;k++)fx.push({x:o.x+(Math.random()-.5)*24,y:o.y-16,vx:(Math.random()-.5)*160,vy:-50-Math.random()*80,l:.5,c:K.fx});
  if(o.hp<=0&&sh){o.hp=1;say('รอเซิร์ฟเวอร์ตัดสิน...')}
- else if(o.hp<=0){o.alive=false;o.regen=75;const n=K.cnt[0]+Math.floor(Math.random()*(K.cnt[1]-K.cnt[0]+1));for(let k=0;k<n;k++)addDrop(K.drop,o.x,o.y);say('🌳 ตัด'+K.n+'ล้ม! ได้'+MN(K.drop)+' +'+n);gainXp(K.xp*3)}
+ else if(o.hp<=0){GATHER210.gone(o);o.alive=false;o.regen=75;const n=K.cnt[0]+Math.floor(Math.random()*(K.cnt[1]-K.cnt[0]+1));for(let k=0;k<n;k++)addDrop(K.drop,o.x,o.y);GATHER210.loot(o,o.x,o.y);say('🌳 ตัด'+K.n+'ล้ม! ได้'+MN(K.drop)+' +'+n);gainXp(K.xp*3)}
  else say('🪓 ตัด'+K.n+'... '+Math.round((1-o.hp/o.max)*100)+'%')}
 {const _u=useToolHit;useToolHit=function(){if(D&&D.zone&&P.tool==='axe'){if(P.fa<=0){say('😮‍💨 เหนื่อยจนไม่มีแรงแล้ว… พักสักครู่');return}
-   let best=null,bd=46;for(const q of D.zone.ores){if(!q.alive||!(OREK[q.kind]&&OREK[q.kind].tree))continue;const d=Math.hypot(q.x-P.x,q.y-P.y);if(d<bd){bd=d;best=q}}
+   let best=null,bd=46;for(const q of D.zone.ores){if(!q.alive||!(OREK[q.kind]&&OREK[q.kind].tree))continue;const d=Math.hypot(q.x-P.x,q.y-P.y);if(d>46)continue;const e=d-GATHER210.bias(q);if(e<bd){bd=e;best=q}}
    if(best){P.fa=Math.max(0,P.fa-2);chop15(best);return}}return _u()}}
 const TREEPAL15={treeE:['#5a3a1e','#3a6a3a','#6ab86a','rgba(200,255,230,.25)'],treeF:['#1a1010','#8a2a10','#ff7a2a','rgba(255,120,40,.35)'],treeS:['#3a3050','#5a4a8a','#c8a8ff','rgba(200,170,255,.35)']};
-{const _do=drawOreZ;drawOreZ=function(o){const P15=TREEPAL15[o.kind];if(!P15)return _do(o);const sh=o.shake>0?Math.sin(o.shake*60)*2.5*(o.shake/.3):0,x=o.tx*T+16+sh,y=o.ty*T+26,t=performance.now()/1000;if(typeof cutSpr16==='function'){CUTSH.draw(o.kind,1,x,y);return}ctx.save();
-  ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(x,y+2,16,5,0,0,7);ctx.fill();
-  ctx.fillStyle=P15[0];ctx.strokeStyle='#0a0604';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x-5,y);ctx.lineTo(x-3,y-26);ctx.lineTo(x+3,y-26);ctx.lineTo(x+6,y);ctx.closePath();ctx.fill();ctx.stroke();
-  if(o.kind==='treeF'){ctx.strokeStyle='rgba(255,120,30,.9)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x-1,y-4);ctx.lineTo(x+1,y-14);ctx.lineTo(x-1,y-22);ctx.stroke()}
-  for(const [dx,dy,r,c] of [[0,-38,15,1],[-10,-30,10,2],[10,-31,10,1],[0,-48,9,2]]){ctx.fillStyle=P15[c];ctx.beginPath();ctx.arc(x+dx,y+dy+Math.sin(t*1.5+dx)*.6,r,0,7);ctx.fill()}
-  ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,y-38,0,x,y-38,26);g.addColorStop(0,P15[3]);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(x-26,y-64,52,52);
-  if(o.kind!=='treeE')for(let i=0;i<3;i++){const a=t*1.2+i*2.1;ctx.fillStyle=P15[2];ctx.globalAlpha=.6;ctx.beginPath();ctx.arc(x+Math.cos(a)*14,y-40+Math.sin(a*1.3)*10,1.6,0,7);ctx.fill()}
-  ctx.restore()}}
+{const _do=drawOreZ;drawOreZ=function(o){const P15=TREEPAL15[o.kind];if(!P15)return _do(o);const sh=o.shake>0?Math.sin(o.shake*60)*2.5*(o.shake/.3):0,x=o.tx*T+16+sh,y=o.ty*T+26;CUTSH.draw(o.kind,1,x,y)}}
 // ---------- มอนในแมพใหม่: ดรอปไม้ วัตถุดิบหายาก และเครื่องมือ ----------
 /* NZ15 mobKill drops consolidated into js/031-core.js */
 

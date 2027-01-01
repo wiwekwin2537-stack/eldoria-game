@@ -24,10 +24,8 @@ const ORIGT12=TIERS.map(o=>Object.assign({},o));let PALN12=0;
 function palIn12(){if(PALN12++===0)for(let t=0;t<6;t++)Object.assign(TIERS[t],SETPAL12[t])}
 function palOut12(){if(--PALN12===0)for(let t=0;t<6;t++)Object.assign(TIERS[t],ORIGT12[t])}
 const withPal12=(fn,self,args)=>{palIn12();try{return fn.apply(self,args)}finally{palOut12()}};
-for(const nm of ['eqSpr','EQCOL','drawNeck','drawRing','slashFx','magicCol7','paintStaff','paintBow','drawStaff','drawBow','paintStaffIcon','paintBowIcon','renderBuffs']){
+for(const nm of ['EQCOL','slashFx','magicCol7','renderBuffs']){
  try{const f=window[nm]||eval('typeof '+nm+"==='function'?"+nm+':null');if(typeof f!=='function')continue;const w=function(){return withPal12(f,this,arguments)};eval(nm+'=w');window[nm]=w}catch(e){console.warn('[pal12]',nm,e.message)}}
-{const _ti=toolIcon;toolIcon=function(type,tier,sz){if(TOOL12.includes(type)||!(WEAP12.includes(type)||ARM12.includes(type)))return _ti(type,tier,sz);return withPal12(_ti,this,arguments)}}
-for(const k in SPRC)delete SPRC[k];for(const k in TICON)if(!/^(axe|pick)/.test(k))delete TICON[k];for(const k in IURL)if(/^item:/.test(k)&&!/^item:(axe|pick)/.test(k))delete IURL[k];
 // ---------- วัตถุดิบใหม่: เศษแก่นเวทมนตร์ / แก่นเวทมนตร์ / หินลับคม ----------
 INVMETA.essf=['เศษแก่นเวทมนตร์','ดรอปจากมอนทุกชนิด · 5 ชิ้น + แท่งหิน 1 หลอมเป็นแก่นเวทมนตร์ที่โต๊ะคราฟ'];
 INVMETA.ess=['แก่นเวทมนตร์','วัตถุดิบหลักของชุดและอาวุธทุกเซ็ต'];

@@ -104,8 +104,8 @@ function buildC2(){if(C2.Zm)return C2.Zm;if(C2.alt)return C2.Zm=C2.alt(G95); /* 
  for(const [x,y] of [[21,31],[62,31],[41,15],[41,48]]){sprite(q=>statue95(q,x*T+16,y*T+30),x*T-24,y*T-90,80,124,y*T+30,1);block(x,y,1,1)}
  for(const [x,y] of [[38,24],[45,24],[38,39],[45,39],[36,29],[47,29],[36,34],[47,34]]){if(G95[y][x]!=='plaza'||m[y][x]!==FL)continue;sprite(q=>pot95(q,x*T+16,y*T+26),x*T-6,y*T-20,44,50,y*T+26,0);block(x,y,1,1)}
  const TR=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){if(G95[y][x]!=='land'||m[y][x]!==FL)continue;if(y<10||Math.hypot(x-41.5,y-58)<6||Math.hypot(x-41.5,y-31.5)<9)continue;let edge=false;for(const [a,b] of [[2,0],[-2,0],[0,2],[0,-2]])if(G95[y+b]&&G95[y+b][x+a]==='sea')edge=true;
-  const near=C2.doors.some(d=>Math.abs(d.x/T-x)<3&&Math.abs(d.y/T-y)<3);if(near)continue;if((edge&&R()<.28)||R()<.02)TR.push([x,y])}
- TR.sort((a,b)=>a[1]-b[1]);for(const [x,y] of TR){if(m[y][x]!==FL)continue;const i=Math.floor(R()*treeSpr.length),s=.85+R()*.35;sprite(q=>q.drawImage(treeSpr[i],x*T+16-36*s,y*T+28-85*s,72*s,90*s),x*T+16-36*s,y*T+28-85*s,Math.ceil(72*s),Math.ceil(90*s),y*T+28,1);block(x,y,1,1)}
+  const near=C2.doors.some(d=>Math.abs(d.x/T-x)<3&&Math.abs(d.y/T-y)<3);if(near)continue;if((edge&&R()<.28)||R()<.02)TR.push([x,y,edge])}
+ TR.sort((a,b)=>a[1]-b[1]);for(const [x,y,sea] of TR){if(m[y][x]!==FL)continue;const i=Math.floor(R()*3),s=(.85+R()*.35)*.9;sprite(q=>TREEKIT.put(q,sea?TREEKIT.get('palm',i):TREEKIT.get('town',i),x*T+16,y*T+28,s),x*T+16-40*s,y*T+28-94*s,Math.ceil(80*s),Math.ceil(101*s),y*T+28,1);block(x,y,1,1)}
  // ป้ายลานประตูมิติ / ท่าเข้าเมือง
  k.font='bold 14px system-ui,"Noto Sans Thai",sans-serif';k.textAlign='center';k.lineWidth=4;k.strokeStyle='rgba(0,0,0,.65)';
  k.strokeText('🌀 ลานประตูมิติ — ทางลงดันเจี้ยน',41.5*T+16,2*T+4);k.fillStyle='#e8d8ff';k.fillText('🌀 ลานประตูมิติ — ทางลงดันเจี้ยน',41.5*T+16,2*T+4);k.textAlign='left';

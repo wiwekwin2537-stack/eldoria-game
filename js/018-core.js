@@ -8,53 +8,83 @@ function sword(hx,hy,ang){ctx.save();ctx.translate(hx,hy);ctx.rotate(ang);ctx.tr
  ctx.fillStyle='#0e0e14';ctx.fillRect(-1.5,0,3,8);
  ctx.fillStyle='#5db0ff';ctx.fillRect(-2,8,4,4);ctx.restore()}
 let DPOSE=false; // true = วาดท่าพุ่ง (ใช้กับตัวจริงและภาพเงา)
-function heroBody(){
- const run=isRun(),s=P.mv?Math.sin(P.t):0,bob=P.mv?Math.abs(Math.cos(P.t))*(run?2.5:1.5):(Math.sin(performance.now()/420)*.5+.5)*1.2;
- const posed=!!window.SKPOSE57,at=P.at>=0,lg=at&&!posed?Math.sin(Math.PI*P.at)*4:0,x=Math.round(P.x+DIRV[P.dir][0]*lg),y=Math.round(P.y+DIRV[P.dir][1]*lg),d=P.dir,side=d==='l'||d==='r',f=d==='l'?-1:1,by=Math.round(y-bob+(posed?0:atkCrouch()));
- const bowIdle=!posed&&!at&&!DPOSE&&window.Grip145&&Grip145.canIdle();
- const R=(c,a,b,w,h)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(a),Math.round(b),w,h)};
- const EC=EQCOL(),BLK='#14141a',LGA=EC.BLK,LGB=EC.LEG2,TOP=EC.TOP,COL=EC.COLLAR,SK='#f1d2b0',tilt=run?.35:0;
- const DP=DPOSE&&!at&&!posed,leg=(hx,hy,ang,col,h)=>{ctx.save();ctx.translate(hx,hy);ctx.rotate(ang);if(!WORLDART.part(5,0,0,6,h*.52,P.dir,col))R(col,0,0,6,h);WORLDART.part(6,0,h*.45,7,h*.55,P.dir);ctx.restore()};
- const held=(hx,hy,ang)=>{if(posed||bowIdle)return;if(P.draw&&(P.tool!=='sword'||P.armor.sword))toolSpr(hx,hy,ang);if(!WORLDART.part(7,hx-3,hy-2,6,4))R(SK,hx-3,hy-2,6,4)};
+/* ---------- จังหวะก้าว (v5.117 เจ้าของสั่ง 2027-01-01 "ท่าเดินมันจืดมาก และเวลาวิ่งก็เหมือนเดินเร็ว") ----------
+   a = กำลังเดินแค่ไหน 0..1 (ค่อย ๆ ขึ้นตอนออกตัว ค่อย ๆ ลงตอนหยุด ไม่ดีดกลับท่ายืนทันที) · r = ความเป็นวิ่ง 0..1 · t = มุมก้าว
+   แขนแกว่งสวนกับขาเสมอ · เดิน: ตัวสูงสุดตอนขาชิดกัน เท้าติดพื้น · วิ่ง: ตัวลอยตอนขากาง เท้าพ้นพื้นทั้งสองข้าง ลำตัวโน้ม */
+const GAIT={a:0,r:0,t:0,at:0};
+function gait(){const mv=P.mv&&P.dash<=0?1:0,run=mv&&isRun()?1:0;if(window.__IN_OTHER8||window._drawingOther||ctx.canvas!==cv)return{a:mv,r:run,t:P.t};
+ const n=performance.now(),d=Math.min(.1,(n-GAIT.at)/1000);GAIT.at=n;if(d>0){GAIT.a+=(mv-GAIT.a)*(1-Math.exp(-d*(mv?16:11)));GAIT.r+=(run-GAIT.r)*(1-Math.exp(-d*9));if(mv)GAIT.t=P.t;if(GAIT.a<.01&&!mv)GAIT.a=0}return GAIT}
+const mix=(a,b,u)=>a+(b-a)*u;
+function heroBody(){/* v5.117 ภาพทุกชิ้นมาจาก HEROART (024-hero-art) ที่นี่เป็นเจ้าของท่ายืน เดิน วิ่ง พุ่ง และลำดับหน้า-หลัง */
+ const posed=!!window.SKPOSE57,at=P.at>=0,DP=DPOSE&&!at&&!posed,G=at||posed||DP?{a:posed||DP?0:P.mv?1:0,r:0,t:P.t}:gait(),A=G.a,R=G.r,s=Math.sin(G.t)*A,c=Math.abs(Math.cos(G.t));
+ const lg=at&&!posed?Math.sin(Math.PI*P.at)*4:0,x=Math.round(P.x+DIRV[P.dir][0]*lg),y=Math.round(P.y+DIRV[P.dir][1]*lg),d=P.dir,side=d==='l'||d==='r',f=d==='l'?-1:1;
+ /* hip = ความสูงสะโพก (ขาอยู่กับค่านี้) · by = ลำตัวขึ้นไป หายใจตอนยืน */
+ const hip=y+A*mix(1.7*(1-c),-4.6*Math.pow(Math.abs(Math.sin(G.t)),1.3)+.9,R)+(posed?0:atkCrouch()),by=hip-(1-A)*(Math.sin(performance.now()/420)*.5+.5)*.9;
+ const bowIdle=!posed&&!at&&!DPOSE&&window.Grip145&&Grip145.canIdle(),rng=at&&window.RNGARM7&&RNGARM7(),fist=P.draw&&P.tool==='sword'&&holdsKnuckles(),staff=!at&&!posed&&P.draw&&P.tool==='sword'&&wKind()==='staff'&&!!P.armor.sword;
+ const EC=EQCOL(),LGA=EC.BLK,LGB=EC.LEG2,TOP=EC.TOP,COL=EC.COLLAR,H=HEROART,fash=window._fashOn,ninja=R>.02&&P.cls==='ninja'&&!staff&&!bowIdle;
+ const held=(hx,hy,ang)=>{if(posed||bowIdle)return;const on=P.draw&&(P.tool!=='sword'||P.armor.sword);if(fist)H.hand(hx,hy);if(on)toolSpr(hx,hy,ang);if(!fist)H.hand(hx,hy)};
  const slash=()=>{if(!posed)slashFx(x,by,d,side,f,TOP,held)};
- ctx.fillStyle='#0004';ctx.beginPath();ctx.ellipse(x,y+1,11,4,0,0,7);ctx.fill();
+ ctx.fillStyle='rgba(0,0,0,'+(.27-.1*A*R*Math.abs(Math.sin(G.t)))+')';ctx.beginPath();ctx.ellipse(x,y+1,11-2*A*R*Math.abs(Math.sin(G.t)),4,0,0,7);ctx.fill();
  if(DP){ctx.save();ctx.translate(x,y);if(side)ctx.rotate(f*.42);else ctx.scale(1,.9);ctx.translate(-x,-y)}
- if(bowIdle&&d==='u')Grip145.idle(x,by,d,TOP);
- if(!at&&d==='u')DP?held(x+16,by-15,1.25):held(x+11,by-13-s*3,.5+tilt);
+ /* โน้มตัวจากสะโพก: ข้าง = เอนไปข้างหน้า · หน้า/หลัง = ถ่ายน้ำหนักซ้ายขวาตามก้าว */
+ const lean=DP||posed||at?0:side?f*A*mix(.05,ninja?.46:.27,R):A*Math.sin(G.t)*mix(.05,.075,R),sway=side||DP||posed||at?0:A*Math.sin(G.t)*mix(1.5,1.8,R);
+ const up=fn=>{if(!lean&&!sway)return fn();ctx.save();ctx.translate(x+sway,hip-12);ctx.rotate(lean);ctx.translate(-x,-(hip-12));try{fn()}finally{ctx.restore()}};
+ const face=()=>{if(side&&lean){ctx.save();ctx.translate(x,by-28);ctx.rotate(-lean*(ninja?.72:.6));ctx.translate(-x,-(by-28))}const hy=side?by:by+A*R*(d==='d'?1.8:-.6);H.head(x,hy,d);if(fash)fashHat(x,hy,side,f,d);if(side&&lean)ctx.restore()};
+ if(bowIdle&&d==='u')up(()=>Grip145.idle(x,by,d,TOP));
  if(at&&d==='u')slash();
- if(!posed&&(d==='d'||side))backSword(x,by,side,f,d);
- 
- let hnd=[x+s*5*f,by-13];
- if(side){ // มองข้าง: ขาและแขนแกว่งหน้า-หลัง
-  if(DP){leg(x-3,by-12,f*.95,LGB,13);leg(x-3,by-12,-f*.7,LGA,12)}else{sideLegs(x,by,f,LGA,LGB,run)}
-  if(!WORLDART.part(2,x-5.5,by-29,11,18,d,TOP)){R(TOP,x-4.5,by-26,9,14);R(COL,x-5,by-28,10,4)}drawChest(R,x,by,side,f,d);drawNeck(x,by,side,d);
-  if(!WORLDART.head(x,by,d,P.look8?.g==='f',P.look8?.hair)){R(SK,x-6,by-40,12,12);R(BLK,x-7,by-43,14,7);R(BLK,x-7+(f<0?6:0),by-43,8,13);
-  R(BLK,x-6,by-48,4,6);R(BLK,x-1,by-49,4,7);R(BLK,x+3,by-47,4,5);
-  R('#111',x+3*f-1,by-36,2,3);}
-  if(DP){ctx.save();ctx.translate(x-3,by-25);ctx.rotate(f*1.15);R(TOP,0,0,6,12);R(SK,0,9,6,4);ctx.restore()}else if(!posed&&!bowIdle&&!(at&&window.RNGARM7&&RNGARM7())){/* v5.79 แขนมีข้อศอก (เจ้าของสั่ง 2026-10-23 ให้ตัวเดิมขยับข้อต่อ): ต้นแขน 6 + ปลายแขน 7 · แกว่งหน้า-หลังตามก้าว · ข้อศอกงอไปข้างหน้ามากขึ้นตอนแขนแกว่งไปหน้า · มือ(จุดถืออาวุธ) อยู่ตำแหน่งเดิมโดยประมาณ */
-   const ph=s*(run?.7:.5),t1=-ph*f,t2=t1-f*(.3+Math.max(0,ph)*(run?1.1:.8)),ex=x-6*Math.sin(t1),ey=by-26+6*Math.cos(t1),hx2=ex-7*Math.sin(t2),hy2=ey+7*Math.cos(t2);hnd=[hx2,hy2];
-   if(!WORLDART.arm(x,by-26,ex,ey,hx2,hy2,TOP,d)){ctx.save();ctx.translate(x,by-26);ctx.rotate(t1);R(TOP,-3,0,6,7);ctx.translate(0,6);ctx.rotate(t2-t1);R(TOP,-3,0,6,7);R(SK,-3,5,6,4);ctx.restore()}WORLDART.part(7,hx2-3,hy2-2,6,4,d);drawArm(hx2-3,hy2-8);drawRing(hx2-3,hy2-2)}
-  if(!at){if(DP)held(x-f*10,by-19,-f*1.35);else held(hnd[0],hnd[1],f*(.9-tilt))}
+ if(!posed&&(d==='d'||side))up(()=>backSword(x,by,side,f,d));
+ if(!side)up(()=>H.hairBack(x,by,d));
+ if(side){ // มองข้าง
+  /* แขน o=0 ใกล้ o=1 ไกล · แกว่งสวนกับขาข้างเดียวกัน · วิ่ง: ศอกงอ 90 องศา · นินจาวิ่ง: แขนเหยียดไปหลัง · ชักดาบวิ่ง: ลากดาบไว้ข้างหลัง */
+  const drag=P.draw&&P.tool==='sword'&&P.armor.sword&&!staff&&!fist&&R>.02;
+  const swing=o=>{const q=-Math.sin(G.t)*A*(o?-1:1),fw=Math.max(0,q),sx=x+(o?f*2:0),sy=by-26;let t1=-q*mix(.62,.98,R)*f,t2=t1-f*(mix(.14+.12*A+.42*fw,1.35+.35*fw,R));
+   if(ninja||(drag&&!o)){const k=Math.sin(G.t*2+o*1.7)*.07,u1=f*((ninja?1.28:.95)+k),u2=f*((ninja?1.44:.72)+k*1.6);t1=mix(t1,u1,R);t2=mix(t2,u2,R)}
+   if(staff&&!o){t1=mix(-.42*f,-.62*f,R)+s*.08;t2=t1-f*.95}
+   const ex=sx-6.4*Math.sin(t1),ey=sy+6.4*Math.cos(t1),hx=ex-7*Math.sin(t2),hy=ey+7*Math.cos(t2);H.arm(sx,sy,ex,ey,hx,hy,TOP,d,o?{far:1}:null);return[hx,hy,t2]};
+  if(!posed&&!bowIdle&&!at&&!DP)up(()=>{const h=swing(1);H.hand(h[0],h[1]);if(fist)H.weapon('cw_monk',weaponTier(),0,h[0],h[1])});
+  if(DP){const leg=(a,col,far)=>{ctx.save();ctx.translate(x,by-12);ctx.rotate(a);H.thigh(col,far);ctx.translate(0,6);H.shin(col,far,f);ctx.restore()};leg(f*.95,LGB,1);leg(-f*.7,LGA,0)}else sideLegs(x,hip,f,LGA,LGB,G);
+  up(()=>{H.torso(x,by,d,TOP,COL);if(fash)fashBody(x,by,side,f,d);face();
+   if(DP){H.arm(x,by-25,x-f*6,by-23,x-f*10,by-19,TOP,d);held(x-f*10,by-19,-f*1.35)}
+   else if(!posed&&!bowIdle&&!rng){const h=swing(0);if(fash)fashCuff(h[0]-3,h[1]-8);if(!at){held(h[0],h[1],drag||ninja?mix(f*.9,-f*(ninja?1.72:1.95),R):f*mix(.9,.62,R)-h[2]*.25*A);H.ring(h[0],h[1])}else H.hand(h[0],h[1])}})
  }else{ // มองหน้า/หลัง
-  const wd=at&&!DP&&window.stance201?Math.round(3.4*stance201()):0,l1=DP?7:wd?(P.cmb===1?0:wd*.9):Math.max(0,s)*(run?5:3.5),l2=DP?0:wd?(P.cmb===1?wd*.9:0):Math.max(0,-s)*(run?5:3.5);
-  if(WORLDART.ready('hero-rig')){for(const [xx,ll]of[[x-7-wd,l1],[x+1+wd,l2]]){WORLDART.part(5,xx,by-13-ll,6,7,d,LGA);WORLDART.part(6,xx,by-7-ll,7,8,d)}}else{R(LGA,x-7-wd,by-12-l1,6,12);R(LGA,x+1+wd,by-12-l2,6,12)}kneeFront(R,x,by,l1,l2,wd);
-  if(!WORLDART.part(2,x-8,by-29,16,18,d,TOP)){R(TOP,x-8,by-26,16,14);R(COL,x-8,by-28,16,4)}drawChest(R,x,by,side,f,d);drawNeck(x,by,side,d);
-  if(!posed&&!bowIdle&&!(at&&(d==='d'||(window.RNGARM7&&RNGARM7())))){if(DP){ctx.save();ctx.translate(x-8,by-25);ctx.rotate(.95);R(TOP,-6,0,6,12);R(SK,-6,9,6,4);ctx.restore()}else{if(!WORLDART.arm(x-11,by-26+s*3,x-11,by-20+s*3,x-11,by-13+s*3,TOP,d)){R(TOP,x-14,by-26+s*3,6,12);R(SK,x-14,by-15+s*3,6,4)}WORLDART.part(7,x-14,by-15+s*3,6,4,d);drawArm(x-14,by-21+s*3)}}
-  if(!posed&&!bowIdle&&!(at&&(d==='u'||(d==='d'&&window.CHOP6&&CHOP6())||(window.RNGARM7&&RNGARM7())))){if(DP){ctx.save();ctx.translate(x+8,by-25);ctx.rotate(-.95);R(TOP,0,0,6,12);R(SK,0,9,6,4);ctx.restore()}else{if(!WORLDART.arm(x+11,by-26-s*3,x+11,by-20-s*3,x+11,by-13-s*3,TOP,d)){R(TOP,x+8,by-26-s*3,6,12);R(SK,x+8,by-15-s*3,6,4)}WORLDART.part(7,x+8,by-15-s*3,6,4,d);drawArm(x+8,by-21-s*3);drawRing(x+8,by-15-s*3)}}
-  if(!WORLDART.head(x,by,d,P.look8?.g==='f',P.look8?.hair)){R(SK,x-6,by-40,12,12);R(BLK,x-7,by-43,14,d==='u'?15:6);
-  R(BLK,x-7,by-47,4,5);R(BLK,x-2,by-48,4,6);R(BLK,x+3,by-47,4,5);
-  if(d==='d'){R('#111',x-3,by-36,2,3);R('#111',x+1,by-36,2,3)}}
-  if(d==='d'&&!at)DP?held(x-16,by-15,-1.25):held(x-11,by-13+s*3,-.5-tilt);
+  const wd=at&&!DP&&window.stance201?Math.round(3.4*stance201()):0,dn=d==='d'?1:-1;
+  /* ขา q=-1 ซ้ายจอ q=1 ขวาจอ · k>0 ก้าวไปข้างหน้า (หันหน้า=ต่ำลงและใหญ่ขึ้น) · lift ยกเท้าตอนเหวี่ยงขา */
+  const leg=q=>{const X=x+q*(4+wd);if(DP)return H.legF(X,by-(q<0?7:0),LGA,q);if(at||posed){const l=wd?((P.cmb===1)===(q>0)?wd*.9:0):0;return H.legF(X,hip-l,LGA,q)}
+   const k=-q*Math.sin(G.t)*A*dn,lift=Math.max(0,-q*Math.cos(G.t)*dn)*A*mix(2.8,5.6,R),z=1+.05*k*mix(1,1.7,R);ctx.save();ctx.translate(X+sway*.4,y);ctx.scale(z,z*(1-lift*.028));H.legF(0,k*mix(1.8,2.4,R)-lift-Math.max(0,y-hip),LGA,q,k<-.2?1:0);ctx.restore()};
+  const first=Math.sin(G.t)*dn>0?1:-1;leg(first);leg(-first);
+  /* แขน w>0 = แกว่งไปข้างหน้า */
+  const armF=(q,w)=>{if(DP){H.arm(x+q*9,by-25,x+q*14,by-21,x+q*16,by-15,TOP,d);return[x+q*16,by-15]}
+   const fw=Math.max(0,w),bk=Math.max(0,-w);let hx=x+q*(11-fw*mix(1.6,4,R)+bk*mix(.6,1.8,R)),hy=by-13-fw*mix(4.4,7.4,R)-bk*mix(1.4,3.4,R)-R*2.2*A,ex=x+q*(11.9+mix(0,1.9,R)*A),ey=by-19.4-fw*1.2-R*A*.6;
+   if(ninja){hx=mix(hx,x+q*14.5,R);hy=mix(hy,by-19+Math.sin(G.t*2+q)*.7,R);ex=mix(ex,x+q*13.6,R);ey=mix(ey,by-22,R)}
+   H.arm(x+q*11,by-25.8,ex,ey,hx,hy,TOP,d);return[hx,hy]};
+  const fin=(q,h)=>{H.hand(h[0],h[1]);if(fist&&!(q===-dn&&!at))H.weapon('cw_monk',weaponTier(),0,h[0],h[1]);if(fash)fashCuff(h[0]-3,h[1]-8);if(q>0)H.ring(h[0],h[1])};
+  const on=q=>!posed&&!bowIdle&&!(at&&(q<0?d==='d'||rng:d==='u'||(d==='d'&&window.CHOP6&&CHOP6())||rng));
+  const wl=Math.sin(G.t)*A*dn,Wq=q=>q*wl,main=-dn;/* มือที่ถืออาวุธ: หันหน้า=ซ้ายจอ หันหลัง=ขวาจอ */
+  let mh=null;
+  /* แขนที่แกว่งไปด้านไกลกล้องวาดก่อนลำตัว */
+  const back=q=>(DP?false:d==='d'?Wq(q)<-.25&&R>.3:Wq(q)>.15);
+  up(()=>{for(const q of [-1,1])if(on(q)&&back(q)){const h=armF(q,Wq(q));if(q===main)mh=h;else fin(q,h)}
+   if(d==='u'&&!at){if(!mh&&on(main)){mh=armF(main,Wq(main))}if(mh)held(mh[0],mh[1],mix(.5,.95,R))}
+   H.torso(x,by,d,TOP,COL);if(fash)fashBody(x,by,side,f,d);
+   for(const q of [-1,1])if(on(q)&&!back(q)&&!(d==='u'&&!at&&q===main)){const h=armF(q,Wq(q));if(q===main&&!at)mh=h;else fin(q,h)}
+   if(!posed&&d==='u')backSword(x,by,side,f,d);
+   face();
+   if(d==='d'&&!at&&mh)held(mh[0],mh[1],DP?-1.25:mix(-.5,-.95,R))})
  }
- if(window.hairOv8)hairOv8(R,x,by,side,f,d,at);if(!posed&&d!=='d'&&!side)backSword(x,by,side,f,d);drawHelm(R,x,by,side,f,d);eqGlitter(x,by,d,f);
+ eqGlitter(x,by,d,f);
  if(at&&d!=='u')slash();
- if(bowIdle&&d!=='u')Grip145.idle(x,by,d,TOP);
+ if(bowIdle&&d!=='u')up(()=>Grip145.idle(x,by,d,TOP));
  if(DP)ctx.restore();
 }
 function dashStreaks(){const [vx,vy]=P.dv,px=-vy,py=vx,a=Math.min(1,P.dash/DASH.time*1.6);ctx.save();ctx.lineCap='round';ctx.lineWidth=1.6;
  for(let i=0;i<5;i++){const o=(i-2)*6,len=24+((i*37)%5)*7,sx=P.x-vx*8+px*o,sy=P.y-24+py*o*.6;ctx.strokeStyle='rgba(235,245,255,'+(.55*a)+')';ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx-vx*len,sy-vy*len*.7);ctx.stroke()}ctx.restore()}
 const HERO_PIPE={
- base:function(){DPOSE=P.dash>0;if(DPOSE)dashStreaks();if(P.recall>0)recallFx();const t=performance.now()/1000,sw=P.mv?Math.sin(P.t)*.035:Math.sin(t*1.7)*.02+Math.sin(t*.6)*.01;ctx.save();ctx.translate(P.x,P.y);ctx.transform(1,0,sw,1,0,0);ctx.translate(-P.x,-P.y);heroBody();ctx.restore();nameTag()},
+ base:null,/* 031 เป็นเจ้าของ (ยืน เดิน ฟัน ขี่ นั่ง) */
+ /* v5.117 ตัวคนทั้งตัว: ชุดที่ใส่ทับ ผ้าคลุม ปีก หมวก ใช้ทั้งเราและเพื่อน ตอนยืน ขี่ นั่ง (เดิมเป็นชั้นนอก ขี่สัตว์แล้วผ้าคลุมกับปีกค้างอยู่ที่พื้น และเพื่อนไม่เห็นชุดกัน) */
+ deco:[],addDeco(id,o){const i=this.deco.findIndex(q=>q.id===id),e=Object.assign({id},o);if(i>=0)this.deco[i]=e;else this.deco.push(e)},
+ body(){const F=!P.dead&&typeof FASH!=='undefined'&&FASH.body&&OUTFIT[FASH.body]||null,a=P.armor,sv=F?{helm:a.helm,chest:a.chest,pants:a.pants,arm:a.arm}:null,r0=window.REALARM,D=this.deco;
+  if(F){window.REALARM=sv;window._fashOn=1;a.helm=a.chest=a.pants=a.arm=null}
+  try{for(const q of D)if(q.back)q.back(F);heroBody();for(const q of D)if(q.front)q.front(F)}finally{if(F){Object.assign(a,sv);window._fashOn=0;window.REALARM=r0}}},
  layers:[],
  setBase(fn){this.base=fn},
  add(id,spec){const e=typeof spec==='function'?{id,wrap:spec}:Object.assign({id},spec);const idx=this.layers.findIndex(l=>l.id===id);if(idx>=0)this.layers[idx]=e;else this.layers.push(e)},

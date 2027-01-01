@@ -2,40 +2,6 @@
 //  (2) ตลาดเป็นธรรมชาติ: เอาซุ้มลอย (fix74) ออก → เปิด "ประตูใต้" ในกำแพงเมือง (ช่อง 32–33) มีทางหินจากถนนล่างเดินลงไป ป้ายตลาดนัด ธงทิว ลังของ
 //      เดินชนประตู/กดโต้ตอบที่ประตู = เข้าตลาด · ออกจากตลาดกลับมายืนหน้าประตู
 try{
-// ---------- (1) มังกรมุมหน้า/หลัง ----------
-function dragonUD76(k,x,y,dir,A,ph){const K=MPAL[k],t=performance.now()/1000,g=t*(A?9.5:0),sw=Math.sin(t*3);ctx.save();ctx.translate(x,y);ctx.lineJoin='round';
- const sc=(c,l)=>{ctx.strokeStyle=c;ctx.lineWidth=l};
- if(ph===0){ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(0,1,22,6,0,0,7);ctx.fill();
-  // ขา 4 ข้าง (อ้วน มีกรงเล็บ)
-  [[-11,0,1],[11,Math.PI,1],[-6,Math.PI*.5,.85],[6,Math.PI*1.5,.85]].sort((a,b)=>a[2]-b[2]).forEach(([lx,p2,s])=>{const lift=A?Math.max(0,Math.sin(g*2+p2))*3:0;ctx.fillStyle=s<1?K.s:K.leg;ctx.fillRect(lx-3.4,-20*s-lift,6.8,20*s);ctx.fillStyle=K.hi;for(const c of [-2.2,0,2.2])ctx.fillRect(lx+c-.8,-2*s-lift,1.6,3)});
-  if(dir==='d'){// หางโผล่ด้านหลัง (ไกลกล้อง) โค้งขึ้นข้างตัว
-   sc(K.s,8);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(6,-30);ctx.bezierCurveTo(20,-36+sw*3,26,-52+sw*4,18,-62+sw*5);ctx.stroke();sc(K.b,5);ctx.stroke();ctx.fillStyle=K.m;ctx.beginPath();ctx.moveTo(18,-62+sw*5);ctx.lineTo(24,-70+sw*5);ctx.lineTo(14,-66+sw*5);ctx.fill()}
-  if(dir==='u'){// คอ+หัวยื่นไปด้านหน้า (ไกลกล้อง = สูงขึ้นไปบนจอ)
-   const hb=Math.sin(t*2)*1.5;ctx.fillStyle=K.b;ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(-6,-38);ctx.quadraticCurveTo(-4,-56,-3,-64+hb);ctx.lineTo(3,-64+hb);ctx.quadraticCurveTo(4,-56,6,-38);ctx.closePath();ctx.fill();ctx.stroke();
-   ctx.beginPath();ctx.ellipse(0,-68+hb,7,6,0,0,7);ctx.fill();ctx.stroke();ctx.fillStyle=K.hi;for(const s of [-1,1]){ctx.beginPath();ctx.moveTo(s*3,-72+hb);ctx.lineTo(s*9,-82+hb);ctx.lineTo(s*5,-71+hb);ctx.fill()}
-   ctx.fillStyle=K.m;for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(-1.5,-44-i*5);ctx.lineTo(0,-49-i*5);ctx.lineTo(1.5,-44-i*5);ctx.fill()}}
-  const bg=ctx.createRadialGradient(-5,-34,2,0,-27,18);bg.addColorStop(0,K.hi);bg.addColorStop(.6,K.b);bg.addColorStop(1,K.s);ctx.fillStyle=bg;ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(0,-28,16,15,0,0,7);ctx.fill();ctx.stroke();
-  ctx.fillStyle=K.hi;ctx.globalAlpha=.5;for(let i=0;i<4;i++){ctx.beginPath();ctx.ellipse(-6+i*4,-22,1.8,1.3,0,0,7);ctx.fill()}ctx.globalAlpha=1;
-  ctx.fillStyle=K.m;for(const s of [-1,1])for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(s*(9+i*2),-38+i*4);ctx.lineTo(s*(14+i*2),-41+i*4);ctx.lineTo(s*(11+i*2),-35+i*4);ctx.fill()}
-  ctx.fillStyle='#3a1e0c';ctx.beginPath();ctx.ellipse(0,-39,13,4.5,0,0,7);ctx.fill();ctx.fillStyle=K.m;ctx.fillRect(-13,-39.5,26,1.6)}
- else{if(dir==='d'){// หัวมังกรหันหากล้อง อยู่หน้าผู้ขี่
-   const nod=A?Math.sin(g*2)*1.2:0;ctx.translate(0,nod);ctx.fillStyle=K.b;ctx.strokeStyle='rgba(0,0,0,.5)';ctx.lineWidth=1.1;
-   ctx.beginPath();ctx.moveTo(-7,-46);ctx.quadraticCurveTo(-10,-34,-6,-24);ctx.quadraticCurveTo(0,-18,6,-24);ctx.quadraticCurveTo(10,-34,7,-46);ctx.quadraticCurveTo(0,-51,-7,-46);ctx.closePath();ctx.fill();ctx.stroke();
-   ctx.fillStyle=K.s;ctx.beginPath();ctx.ellipse(0,-23,6,3.6,0,0,7);ctx.fill();ctx.fillStyle='#120a06';for(const s of [-1,1]){ctx.beginPath();ctx.arc(s*2.2,-23,1,0,7);ctx.fill()}
-   ctx.globalCompositeOperation='lighter';for(const s of [-1,1]){const gg=ctx.createRadialGradient(s*4.4,-38,0,s*4.4,-38,4);gg.addColorStop(0,'rgba(255,255,220,1)');gg.addColorStop(1,'rgba('+(NM75[k]?NM75[k].aur:'255,200,80')+',0)');ctx.fillStyle=gg;ctx.fillRect(s*4.4-4,-42,8,8)}ctx.globalCompositeOperation='source-over';
-   ctx.fillStyle=K.hi;for(const s of [-1,1]){ctx.beginPath();ctx.moveTo(s*4,-48);ctx.lineTo(s*12,-62);ctx.lineTo(s*7,-47);ctx.closePath();ctx.fill();ctx.stroke()}
-   sc(K.m,1.3);for(const s of [-1,1]){ctx.beginPath();ctx.moveTo(s*5,-24);ctx.quadraticCurveTo(s*14,-20+sw*2,s*16,-12+sw*3);ctx.stroke()}
-   ctx.fillStyle=K.m;ctx.beginPath();ctx.moveTo(-3,-49);ctx.lineTo(0,-55);ctx.lineTo(3,-49);ctx.fill()}
-  else if(dir==='u'){// หางเข้าหากล้อง (ล่างจอ)
-   sc(K.s,9);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,-18);ctx.bezierCurveTo(4,-8,-10+sw*4,-2,-16+sw*6,6);ctx.stroke();sc(K.b,6);ctx.stroke();ctx.fillStyle=K.m;ctx.beginPath();ctx.moveTo(-16+sw*6,6);ctx.lineTo(-24+sw*6,4);ctx.lineTo(-18+sw*6,12);ctx.fill()}}
- ctx.restore()}
-window.dragonUD76=dragonUD76;
-{const _du=drawSteedUD7;drawSteedUD7=function(k,x,y,dir,A,ph){if(WORLDART.mount(k,x,y,dir==='l'?-1:1,A,ph,dir))return;const M=window.NM75&&NM75[k];
-  if(M&&M.dragon){if(ph===0)try{aura75(k,x,y,false)}catch(e){}try{dragonUD76(k,x,y,dir,A,ph)}catch(e){}if(ph!==0)try{aura75(k,x,y,true)}catch(e){}return}
-  const r=_du.apply(this,arguments);
-  if(k==='kirin'&&ph!==0&&dir==='d')try{ctx.save();ctx.translate(x,y);ctx.fillStyle='#ffd23a';ctx.strokeStyle='#8a5a10';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(-1.6,-53);ctx.lineTo(0,-66);ctx.lineTo(1.6,-53);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}catch(e){}
-  if(k==='kirin'&&ph===0&&dir==='u')try{ctx.save();ctx.translate(x,y);ctx.fillStyle='#ffd23a';ctx.beginPath();ctx.moveTo(-1.4,-58);ctx.lineTo(0,-68);ctx.lineTo(1.4,-58);ctx.closePath();ctx.fill();ctx.restore()}catch(e){}
-  return r};window.drawSteedUD7=drawSteedUD7}
 // ---------- (2) ตลาด: ประตูใต้ของเมือง ----------
 try{MKG74.x=-1e7;MKG74.y=-1e7}catch(e){}
 const SG76={x0:32,x1:33,y:33};window.SG76=SG76;

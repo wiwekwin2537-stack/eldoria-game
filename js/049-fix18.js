@@ -54,9 +54,10 @@ function thBody18(F,x,by,side,f,d){const S=F.th,t=performance.now()/1000,R=(c,a,
  // วงแสงเทวดา
  if(S.halo){ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,by-22,0,x,by-22,30);g.addColorStop(0,'rgba(255,230,150,'+(.18+.06*Math.sin(t*2))+')');g.addColorStop(1,'rgba(255,200,80,0)');ctx.fillStyle=g;ctx.fillRect(x-30,by-52,60,60)}
  ctx.restore()}
-{const _dc=drawChest;drawChest=function(R,x,by,side,f,d){_dc(R,x,by,side,f,d);try{const F=thF18();if(F)thBody18(F,x,by,side,f,d)}catch(_){}}}
+/* heroBody (018) เรียกหลังวาดลำตัว เมื่อใส่ชุดแฟชั่น */
+function fashBody(x,by,side,f,d){try{const F=thF18();if(F)thBody18(F,x,by,side,f,d)}catch(_){}}
 // กำไลต้นแขน + กำไลข้อมือ
-{const _da=drawArm;drawArm=function(px,py){_da(px,py);try{const F=thF18();if(F&&F.th.gold){ctx.fillStyle=G18;ctx.fillRect(Math.round(px),Math.round(py-2),6,1.6);ctx.fillRect(Math.round(px),Math.round(py+4.5),6,1.4);ctx.fillStyle='#c8283a';ctx.fillRect(Math.round(px+2.4),Math.round(py-2),1.2,1.4)}}catch(_){}}}
+function fashCuff(px,py){try{const F=thF18();if(F&&F.th.gold){ctx.fillStyle=G18;ctx.fillRect(Math.round(px),Math.round(py-2),6,1.6);ctx.fillRect(Math.round(px),Math.round(py+4.5),6,1.4);ctx.fillStyle='#c8283a';ctx.fillRect(Math.round(px+2.4),Math.round(py-2),1.2,1.4)}}catch(_){}}
 // ---------- เครื่องประดับศีรษะ ----------
 function thSpire18(x,by,h,c1,c2,gem){let w=16,y=by-46;const n=Math.round(h/4);for(let i=0;i<n;i++){const w2=Math.max(2,w-16/(n+1));ctx.fillStyle=i%2?c2:c1;ctx.beginPath();ctx.moveTo(x-w/2,y);ctx.lineTo(x+w/2,y);ctx.lineTo(x+w2/2,y-4);ctx.lineTo(x-w2/2,y-4);ctx.closePath();ctx.fill();
   if(i%2===0&&w>5){ctx.fillStyle=gem;ctx.fillRect(x-.7,y-3,1.4,1.6)}y-=4;w=w2}

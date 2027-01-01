@@ -5,7 +5,7 @@ function doDash(){if(PAUSED||DOORA.k||P.dash>0||P.dcd>0||P.at>=0||P.stun>0)retur
  for(let i=0;i<8;i++)fx.push({x:P.x,y:P.y-4,vx:-P.dv[0]*80+(Math.random()-.5)*60,vy:-10-Math.random()*30,l:.4,c:'220,210,180'})}
 function dashStep(dt){const sp=DASH.speed*dt,[vx,vy]=P.dv;P.dash-=dt;if(!hit(P.x+vx*sp,P.y))P.x+=vx*sp;if(!hit(P.x,P.y+vy*sp))P.y+=vy*sp;P.iframe=Math.max(P.iframe,.12);P.t+=dt*22;if(Math.random()<dt*45)fx.push({x:P.x-vx*8,y:P.y,vx:-vx*45+(Math.random()-.5)*30,vy:-14-Math.random()*20,l:.35,c:'220,210,180'});
  P.gh=(P.gh||0)-dt;if(P.gh<=0){P.gh=.042;ghosts.push({x:P.x,y:P.y,dir:P.dir,l:.22})}}
-function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;DT=dt;if(PAUSED||ROTP){window.HITSTOP201=0;return}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;DT=dt;if(PAUSED||ROTP||window.FM_LOADING){window.HITSTOP201=0;return}/* v5.117 สคริปต์ยังมาไม่ครบ = ยังไม่วาด (ระบบที่โหลดทีหลังยังไม่มี และได้เปิดเกมเร็วขึ้น) */
  if(SET.fps){if(++fpsN%20===0&&window.PACE){uiHide(FPSEL,false);uiTxt(FPSEL,PACE.fps+' FPS · เฟรมช้าสุด '+PACE.worst+' ms'+(PACE.net?' · เน็ต '+PACE.net+' ms':''))}}else uiHide(FPSEL,true);
  let ix=(keys.r?1:0)-(keys.l?1:0),iy=(keys.d?1:0)-(keys.u?1:0),am=1;
  if(JOY.on&&(JOY.x||JOY.y)){ix=JOY.x;iy=JOY.y;am=Math.min(1,Math.hypot(ix,iy))}if(!ix&&!iy&&typeof AUTO!=="undefined"&&AUTO.on&&(AUTO.ix||AUTO.iy)){ix=AUTO.ix;iy=AUTO.iy}if(window.CLICK594&&CLICK594.on){try{CLICK594.tick(dt)}catch(e){}if(!ix&&!iy&&(CLICK594.ix||CLICK594.iy)){ix=CLICK594.ix;iy=CLICK594.iy}}/* v595 คอม: คลิกเดิน/คลิกมอนตี (198-click-move) */ // จอยสติ๊ก: ดันน้อยเดินช้า ดันมากเดินเต็มความเร็ว
@@ -19,7 +19,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
   if(P.mv){const n=Math.hypot(ix,iy);ix/=n;iy/=n;const sp=(P.at>=0?.4:1)*(isRun()&&P.at<0?170:95)*dt*(.5+.5*am)*(P.fa<=0?.6:1)*(P.hu<=0?.8:1)*(1+.35*(1-Math.exp(-(P.stats.agi||0)/120)))*CARRY_SPD*(window.spdMul?spdMul():1);
    if(P.at<0){if(Math.abs(ix)>Math.abs(iy)||(Math.abs(ix)===Math.abs(iy)&&(P.dir==='l'||P.dir==='r')))P.dir=ix<0?'l':'r';else P.dir=iy<0?'u':'d'}
    moveSlide(ix*sp,iy*sp);
-   P.t+=dt*(isRun()?13:8);P.st=(P.st||0)+dt*(isRun()?4.4:3);if(P.st>1){P.st=0;sfx('step');}}
+   {const k=Math.floor(P.t/Math.PI+.5);P.t+=dt*(isRun()?P.cls==='ninja'?19:16:10.5);if(Math.floor(P.t/Math.PI+.5)!==k)sfx('step')}}
   else P.t=0}
  recallTick(dt);
  {const qx=Math.floor(P.x/T),qy=Math.floor(P.y/T); // เดินชนขอบทางออก: ในเมือง→ทุ่งหญ้า · ในร้าน→เมือง · ทุ่งหญ้า→เมือง

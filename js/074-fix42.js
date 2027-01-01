@@ -82,7 +82,6 @@ const twrNear42=()=>D&&D.town&&!D.city2&&!D.shop&&Math.abs(P.x-TWR42.dx)<40&&P.y
 
 // =================== C) แมพป่าคั่น 3 แมพ (ใหญ่ 88×60) ===================
 OREK.treeN={n:'ต้นไม้ป่า',req:0,hp:7,drop:'wood',cnt:[1,3],xp:6,fx:'140,200,110',tree:1};
-try{CUTSPR16.treeN=makeTree(70,104)}catch(e){}
 const BIG42={W:88,H:60};
 const NZ42=[
  {id:'grove',n:'ป่าละเมาะ',e:'🌳',lv:[12,20],gateIn:-1,ulv:10,big42:1,ores:[['treeN',.8],['treeE',.2]],raw:'wood',ing:'essf',amb:'mote',dark:0,
@@ -98,10 +97,9 @@ const NZ42=[
   mobs:[['wolf','หมาป่าสนเงิน',['#c8d0d8','#5a6470','#e8f4ff']],['golem','พฤกษาสนเฝ้าทาง',['#4a6a3a','#1e3414','#aaff8a']],['skeleton','พรานป่าวิญญาณ',['#d8e8d0','#4a5a40','#9aff9a']]],
   boss:{f:'wolf',n:'จ้าวหมาป่าสน',lv:38,c:['#e8f0f8','#4a5a6a','#7affd8']}}];
 for(const z of NZ42){if(!ZONES.some(q=>q.id===z.id))ZONES.push(z);NZI15[z.id]=ZONES.findIndex(q=>q.id===z.id);if(!NZ15.some(q=>q.id===z.id))NZ15.push(z)}
-const mt42=(a,b,c,d)=>()=>[makeTree(a,b),makeTree(a+1,b-8),makeTree(a+2,b+10),makeTree(a+3,b-14)];
-NAT16.grove={g:[[78,124,62],[90,138,70],[66,110,54],[104,146,78]],path:'#8a7450',pathD:'#66543a',liq:['#4a9ab0','#2a6a80','#c8f0ff'],shore:'#6a7a4a',forest:.6,rockMix:.06,river:0,ponds:3,lava:0,spr:mt42(61,106),dec:'mist'};
-NAT16.creek={g:[[62,112,72],[74,126,82],[52,98,62],[86,134,90]],path:'#7a6a4c',pathD:'#5a4a34',liq:['#3a8aa0','#256a80','#bff0ff'],shore:'#5a6a4a',forest:.58,rockMix:.1,river:1,ponds:3,lava:0,spr:mt42(71,118),dec:'mist'};
-NAT16.pine={g:[[46,82,58],[56,94,66],[38,70,48],[66,104,72]],path:'#6a5a44',pathD:'#4a3e2e',liq:['#2a6a7a','#1a4a5a','#9ad8e0'],shore:'#4a5a42',forest:.55,rockMix:.14,river:1,ponds:2,lava:0,spr:mt42(81,140),dec:'mist'};
+NAT16.grove={g:[[78,124,62],[90,138,70],[66,110,54],[104,146,78]],path:'#8a7450',pathD:'#66543a',liq:['#4a9ab0','#2a6a80','#c8f0ff'],shore:'#6a7a4a',forest:.6,rockMix:.06,river:0,ponds:3,lava:0,spr:'grove',dec:'mist'};
+NAT16.creek={g:[[62,112,72],[74,126,82],[52,98,62],[86,134,90]],path:'#7a6a4c',pathD:'#5a4a34',liq:['#3a8aa0','#256a80','#bff0ff'],shore:'#5a6a4a',forest:.58,rockMix:.1,river:1,ponds:3,lava:0,spr:'creek',dec:'mist'};
+NAT16.pine={g:[[46,82,58],[56,94,66],[38,70,48],[66,104,72]],path:'#6a5a44',pathD:'#4a3e2e',liq:['#2a6a7a','#1a4a5a','#9ad8e0'],shore:'#4a5a42',forest:.55,rockMix:.14,river:1,ponds:2,lava:0,spr:'pine',dec:'mist'};
 const CH42=['grove','creek','pine','mist'],chIdx42=id=>CH42.indexOf(id);
 function natGen42(zi){const Zd=ZONES[zi],S=NAT16[Zd.id];ZW=BIG42.W;ZH=BIG42.H;const R=srand(7331*(zi+3)),sd=zi*13.7,K=[],m=[];
  for(let y=0;y<ZH;y++){K[y]=[];for(let x=0;x<ZW;x++){const e=Math.min(x,y,ZW-1-x,ZH-1-y),n=vn(x/3+sd,y/3+5);let k=0;

@@ -54,4 +54,14 @@ box.HERO_PIPE.remove('outer');
 box.hero();
 assert.deepEqual(log, ['base']);
 
+/* v5.117 ตัวคน: ของติดตัวอยู่หลัง-หน้าตัวตามลำดับ ชุดหลักถูกซ่อนตอนใส่คอสตูมแล้วคืนครบ แม้ตัววาดจะพัง */
+{
+  const log2 = [], P2 = { dead: false, armor: { helm: 'a', chest: 'b', pants: 'c', arm: 'd', sword: 'w' } };
+  const b2 = { console, Object, Math, performance, P: P2, DT: .016, FASH: { body: null }, OUTFIT: { x: { wing: 1 } }, heroBody: () => { log2.push('body:' + P2.armor.chest + ':' + (b2._fashOn ? 1 : 0)); if (b2.boom) throw Error('boom'); } };
+  b2.window = b2; vm.createContext(b2); vm.runInContext(src018.slice(s, e) + '\nglobalThis.HP=HERO_PIPE;', b2);
+  b2.HP.addDeco('a', { back: F => log2.push('back:' + !!F), front: F => log2.push('front:' + !!F) }); b2.HP.addDeco('a', { back: F => log2.push('B:' + !!F), front: F => log2.push('F:' + !!F) });
+  b2.HP.body(); assert.deepEqual(log2, ['B:false', 'body:b:0', 'F:false'], 'เพิ่มซ้ำชื่อเดิมต้องแทนที่ ไม่ซ้อน');
+  log2.length = 0; b2.FASH.body = 'x'; b2.HP.body(); assert.deepEqual(log2, ['B:true', 'body:null:1', 'F:true']); assert.equal(P2.armor.chest, 'b'); assert.equal(b2._fashOn, 0);
+  b2.boom = 1; assert.throws(() => b2.HP.body(), /boom/); assert.equal(P2.armor.helm, 'a'); assert.equal(P2.armor.sword, 'w'); assert.equal(b2._fashOn, 0);
+}
 console.log('hero_pipeline_test: PASS');

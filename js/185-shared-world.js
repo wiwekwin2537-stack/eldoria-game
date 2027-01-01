@@ -13,8 +13,8 @@ const curSc=()=>{try{return netScene()}catch(e){return ''}};
 FW.act=()=>FW._a; /* แคชค่า (ถูกเรียกทุกเฟรมจากลูปงอกใหม่) — อัปเดตทุก 250ms และตอนรับข้อความเซิร์ฟเวอร์ */
 const refresh=()=>{try{if(!NET.on)FW.srv=false;FW._a=!!(NET.on&&FW.srv&&scOK(curSc()))}catch(e){FW._a=false}};
 // ---------- ส่งการฟัน/ขุดให้เซิร์ฟเวอร์ ----------
-FW.send=(k,o,dm,rg)=>{try{const tx=o.tx,ty=o.ty,x=o.px!=null?o.px:(o.x!=null?o.x:tx*T+16),y=o.px!=null?ty*T+16:(o.y!=null?o.y:ty*T+16);
- netSend({t:'fhit',sc:curSc(),key:k+tx+','+ty,kd:o.kind||('t_'+o.size),max:o.max,dmg:Math.max(1,Math.round(dm)),rg,x:Math.round(x),y:Math.round(y)})}catch(e){console.warn('FW.send',e)}};
+FW.send=(k,o,dm,rg)=>{try{const pf=GATHER210.o===o&&GATHER210.n>0?1:0;/* ตีตรงจังหวะ = แรง 2 เท่า (210) */const tx=o.tx,ty=o.ty,x=o.px!=null?o.px:(o.x!=null?o.x:tx*T+16),y=o.px!=null?ty*T+16:(o.y!=null?o.y:ty*T+16);
+ netSend({t:'fhit',sc:curSc(),key:k+tx+','+ty,kd:o.kind||('t_'+o.size),max:o.max,dmg:Math.max(1,Math.round(dm)),pf,rg,x:Math.round(x),y:Math.round(y)})}catch(e){console.warn('FW.send',e)}};
 // ---------- หาโหนดในเครื่องจากคีย์ ----------
 function nodeOf(sc,key){const k=key[0],a=key.slice(1).split(','),tx=+a[0],ty=+a[1];
  if(sc==='field')return k==='t'?treeAt[ty*W+tx]:oreAt[ty*W+tx];
@@ -25,7 +25,7 @@ const isFTree=(sc,o)=>sc==='field'&&o.size!==undefined&&o.wood!==undefined;
 const pos=o=>isFTree('field',o)?[o.px,o.ty*T+16]:(o.x!=null?[o.x,o.y]:[o.tx*T+16,o.ty*T+16]);
 const snd=(n,o)=>{try{const p=pos(o);sfx(n,p[0],p[1])}catch(e){}};
 // ---------- ล้ม / แตก ----------
-function setDead(sc,o,mine,bn,leftMs,anim){const left=Math.max(1,(leftMs||60000)/1000);
+function setDead(sc,o,mine,bn,leftMs,anim){const left=Math.max(1,(leftMs||60000)/1000);if(!isDead(sc,o))GATHER210.gone(o);
  if(isFTree(sc,o)){if(o.alive===false)return;o.alive=false;map[o.ty][o.tx]=STUMP;o.rg149=null;o.hp=0;
   if(anim){falling.push({tr:o,ft:0,dir:P.x<o.px?1:-1,landed:false,own:mine,bn});sfx('creak');say(mine?'ต้นไม้กำลังล้ม!':'🌳 '+(bn||'ผู้เล่นอื่น')+' ฟันต้นนี้ล้มก่อน');if(mine)try{st20Add('tree')}catch(e){}}return}
  if(sc==='field'){if(map[o.ty][o.tx]===RUBBLE)return;map[o.ty][o.tx]=RUBBLE;o.regen=left;o.hp=0;
@@ -36,7 +36,7 @@ function setDead(sc,o,mine,bn,leftMs,anim){const left=Math.max(1,(leftMs||60000)
   if(mine)rewardOre(sc,o);else say((tree?'🌳 ':'⛏️ ')+(bn||'ผู้เล่นอื่น')+(tree?' ตัดต้นนี้ล้มก่อน':' ขุดแร่นี้ได้ก่อน'))}}
 /* ของรางวัลของ "คนล้ม" เท่านั้น — สูตรเดียวกับ hitOre/zMine/chop15 เดิม */
 function rewardOre(sc,o){try{const K=OREK[o.kind],n=K.cnt[0]+Math.floor(Math.random()*(K.cnt[1]-K.cnt[0]+1)),x=o.x!=null?o.x:o.tx*T+16,y=o.y!=null?o.y:o.ty*T+16;
- for(let k=0;k<n;k++)addDrop(K.drop,x,y);
+ for(let k=0;k<n;k++)addDrop(K.drop,x,y);GATHER210.loot(o,x,y);
  if(sc!=='field'&&K.tree){say('🌳 ตัด'+K.n+'ล้ม! ได้'+MN(K.drop)+' +'+n);gainXp(K.xp*3);try{st20Add('tree')}catch(e){}}
  else{say('ขุด'+K.n+'แตก! ได้'+(K.drop==='gem'?'เพชร':MN(K.drop))+' +'+n);gainXp(sc==='field'?K.xp:K.xp*(1+D.zone.zi));try{questEv('mine')}catch(e){}try{st20Add('ore')}catch(e){}}}catch(e){console.warn('FW.reward',e)}}
 // ---------- งอกใหม่ / ฟื้น ----------
@@ -53,7 +53,7 @@ function applyOne(sc,o,m,anim){const dead=isDead(sc,o),mine=!!m.by&&m.by===NET.i
  else if(!m.dead){const dmg=o.hp>m.hp;o.hp=m.hp;if(anim&&dmg&&m.hb&&m.hb!==NET.id){o.shake=.3;o.bar=2;snd(isFTree(sc,o)||(OREK[o.kind]&&OREK[o.kind].tree)?'chop':'mine',o)}}
  else{if(sc==='field'){if(o.regen!=null)o.regen=Math.max(1,(m.left||1000)/1000)}else o.regen=Math.max(1,(m.left||1000)/1000)}}
 FW.onRes=m=>{try{if(!m||m.sc!==curSc())return;const o=nodeOf(m.sc,m.key);if(!o)return;applyOne(m.sc,o,m,true)}catch(e){console.warn('FW.onRes',e)}};
-FW.onSnap=m=>{FW.srv=true;FW.snap=m;FW.pend=true;FW.tries=0;refresh()};
+FW.onSnap=m=>{GATHER210.setUsed(m.sc,m.gu);FW.srv=true;FW.snap=m;FW.pend=true;FW.tries=0;refresh()};
 function trySnap(){const m=FW.snap;if(!m||!FW.pend)return;const sc=curSc();if(sc!==m.sc){FW.pend=false;return}
  const idx=new Map();for(const e of m.list)idx.set(e.key,e);let nodes=null;
  if(sc==='field')nodes=trees.concat(ores);else if(D&&D.zone&&D.zone.ores)nodes=D.zone.ores;

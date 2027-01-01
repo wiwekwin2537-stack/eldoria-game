@@ -43,13 +43,13 @@ const COMBO205={WIN:3.4,PER:.025,MAX:8,FIN:5,KEY:'fm_combo205',n:0,end:0,last:-1
   this.paint()},
  check(){const R=this.RC[P.cls];if(!R)return;let best=-1,len=0;R.forEach(([s],k)=>{const L=s.length;if(L>len&&this.seq.length>=L&&s.every((v,j)=>this.seq[this.seq.length-L+j]===v)){best=k;len=L}});if(best>=0){this.seq.length=0;this.named(best)}},
  named(k){const [s,name]=this.RC[P.cls][k],t=this.TIER[Math.min(k,2)],c=VXB.CLSC[P.cls]||VXB.CLSC.none;this.pow=t.pow;this.powT=performance.now()+1900;this.cut(t.cd,s[s.length-1]);this.mana(t.mp);
-  castBanner(name,'#ffd84a',true);try{sfx('ult')}catch(e){}if(window.EventBus)EventBus.emit('COMBO_NAMED',{k,name,cls:P.cls});
+  castBanner(name,'#ffd84a',true);if(!SKSND209.play('cb',{},'base'))sfx('ult');if(window.EventBus)EventBus.emit('COMBO_NAMED',{k,name,cls:P.cls});
   VXB.add('ring',P.x,P.y,{g:1,on:P,pal:c,sx:1.3,sy:.6});
   this.later(300,()=>{const [x,y]=this.spot();VXB.add('quake',x,y,{g:1,pal:c,sx:.8+k*.2,sy:.8+k*.2});VXB.add('nova',x,y-14,{pal:c,sx:.7+k*.22,sy:.7+k*.22});if(k>1)VXB.add('pillar',x,y-60,{pal:c,sx:1.1,sy:1.1});eachIn(x,y,t.r,e=>hurtE(e,t.hit,{kb:140,stun:.5}));shake(4+k*2,.22+k*.05);feedback('heavy',x,y-14,{rgb:c})});
   const id=P.cls+k,fresh=!this.seen[id];this.seen[id]=(this.seen[id]|0)+1;this.dirty=true;if(fresh)say('⚡ เจอท่าคอมโบใหม่: '+name+' (ดูสูตรทั้งหมดได้ที่ 🌟 สกิล)')},
  /* ท่าปิด: เรียกจาก attack ใน 031 ตอนเริ่มฟันธรรมดา */
  finish(){if(!this.fin||this.off()||!this.live()){this.fin=false;return}const n=Math.min(this.MAX,this.n),c=VXB.CLSC[P.cls]||VXB.CLSC.none,m=1.3+n*.3,r=96+n*6;this.fin=false;
-  this.later(210,()=>{const [x,y]=this.spot();VXB.add('slash2',x,y-14,{pal:c,sx:1.7,sy:1.5,rot:P.dir==='l'?Math.PI:0});VXB.add('nova',x,y-14,{pal:c,sx:.95,sy:.95});VXB.add('quake',x,y,{g:1,pal:c,sx:.95,sy:.95});VXB.add('star',x,y-18,{pal:c,sx:1.5,sy:1.5});eachIn(x,y,r,e=>hurtE(e,m,{kb:200,stun:.7}));shake(7,.28);feedback('heavy',x,y-14,{rgb:c});try{sfx('slashHeavy');sfx('bossSlam')}catch(e){}});
+  this.later(210,()=>{const [x,y]=this.spot();VXB.add('slash2',x,y-14,{pal:c,sx:1.7,sy:1.5,rot:P.dir==='l'?Math.PI:0});VXB.add('nova',x,y-14,{pal:c,sx:.95,sy:.95});VXB.add('quake',x,y,{g:1,pal:c,sx:.95,sy:.95});VXB.add('star',x,y-18,{pal:c,sx:1.5,sy:1.5});eachIn(x,y,r,e=>hurtE(e,m,{kb:200,stun:.7}));shake(7,.28);feedback('heavy',x,y-14,{rgb:c});if(!SKSND209.play('cf',{x,y},'base')){sfx('slashHeavy');sfx('bossSlam')}});
   castBanner('ปิดคอมโบ ×'+this.n+'!','#ff9a3a',true);this.cut(.7);this.mana(.05);if(window.EventBus)EventBus.emit('COMBO_FINISH',{n:this.n,cls:P.cls});this.n=0;this.end=0;this.last=-1;this.paint()},
  /* สกิลที่ควรกดต่อ: กำลังต่อสูตรอยู่ = ท่าถัดไปของสูตร · ยังไม่เริ่ม = ท่าเปิดของสูตรยาวสุดที่ทุกสกิลพร้อม (soft) · -1 = ไม่มี */
  next(){this.soft=false;const R=this.RC[P.cls];if(!R)return -1;if(CS.step>0&&P.cls!=='none')return 1;const ready=(j,w)=>(CS.cd[j]||0)<=w,L0=CSKILLS[P.cls]||[];

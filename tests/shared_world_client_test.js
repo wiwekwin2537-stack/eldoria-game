@@ -17,6 +17,7 @@ function world() {
     P: { x: 100, y: 100, name: 'me', tier: { axe: 3, pick: 3 } }, NET: { on: true, id: 7, ws: {} }, D: null,
     OREK: { stone: { n: 'หิน', cnt: [2, 2], drop: 'stone', xp: 5 }, treeE: { n: 'ต้นไม้', cnt: [2, 2], drop: 'wood', xp: 4, tree: true } },
     netSend: o => sent.push(o), sfx() {}, say: m => said.push(m), addDrop: (t, x, y) => drops.push(t), gainXp: n => xp.push(n), MN: k => k, st20Add() {}, questEv: e => ev.push(e),
+    GATHER210: { dmg: (o, d) => d, gone() { return false; }, loot() {}, setUsed(sc, gu) { this.used = gu; }, pf: 0, isRare: () => false, snd: (k, o, fb) => true }, SKSND209: { play: () => true }, sks() {},
     AXEDMG: () => 2, SZN: { medium: 'ต้นไม้' }, REG136: [], FALL89: [], setInterval: () => 0 };
   ctx.window = ctx; ctx.netScene = () => ctx._sc; ctx._sc = 'field'; ctx.netMsg = () => { ctx._passed = true; };
   vm.createContext(ctx);

@@ -76,7 +76,7 @@ function drawHat11(F,x,by,side,f,d){const t=performance.now()/1000,R=(c,a,b,w,h)
   ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,by-52,0,x,by-52,14);g.addColorStop(0,fire?'rgba(255,140,40,.45)':'rgba(170,230,255,.45)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(x-14,by-66,28,28)}
  else{try{const sx=P.x,sy=P.y;P.x=x;P.y=by+3;_hat11(F,f,side,d,t);P.x=sx;P.y=sy}catch(_){}}
  ctx.restore()}
-{const _dh=drawHelm;drawHelm=function(R,x,by,side,f,d){_dh(R,x,by,side,f,d);try{if(!window._fashOn||P.dead)return;const F=FASH.body&&OUTFIT[FASH.body];if(F&&F.hat)drawHat11(F,x,by,side,f,d)}catch(_){}}}
-{const _ho=window.hairOv8;if(_ho)window.hairOv8=hairOv8=function(R,x,by,side,f,d,at){const F=window._fashOn&&FASH.body&&OUTFIT[FASH.body];if(F&&F.hat)return;return _ho(R,x,by,side,f,d,at)}}
+/* heroBody (018) เรียกหลังวาดหัว เมื่อใส่ชุดแฟชั่น */
+function fashHat(x,by,side,f,d){try{if(P.dead)return;const F=FASH.body&&OUTFIT[FASH.body];if(F&&F.hat)drawHat11(F,x,by,side,f,d)}catch(_){}}
 
 // =====================================================================

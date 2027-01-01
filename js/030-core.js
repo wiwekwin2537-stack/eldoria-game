@@ -4,7 +4,7 @@ if(!SET.v19){SET.v19=1;SET.res=Math.min(SET.res||1,COARSE?1:1.5);SET.grade=false
 // ระบบเลเวลผู้เล่น
 Object.assign(P,{lv:1,xp:0,w:0,a:0,wp:0,ap:0});
 const EQ={w:[{n:'ดาบไม้ฝึกหัด',a:0},{n:'ดาบเหล็กกล้า',a:2},{n:'ดาบเงินยวง',a:4},{n:'ดาบมังกรไทย',a:7}],a:[{n:'ชุดผ้าฝ้าย',d:0},{n:'เสื้อเกราะหนัง',d:1},{n:'เกราะโซ่เหล็ก',d:2},{n:'เกราะเกล็ดนาค',d:4}]};
-const ATK=()=>Math.round((window.atkMul?atkMul():1)*(1+(P.armor.sword?SWATK[P.tier.sword]+(window.enhAtk?enhAtk(ENH[P.armor.sword]||0):(ENH[P.armor.sword]||0)):0)+(window.PRIM10?PRIM10():P.stats.str)+ringAtk()+((P.lv-1)>>1))),DEF=()=>armorDef()+(P.stats.vit>>1)+((P.lv-1)>>2),need=l=>Math.round((20+l*l*12)*(l<20?1:1+(l-20)/40));
+const ATK=()=>Math.round((window.atkMul?atkMul():1)*(window.BELL212?BELL212.atk():1)*(1+(P.armor.sword?SWATK[P.tier.sword]+(window.enhAtk?enhAtk(ENH[P.armor.sword]||0):(ENH[P.armor.sword]||0))+(window.AWK211?AWK211.add(P.armor.sword):0):0)+(window.PRIM10?PRIM10():P.stats.str)+ringAtk()+((P.lv-1)>>1))),DEF=()=>armorDef()+(P.stats.vit>>1)+((P.lv-1)>>2),need=l=>Math.round((20+l*l*12)*(l<20?1:1+(l-20)/40));
 const lvBox=document.getElementById('coinbox');lvBox.style.whiteSpace='nowrap';lvBox.insertAdjacentHTML('beforeend',' · ⭐Lv.<b id="lvhud">1</b> <small id="xphud"></small>');
 function lvHud(){document.getElementById('lvhud').textContent=P.lv;document.getElementById('xphud').textContent=P.xp+'/'+need(P.lv)}
 function gainXp(n){
@@ -12,13 +12,14 @@ function gainXp(n){
   const max=typeof MAXLV==='undefined'?150:MAXLV;
   const scaled=!window.__noXpm64;
   if(window.pgAdd92&&P.lv>=max&&typeof n==='number'&&n>0){
-    pgAdd92(scaled?Math.round(n*(window.XPM64||1)):n);
+    pgAdd92(scaled?Math.round(n*(window.XPM64||1)*(window.BELL212?BELL212.xp():1)):n);
     return;
   }
   if(scaled&&typeof n==='number'&&n>0){
     const factor=window.levelXpFactor?.(P.lv) ?? 1;
     if(factor<1)n=Math.max(1,Math.round(n*factor));
     if(typeof window.XPM64!=='undefined')n=Math.max(1,Math.round(n*window.XPM64));
+    if(window.BELL212)n=Math.max(1,Math.round(n*BELL212.xp())); /* หอระฆังเมือง */
   }
   if(window.baseXpFactor)n=Math.max(1,Math.round((+n||0)*window.baseXpFactor));
   if(window.EV11?.cur?.k==='xp'&&n>0)n*=2;

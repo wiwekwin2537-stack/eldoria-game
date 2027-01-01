@@ -236,5 +236,5 @@ const MK={};function mark(m,x,y,t){let c=MK[m];if(!c){c=MK[m]=document.createEle
   if(m==='?'){const Q=()=>{k.beginPath();k.moveTo(-5,-5.6);k.bezierCurveTo(-5,-12.4,5.6,-12.4,5.4,-5.4);k.bezierCurveTo(5.2,-1,0,-1.4,0,3)};Q();k.strokeStyle=OUT;k.lineWidth=7.4;k.stroke();k.beginPath();k.arc(0,8.8,3.9,0,TAU);k.fillStyle=OUT;k.fill();Q();k.strokeStyle=f;k.lineWidth=4.4;k.stroke();k.beginPath();k.arc(0,8.8,2.6,0,TAU);k.fillStyle=f;k.fill()}
   else{S();k.strokeStyle='rgba(30,16,10,.95)';k.lineWidth=3;k.stroke();S();k.fillStyle=f;k.fill();if(m==='!'){k.fillStyle='rgba(255,255,255,.75)';k.fillRect(-2.2,-9.6,1.5,8)}}}
  const s=m==='.'?.62:1+.06*Math.sin(t*5),b=m==='.'?0:Math.sin(t*3.6)*2.6,q=40*s;ctx.drawImage(c,x-q/2,y-q/2+b,q,q)}
-return{body,mark,lookOf,LOOK,ITEM,alias,guess}})();
+return{body,mark,lookOf,LOOK,ITEM,alias,guess,kit:{r,d,p,o,g,sh,face,hairTop,hairBack}/* HEROART ใช้ร่วมกัน */}})();
 window.NPCART=NPCART;

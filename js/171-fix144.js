@@ -38,7 +38,7 @@ function buildRoad144(){if(R144.Zm)return R144.Zm;const W=RW,H=RH,m=[];
    if(dr===1){k.fillStyle=sand?'rgba(216,200,148,.6)':'rgba(112,160,82,.55)';const e=y<ry?py:py+T-6;for(let i=0;i<T;i+=4)k.fillRect(px+i,e+((i*7+x)%3),4,6-((i+x)%3))}
    else{k.fillStyle='rgba(80,55,30,.35)';k.fillRect(px,py+9,T,2);k.fillRect(px,py+21,T,2)}if(h>.75){k.fillStyle='#8a7a6a';k.beginPath();k.arc(px+h*28,py+5+h*20,1.8,0,7);k.fill()}}}
  /* แนวป่าทึบขอบบน/ล่าง */
- for(let x=0;x<88;x++)for(const yy of [0,1,H-2,H-1]){const px=x*T+16,py=yy*T+18,h=hash(x,yy*9);k.fillStyle='#2f5a2a';k.beginPath();k.arc(px+(h-.5)*10,py,20,0,7);k.fill();k.fillStyle='#3d7034';k.beginPath();k.arc(px-6+(h-.5)*8,py-6,12,0,7);k.fill()}
+ for(const yy of [0,1,H-2,H-1])for(let x=0;x<88;x++){const px=x*T+16,py=yy*T+18,h=hash(x,yy*9);if(yy===H-2)TREEKIT.low(k,h>.7?'bushF':'bushG',px+(h-.5)*10,py+12,1.5);else TREEKIT.spot(k,h>.62?'pine':'grove',Math.floor(h*37)%4,px+(h-.5)*10,py+13,yy<2?.74:.6,h*10%1>.5)}
  for(let x=88;x<SEA;x++)for(const yy of [0,1,H-2,H-1]){const px=x*T,py=yy*T;k.fillStyle='#8a8478';k.fillRect(px,py,T,T);k.fillStyle='#a29c8e';k.fillRect(px+2,py+2,T-6,T-10);k.fillStyle='#6e695f';k.fillRect(px,py+T-6,T,6)}
  /* ลำธาร + สะพานไม้ */
  for(let y=2;y<H-2;y++)for(const x of [41,42]){const px=x*T,py=y*T;if(Math.abs(y-roadY(x))<=1)continue;k.fillStyle='#4a9ed0';k.fillRect(px,py,T,T);k.fillStyle='rgba(255,255,255,.18)';k.fillRect(px+6+((y*7)%14),py+10,12,2)}
@@ -46,9 +46,7 @@ function buildRoad144(){if(R144.Zm)return R144.Zm;const W=RW,H=RH,m=[];
  {const by=roadY(41);k.fillStyle='#7a5432';k.fillRect(40.6*T,(by-1)*T-4,2.8*T,3*T+8);for(let i=0;i<11;i++){k.fillStyle=i%2?'#a8794a':'#9a6c40';k.fillRect(40.6*T+i*8.1,(by-1)*T-2,7,3*T+4)}
   k.fillStyle='#5a3a1e';k.fillRect(40.6*T,(by-1)*T-8,2.8*T,5);k.fillRect(40.6*T,(by+2)*T+2,2.8*T,5);for(const xx of [40.6,41.95,43.3]){k.fillRect(xx*T,(by-1)*T-14,5,10);k.fillRect(xx*T,(by+2)*T-2,5,10)}}
  /* ต้นไม้ */
- for(const [x,y] of trees){const px=x*T+16,py=y*T+16,h=hash(x,y),pine=h>.55;k.fillStyle='rgba(0,0,0,.2)';k.beginPath();k.ellipse(px,py+10,14,5,0,0,7);k.fill();k.fillStyle='#5a3a1a';k.fillRect(px-4,py-4,8,15);
-  if(pine){k.fillStyle='#2e6a3a';for(let i=0;i<3;i++){k.beginPath();k.moveTo(px,py-34+i*9);k.lineTo(px-15+i*1,py-8+i*6);k.lineTo(px+15-i*1,py-8+i*6);k.closePath();k.fill()}k.fillStyle='#3e8a4a';k.beginPath();k.moveTo(px,py-34);k.lineTo(px-6,py-22);k.lineTo(px+4,py-24);k.fill()}
-  else{k.fillStyle='#3a7a34';k.beginPath();k.arc(px,py-14,16,0,7);k.fill();k.fillStyle='#4f9a42';k.beginPath();k.arc(px-5,py-19,9,0,7);k.fill();k.fillStyle='#62ae52';k.beginPath();k.arc(px-7,py-22,4,0,7);k.fill()}}
+ for(const [x,y] of trees.slice().sort((a,b)=>a[1]-b[1])){const h=hash(x,y);TREEKIT.spot(k,h>.55?'pine':'grove',Math.floor(h*53)%4,x*T+16,y*T+27,.66,h*10%1>.5)}
  /* รั้วไม้ช่วงต้นทาง */
  for(let x=3;x<18;x++){const ry=roadY(x);for(const yy of [ry-2.3,ry+2.1]){k.fillStyle='#7a5432';k.fillRect(x*T,yy*T+6,T,3);k.fillRect(x*T,yy*T+14,T,3);k.fillStyle='#5a3a1e';k.fillRect(x*T+2,yy*T,4,20)}}
  /* ศาลาพักทาง */
@@ -156,7 +154,7 @@ function over(){const t=performance.now()/1000;for(const n of D.npcs)if(n.y>=P.y
   ctx.fillStyle='#fff';ctx.font='bold 9px system-ui,"Noto Sans Thai",sans-serif';ctx.textAlign='center';ctx.fillText('🛤️ ถนนตะวันออก · ⚓ ท่าเรือ →',x-2,y-2);ctx.restore();return}return _ds.apply(this,arguments)};window.drawStall=drawStall}
 /* ---- เนื้อเรื่อง ---- */
 try{const c27=STCH.find(c=>c&&c.id==='c2go');if(c27){c27.t='บทที่ 27: ถนนสู่นครวารี';c27.d='ถึง Lv.'+LV()+' แล้วเดินออกประตูขวา (ตะวันออก) ของเมืองเอลโดเรีย ตามถนนตะวันออกไปจนถึงท่าเรือ คุยกับลุงบรอมคนเรือเพื่อล่องเรือไปนครวารีอัสตรา แล้วคุยกับผู้บัญชาการไลอ้อสกลางลาน';
-  c27.intro='จักรพรรดิเงาถูกผนึกแล้ว… แต่เงาของมันแตกเป็นห้าเสี่ยง หนีไปซ่อนในดันเจี้ยนใต้ "นครวารีอัสตรา" เมืองแห่งดันเจี้ยนโพ้นทะเลตะวันออก — ออกประตูขวาของเมือง เดินตามถนนตะวันออกไปถึงท่าเรือ แล้วให้ลุงบรอมคนเรือพาข้ามทะเลไปพบผู้บัญชาการไลอ้อส'}}catch(e){}
+  c27.intro='มันยังไม่จบ… เงาของมันแตกเป็นห้าเสี่ยง หนีไปซ่อนในดันเจี้ยนที่ "นครวารีอัสตรา" โพ้นทะเลโน่น! ออกประตูขวาของเมือง เดินตามถนนตะวันออกไปจนถึงท่าเรือ แล้วให้ลุงบรอมพาข้ามทะเลไปหาผู้บัญชาการไลอ้อส… ฝากด้วยนะ!'}}catch(e){}
 try{const m=PM7.find(x=>x[1]==='เมือง 2');if(m)m[2]=()=>{if(D&&D.city2){say('อยู่ในนครวารีอัสตราแล้ว — คุยกับเอเดนผู้นำทางที่ท่าเรือเพื่อเดินทาง');return}say('🧭 ไปนครวารี: ออกประตูขวาของเมือง เดินตามถนนตะวันออกถึงท่าเรือ แล้วคุยกับลุงบรอมคนเรือ (หรือจ้างอาร์เทนผู้นำทาง ถ้าเคยไปแล้ว)')}}catch(e){}
 /* ---- REG136: กันถอยหลัง (fix141–144) ---- */
 try{if(window.REG136)REG136.push(

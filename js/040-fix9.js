@@ -10,7 +10,7 @@ const itName10=it=>it.k==='gear'?((ITEMS[it.id]&&ITEMS[it.id].name)||it.id)+(it.
 const itIcon10=it=>{try{return iconURL(it.k==='gear'?'item:'+it.id:'mat:'+it.id)}catch(e){return ''}};
 // ---------- ส่งสถานะเพิ่ม: ออร่า/รูน/แฟชั่น/สัตว์ขี่/แผงร้าน + ยืนยันบัญชีหลังต่อเซิร์ฟเวอร์ ----------
 function myFx10(){const e={};for(const s in P.armor){const id=P.armor[s];if(id&&ENH[id])e[s]=ENH[id]|0}const r=P.armor.sword&&runeOf(RUNES[P.armor.sword]);
- return {e,rn:r?{el:r.el,g:r.g}:null,fw:FASH.wpn||'',fb:FASH.body||'',m:HOME.mount||'',mo:!!(MOUNT.on&&HOME.mount)}}
+ return {e,rn:r?{el:r.el,g:r.g}:null,fw:FASH.wpn||'',fb:FASH.body||'',m:HOME.mount||'',mo:!!(MOUNT.on&&HOME.mount),aw:window.AWK211?AWK211.sum():0}}
 {const _send=WebSocket.prototype.send;WebSocket.prototype.send=function(s){let hi=false;
   try{if(this===NET.ws&&typeof s==='string'){if(s.startsWith('{"t":"st"')){const o=JSON.parse(s);o.fx=myFx10();if(STALL10.open)o.stl={ti:STALL10.ti,n:STALL10.items.length};s=JSON.stringify(o)}else if(s.startsWith('{"t":"hi"'))hi=true}}catch(e){}
   const r=_send.call(this,s);if(hi)setTimeout(auth10,300);return r}}
@@ -236,9 +236,7 @@ if(typeof drawOther==='function'){const _do=drawOther;drawOther=function(o){cons
   if(o.stl&&inMk10())drawStall10(o.x,o.y,o.stl.ti,o.stl.n)}}
 {const _hb=heroBody;heroBody=function(){const o=window.CUROTH10;if(!(o&&window.__IN_OTHER8&&o.fx))return _hb();const fx=o.fx;
   const mk=fx.mo&&fx.m&&MOUNTS[fx.m]&&!o.dead,A=P.mv?1:0;
-  if(mk){const f=P.dir==='l'?-1:1,ud=P.dir==='u'||P.dir==='d';try{if(ud&&window.drawSteedUD7)drawSteedUD7(fx.m,P.x,P.y+2,P.dir,A,0);else drawSteed(fx.m,P.x,P.y+2,f,A)}catch(e){}
-   ctx.save();ctx.translate(0,-30);const sm=P.mv;P.mv=false;try{try{drawArmorAura(true)}catch(e){}_hb();try{drawArmorAura(false)}catch(e){}}finally{P.mv=sm;ctx.restore()}
-   if(ud&&window.drawSteedUD7)try{drawSteedUD7(fx.m,P.x,P.y+2,P.dir,A,1)}catch(e){}return}
+  if(mk){RIDE.mount(fx.m,P.dir==='l'?-1:1,A,0,()=>{try{drawArmorAura(true)}catch(e){}_hb();try{drawArmorAura(false)}catch(e){}});return}
   try{drawArmorAura(true)}catch(e){}_hb();try{drawArmorAura(false)}catch(e){}}}
 
 // ---------- เมนูโปรไฟล์ ----------

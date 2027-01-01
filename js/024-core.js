@@ -56,18 +56,17 @@ function sceneView(cx,cy){
 /* แผ่นภาพต้นไม้ในทุ่ง: 3 แบบ × 4 ขนาด × 5 จังหวะลม (รวมเงาพื้น) ที่ความละเอียดจอจริง */
 const TREESH={m:new Map(),z:0,left:0,
  draw(v,sc,sw,x,y){const s=Z*RES;if(this.z!==s){this.m.clear();this.z=s}const i=Math.max(0,Math.min(4,Math.round((sw+1)*2))),key=v+'|'+sc+'|'+i;let c=this.m.get(key);const bx=-44*sc,by=-97*sc,bw=100*sc,bh=109*sc;
-  if(!c){c=document.createElement('canvas');c.width=Math.ceil(bw*s);c.height=Math.ceil(bh*s);const k=c.getContext('2d'),sv=ctx;k.imageSmoothingQuality='high';k.setTransform(s,0,0,s,-bx*s,-by*s);ctx=k;try{shadowAt(20*sc,2,34*sc,8*sc,.28)}finally{ctx=sv}k.rotate((i-2)*.006);k.drawImage(treeSpr[v],-40*sc,-94*sc,80*sc,100*sc);this.m.set(key,c)}
+  if(!c){c=document.createElement('canvas');c.width=Math.ceil(bw*s);c.height=Math.ceil(bh*s);const k=c.getContext('2d'),sv=ctx;k.imageSmoothingQuality='high';k.setTransform(s,0,0,s,-bx*s,-by*s);ctx=k;try{shadowAt(20*sc,2,34*sc,8*sc,.28)}finally{ctx=sv}k.rotate((i-2)*.006);k.drawImage(v>2?TREEKIT.get('gold'):treeSpr[v],-40*sc,-94*sc,80*sc,100*sc);this.m.set(key,c)}
   const m=ctx.getTransform();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(c,Math.round(m.e+(x+bx)*s),Math.round(m.f+(y+by)*s));ctx.setTransform(m)}};
-for(const c of treeSpr)watchTreeArt(c,()=>TREESH.m.clear());
 // ---- วาดฉากโลกภายนอก ----
 function draw(){if(D)return drawD();
  const t=performance.now()/1000,[cx,cy]=cam(W*T,H*T,.58);view(cx,cy);
  const x0=Math.max(0,Math.floor(cx/T)),x1=Math.min(W-1,Math.floor((cx+VW/Z)/T)),y0=Math.max(0,Math.floor(cy/T)),y1=Math.min(H-1,Math.floor((cy+VH/Z)/T));
  if(window.fieldGround)fieldGround(x0,x1,y0,y1,t);
  drawGate(t);drawOres(x0,x1,y0,y1);
- const drawTree=(x,y,front)=>{const tr=treeAt[y*W+x],sc=tr.sc,v=(x*7+y*13)%3,f=front?tr.fade:0,sh=tr.shake>0,o=ctx.globalAlpha;if(f>.02)ctx.globalAlpha=o*(1-.6*f);
+ const drawTree=(x,y,front)=>{const tr=treeAt[y*W+x],sc=tr.sc,v=GATHER210.rares().indexOf(tr)>=0?3/* ต้นไม้ทอง */:(x*7+y*13)%3,f=front?tr.fade:0,sh=tr.shake>0,o=ctx.globalAlpha;if(f>.02)ctx.globalAlpha=o*(1-.6*f);
   /* โดนฟันอยู่ = วาดสดให้ต้นสั่น · นอกนั้นแปะภาพที่หมุน/ย่อไว้แล้ว ตรงพิกเซลพอดี (เดิมทุกต้นหมุน+ย่อ+วาดเงาใหม่ทุกเฟรม เป็นตัวที่กินแรงสุดในทุ่ง) */
-  if(sh){ctx.save();ctx.translate(x*T+16,y*T+28);shadowAt(20*sc,2,34*sc,8*sc,.28);ctx.rotate(Math.sin(tr.shake*55)*.05*(tr.shake/.35));ctx.drawImage(treeSpr[v],-40*sc,-94*sc,80*sc,100*sc);ctx.restore()}
+  if(sh){ctx.save();ctx.translate(x*T+16,y*T+28);shadowAt(20*sc,2,34*sc,8*sc,.28);ctx.rotate(Math.sin(tr.shake*55)*.05*(tr.shake/.35));ctx.drawImage(v>2?TREEKIT.get('gold'):treeSpr[v],-40*sc,-94*sc,80*sc,100*sc);ctx.restore()}
   else TREESH.draw(v,sc,Math.sin(t*1.25+x*.7+y*.4),x*T+16,y*T+28);ctx.globalAlpha=o};
  const pr=Math.floor(P.y/T),[tx,ty]=target();ctx.strokeStyle='#fff8';ctx.strokeRect(tx*T+1,ty*T+1,T-2,T-2);
  drawGhosts();drawDrops();const L=[];
@@ -85,7 +84,7 @@ function draw(){if(D)return drawD();
    เดิมมอน ชาวเมือง เกวียน แผงขาย ถูกลากเส้นใหม่ทุกตัวทุกเฟรม (400–800 คำสั่งต่อเฟรม)
    ตอนนี้วาดท่าลงแผ่นเล็กของแต่ละตัวราว 11 ครั้ง/วินาที แล้วแปะแผ่นนั้นทุกเฟรม ตำแหน่งยังขยับลื่นเท่าเดิม
    key เปลี่ยน (เปลี่ยนท่า หันข้าง โดนตี) = วาดใหม่ทันที · คืน false = ผู้เรียกวาดตรงแบบเดิม */
-const SPR={on:true,hz:11,ren:0,fr:-1,left:2,
+const SPR={on:true,hz:11,ren:0,fr:-1,left:2,busy:0,
  draw(o,slot,key,ox,oy,x0,y0,w,h,fn,hz){
   if(!this.on||ctx.canvas!==cv)return false;/* เฉพาะจอเกมหลัก ภาพในหน้าต่างอื่นวาดเต็มความละเอียดเหมือนเดิม */const s=Z*RES;if(!(s>0)||w*s>420||h*s>420)return false;
   const W=Math.ceil(w*s),H=Math.ceil(h*s),now=performance.now(),q='__spr'+slot;let c=o[q];
@@ -93,7 +92,7 @@ const SPR={on:true,hz:11,ren:0,fr:-1,left:2,
   /* v5.114: แต่ละเฟรมวาดแผ่นใหม่ตามเวลาได้ไม่เกิน 2 แผ่น (เครื่องช้า 1 แผ่น) ที่เหลือรอเฟรมถัดไป คนเดินรอได้ .15 วิ คนยืนเฉยรอได้ .9 วิ คนเยอะก็ไม่หน่วงพร้อมกัน · เปลี่ยนท่าวาดทันทีเหมือนเดิม */if(this.fr!==last){this.fr=last;this.left=DT>.028?1:2}
   if(!(now<c.hold)&&(c.key!==key||now>=c.t&&(this.left>0||now>=c.t+(hz>=10?150:900)))){this.left--;const sv=ctx,k=c.k;c.key=key;c.t=now+1000/(hz||this.hz)*(.85+Math.random()*.3);this.ren++;
    k.setTransform(1,0,0,1,0,0);k.globalAlpha=1;k.globalCompositeOperation='source-over';k.clearRect(0,0,W,H);k.setTransform(s,0,0,s,-(ox+x0)*s,-(oy+y0)*s);
-   ctx=k;try{fn()}finally{ctx=sv}}
+   ctx=k;this.busy=1;try{fn()}finally{ctx=sv;this.busy=0}}
   const m=ctx.getTransform();
   if(m.a===s&&m.d===s&&!m.b&&!m.c){ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(c.cv,Math.round(m.e+(ox+x0)*s),Math.round(m.f+(oy+y0)*s));ctx.setTransform(m)}
   else ctx.drawImage(c.cv,ox+x0,oy+y0,W/s,H/s);

@@ -26,32 +26,8 @@ function makeGrass(v){const c=document.createElement('canvas');c.width=c.height=
  return c}
 const grassV=[0,1,2,3].map(makeGrass);
 const gv=(x,y)=>{const h=hash(x*1.3,y*.7);return h<.1?3:Math.floor(h*3.4)%3};
-/* v5.110 Pure-Code 100%: zero tree PNG downloads; makeTree procedural art renders immediately */
-const TREEART={image:{},ready:false,failed:true,pending:[],pureCode:true};
-const TREEKINDS={ancient:{image:{},ready:false,failed:true,pending:[]},fire:{image:{},ready:false,failed:true,pending:[]},spirit:{image:{},ready:false,failed:true,pending:[]}};
-function treeTheme(seed,hue){if(seed===51||(seed>=21&&seed<=24))return ['ancient',138];if(seed===52||(seed>=31&&seed<=34))return ['fire',24];if(seed===53||(seed>=41&&seed<=43))return ['spirit',270];return ['oak',105]}
-function attachTreeArt(c){return c}
-function watchTreeArt(src,paint){(src.treeWatch||(src.treeWatch=[])).push(paint)}
-function paintTreeArt(){}
-/* v5.113 ภาพต้นไม้อยู่ฝั่งซีพียู (_cpu) เพราะถูกใช้วาดลงแผ่นแมพฝั่งซีพียู ไม่ต้องหยิบกลับจากการ์ดจอ */
-function makeTree(seed,hue){const c=document.createElement('canvas');c.width=80;c.height=100;c._cpu=1;const k=c.getContext('2d',{willReadFrequently:true});
- const r=i=>hash(seed*3.1+i,seed*1.7+i*.37);
- k.fillStyle='rgba(0,0,0,.28)';k.beginPath();k.ellipse(40,92,24,6,0,0,7);k.fill();
- const gx=k.createLinearGradient(30,0,50,0);gx.addColorStop(0,'#2e2014');gx.addColorStop(.45,'#7a5634');gx.addColorStop(1,'#33241a');
- k.fillStyle=gx;k.beginPath();k.moveTo(29,92);k.quadraticCurveTo(35,86,35,76);k.lineTo(36,52);k.lineTo(45,52);k.lineTo(45,76);k.quadraticCurveTo(45,86,51,92);k.quadraticCurveTo(40,95,29,92);k.fill();
- k.strokeStyle='rgba(30,18,10,.55)';k.lineWidth=1;
- for(let i=0;i<6;i++){const bx=36+r(i)*8;k.beginPath();k.moveTo(bx,60+r(i+9)*10);k.lineTo(bx+(r(i+3)-.5)*3,88);k.stroke()}
- const bl=[];for(let i=0;i<16;i++){const a=r(i+20)*6.283,d=Math.sqrt(r(i+40))*26;bl.push([40+Math.cos(a)*d*1.15,38+Math.sin(a)*d*.95,13+r(i+60)*9])}
- bl.sort((p,q)=>p[1]-q[1]);
- for(const [bx,by,br] of bl){const lit=1-Math.max(0,Math.min(1,(by-18)/40));
-  const g2=k.createRadialGradient(bx-br*.35,by-br*.45,br*.1,bx,by,br);
-  g2.addColorStop(0,`hsl(${hue+8},55%,${44+lit*14}%)`);g2.addColorStop(.6,`hsl(${hue},50%,${28+lit*10}%)`);g2.addColorStop(1,`hsl(${hue-6},50%,16%)`);
-  k.fillStyle=g2;k.beginPath();k.arc(bx,by,br,0,7);k.fill()}
- k.globalCompositeOperation='source-atop';
- for(let i=0;i<150;i++){k.fillStyle=r(i+500)>.5?`hsla(${hue+14},60%,58%,.55)`:`hsla(${hue-8},50%,14%,.5)`;k.fillRect(10+r(i+100)*60,8+r(i+300)*56,2,2)}
- attachTreeArt(c,seed,hue);
- return c}
-const treeSpr=[makeTree(1,105),makeTree(2,98),makeTree(3,112)];
+/* ต้นไม้ในทุ่ง 3 แบบ: ภาพทั้งหมดเป็นของ TREEKIT (012-tree-art) */
+const treeSpr=TREEKIT.list('oak');
 // ---- 2) สร้างแมพขนาดใหญ่ ----
 function vn(x,y){const xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);
  const a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}

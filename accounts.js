@@ -399,10 +399,13 @@ async function mailTake(lid) { return mailClaim(lid, 'all'); }
 // v4.71 เก็บข้อมูลส่วนกลาง (โรงประมูล ฯลฯ) ให้รอดการรีสตาร์ต/deploy — Upstash หรือไฟล์
 async function kvGet(key) { try { if (UP_URL) { const r = await fetch(UP_URL + '/get/' + key, { headers: { authorization: 'Bearer ' + UP_TOK } }); const j = await r.json(); return j && j.result ? JSON.parse(j.result) : null; }
   const f = path.join(DATA_DIR, key.replace(/[^a-z0-9_]/gi, '_') + '.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null; } catch (e) { console.log('kvGet', e.message); return null; } }
+/* v5.117 แยก "ยังไม่มีข้อมูล" กับ "อ่านไม่สำเร็จ": ของที่สะสมร่วมกันทั้งเซิร์ฟห้ามเริ่มนับใหม่ทับของเดิมเพราะเน็ตสะดุด */
+async function kvRead(key) { try { if (UP_URL) { const r = await fetch(UP_URL + '/get/' + key, { headers: { authorization: 'Bearer ' + UP_TOK } }); if (!r.ok) return { ok: false }; const j = await r.json(); if (!j || j.error) return { ok: false }; return { ok: true, v: j.result ? JSON.parse(j.result) : null }; }
+  const f = path.join(DATA_DIR, key.replace(/[^a-z0-9_]/gi, '_') + '.json'); return { ok: true, v: fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null }; } catch (e) { console.log('kvRead', e.message); return { ok: false }; } }
 async function kvSet(key, val) { try { const body = JSON.stringify(val); if (UP_URL) { await fetch(UP_URL + '/set/' + key, { method: 'POST', headers: { authorization: 'Bearer ' + UP_TOK }, body }); return true; }
   const f = path.join(DATA_DIR, key.replace(/[^a-z0-9_]/gi, '_') + '.json'), t = f + '.tmp'; fs.writeFileSync(t, body); fs.renameSync(t, f); return true; } catch (e) { console.log('kvSet', e.message); return false; } }
 async function topPend() { await tqLoad(); return Object.values(TQ.map).filter(q => q.st === 'p').length; }
 // v4.64: เพิ่มเหรียญแฟชั่นจากระบบเซิร์ฟเวอร์ (บอสโลก)
 async function gemAdd(lid, n, why) {const key=String(lid||'').toLowerCase(),operation=crypto.randomBytes(16).toString('hex');n=Math.max(0,Math.min(1000,n|0));if(!n)return false;
  for(let i=0;i<5;i++){try{const rec=await dbGet(key);if(!rec)return false;if((rec.writes||[]).includes(operation))return true;rec.gem=(rec.gem|0)+n;gemLog(rec,n,why||'sys');if(await dbSet(key,rec,operation))return true;}catch(e){}await new Promise(r=>setTimeout(r,100*(i+1)));}return false;}
-module.exports = { gemAdd, middleware, handle, GM_IDS, verify, mailAdd, mailTake, mailList, mailClaim, kvGet, kvSet, topPend, setTopHook: fn => { TOPH.fn = fn; }, guildOf, guildOfSync, setGuildHook: fn => { GD.hook = fn; } };
+module.exports = { gemAdd, middleware, handle, GM_IDS, verify, mailAdd, mailTake, mailList, mailClaim, kvGet, kvRead, kvSet, topPend, setTopHook: fn => { TOPH.fn = fn; }, guildOf, guildOfSync, setGuildHook: fn => { GD.hook = fn; } };

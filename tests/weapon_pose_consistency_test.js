@@ -44,12 +44,12 @@ vm.runInContext(core31.slice(helperStart,helperEnd)+';this.holdsRifle=holdsRifle
 
 const fix145=read('js/172-fix145.js');
 const skinStart=fix145.indexOf('const classWeaponShape145=');
-const skinEnd=fix145.indexOf('/* 2) สีย้อมอาชีพ',skinStart);
+const skinEnd=fix145.indexOf('/* 1) ท่ายิงเวท/ถือคทา/สะพายหลัง',skinStart);assert.ok(skinEnd>skinStart);
 vm.runInContext(fix145.slice(skinStart,skinEnd),box);
 
-const scytheStart=fix145.indexOf('function scytheFlip145(');
-const scytheEnd=fix145.indexOf('\n',scytheStart);
-vm.runInContext(fix145.slice(scytheStart,scytheEnd),box);
+const scytheStart=core31.indexOf('function scytheFlip145(');assert.ok(scytheStart>0);
+const scytheEnd=core31.indexOf('\n',scytheStart);
+vm.runInContext(core31.slice(scytheStart,scytheEnd),box);
 
 const migStart=fix145.indexOf('function transferWeaponMeta145(');
 const migEnd=fix145.indexOf('migrateClassWeapons145();',migStart);

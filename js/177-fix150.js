@@ -9,12 +9,9 @@
 // =====================================================================
 try{
 const SL150=['helm','chest','pants','arm'];
-let ARM150=null;
 window.LAST150={g:0,a:-1};
-HERO_PIPE.add('fix150_arm',{when:()=>!!(typeof FASH!=='undefined'&&FASH.body),wrap(next){const sv=ARM150;try{ARM150=P.armor?{helm:P.armor.helm,chest:P.armor.chest,pants:P.armor.pants,arm:P.armor.arm}:null}catch(e){ARM150=null}
-  try{return next()}finally{ARM150=sv}}});
-function main150(fn,self,args){if(!(window._fashOn&&ARM150&&P.armor))return fn.apply(self,args);
- const sv={};for(const s of SL150)sv[s]=P.armor[s];Object.assign(P.armor,ARM150);
+function main150(fn,self,args){if(!(window._fashOn&&window.REALARM&&P.armor))return fn.apply(self,args);
+ const sv={};for(const s of SL150)sv[s]=P.armor[s];Object.assign(P.armor,REALARM);
  try{return fn.apply(self,args)}finally{Object.assign(P.armor,sv)}}
 {const _g=eqGlitter;eqGlitter=function(){return main150(function(){LAST150.g=SL150.filter(s=>P.armor[s]).length;return _g.apply(this,arguments)},this,arguments)};window.eqGlitter=eqGlitter}
 {const _a=armorAura;armorAura=function(){return main150(function(){const r=_a.apply(this,arguments);try{LAST150.a=r?r.L:-1}catch(e){}return r},this,arguments)};window.armorAura=armorAura}

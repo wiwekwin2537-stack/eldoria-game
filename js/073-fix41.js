@@ -23,25 +23,25 @@ const hitAll41=(x,y,r,mult,o)=>{let k=0;eachIn(x,y-6,r,m=>{if(m.dead)return;cons
 // ---------- สกิลมังค์ (ช่อง 4–6 = ดัชนี 3–5) ----------
 NEWSK.monk=[
  ()=>{const e=near25(220);if(!e){say('☁️ ไม่มีศัตรูในระยะ');sfx('thud');return false}
-  ef41({k:'cloud',x:P.x,y:P.y,l:.7});blink25(e);P.iframe=Math.max(P.iframe||0,.3);P.at=0;P.cmb=2;P.draw=true;
-  const k=hitAll41(e.x,e.y,110,1.8,{kb:170,col:'#ffe0a0'});ef41({k:'kick',x:e.x,y:e.y,l:.5,r:110});shake(3,.15);sfx('swing2');sfx('thud');
+  ef41({k:'cloud',x:P.x,y:P.y,l:.7});blink25(e,'3');P.iframe=Math.max(P.iframe||0,.3);P.at=0;P.cmb=2;P.draw=true;
+  const k=hitAll41(e.x,e.y,110,1.8,{kb:170,col:'#ffe0a0'});ef41({k:'kick',x:e.x,y:e.y,l:.5,r:110});shake(3,.15);if(!SKSND209.has('3')){sfx('swing2');sfx('thud')}
   if(k>0){B41.reset=3;setTimeout(()=>{try{say('☁️ ก้าวเมฆา: รีเซ็ตคูลดาวน์!')}catch(_){}},10)}},
- ()=>{B41.vajra={t:0,l:6,cd:0};B41.lastHp=P.hp;ring25(P.x,P.y,'255,200,100',90,.5);pt25(P.x,P.y-16,18,'255,210,120',90,2.4,'spark');sfx('warp')},
- ()=>{B41.charge={t:0,l:.5,dv:(window.SKILLAIM46&&SKILLAIM46.cast)?SKILLAIM46.cast.dv.slice():null};P.cast=.55;sfx('warp');ring25(P.x,P.y,'255,170,80',50,.5)}];
+ ()=>{B41.vajra={t:0,l:6,cd:0};B41.lastHp=P.hp;ring25(P.x,P.y,'255,200,100',90,.5);pt25(P.x,P.y-16,18,'255,210,120',90,2.4,'spark');sks('4','warp')},
+ ()=>{B41.charge={t:0,l:.5,dv:(window.SKILLAIM46&&SKILLAIM46.cast)?SKILLAIM46.cast.dv.slice():null};P.cast=.55;sks('5','warp');ring25(P.x,P.y,'255,170,80',50,.5)}];
 function fist41(dv0){const dv=dv0||aimDir(280),L=280,sx=P.x,sy=P.y-12;P.at=0;P.cmb=2;P.draw=true;
  line25(dv,L,34,e=>hurtE(e,5.0,{kb:260,col:'#ffb46a'}));
  let ex=sx,ey=sy;for(let d=0;d<=L;d+=12){const nx=sx+dv[0]*d,ny=sy+dv[1]*d;if(typeof hit==='function'&&hit(nx,ny+12))break;ex=nx;ey=ny}
- ef41({k:'dfist',x:sx,y:sy,dx:dv[0],dy:dv[1],ex,ey,l:.65,boom:0});shake(6,.3);try{flash('#ffb46a',.18)}catch(_){}sfx('swing2');sfx('warp')}
+ ef41({k:'dfist',x:sx,y:sy,dx:dv[0],dy:dv[1],ex,ey,l:.65,boom:0});shake(6,.3);try{flash('#ffb46a',.18)}catch(_){}sks('5h','swing2,warp')}
 // ---------- ทุกเฟรม ----------
 {const _st=skTick;skTick=function(dt){_st(dt);try{
  if(B41.comboT>0){B41.comboT-=dt;if(B41.comboT<=0){B41.combo=0;B41.ready=0}}
  if(B41.dbl>0)B41.dbl-=dt;
  const V=B41.vajra;if(V){V.t+=dt;V.cd-=dt;if(B41.lastHp!=null&&P.hp<B41.lastHp&&!P.dead){const loss=B41.lastHp-P.hp;P.hp=Math.min(BAL.hp,P.hp+loss*.35);
-   if(V.cd<=0){V.cd=.4;hitAll41(P.x,P.y,110,.8,{kb:140,col:'#ffd27a'});ring25(P.x,P.y,'255,210,120',110,.35);sfx('swing')}}
+   if(V.cd<=0){V.cd=.4;hitAll41(P.x,P.y,110,.8,{kb:140,col:'#ffd27a'});ring25(P.x,P.y,'255,210,120',110,.35);sks('4h','swing')}}
   if(V.t>=V.l||P.dead)B41.vajra=null}
  const C=B41.charge;if(C){C.t+=dt;if(P.dead||P.stun>0){B41.charge=null}else if(C.t>=C.l){B41.charge=null;fist41(C.dv)}}
  for(let i=E41.length-1;i>=0;i--){const e=E41[i];e.t+=dt;
-  if(e.k==='dfist'&&!e.boom&&e.t>=.3){e.boom=1;hitAll41(e.ex,e.ey+12,120,2.0,{kb:220,stun:.5,col:'#ffcf7a'});ring25(e.ex,e.ey+12,'255,180,90',120,.5);pt25(e.ex,e.ey,26,'255,190,100',170,3,'spark');shake(7,.3);sfx('thud');sfx('crumble')}
+  if(e.k==='dfist'&&!e.boom&&e.t>=.3){e.boom=1;hitAll41(e.ex,e.ey+12,120,2.0,{kb:220,stun:.5,col:'#ffcf7a'});ring25(e.ex,e.ey+12,'255,180,90',120,.5);pt25(e.ex,e.ey,26,'255,190,100',170,3,'spark');shake(7,.3);sks('5k','thud,crumble',{x:e.ex,y:e.ey})}
   if(e.t>=e.l)E41.splice(i,1)}
  B41.lastHp=P.hp}catch(e){}}}
 // ---------- พาสซีฟเสริมสกิล: ดาเมจ ----------

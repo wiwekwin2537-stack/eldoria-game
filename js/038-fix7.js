@@ -19,9 +19,6 @@
     if(L>=10){const n=L>=15?4:2;for(let i=0;i<n;i++){const q=t*3+i*Math.PI*2/n,mx=(hx+tx)/2+Math.cos(q)*8,my=(hy+ty)/2+Math.sin(q)*6;const gg=ctx.createRadialGradient(mx,my,0,mx,my,5);gg.addColorStop(0,'rgba(255,255,255,.95)');gg.addColorStop(1,'rgba('+W.rgb+',0)');ctx.fillStyle=gg;ctx.fillRect(mx-5,my-5,10,10)}}
     ctx.restore();auraEmit(hx,hy,tx,ty,W,DT,1)}
   }catch(e){try{ctx.restore()}catch(_){}}}}
-// ธนู/คทาที่เก็บไว้ข้างหลัง
-{const _bs=backSword;backSword=function(x,by,side,f,d){_bs(x,by,side,f,d);
-  try{if(!isRng()||!P.armor.sword||(P.draw&&P.tool==='sword'))return;const W=wAura();if(!W)return;auraEmit(x-5,by-12,x+9,by-38,W,DT,.35)}catch(e){}}}
 // ออร่าค้างตอนตีบวก: โลกหยุดนิ่งระหว่างเปิดหน้าตีบวก → ล้างเอฟเฟกต์ที่ค้างอยู่
 setInterval(()=>{try{if(typeof ENHS!=='undefined'&&ENHS.open&&!ENHS.busy&&!FRG.on)RFX.length=0}catch(e){}},120);
 {const _fs=forgeStart7;forgeStart7=function(id,ok){try{RFX.length=0}catch(e){}return _fs(id,ok)}}
@@ -37,25 +34,10 @@ clsAtk=function(){return ATK()};
 Object.assign(MOUNTS.horse,{spd:1.3});Object.assign(MOUNTS.unicorn,{spd:1.4});Object.assign(MOUNTS.flame,{spd:1.5});Object.assign(MOUNTS.wolf,{spd:1.45});
 MOUNTS.pegasus={n:'เพกาซัสสายฟ้า',spd:1.35,fly:1,wing:'#e8f4ff',wing2:'#9fd0ff'};
 MOUNTS.drake={n:'มังกรเวหาอเวจี',spd:1.5,fly:1,wing:'#6a2a5a',wing2:'#c04a8a'};
-MPAL.pegasus={hi:'#ffffff',b:'#dfe9fa',s:'#a8b8d8',m:'#7ab8ff',leg:'#c8d4ee'};
-MPAL.drake={hi:'#5a3a6a',b:'#34204a',s:'#160c24',m:'#e04a9a',leg:'#24143a'};
 if(!ANIMS.some(a=>a.k==='pegasus'))ANIMS.push({k:'pegasus',n:'เพกาซัสสายฟ้า',p:80000,mount:1,d:'สัตว์ขี่บิน: ลอยข้ามน้ำได้ · ปีกแสงฟ้า · ต้อง Lv.50'});
 if(!ANIMS.some(a=>a.k==='drake'))ANIMS.push({k:'drake',n:'มังกรเวหาอเวจี',p:180000,mount:1,d:'สัตว์ขี่บินหายาก: ลอยข้ามน้ำได้ · ปีกมังกรม่วง · ต้อง Lv.65'});
 window.isFly10=()=>!!(MOUNT.on&&HOME.mount&&MOUNTS[HOME.mount]&&MOUNTS[HOME.mount].fly);
 {const _ba=buyAnimal;buyAnimal=function(k){if(k==='pegasus'&&P.lv<50){say('ต้อง Lv.50 ขึ้นไป');sfx('thud');return}if(k==='drake'&&P.lv<65){say('ต้อง Lv.65 ขึ้นไป');sfx('thud');return}return _ba(k)}}
-function wings10(x,y,f,ud,k){try{const M=MOUNTS[k];if(!M||!M.fly)return;const t=performance.now()/1000,fl=Math.sin(t*(P.mv?9:4.5)),spread=.55+.35*fl;
-  ctx.save();ctx.translate(x,y-40*MSC);ctx.lineJoin='round';
-  const wing=(s)=>{ctx.save();ctx.scale(s*(ud?1:f),1);ctx.rotate(-spread*(ud?1.1:.8));
-   for(let i=0;i<5;i++){const L=26-i*3.2,a=i*.2-.1;ctx.save();ctx.rotate(a);ctx.fillStyle=i%2?M.wing2:M.wing;ctx.strokeStyle='rgba(20,20,40,.5)';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(L*.5,-7-i,L,-2);ctx.quadraticCurveTo(L*.55,3,0,3);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}ctx.restore()};
-  if(ud){wing(-1);wing(1)}else{ctx.translate(-f*2,0);wing(-1)}
-  ctx.restore()}catch(e){try{ctx.restore()}catch(_){}}}
-{const _ds=drawSteed;drawSteed=function(k,x,y,f,A){if(WORLDART.mount(k,x,y,f,A))return;const fl=MOUNTS[k]&&MOUNTS[k].fly;if(fl)wings10(x,y,f,false,k);_ds(k,x,y,f,A);}}
-{const _du=drawSteedUD7;drawSteedUD7=function(k,x,y,dir,A,ph){if(WORLDART.mount(k,x,y,dir==='l'?-1:1,A,ph,dir))return;const fl=MOUNTS[k]&&MOUNTS[k].fly;if(fl&&ph===0)wings10(x,y,1,true,k);return _du(k,x,y,dir,A,ph)};window.drawSteedUD7=drawSteedUD7}
-{const _mp=mountParticles;mountParticles=function(k,x,y,f,A,dt){if(MOUNTS[k]&&MOUNTS[k].fly){if(A&&Math.random()<dt*14){rfxP(x+(Math.random()-.5)*20,y-12+Math.random()*8,(Math.random()-.5)*14,16+Math.random()*10,.7,k==='drake'?'220,90,170':'170,215,255',2,'spark')}return}return _mp(k,x,y,f,A,dt)}}
-// ลอยสูงจากพื้น + เงาที่พื้น
-HERO_PIPE.add('fix7_fly',{when:()=>MOUNT.on&&!P.dead&&isFly10()&&!window.__IN_OTHER8,wrap(next){
- const t=performance.now()/1000;ctx.save();ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(P.x,P.y+3,20,6,0,0,7);ctx.fill();ctx.restore();
- ctx.save();ctx.translate(0,-15+Math.sin(t*3)*2);try{return next()}finally{ctx.restore()}}});
 // รวมความเร็วเดิน: เพดานไม่ให้เร็วเกินไป
 {const _sm=spdMul;spdMul=function(){let v=_sm();if(swim10()&&!isFly10())v*=.62;return Math.min(v,2.05)}}
 

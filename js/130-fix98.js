@@ -95,9 +95,7 @@ function cart98(q,x,y,R){if(DECOR560.draw(q,'props',2,x,y-12,70,42)){for(let i=0
  for(const wx of [x+10,x+40]){q.fillStyle='#4a2e14';q.beginPath();q.arc(wx,y+12,7,0,7);q.fill();q.fillStyle='#8a5a2a';q.beginPath();q.arc(wx,y+12,4,0,7);q.fill()}}
 function crates98(q,x,y,R){if(DECOR560.draw(q,'props',3,x,y-26,38,27))return;for(const [dx,dy] of [[0,0],[14,0],[7,-12]]){q.fillStyle='#a8763a';q.fillRect(x+dx,y+dy-12,13,12);q.strokeStyle='#5a3a1a';q.lineWidth=1.4;q.strokeRect(x+dx,y+dy-12,13,12);q.beginPath();q.moveTo(x+dx,y+dy-12);q.lineTo(x+dx+13,y+dy);q.stroke()}
  q.fillStyle='#d8c8a0';q.beginPath();q.ellipse(x+34,y-5,7,8,0,0,7);q.fill();q.strokeStyle='#8a7a5a';q.stroke();q.fillStyle='#8a6a3a';q.fillRect(x+31,y-14,6,3)}
-function planter98(q,cx,cy,tree){if(DECOR560.draw(q,'props',tree?8:5,cx-16,cy-(tree?64:30),32,tree?64:30))return;q.fillStyle='rgba(0,0,0,.25)';q.beginPath();q.ellipse(cx+3,cy+3,16,5,0,0,7);q.fill();q.fillStyle='#9a9286';q.beginPath();q.ellipse(cx,cy,15,6,0,0,7);q.fill();q.fillRect(cx-15,cy-8,30,8);q.fillStyle='#bdb6a6';q.beginPath();q.ellipse(cx,cy-8,15,6,0,0,7);q.fill();q.fillStyle='#4a3a22';q.beginPath();q.ellipse(cx,cy-8,12,4,0,0,7);q.fill();
- if(tree){q.fillStyle='#5a3a1a';q.fillRect(cx-3,cy-40,6,32);for(const [dx,dy,r,c] of [[0,-50,17,'#2f6a2f'],[-10,-42,12,'#2a5a2a'],[10,-43,12,'#3a7a3a'],[0,-60,11,'#4a8a40']]){const g=q.createRadialGradient(cx+dx-4,cy+dy-4,2,cx+dx,cy+dy,r);g.addColorStop(0,'#7ac070');g.addColorStop(1,c);q.fillStyle=g;q.beginPath();q.arc(cx+dx,cy+dy,r,0,7);q.fill()}}
- else{q.fillStyle='#3a7a2a';q.beginPath();q.arc(cx-5,cy-12,6,0,7);q.arc(cx+5,cy-12,6,0,7);q.arc(cx,cy-16,6,0,7);q.fill();const C=['#ff5a7a','#ffd84a','#fff','#c07aff'];for(let i=0;i<7;i++){q.fillStyle=C[i%4];q.beginPath();q.arc(cx-9+i*3,cy-14-(i%2)*5,2,0,7);q.fill()}}}
+function planter98(q,cx,cy,tree){TREEKIT.low(q,tree?'potTree':'potFlower',cx,tree?cy-7:cy-3,1)}
 // ---------- ผังเมือง ----------
 function build98(G){C2ART.start();const ART558=C2ART.ready('b')&&C2ART.ready('g');const W=C2.W,H=C2.H,R=rng98(98001);for(let y=0;y<H;y++){G[y]=[];for(let x=0;x<W;x++)G[y][x]='sea'}
  const rr=(x0,y0,x1,y1,r,v)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const dx=Math.max(x0+r-x,0,x-(x1-r)),dy=Math.max(y0+r-y,0,y-(y1-r));if(dx*dx+dy*dy<=r*r+1)G[y][x]=v}};
@@ -192,7 +190,7 @@ function build98(G){C2ART.start();const ART558=C2ART.ready('b')&&C2ART.ready('g'
  // ต้นไม้: เกาะเล็ก + สวน + ขอบเกาะหลักบางจุด
  const TR=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const g=G[y][x];if(m[y][x]!==FL)continue;if(g==='land'&&R()<.35)TR.push([x,y]);else if(g==='garden'&&R()<.08&&Math.hypot(x-77,y-31)>3.5)TR.push([x,y]);
   else if(g==='street'&&R()<.05){let edge=false;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]])if(G[y+b][x+a]==='sea')edge=true;if(edge&&!C2.doors.some(d=>Math.abs(d.x/T-x)<2&&Math.abs(d.y/T-y)<2))TR.push([x,y])}}
- for(const [x,y] of TR){if(m[y][x]!==FL)continue;const i=Math.floor(R()*treeSpr.length),s=.85+R()*.35;sprite(q=>q.drawImage(treeSpr[i],x*T+16-36*s,y*T+28-85*s,72*s,90*s),x*T+16-36*s,y*T+28-85*s,72*s,90*s,y*T+28,1);block(x,y,1,1)}
+ /* ริมทะเลเป็นมะพร้าว ในสวนเป็นซากุระกับโอ๊ก */for(const [x,y] of TR){if(m[y][x]!==FL)continue;const i=Math.floor(R()*3),s=(.85+R()*.35)*.9,c=TREEKIT.get(G[y][x]==='garden'?'town':'palm',i);sprite(q=>TREEKIT.put(q,c,x*T+16,y*T+28,s),x*T+16-40*s,y*T+28-94*s,80*s,101*s,y*T+28,1);block(x,y,1,1)}
  // ต้นไม้ในกระถางริมถนน (ความเขียวในเมือง)
  let np=0;for(let tries=0;tries<600&&np<34;tries++){const x=14+Math.floor(R()*56),y=12+Math.floor(R()*40);if(G[y][x]!=='street'||m[y][x]!==FL)continue;if(!(m[y-1]&&m[y-1][x]===WL))continue;if(C2.doors.some(d=>Math.abs(d.x/T-x-.5)<2.2&&Math.abs(d.y/T-y)<2))continue;let door=false;for(const b of BLDS)if(y===b.y+b.h&&Math.abs(x+.5-(b.x+b.w/2))<1.6)door=true;if(door)continue;
   sprite(q=>planter98(q,x*T+16,y*T+26,R()<.7),x*T-12,y*T-44,56,76,y*T+26,1);block(x,y,1,1);np++}

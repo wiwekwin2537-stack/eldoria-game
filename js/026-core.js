@@ -27,12 +27,7 @@ document.getElementById('dbg').onclick=()=>{dbg=!dbg};
 document.getElementById('cp').onclick=async()=>{const L=trees.filter(t=>t.alive).map(t=>({id:t.id,tx:t.tx,ty:t.ty,px:t.px,py:t.py,border:t.border})),m=document.getElementById('msg');
  try{await navigator.clipboard.writeText(JSON.stringify(L));m.textContent='คัดลอกพิกัดต้นไม้ '+L.length+' ต้นแล้ว'}catch(e){m.textContent='คัดลอกไม่ได้ในหน้านี้ — พิมพ์ GAME.trees ในคอนโซลแทน'}};
 window.GAME={trees,map,P,slimes,BAL};
-(()=>{const f=document.getElementById('face').getContext('2d');
- const g=f.createLinearGradient(0,0,0,48);g.addColorStop(0,'#4a7bb8');g.addColorStop(1,'#2b4a73');f.fillStyle=g;f.fillRect(0,0,48,48);
- f.fillStyle='#0d0d12';f.fillRect(5,38,38,10);f.fillStyle='#14141a';f.fillRect(5,44,38,4);
- f.fillStyle='#f1d2b0';f.fillRect(12,14,24,24);
- f.fillStyle='#14141a';f.fillRect(10,10,28,10);f.fillRect(10,10,5,22);f.fillRect(33,10,5,22);f.fillRect(11,3,8,9);f.fillRect(21,1,7,11);f.fillRect(31,4,7,8);
- f.fillRect(18,26,4,6);f.fillRect(27,26,4,6);f.fillStyle='#b5796a';f.fillRect(21,34,7,2)})();
+/* รูปโปรไฟล์มุมจอ: hudFace65 ใน 097 */
 const barEl=document.getElementById('bar');
 
 function selectTool(i){quickUse(i)}

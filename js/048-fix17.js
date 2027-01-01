@@ -1,31 +1,17 @@
 // fix17.js (v4.25) — ออกแบบแมพป่าใหม่ให้เป็นธรรมชาติ: พื้นไล่สีด้วย noise · ป่าทึบเป็นต้นไม้จริง · ลำธาร/บ่อ/ลาวา · ทางเดินดิน · สะพาน
 // หิน ดอกไม้ เห็ด · ลานบอสเป็นวงหินตั้ง · ต้นไม้บังตัวละครแบบโปร่งเมื่อเดินหลังต้น
 // =====================================================================
-function makeDead16(seed){const c=document.createElement('canvas');c.width=80;c.height=100;c._cpu=1;const k=c.getContext('2d',{willReadFrequently:true}),r=i=>hash(seed*5.3+i,seed*2.1+i*.53);
- k.fillStyle='rgba(0,0,0,.3)';k.beginPath();k.ellipse(40,92,20,5,0,0,7);k.fill();
- const br=(x,y,a,len,w,d)=>{if(d>4||len<5)return;const x2=x+Math.cos(a)*len,y2=y+Math.sin(a)*len;k.strokeStyle=d<1?'#1c1210':'#2a1a14';k.lineWidth=w;k.lineCap='round';k.beginPath();k.moveTo(x,y);k.quadraticCurveTo((x+x2)/2+(r(d*7+len)-.5)*8,(y+y2)/2,x2,y2);k.stroke();
-  if(d>1){k.strokeStyle='rgba(255,110,30,.55)';k.lineWidth=Math.max(.6,w*.25);k.beginPath();k.moveTo(x,y);k.lineTo(x2,y2);k.stroke()}
-  const n=d<1?3:2;for(let i=0;i<n;i++)br(x2,y2,a+(r(d*11+i+len)-.5)*1.5-(i?.35:-.35),len*(.62+r(i+d)*.15),w*.62,d+1)};
- const g=k.createLinearGradient(32,0,48,0);g.addColorStop(0,'#140c0a');g.addColorStop(.5,'#3a2620');g.addColorStop(1,'#120a08');k.fillStyle=g;k.beginPath();k.moveTo(31,93);k.quadraticCurveTo(37,80,37,58);k.lineTo(43,58);k.quadraticCurveTo(43,80,49,93);k.closePath();k.fill();
- br(40,60,-Math.PI/2+(r(1)-.5)*.3,26,6,0);
- k.strokeStyle='rgba(255,120,40,.7)';k.lineWidth=1;k.beginPath();k.moveTo(39,90);k.lineTo(41,78);k.lineTo(39,66);k.stroke();
- for(let i=0;i<10;i++){k.fillStyle=r(i+40)>.5?'rgba(255,150,50,.8)':'rgba(255,90,30,.7)';k.fillRect(14+r(i+60)*52,10+r(i+80)*40,2,2)}attachTreeArt(c,seed,24,'fire');return c}
-function dark16(src,col){const c=document.createElement('canvas');c.width=80;c.height=100;c._cpu=1;const k=c.getContext('2d',{willReadFrequently:true});const paint=()=>{k.globalCompositeOperation='source-over';k.clearRect(0,0,80,100);k.drawImage(src,0,0);k.globalCompositeOperation='source-atop';k.fillStyle=col;k.fillRect(0,0,80,100);if(c.treeWatch)for(const fn of c.treeWatch)fn()};paint();watchTreeArt(src,paint);return c}
-function glowTree16(src,col,n,seed){const c=document.createElement('canvas');c.width=80;c.height=100;c._cpu=1;const k=c.getContext('2d',{willReadFrequently:true});const paint=()=>{k.globalCompositeOperation='source-over';k.clearRect(0,0,80,100);k.drawImage(src,0,0);k.globalCompositeOperation='source-atop';
- for(let i=0;i<n;i++){const x=12+hash(seed+i,3)*56,y=10+hash(i,seed+7)*50,g=k.createRadialGradient(x,y,0,x,y,4);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');k.fillStyle=g;k.fillRect(x-4,y-4,8,8)}if(c.treeWatch)for(const fn of c.treeWatch)fn()};paint();watchTreeArt(src,paint);return c}
 const NAT16={
  mist:{g:[[52,92,60],[62,104,66],[44,80,54],[72,112,70]],path:'#7a6a4c',pathD:'#5a4a34',liq:['#3a7a8a','#2a5a6a','#9ad8e0'],shore:'#5a6a4a',forest:.56,rockMix:.08,river:1,ponds:2,lava:0,
-  spr:()=>[makeTree(21,138),makeTree(22,128),makeTree(23,150),makeTree(24,142)],dec:'mist'},
+  spr:'mist',dec:'mist'},
  volcano:{g:[[74,58,52],[86,66,58],[58,44,40],[96,76,64]],path:'#3a2c28',pathD:'#241a18',liq:['#ff8a1a','#c02a08','#ffe27a'],shore:'#1e1210',forest:.6,rockMix:.45,river:1,ponds:2,lava:1,
-  spr:()=>[makeDead16(31),makeDead16(32),makeDead16(33),dark16(makeTree(34,10),'rgba(40,12,6,.5)')],dec:'volcano'},
+  spr:'volcano',dec:'volcano'},
  shadow:{g:[[44,40,58],[52,46,68],[36,32,50],[60,54,78]],path:'#4a4258',pathD:'#2e2840',liq:['#2a1e4a','#140e2a','#b89aff'],shore:'#1c1830',forest:.57,rockMix:.3,river:0,ponds:4,lava:0,
-  spr:()=>[glowTree16(dark16(makeTree(41,252),'rgba(12,8,30,.45)'),'rgba(220,180,255,.9)',14,41),glowTree16(dark16(makeTree(42,238),'rgba(12,8,30,.45)'),'rgba(160,230,255,.9)',10,42),dark16(makeTree(43,262),'rgba(12,8,30,.5)')],dec:'shadow'}};
-const NATSPR16={};const natSpr16=id=>NATSPR16[id]||(NATSPR16[id]=NAT16[id].spr());
+  spr:'shadow',dec:'shadow'}};
 /* v5.111 ต้นไม้ตัดได้ในแมพ: ย่อ+วาดเงาไว้แผ่นเดียวต่อชนิดที่ความละเอียดจอจริง แล้วแปะตรงพิกเซล (เดิมย่อภาพใหญ่+ระบายเงาใหม่ทุกต้นทุกเฟรม) */
 const CUTSH={m:new Map(),z:0,draw(kd,sd,x,y){const s=Z*RES;if(this.z!==s){this.m.clear();this.z=s}const key=kd+(sd===1?1:sd?2:0);let c=this.m.get(key);
- if(!c){c=document.createElement('canvas');c.width=Math.ceil(72*s);c.height=Math.ceil(92*s);const k=c.getContext('2d');k.imageSmoothingQuality='high';k.setTransform(s,0,0,s,36*s,82*s);if(sd===1){k.fillStyle='rgba(0,0,0,.3)';k.beginPath();k.ellipse(0,2,16,5,0,0,7);k.fill()}else if(sd)k.drawImage(glowSpr(sd[1]),-22,-8,44,16);k.drawImage(cutSpr16(kd),-34,-80,68,85);this.m.set(key,c)}
+ if(!c){c=document.createElement('canvas');c.width=Math.ceil(72*s);c.height=Math.ceil(92*s);const k=c.getContext('2d');k.imageSmoothingQuality='high';k.setTransform(s,0,0,s,36*s,82*s);if(sd===1){k.fillStyle='rgba(0,0,0,.3)';k.beginPath();k.ellipse(0,2,16,5,0,0,7);k.fill()}else if(sd)k.drawImage(glowSpr(sd[1]),-22,-8,44,16);k.drawImage(TREEKIT.get(kd),-34,-80,68,85);this.m.set(key,c)}
  const m=ctx.getTransform();if(m.a===s&&m.d===s&&!m.b&&!m.c){ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(c,Math.round(m.e+(x-36)*s),Math.round(m.f+(y-82)*s));ctx.setTransform(m)}else ctx.drawImage(c,x-36,y-82,c.width/s,c.height/s)}};
-const CUTSPR16={};const cutSpr16=kd=>CUTSPR16[kd]||(CUTSPR16[kd]=kd==='treeE'?glowTree16(makeTree(51,112),'rgba(210,255,200,.95)',12,51):kd==='treeF'?glowTree16(makeTree(52,24),'rgba(255,200,80,.95)',14,52):glowTree16(makeTree(53,288),'rgba(230,200,255,.95)',16,53));
 // ---------- v5.68 หุบเขา: ขอบแมพเป็นหน้าผา (K=4) · ป่ากลางแมพเหลือเฉพาะกอใหญ่ · ลบกอเล็กที่ทำให้เดินติด (เจ้าของแจ้ง 2026-10-22: ผู้เล่นเดินติดบ่อย อยากให้ขอบเป็นหุบเขา กว้างไว้ฟาร์มไม้) ----------
 //  ไม่ใช้ R() (ตัวสุ่มของแมพ) → ลำดับสุ่มของแม่น้ำ/ทาง/ต้นไม้ให้ตัดยังเหมือนเดิม · ใช้ทั้ง natGen16 และ natGen42 (fix42)
 function valley68(K,W,H,S,sd){
@@ -148,13 +134,13 @@ function natPaint16(Zm,R,S){const {m,K,Zd}=Zm,id=Zd.id,c=MAPCV.make(ZW*T,ZH*T),k
    k.fillStyle='rgba(0,0,0,.25)';for(let j=0;j<2;j++)if(hz)k.fillRect(px+3+j*16,py+4,1.5,T-8);else k.fillRect(px+4,py+3+j*16,T-8,1.5)}
   k.fillStyle=W1[2];for(const i of comp){const x=i%ZW,y=(i/ZW)|0,px=x*T,py=y*T;if(hz){if(!B.has(i-ZW))k.fillRect(px,py-3,T,4);if(!B.has(i+ZW))k.fillRect(px,py+T-1,T,4)}else{if(!B.has(i-1))k.fillRect(px-3,py,4,T);if(!B.has(i+1))k.fillRect(px+T-1,py,4,T)}}}}
  // 4) ของประดับพื้น
- const fl=Zm.floor;for(let i=0;i<fl.length*1.4;i++){const [x,y]=fl[Math.floor(R()*fl.length)];if(Zm.path.has(y*ZW+x))continue;const px=x*T+rn(3,29),py=y*T+rn(5,29),r=R();
-  if(S.dec==='mist'){if(r<.45){k.strokeStyle=['#5fa05a','#7ab86a','#3f7a40'][i%3];k.lineWidth=1.3;k.lineCap='round';k.beginPath();for(let j=0;j<3;j++){k.moveTo(px,py);k.quadraticCurveTo(px+(j-1)*3,py-5,px+(j-1)*5,py-8)}k.stroke()}
+ const fl=Zm.floor,HV=id==='heaven';for(let i=0;i<fl.length*1.4;i++){const [x,y]=fl[Math.floor(R()*fl.length)];if(Zm.path.has(y*ZW+x))continue;const px=x*T+rn(3,29),py=y*T+rn(5,29),r=R();
+  if(S.dec==='mist'){if(r<.45){k.strokeStyle=(HV?['#b4c4e4','#d8e2f6','#9ab0dc']:['#5fa05a','#7ab86a','#3f7a40'])[i%3];k.lineWidth=1.3;k.lineCap='round';k.beginPath();for(let j=0;j<3;j++){k.moveTo(px,py);k.quadraticCurveTo(px+(j-1)*3,py-5,px+(j-1)*5,py-8)}k.stroke()}
    else if(r<.6){k.fillStyle=['#e8f4ff','#bfe0ff','#fff2b0','#e0c8ff'][i%4];for(let j=0;j<3;j++){k.beginPath();k.arc(px+j*4-4,py+(j%2)*3,1.6,0,7);k.fill()}}
    else if(r<.68){k.fillStyle='#e8e0d0';k.fillRect(px,py-4,2,4);k.fillStyle=['#c84a3a','#d8a050','#e8e0f0'][i%3];k.beginPath();k.ellipse(px+1,py-4,4,2.6,0,Math.PI,0);k.fill()}
-   else if(r<.74){k.fillStyle='#3a6a3a';k.beginPath();k.ellipse(px,py,9,6,0,0,7);k.fill();k.fillStyle='#4f8a4a';k.beginPath();k.ellipse(px-2,py-2,6,4,0,0,7);k.fill()}
+   else if(r<.74)TREEKIT.low(k,HV?'bushW':r<.705?'bushF':'bushG',px,py+3,.8+(i%4)*.09);
    else if(r<.78){k.fillStyle='#7a7a72';k.beginPath();k.ellipse(px,py,3.5,2.4,0,0,7);k.fill()}
-   else if(r<.795){k.fillStyle='#5a3c22';k.save();k.translate(px,py);k.rotate(rn(-.6,.6));k.fillRect(-16,-3,32,6);k.fillStyle='#8a6a44';k.beginPath();k.ellipse(16,0,3,3,0,0,7);k.fill();k.fillStyle='rgba(90,160,80,.7)';k.fillRect(-10,-4,8,2);k.restore()}}
+   else if(r<.795){k.save();k.translate(px,py);k.rotate(rn(-.6,.6));if(!HV)TREEKIT.low(k,'log',0,6,.86);k.restore()}}
   else if(S.dec==='volcano'){if(r<.3){k.strokeStyle='rgba(20,10,8,.55)';k.lineWidth=1.2;k.beginPath();k.moveTo(px,py);k.lineTo(px+rn(-9,9),py+rn(-5,5));k.lineTo(px+rn(-12,12),py+rn(-8,8));k.stroke()}
    else if(r<.4){k.strokeStyle='rgba(255,110,30,.6)';k.lineWidth=1;k.beginPath();k.moveTo(px,py);k.lineTo(px+rn(-7,7),py+rn(2,6));k.stroke()}
    else if(r<.55){k.fillStyle='rgba(30,22,20,.6)';k.beginPath();k.ellipse(px,py,rn(4,9),rn(2,4),0,0,7);k.fill()}
@@ -163,7 +149,7 @@ function natPaint16(Zm,R,S){const {m,K,Zd}=Zm,id=Zd.id,c=MAPCV.make(ZW*T,ZH*T),k
   else{if(r<.18){const g=k.createRadialGradient(px,py-3,0,px,py-3,9);g.addColorStop(0,'rgba(170,140,255,.5)');g.addColorStop(1,'rgba(120,80,255,0)');k.fillStyle=g;k.fillRect(px-9,py-12,18,18);k.fillStyle='#d8d0e8';k.fillRect(px-.8,py-4,1.6,4);k.fillStyle=['#a080ff','#80d8ff','#ff90e0'][i%3];k.beginPath();k.ellipse(px,py-4,3.6,2.4,0,Math.PI,0);k.fill()}
    else if(r<.3){k.fillStyle=['#8a6ad8','#6ab8e8'][i%2];k.beginPath();k.moveTo(px,py-9);k.lineTo(px+3,py);k.lineTo(px-3,py);k.closePath();k.fill();k.fillStyle='rgba(255,255,255,.4)';k.fillRect(px-1,py-6,1,4)}
    else if(r<.5){k.strokeStyle=['#4a4268','#3a3458'][i%2];k.lineWidth=1.2;for(let j=0;j<3;j++){k.beginPath();k.moveTo(px,py);k.quadraticCurveTo(px+(j-1)*3,py-4,px+(j-1)*5,py-7);k.stroke()}}
-   else if(r<.6){k.fillStyle='rgba(10,8,20,.4)';k.beginPath();k.ellipse(px,py,rn(4,8),rn(2,4),0,0,7);k.fill()}}}
+   else if(r<.535)TREEKIT.low(k,'bushV',px,py+3,.8+(i%4)*.09);else if(r<.6){k.fillStyle='rgba(10,8,20,.4)';k.beginPath();k.ellipse(px,py,rn(4,8),rn(2,4),0,0,7);k.fill()}}}
  // 5) ลานบอส: วงหินตั้ง
  {const ax=Zm.arena.x*T+16,ay=Zm.arena.y*T+16;k.fillStyle=id==='volcano'?'rgba(20,10,8,.35)':'rgba(0,0,0,.14)';k.beginPath();k.ellipse(ax,ay,140,100,0,0,7);k.fill();
   k.strokeStyle=id==='volcano'?'rgba(255,100,30,.35)':id==='shadow'?'rgba(180,140,255,.3)':'rgba(220,240,200,.2)';k.lineWidth=2;k.beginPath();k.ellipse(ax,ay,118,84,0,0,7);k.stroke();
@@ -198,23 +184,27 @@ function natPaint16(Zm,R,S){const {m,K,Zd}=Zm,id=Zd.id,c=MAPCV.make(ZW*T,ZH*T),k
    if(!isC(x+1,y)){k.fillStyle='rgba(0,0,0,.18)';k.fillRect(px+T-3,py,3,T)}
    if(!isC(x,y-1)){k.fillStyle='rgba(255,255,255,.18)';k.fillRect(px,py,T,2)}}}
  // 7) ต้นไม้ป่า (เรียงตามแกน y)
- const spr=natSpr16(id),tr=[];for(let y=0;y<ZH;y++)for(let x=0;x<ZW;x++){if(K[y][x]!==1&&!(K[y][x]===4&&y>0&&x>0&&y<ZH-1&&x<ZW-1&&K[y-1][x]===4&&K[y+1][x]===4&&K[y][x-1]===4&&K[y][x+1]===4&&hash(x*4.1+sd,y*3.3)<.3))continue; /* v5.68: ต้นไม้บนสันหุบเขา (ตกแต่ง) */const h=hash(x*1.31+Zm.zi,y*2.17),sc=.88+h*.32;tr.push({x:x*T+16+(hash(x,y*3)-.5)*10,base:y*T+28+(hash(y,x*5)-.5)*6,sc,s:spr[Math.floor(h*spr.length)%spr.length],f:hash(x*3,y)>.5})}
- tr.sort((a,b)=>a.base-b.base);for(const t of tr)natTree16(k,t,undefined,MAPCV.soft(t.s));Zm.trees16=tr;
+ /* ขึ้นเป็นดงพันธุ์เดียวกันแบบธรรมชาติ (คลื่นนุ่ม + สุ่มนิดหน่อย) · ขนาด 5 ระดับ ใช้ภาพย่อซ้ำกันได้ */
+ const spr=TREEKIT.list(S.spr),tr=[];for(let y=0;y<ZH;y++)for(let x=0;x<ZW;x++){if(K[y][x]!==1&&!(K[y][x]===4&&y>0&&x>0&&y<ZH-1&&x<ZW-1&&K[y-1][x]===4&&K[y+1][x]===4&&K[y][x-1]===4&&K[y][x+1]===4&&hash(x*4.1+sd,y*3.3)<.3))continue; /* v5.68: ต้นไม้บนสันหุบเขา (ตกแต่ง) */const h=hash(x*1.31+Zm.zi,y*2.17),u=Math.max(0,Math.min(.999,(vn(x/6+sd*3,y/6+9)*1.7-.35)*.68+hash(x*7.7+Zm.zi,y*1.9)*.32));tr.push({x:x*T+16+(hash(x,y*3)-.5)*10,base:y*T+28+(hash(y,x*5)-.5)*6,sc:.9+Math.min(4,Math.floor(h*5))*.08,s:spr[Math.floor(u*spr.length)],f:hash(x*3,y)>.5})}
+ tr.sort((a,b)=>a.base-b.base);for(const t of tr)TREEKIT.shade(k,t.x,t.base,t.sc);for(const t of tr)natTree16(k,t,1);Zm.trees16=tr;
  // 8) หมอกบาง ๆ
  if(id==='mist'){k.fillStyle='rgba(210,240,230,.05)';for(let i=0;i<50;i++){k.beginPath();k.ellipse(R()*c.width,R()*c.height,70+R()*90,16+R()*20,0,0,7);k.fill()}}
  Zm.cv=c}
-function natTree16(k,t,a,s){k.save();if(a!==undefined)k.globalAlpha=a;k.translate(t.x,t.base);if(t.f)k.scale(-1,1);k.drawImage(s||t.s,-40*t.sc,-94*t.sc,80*t.sc,100*t.sc);k.restore()}
+/* ต้นไม้ป่า 1 ต้น แปะภาพที่ย่อไว้แล้วตรงพิกเซลของแผ่นปลายทาง (แผ่นแมพ = 1 เท่า · จอ = ซูม x ความคม) */
+function natTree16(k,t,cpu){const m=k.getTransform(),c=TREEKIT.at(t.s,t.sc,t.f,m.a,cpu);k.setTransform(1,0,0,1,0,0);k.drawImage(c,Math.round(m.e+(t.x-40*t.sc)*m.a),Math.round(m.f+(t.base-94*t.sc)*m.d));k.setTransform(m)}
+/* แผ่นแมพละเอียด 1 เท่า: จอที่คมกว่านั้นวาดต้นไม้ทับด้วยภาพคมเท่าจอ (ภาพกลางซูมปกติ = พอดีพิกเซลอยู่แล้ว ไม่วาดซ้ำ) */
+function natTrees16(Zm,x0,y0,x1,y1){if(Z*RES<=1.05)return;for(const t of Zm.trees16){if(t.base-116>y1)break;if(t.base<y0-8||t.x+50<x0||t.x-50>x1||t.base-94*t.sc>y1)continue;natTree16(ctx,t)}}
 {const _gz=genZone;genZone=function(zi){const Zd=ZONES[zi];if(Zd&&NAT16[Zd.id]){if(ZCACHE[zi]){ZW=62;ZH=44;return ZCACHE[zi]}return ZCACHE[zi]=natGen16(zi)}return _gz(zi)}}
 for(const id in NAT16)delete ZCACHE[NZI15[id]];
 // ---------- ต้นไม้บังตัวละคร (โปร่งเมื่ออยู่หลังต้น) + หมอกลอย ----------
 {const _dd=drawDmgTxt;drawDmgTxt=function(dt){try{const Zm=D&&D.zone;if(Zm&&Zm.nat16&&Zm.trees16){const ent=[];ent.push([P.x,P.y,1]);for(const mb of D.mobs)ent.push([mb.x,mb.y,0]);
    for(const t of Zm.trees16){if(Math.abs(t.x-P.x)>520||Math.abs(t.base-P.y)>420)continue;const w=30*t.sc,top=t.base-88*t.sc;let pl=false,mo=false;for(const [x,y,isP] of ent){if(y<t.base-4&&y>top+10&&Math.abs(x-t.x)<w){if(isP)pl=true;else mo=true}}
-    if(pl)natTree16(ctx,t,.45);else if(mo)natTree16(ctx,t)}
+    if(pl){const a=ctx.globalAlpha;ctx.globalAlpha=a*.45;natTree16(ctx,t);ctx.globalAlpha=a}else if(mo)natTree16(ctx,t)}
    if(Zm.Zd.id==='mist'){const tt=performance.now()/1000;for(let i=0;i<6;i++)glow(P.x-260+((i*170+tt*12)%560),P.y-160+i*60+Math.sin(tt*.3+i)*20,150,34,'220,245,235',.13)}}}catch(e){}return _dd(dt)}}
 // ---------- ต้นไม้ให้ตัด: ใช้สไปรต์จริง + แสงเรืองบอกว่าตัดได้ ----------
 {const _do=drawOreZ;drawOreZ=function(o){if(!(D&&D.zone&&D.zone.nat16&&OREK[o.kind]&&OREK[o.kind].tree))return _do(o);const sh=o.shake>0?Math.sin(o.shake*60)*2.5*(o.shake/.3):0,x=o.tx*T+16+sh,y=o.ty*T+28,t=performance.now()/1000,c=TREEPAL15[o.kind]||['','','#fff','rgba(255,255,255,.3)'];
   /* v5.111 แสงโคนต้นกับจุดลอยใช้แผ่นแสงสำเร็จ (ในป่ามีหลายสิบต้น เดิมสร้างไล่สีใหม่ทุกต้นทุกเฟรม) */const G=c.g111||(c.g111=/^rgba\((\d+,\d+,\d+),([\d.]+)\)$/.exec(c[3])||[0,'255,255,255','.3']),V=c.v111||(c.v111=[1,3,5].map(i=>parseInt(c[2].padEnd(7,'f').slice(i,i+2),16)).join());
-  if(o.shake>0){ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(o.shake*55)*.05);ctx.drawImage(cutSpr16(o.kind),-34,-80,68,85);ctx.restore()}else CUTSH.draw(o.kind,G,x,y);
+  const kd=GATHER210.rares().indexOf(o)>=0?'gold':o.kind;if(o.shake>0){ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(o.shake*55)*.05);ctx.drawImage(TREEKIT.get(kd),-34,-80,68,85);ctx.restore()}else CUTSH.draw(kd,G,x,y);
   /* จุดแสงบอกว่าตัดได้ โชว์เฉพาะต้นที่เดินไปถึงใกล้ๆ */if(Math.abs(x-P.x)<240&&Math.abs(y-P.y)<170){ctx.globalCompositeOperation='lighter';for(let i=0;i<3;i++){const a=t*1.1+i*2.1+o.tx;glow(x+Math.cos(a)*16,y-46+Math.sin(a*1.3)*12,2.6,2.6,V,.8+.2*Math.sin(t*3+i))}ctx.globalCompositeOperation='source-over'}}}
 
 // =====================================================================

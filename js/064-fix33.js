@@ -39,6 +39,7 @@ function reqFull33(){const now=performance.now();if(now-W33.reqT<2500||!W33.host
   return _nm(d)}}
 function onSx33(d){if(!D||!D.zone||d.sc!==netScene())return;const k=d.k;
  if(k==='mreq'&&W33.mode==='host'){sendFull33(d.from);return}
+ if(k==='gsp'&&W33.mode==='host'){const n=performance.now();if(n-(W33.gspT||0)<4000||!D.zone||D.dg)return;const q=GATHER210.free(+d.x,+d.y);if(!q)return;W33.gspT=n;GATHER210.spawn(!!d.tr,q[0],q[1]);return}/* เพื่อนตัดไม้เจอตัวประหลาด (210) */
  if(k==='md'&&W33.mode==='host'){const m=mobByUid33(d.uid);if(!m||m.dead)return;const dmg=Math.max(0,Math.min(5e7,+d.dmg||0));m.hp-=dmg;if(dmg>0)noteBossFight(m);m.hurt=.2;m.aggro=1;m.tgt33=d.from;if(m.st==='idle')m.st='chase';
    try{dmgTxt(m.x+(Math.random()-.5)*10,m.y-(m.F?26*m.sc:24),(d.cr?'💥':'')+Math.round(dmg),d.cr?'#ffd84a':'#cfe8ff',!!d.cr)}catch(e){}
    if(d.stun>0&&m.F&&!m.boss){m.st='strike';m.stt=Math.min(2,d.stun)}

@@ -230,7 +230,7 @@ if(typeof useSkill==='function'){
   const r=_us201.apply(this,arguments);
   try{
    if(!P.dead&&(((CS.cd&&CS.cd[i])||0)>c0+.01||P.mp<mp0-.01)){
-    const k=SND201[P.cls];if(k==='slash')sfx(i>=2?'slashHeavy':'swing2');else if(k)sfx(P.cls==='mage'?(i===1?'thunder':'fire'):k);
+    const k=SND201[P.cls];/* เสียงออกท่ารวม: ใช้เฉพาะตอนชุดเสียงของอาชีพ (209) ยังโหลดไม่เสร็จ */if(SKSND209.ready());else if(k==='slash')sfx(i>=2?'slashHeavy':'swing2');else if(k)sfx(P.cls==='mage'?(i===1?'thunder':'fire'):k);
     if(k==='magic'||i>=3)VXB.add(SKFX.GLY[P.cls]||'glyph',P.x,P.y,{g:1,on:P,pal:VXB.CLSC[P.cls],l:.55,sx:.42,sy:.2,gr:1.5,k:'hold'});
    }
   }catch(e){}
