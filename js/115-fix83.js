@@ -17,7 +17,7 @@ function swing83(m){ // เงื่อนไขและสูตรเดี�
  const k=window.MEL51&&MEL51[P.cls];if(k)dmg=Math.round(dmg*k);
  m.hp-=dmg;m.hurt=.18;sfx('hit');dmgTxt(m.x+rnd(-6,6),m.y-26*m.sc,(cr?'💥':'')+dmg,cr?'#ffd84a':'#fff',cr);
  for(let i=0;i<5;i++)fx.push({x:m.x,y:m.y-10*m.sc,vx:(Math.random()-.5)*120,vy:-30-Math.random()*60,l:.35,c:'255,255,255'});
- m.my33=(m.my33||0)+dmg;netSend({t:'sx',k:'md',to:W33.host,uid:m.uid,dmg:dmg,cr:cr?1:0,stun:0});
+ m.my33=(m.my33||0)+dmg;W33.dmg(m.uid,dmg,cr?1:0,0);
  if(m.hp<=0)mobKill(m)}
 {const _um=updMob;updMob=function(m,dt){
   if(!m||!m.uid)return _um.apply(this,arguments);

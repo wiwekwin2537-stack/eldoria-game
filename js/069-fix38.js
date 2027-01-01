@@ -113,7 +113,7 @@ tRegForm=function(){const old=(typeof legacyKeys==='function')&&legacyKeys().inc
   else if(Object.keys(ACC.all).some(k=>k.toLowerCase()===id.toLowerCase()))m='ไอดีนี้เคยใช้ในเครื่องนี้ — กด "เข้าสู่ระบบ" แทน';
   if(m){tErr(m);try{sfx('thud')}catch(e){}return}
   REG41={id,pw,mig};try{sfx('ui')}catch(e){}openCC41('reg')};
- setTimeout(()=>gid(R.id?'rPw':'rId').focus(),100)};
+ softFocus(R.id?'rPw':'rId')};
 // ---------- ไอดีเก่าที่ยังไม่เคยสร้างตัวละคร: สร้างก่อนเข้าเกม 1 ครั้ง ----------
 {const _tp=tPlay;tPlay=function(){if(FM_ACCT&&SERVER_BOOT.ready&&!ccDone41()&&!(CC41.el&&!CC41.el.hidden)){titleEl.hidden=false;requestAnimationFrame(titleDraw);openCC41('first',()=>_tp());return}return _tp.apply(this,arguments)}}
 // ถ้าเกมโหลดเซฟจากเซิร์ฟเวอร์ทับหลังเพิ่งสร้างตัวละคร → ใส่รูปลักษณ์/ชื่อที่เลือกกลับคืน

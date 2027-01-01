@@ -4,11 +4,11 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const { WebSocketServer } = require('ws');
 const PORT = process.env.PORT || 8787;
-const MAX_PLAYERS = +process.env.MAX_PLAYERS || 1000, MAX_PER_IP = +process.env.MAX_PER_IP || 4;
+const MAX_PLAYERS = +process.env.MAX_PLAYERS || 1000, MAX_PER_IP = +process.env.MAX_PER_IP || 12; /* v5.119 เดิม 4: เพื่อนอยู่บ้านเดียวกันหรือเน็ตมือถือค่ายเดียวกันเกิน 4 เครื่องเข้าไม่ได้ */
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
-const MSG_PER_SEC = 90, TICK_MS = 100, HIST_MAX = 40;
+const MSG_PER_SEC = 240, MSG_FLOOD = 1500, TICK_MS = 100, HIST_MAX = 40;
 const BAD = ['ควย','เหี้ย','สัส','เย็ด','fuck','shit','bitch','cunt','nigger'];
-const ipCount = new Map(), banned = new Map(), players = new Map(), history = [];
+const ipCount = new Map(), banned = new Map(), floods = new Map(), players = new Map(), history = [];
 let nextId = 1;
 // ไฟล์เว็บ (ถ้ามี) — เสิร์ฟเกมจากเซิร์ฟเวอร์เดียวกันได้
 const STATIC = { '/assets/town/shops.png': ['assets/town/shops.png','image/png'], '/assets/town/landmarks.png': ['assets/town/landmarks.png','image/png'], '/': ['index.html','text/html; charset=utf-8'], '/index.html': ['index.html','text/html; charset=utf-8'], '/manifest.webmanifest': ['manifest.webmanifest','application/manifest+json'],
@@ -85,8 +85,10 @@ wss.on('connection', (ws, req) => {
   players.set(id, p); send(p, { t: 'welcome', id, n: players.size });
   ws.on('pong', () => { p.alive = true; });
   ws.on('message', raw => {
-    const now = Date.now(); if (now - p.rateT > 1000) { p.rateT = now; p.rate = 0; }
-    if (++p.rate > MSG_PER_SEC) { if (++p.strikes >= 3) { banned.set(ip, now + 10 * 60 * 1000); ws.close(1008, 'flood'); } else ws.close(1008, 'rate limit'); return; }
+    /* v5.119 ส่งถี่เกิน: ทิ้งเฉพาะส่วนเกิน ไม่ตัดสาย (เดิมเกิน 90 ครั้ง/วิ ตัดสายแล้วกันทั้งไอพี 10 นาที คนใส่สกิลหมู่ตอนมอนเยอะโดนทั้งบ้าน)
+       ตัดสายเฉพาะถล่มจริง (เกิน 1,500 ในวิเดียว หรือล้นติดกัน 5 วิ) · โดนตัดครบ 3 ครั้งใน 10 นาทีถึงกันไอพี */
+    if (p.cut) return; const now = Date.now(); if (now - p.rateT > 1000) { p.over = p.rate > MSG_PER_SEC ? (p.over | 0) + 1 : 0; p.rateT = now; p.rate = 0; }
+    if (++p.rate > MSG_PER_SEC) { if (p.rate > MSG_FLOOD || p.over >= 5) { p.cut = 1; const f = floods.get(ip), n = f && f.t > now ? f.n + 1 : 1; floods.set(ip, { n, t: now + 600000 }); if (n >= 3) banned.set(ip, now + 600000); ws.close(1008, 'flood'); } return; }
     let d; try { d = JSON.parse(raw); } catch (e) { return; } if (!d || typeof d !== 'object') return;
     if (d.t === 'hi') {
       const old = p.name; p.name = filt(clean(d.name, 14)) || 'ผู้กล้า';
