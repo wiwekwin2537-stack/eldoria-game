@@ -27,7 +27,7 @@ jobs:
           pip install -q torchcodec==0.10.0 transformers==5.3.0 voxcpm soundfile
           python -c "import torch; print(torch.__version__, torch.get_num_threads())"
       - name: Make clips
-        run: LIMIT=840 python lab/run.py ${{ matrix.shard }} 19
+        run: LIMIT=1260 python lab/run.py ${{ matrix.shard }} 19
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -35,37 +35,8 @@ jobs:
           path: out/
           if-no-files-found: ignore
           retention-days: 1
-  conf:
-    runs-on: ubuntu-latest
-    timeout-minutes: 300
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [0]
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          path: labco
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.10'
-      - name: Install
-        run: |
-          git clone -q https://github.com/netease-youdao/Confucius4-TTS conf && cd conf && git checkout -q 0267ef80fa29366dfa5a18edd93f0771e145f8ed
-          pip install -q torch==2.7.0 torchaudio==2.7.0 --index-url https://download.pytorch.org/whl/cpu
-          grep -v "^torch\|lightning\|tensorboard\|datasets\|protobuf\|^#" requirements.txt > /tmp/r.txt
-          pip install -q -r /tmp/r.txt protobuf
-      - name: Make clips
-        run: cd conf && LAB=$GITHUB_WORKSPACE/labco python $GITHUB_WORKSPACE/labco/lab/conf.py ${{ matrix.shard }} 1
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: clips-conf-${{ matrix.shard }}
-          path: labco/out/
-          if-no-files-found: ignore
-          retention-days: 1
   collect:
-    needs: [make, conf]
+    needs: [make]
     if: always()
     runs-on: ubuntu-latest
     steps:

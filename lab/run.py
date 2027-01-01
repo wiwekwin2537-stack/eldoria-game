@@ -25,12 +25,14 @@ for i, m in enumerate(models):
     k = left if i == len(models) - 1 else max(1, min(left - (len(models) - 1 - i), round(n * work[m] / sum(work.values()))))
     seats[m] = range(n - left, n - left + k); left -= k
 load = [0] * n
-mine = []
+own, others = [], []
 for g in sorted(groups, key=lambda g: (-size(g), g)):
     k = min(seats[groups[g][0]['model']], key=lambda k: load[k]); load[k] += size(g)
-    if k == s:
-        mine += groups[g]
-mine.sort(key=lambda j: (j['model'], j.get('group') or j['id'], j.get('order', 0)))
+    (own if k == s else others).append(g)
+model = next(m for m in models if s in seats[m])
+own.sort(key=lambda g: (groups[g][0].get('take', 0), g))
+others = [g for g in others if groups[g][0]['model'] == model]; random.Random(s).shuffle(others)  # fast machines help the slow ones
+mine = [j for g in own + others for j in sorted(groups[g], key=lambda j: j.get('order', 0))]
 os.makedirs('out', exist_ok=True)
 log = open(f'out/log-{s}.jsonl', 'w', encoding='utf-8')
 cur, tts = None, None
