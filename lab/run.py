@@ -34,7 +34,10 @@ mine.sort(key=lambda j: (j['model'], j.get('group') or j['id'], j.get('order', 0
 os.makedirs('out', exist_ok=True)
 log = open(f'out/log-{s}.jsonl', 'w', encoding='utf-8')
 cur, tts = None, None
+T0, LIMIT = time.time(), float(os.environ.get('LIMIT', 1e9))  # slow machines stop early, other takes cover the line
 for j in mine:
+    if time.time() - T0 > LIMIT:
+        print('time is up', flush=True); break
     f = f"out/{j['id']}.flac"
     if os.path.exists(f):
         continue
