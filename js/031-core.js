@@ -2744,11 +2744,14 @@ const NETKEYS=['x','y','dir','mv','t','at','cmb','tool','draw','armor','tier','f
 function drawOther(o){const sv={};for(const k of NETKEYS)sv[k]=P[k];const kc=keys.ctrl;keys.ctrl=0;
  try{window.__IN_OTHER8=true;const ar={};for(const s in o.armor)if(o.armor[s]&&ITEMS[o.armor[s]])ar[s]=o.armor[s];
   Object.assign(P,{x:o.x,y:o.y,dir:o.dir||'d',mv:!!o.mv,t:o.t||0,at:o.at>=0&&o.at<1?o.at:-1,cmb:o.cmb|0,tool:['sword','axe','pick','rod'].includes(o.tool)?o.tool:'sword',draw:!!o.draw,armor:ar,tier:Object.assign({},sv.tier,o.tier),fa:o.run?100:0,run:!!o.run,lv:o.lv|0,name:o.name,dead:false,dash:0,bub:o.bub&&o.bub.until>performance.now()?o.bub:null,jump:null,pk:0,recall:0,stun:0});
-  ctx.save();if(o.dead){ctx.globalAlpha=.45}HERO_PIPE.body();ctx.restore();const up=window.RIDE&&o.fx&&o.fx.mo&&!o.dead?RIDE.up(o.fx.m):0;if(up){ctx.save();ctx.translate(0,-up)}nameTag();if(up)ctx.restore();
+  const pt=window.OPART7;if(pt!=='tag'){ctx.save();if(o.dead){ctx.globalAlpha=.45}HERO_PIPE.body();ctx.restore()}if(pt!=='body'){const up=o.fx&&o.fx.mo&&!o.dead?RIDE.up(o.fx.m):0;RIDE.at(0,-up,nameTag)}
  }catch(e){}finally{window.__IN_OTHER8=false;for(const k of NETKEYS)P[k]=sv[k];keys.ctrl=kc}}
+/* คนที่มีออร่าวาดเป็นชั้น: ออร่าหลัง > ตัว (แผ่นภาพ) > ออร่าหน้า > ป้ายชื่อ · OPART7 บอก drawOther ว่ารอบนี้เอาแค่ตัว ('body') หรือแค่ป้าย ('tag') */
+const otherPart7=(o,pt)=>{const s=window.OPART7;window.OPART7=pt;try{drawOther(o)}finally{window.OPART7=s}};
 /* v5.111 คนอื่นบนจอ: อยู่นอกจอไม่วาด · ยืน/เดินใช้แผ่นภาพของคนนั้น (เดิมวาดทุกคนในแผนที่ใหม่ทุกเฟรม คนเยอะแล้วหน่วง) · ตอนตี พูด ล้ม ตั้งแผง วาดสด */
-function showOther(o){const vx=CAMS.x,vy=CAMS.y;if(o.x<vx-100||o.x>vx+VW/Z+100||o.y<vy-40||o.y>vy+VH/Z+150)return;AWK211.orb(true,o);
- if(o.at>=0&&o.at<1||o.dead||o.stl||o.bub&&o.bub.until>performance.now()||!SPR.draw(o,'',(o.dir||'d')+(o.mv?o.run?'r':'m':'s')+(o.tool||'')+(o.draw?1:0),Math.round(o.x),Math.round(o.y),-84,-150,168,176,()=>drawOther(o),NET.others.size>8?(o.mv?10:3):(o.mv?15:5)))drawOther(o);AWK211.orb(false,o)}
+function showOther(o){const vx=CAMS.x,vy=CAMS.y;if(o.x<vx-100||o.x>vx+VW/Z+100||o.y<vy-40||o.y>vy+VH/Z+150)return;const A=AURAART.of(o),pt=A?'body':'';if(A)AURAART.other(false,o,A);AWK211.orb(true,o);
+ if(o.at>=0&&o.at<1||o.dead||o.stl||o.bub&&o.bub.until>performance.now()||!SPR.draw(o,'',(o.dir||'d')+(o.mv?o.run?'r':'m':'s')+(o.tool||'')+(o.draw?1:0)+pt,Math.round(o.x),Math.round(o.y),-84,-150,168,176,()=>otherPart7(o,pt),NET.others.size>8?(o.mv?10:3):(o.mv?15:5)))otherPart7(o,pt);AWK211.orb(false,o);
+ if(A){AURAART.other(true,o,A);if(!SPR.draw(o,'tag','t',Math.round(o.x),Math.round(o.y),-100,-170,200,110,()=>otherPart7(o,'tag'),3))otherPart7(o,'tag')}}
 window.showOther=showOther;
 HERO_PIPE.add('core_net_others',{when:()=>NET.others.size>0&&!(D&&D.city2),wrap(next){const L=[...NET.others.values()];
   for(const o of L)if(o.y<P.y)showOther(o);next();for(const o of L)if(o.y>=P.y)showOther(o)}});
@@ -3027,29 +3030,19 @@ function drawRFX(){if(!RFX.length)return;ctx.save();ctx.globalCompositeOperation
  ctx.restore()}
 
 // ---------- ออร่าอาวุธ/ชุดตามระดับตีบวก + รูน ----------
+/* ระดับออร่าอาวุธ: D = ธาตุ (รูนมาก่อน ไม่มีรูนใช้สีของเซ็ต) */
 function wAura(){const id=P.armor.sword;if(!id)return null;const L=ENH[id]||0,r=runeOf(RUNES[id]);if(L<3&&!r)return null;
- const R=r?RUNE_EL[r.el]:null;return{L,r,rgb:R?R.rgb:(L>=15?'255,110,230':L>=10?'255,230,140':'255,215,90'),rgb2:R?R.rgb2:(L>=15?'255,220,255':'255,255,230'),el:r?r.el:null}}
+ const R=r?RUNE_EL[r.el]:null,D=AURAART.theme(r?r.el:null,ITEMS[id]?ITEMS[id].tier|0:0);return{L,r,D,rgb:R?R.rgb:D.g,rgb2:R?R.rgb2:'255,255,240',el:r?r.el:null}}
 function auraEmit(ax,ay,bx,by,W,dt,k){const rate=(W.r?5+W.r.g*3:0)+Math.max(0,W.L-3)*2.2;let n=rate*dt*k;while(n>0){if(Math.random()<n){const q=Math.random(),x=ax+(bx-ax)*q,y=ay+(by-ay)*q;
   const el=W.el;if(el==='fire')rfxP(x,y,(Math.random()-.5)*16,-30-Math.random()*40,.6,Math.random()<.5?W.rgb:W.rgb2,2.2,'ember');
   else if(el==='ice')rfxP(x,y,0,10+Math.random()*16,.9,W.rgb2,1.6,'snow',{s:Math.random()*6});
   else if(el==='venom')rfxP(x,y,(Math.random()-.5)*8,-14-Math.random()*16,.9,W.rgb,1.8+Math.random()*1.5,'bubble');
   else if(el==='blood')rfxP(x,y,0,20,.6,W.rgb,1.8,'drip');
   else rfxP(x,y,(Math.random()-.5)*40,(Math.random()-.5)*40,.3,W.rgb2,1.6,'spark')}n-=1}}
-{const _ts=toolSpr;toolSpr=function(hx,hy,ang){_ts(hx,hy,ang);if(P.tool!=='sword'||!P.draw)return;const W=wAura();if(!W)return;
-  const kd=wKind(),d=kd==='staff'?29.5:kd==='bow'?13:30,tx=hx+Math.sin(ang)*d,ty=hy-Math.cos(ang)*d,bx=hx+Math.sin(ang)*8,by=hy-Math.cos(ang)*8,t=performance.now()/1000;
-  ctx.save();ctx.globalCompositeOperation='lighter';const pul=.75+.25*Math.sin(t*(4+W.L*.3)),a=Math.min(.75,(.16+W.L*.035+(W.r?.12+.06*W.r.g:0))*pul);
-  ctx.lineCap='round';ctx.strokeStyle='rgba('+W.rgb+','+a*.45+')';ctx.lineWidth=7+W.L*.5;ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(tx,ty);ctx.stroke();
-  ctx.strokeStyle='rgba('+W.rgb2+','+a*.7+')';ctx.lineWidth=2.5;ctx.stroke();
-  if(W.L>=7||W.r){const gr=8+W.L*.6;glow(tx,ty,gr,gr,W.rgb2,a)}
-  if(W.L>=10){for(let i=0;i<(W.L>=15?4:2);i++){const q=t*3+i*Math.PI*2/(W.L>=15?4:2),ox=Math.cos(q)*9,oy=Math.sin(q)*4,mx=(bx+tx)/2+ox,my=(by+ty)/2+oy-Math.sin(q)*6;glow(mx,my,5,5,'255,255,255',.95)}}
-  ctx.restore();auraEmit(bx,by,tx,ty,W,DT,1)}}
+/* ไฟบนอาวุธที่ถืออยู่: fire151 (178-fix151) ที่เดียว */
 function armorAura(){let L=0,c=[];for(const s of ['helm','chest','pants','arm']){const id=P.armor[s];if(!id)continue;L+=ENH[id]||0;const r=runeOf(RUNES[id]);if(r)c.push(RUNE_EL[r.el].rgb)}return{L,c}}
-HERO_PIPE.add('core_aura_rfx',{before(){if(!P.dead){const t=performance.now()/1000,W=wAura(),A=armorAura();
-   if(W&&W.L>=15||A.L>=40){const rgb=W&&W.L>=15?W.rgb:'255,230,140';ctx.save();ctx.globalCompositeOperation='lighter';ctx.translate(P.x,P.y);ctx.scale(1,.42);
-    for(let i=0;i<2;i++){ctx.rotate(i?-t*.9:t*.6);ctx.strokeStyle='rgba('+rgb+','+(.35+.15*Math.sin(t*3+i))+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,26+i*8,0,7);ctx.stroke();
-     for(let j=0;j<6;j++){const a=j*1.047;ctx.beginPath();ctx.moveTo(Math.cos(a)*(22+i*8),Math.sin(a)*(22+i*8));ctx.lineTo(Math.cos(a+.5)*(30+i*8),Math.sin(a+.5)*(30+i*8));ctx.stroke()}}
-    ctx.restore()}
-   if(A.L>=12||A.c.length){const rate=A.L/8+A.c.length*3;if(Math.random()<rate*DT){const rgb=A.c.length?pick(A.c):'255,230,150',a=Math.random()*6.283;rfxP(P.x+Math.cos(a)*12,P.y-4-Math.random()*30,0,-24-Math.random()*20,.9,rgb,1.6,'dot')}}}},after(){drawRFX()}});
+/* ประกายสีรูนบนชุด (ไฟ ปีก วงรัศมีของชุดอยู่ที่ AURAART) */
+HERO_PIPE.add('core_aura_rfx',{before(){if(P.dead)return;const A=armorAura();if(A.c.length&&Math.random()<A.c.length*3*DT){const a=Math.random()*6.283;rfxP(P.x+Math.cos(a)*12,P.y-4-Math.random()*30,0,-24-Math.random()*20,.9,pick(A.c),1.6,'dot')}},after(){drawRFX()}});
 
 // =====================================================================
 // D) ต้นไม้พาสซีฟ (แบบ POE)
@@ -3490,7 +3483,7 @@ function accLogout(){const leave=()=>{try{sessionStorage.removeItem('fm_acct')}c
 
 // ---------------- 2) หน้าเริ่มเกม ----------------
 const titleEl=document.createElement('div');titleEl.id='title';document.body.appendChild(titleEl);
-titleEl.innerHTML='<canvas class="bg"></canvas><div class="tw"><div class="logo"><svg viewBox="0 0 96 96" aria-hidden="true"><defs><radialGradient id="tg0" cx="50%" cy="42%" r="58%"><stop offset="0%" stop-color="#1b2d56"/><stop offset="100%" stop-color="#070a18"/></radialGradient><linearGradient id="tg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff4b8"/><stop offset="50%" stop-color="#e8b83a"/><stop offset="100%" stop-color="#8c5412"/></linearGradient><linearGradient id="tg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c6f4ff"/><stop offset="45%" stop-color="#3ca4ff"/><stop offset="100%" stop-color="#10368c"/></linearGradient></defs><rect width="96" height="96" rx="22" fill="url(#tg0)" stroke="url(#tg1)" stroke-width="3"/><path d="M16 54 L26 26 L38 40 L48 18 L58 40 L70 26 L80 54 L68 74 L48 80 L28 74 Z" fill="none" stroke="url(#tg1)" stroke-width="4" stroke-linejoin="round"/><polygon points="48,22 64,48 48,76 32,48" fill="url(#tg2)" stroke="#fff6d0" stroke-width="2"/><polygon points="48,26 57,48 48,68 48,26" fill="rgba(255,255,255,.32)"/></svg><h1>ตำนานเอลโดเรีย</h1><p>ELDORIA CHRONICLES</p></div><div class="panel" id="tpan"></div></div><div class="ver">v5.122</div>';
+titleEl.innerHTML='<canvas class="bg"></canvas><div class="tw"><div class="logo"><svg viewBox="0 0 96 96" aria-hidden="true"><defs><radialGradient id="tg0" cx="50%" cy="42%" r="58%"><stop offset="0%" stop-color="#1b2d56"/><stop offset="100%" stop-color="#070a18"/></radialGradient><linearGradient id="tg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff4b8"/><stop offset="50%" stop-color="#e8b83a"/><stop offset="100%" stop-color="#8c5412"/></linearGradient><linearGradient id="tg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c6f4ff"/><stop offset="45%" stop-color="#3ca4ff"/><stop offset="100%" stop-color="#10368c"/></linearGradient></defs><rect width="96" height="96" rx="22" fill="url(#tg0)" stroke="url(#tg1)" stroke-width="3"/><path d="M16 54 L26 26 L38 40 L48 18 L58 40 L70 26 L80 54 L68 74 L48 80 L28 74 Z" fill="none" stroke="url(#tg1)" stroke-width="4" stroke-linejoin="round"/><polygon points="48,22 64,48 48,76 32,48" fill="url(#tg2)" stroke="#fff6d0" stroke-width="2"/><polygon points="48,26 57,48 48,68 48,26" fill="rgba(255,255,255,.32)"/></svg><h1>ตำนานเอลโดเรีย</h1><p>ELDORIA CHRONICLES</p></div><div class="panel" id="tpan"></div></div><div class="ver">v5.123</div>';
 const tCv=titleEl.querySelector('canvas'),tK=tCv.getContext('2d');
 const TST=Array.from({length:110},()=>({x:Math.random(),y:Math.random()*.65,s:Math.random()*1.6+.3,p:Math.random()*6})),TMOTE=Array.from({length:40},()=>({x:Math.random(),y:Math.random(),v:.02+Math.random()*.05,s:Math.random()*2+1,p:Math.random()*6}));
 function titleDraw(now){if(titleEl.hidden)return;requestAnimationFrame(titleDraw);const W=tCv.width=tCv.clientWidth,H=tCv.height=tCv.clientHeight,t=now/1000,k=tK;
@@ -3870,23 +3863,6 @@ if(SET.gq==='auto'&&(GQC.lvl==='low'||GQC.lvl==='med'))applyGQ(GQC.lvl,true);
 // มอนในเหมืองที่อยู่ไกลและยังไม่เห็นเรา = หยุดคิด
 {const _um=updMob;updMob=function(m,dt){if(D&&D.zone&&!D.dg&&!m.boss&&!m.aggro&&Math.abs(m.x-P.x)+Math.abs(m.y-P.y)>900)return;return _um(m,dt)}}
 
-// ---------- 2) ออร่าชุดเกราะตามระดับตีบวก ----------
-const ARMC=['200,200,210','220,228,240','255,150,80','230,240,255','255,214,74','110,200,255'];
-function armorFx(){let L=0,top=0,n=0;for(const s of ['helm','chest','pants','arm']){const id=P.armor[s];if(!id)continue;L+=ENH[id]||0;n++;top=Math.max(top,ITEMS[id].tier)}
- const c=setCount(),full=Object.keys(c).find(t=>c[t]>=4);return{L,top,n,rgb:full!=null?ARMC[full]:ARMC[top],full:full!=null}}
-function drawArmorAura(back){const A=armorFx();if(A.n===0||(A.L<6&&!A.full))return;const t=performance.now()/1000,x=P.x,y=P.y,lv=A.L,rgb=A.rgb;ctx.save();ctx.globalCompositeOperation='lighter';
- if(back){// แสงหลังตัว + ปีกแสงเมื่อระดับรวมสูง
-  const r=20+Math.min(26,lv*.5),g=ctx.createRadialGradient(x,y-22,2,x,y-22,r);g.addColorStop(0,'rgba('+rgb+','+(.18+Math.min(.25,lv*.005))+')');g.addColorStop(1,'rgba('+rgb+',0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-22-r,r*2,r*2);
-  if(lv>=36){const f=Math.sin(t*3)*.15,a=Math.min(.55,(lv-30)*.02);for(const s of [-1,1]){ctx.save();ctx.translate(x+s*4,y-28);ctx.scale(s,1);ctx.rotate(-.25+f);
-    const wg=ctx.createLinearGradient(0,0,34,0);wg.addColorStop(0,'rgba(255,255,255,'+a+')');wg.addColorStop(1,'rgba('+rgb+',0)');ctx.fillStyle=wg;ctx.beginPath();ctx.moveTo(0,0);
-    ctx.quadraticCurveTo(14,-22,36,-18);ctx.quadraticCurveTo(26,-10,32,-4);ctx.quadraticCurveTo(22,-2,28,6);ctx.quadraticCurveTo(14,4,0,6);ctx.closePath();ctx.fill();ctx.restore()}}
-  if(lv>=52){ctx.strokeStyle='rgba(255,240,180,'+(.5+.3*Math.sin(t*4))+')';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,y-50,9,3,0,0,7);ctx.stroke()}}
- else{// ประกายลอยขึ้น + วงแหวนชุดครบ
-  if(Math.random()<lv*.012*DT*60)rfxP(x+(Math.random()-.5)*20,y-6-Math.random()*36,(Math.random()-.5)*8,-26-Math.random()*26,.8,Math.random()<.6?rgb:'255,255,255',1.4+Math.random(),'spark');
-  if(lv>=20&&Math.random()<.05)rfxP(x+(Math.random()-.5)*14,y-30,0,0,.5,rgb,14+Math.random()*6,'ring');
-  if(A.full){ctx.strokeStyle='rgba('+rgb+','+(.25+.15*Math.sin(t*2.5))+')';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(x,y,16+Math.sin(t*2)*2,5,0,0,7);ctx.stroke()}}
- ctx.restore()}
-{const _hb=heroBody;heroBody=function(){const me=!window._drawingOther;if(me)drawArmorAura(true);_hb();if(me)drawArmorAura(false)}}
 {const _do=drawOther;drawOther=function(o){window._drawingOther=1;try{_do(o)}finally{window._drawingOther=0}}}
 
 // ---------- 3) เสียงชักดาบ / เก็บดาบ (สังเคราะห์เสียงเหล็กเสียดสี) ----------
@@ -4470,14 +4446,17 @@ function seatLegs(x,hipY,f,side,EC,stir){const LG=EC.BLK||'#262631',H=HEROART,IR
  ctx.restore()}
 /* v5.117 ท่าขี่และท่านั่ง: ที่เดียวทั้งเราและเพื่อนบนจอ ตัวคนถูกตัดที่สะโพกแล้วต่อขานั่ง · ป้ายชื่อขึ้นตามตัว ไม่ถูกตัดขอบ */
 const RIDE={fly:k=>!!(MOUNTS[k]&&MOUNTS[k].fly),seat:k=>MOUNTART.seat(k)*MSC,lift(){return MOUNT.on&&HOME.mount&&!P.dead?this.up(HOME.mount):0},up(k){return MOUNTS[k]?this.seat(k)-14+(this.fly(k)?15:0):0},
- half(dx,dy,bd,tag){ctx.save();ctx.translate(dx,dy);ctx.save();ctx.beginPath();ctx.rect(P.x-90,P.y-150,180,138);ctx.clip();try{bd()}finally{ctx.restore()}if(tag)tag();ctx.restore()},
+ on:0,half(dx,dy,bd){ctx.save();ctx.translate(dx,dy);ctx.beginPath();ctx.rect(P.x-90,P.y-150,180,138);ctx.clip();this.on=1;try{bd()}finally{this.on=0;ctx.restore()}},
+ /* ออร่าและป้ายชื่อของคนที่ขี่/นั่ง: ตามตำแหน่งตัว แต่อยู่นอกกรอบตัดสะโพก (เดิมไฟกับปีกขาดเป็นเส้นตรงที่เอว) · ออร่าชั้นหลังอยู่หลังสัตว์ขี่ */
+ at(dx,dy,f){ctx.save();ctx.translate(dx,dy);try{f()}finally{ctx.restore()}},
  mount(k,f,A,jy,bd,tag){const t=performance.now()/1000,g=t*(A?9.5:0)+(MOUNT.g0||0),ud=P.dir==='u'||P.dir==='d',air=this.fly(k),X=P.x,Y=P.y+2,hip=Y-this.seat(k)-Math.abs(Math.sin(g*2))*1.2*A*MSC+jy,sd=P.dir,sm=P.mv,EC=EQCOL();
-  ctx.save();try{if(air){ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(X,P.y+3,22,6,0,0,7);ctx.fill();ctx.translate(0,-15+Math.sin(t*3)*2)}
+  const dx=ud?0:f*2,dy=hip-(P.y-12);ctx.save();try{if(air){ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(X,P.y+3,22,6,0,0,7);ctx.fill();ctx.translate(0,-15+Math.sin(t*3)*2)}
+   this.at(dx,dy,()=>AURAART.self(false,1));
    if(ud)drawSteedUD7(k,X,Y,sd,A,0,air);else{drawSteed(k,X,Y,f,A,air);P.dir=f<0?'l':'r'}P.mv=false;
-   this.half(ud?0:f*2,hip-(P.y-12),bd,tag);seatLegs(ud?X:X+f*2,hip,f,!ud,EC,true);if(ud)drawSteedUD7(k,X,Y,sd,A,1,air)}finally{P.dir=sd;P.mv=sm;ctx.restore()}},
+   this.half(dx,dy,bd);seatLegs(ud?X:X+f*2,hip,f,!ud,EC,true);if(ud)drawSteedUD7(k,X,Y,sd,A,1,air);this.at(dx,dy,()=>{AURAART.self(true,1);if(tag)tag()})}finally{P.dir=sd;P.mv=sm;ctx.restore()}},
  draw(){const now=performance.now(),dt=Math.min(.05,(now-mLastT)/1000),bd=()=>HERO_PIPE.body();mLastT=now;let jy=0;if(MOUNT.jt>0){MOUNT.jt-=dt;jy=-Math.sin(Math.max(0,Math.min(1,1-MOUNT.jt/.35))*Math.PI)*18}if(P.dead)return false;
   if(MOUNT.on&&HOME.mount){const k=HOME.mount,f=P.dir==='l'?-1:P.dir==='r'?1:(MOUNT.f||1),A=P.mv?1:0;MOUNT.f=f;this.mount(k,f,A,jy,bd,nameTag);mountParticles(k,P.x,P.y+2-(this.fly(k)?15:0),f,A,dt);return true}
-  if(P.sit){const sd=P.dir==='l'||P.dir==='r',EC=EQCOL();this.half(0,3,bd,nameTag);seatLegs(P.x,P.y-9,P.dir==='l'?-1:1,sd,EC,false);return true}
+  if(P.sit){const sd=P.dir==='l'||P.dir==='r',EC=EQCOL();this.at(0,3,()=>AURAART.self(false,2));this.half(0,3,bd);seatLegs(P.x,P.y-9,P.dir==='l'?-1:1,sd,EC,false);this.at(0,3,()=>{AURAART.self(true,2);nameTag()});return true}
   return false}};
 window.RIDE=RIDE;
 {const _sm=spdMul;spdMul=function(){const b=_sm();if(!MOUNT.on||!HOME.mount)return b;const old=HOME.mount==='wolf'?1.9:1.6,nw=(MOUNTS[HOME.mount]||MOUNTS.horse).spd;return b/old*nw}}
@@ -5165,7 +5144,8 @@ setTimeout(()=>{try{const s=gid('netst');if(s&&s.parentNode&&!gid('nethint')){co
 `;document.head.appendChild(st)}
 {const shopE=gid('shop'),bagE=gid('bag'),w=gid('wrap');setInterval(()=>{const open=(shopE&&!shopE.hidden)||(bagE&&!bagE.hidden);uiCls(w,'panel6',!!open)},120)}
 /* ธนูและปืนซุ่มยิงในมือ จับที่ (x,y) หันไปทาง aim · ปืนหันซ้ายกลับด้านตามลำกล้อง ด้ามจึงอยู่ล่างเสมอ (v5.98) */
-function drawBow6(x,y,aim,tier,pull,arrow,sc,pal){const gun=holdsRifle(),s=sc||1;ctx.save();ctx.translate(x,y);ctx.rotate(aim);ctx.scale(s,gun&&Math.cos(aim)<-1e-3?-s:s);if(gun)HEROART.rifle(tier,pal);else HEROART.bow(HEROART.kindOf(equippedWeapon())==='cw_archer'?'cw_archer':'bow',tier,pull||0,arrow,pal);ctx.restore()}
+let BOWAT6=null;/* ท่าคันธนู/ปืนที่เพิ่งวาด ให้ไฟอาวุธเกาะถูกที่ */
+function drawBow6(x,y,aim,tier,pull,arrow,sc,pal){const gun=holdsRifle(),s=sc||1;BOWAT6={x,y,aim,sc:s};ctx.save();ctx.translate(x,y);ctx.rotate(aim);ctx.scale(s,gun&&Math.cos(aim)<-1e-3?-s:s);if(gun)HEROART.rifle(tier,pal);else HEROART.bow(HEROART.kindOf(equippedWeapon())==='cw_archer'?'cw_archer':'bow',tier,pull||0,arrow,pal);ctx.restore()}
 const AIM={r:0,l:Math.PI,d:Math.PI/2,u:-Math.PI/2};
 {const _ts=toolSpr;toolSpr=function(hx,hy,ang){if(!(P.tool==='sword'&&isRng()&&wKind()==='bow'))return _ts(hx,hy,ang);const tier=weaponTier(),at=P.at>=0&&P.at<.5,pull=at?Math.min(1,P.at/.3)*(P.at<.36?1:0):0;
   if(at){const sd=P.dir==='l'?-1:P.dir==='r'?1:0;hx+=sd*7;if(P.dir==='u')hy-=6}const aim=at?AIM[P.dir]:(P.dir==='d'?Math.PI/2+.75:P.dir==='u'?-Math.PI/2-.6:AIM[P.dir]);drawBow6(hx,hy,aim,tier,pull,at&&P.at<.36,at?1:.85);
@@ -6363,19 +6343,6 @@ setInterval(()=>safe7('autoClose',()=>{
  if(SHOPK&&SHOPOPN7&&D&&D.shop&&D.owner){const o=D.owner;if(Math.hypot(P.x-o.x,P.y-o.y)>(D.shop==='hall'?140:100)){SHOPOPN7=false;closeShop()}}
  if(DLG.open&&DLG.n&&FIN7(DLG.n.x)&&DLG.D===D&&!(typeof CINE!=="undefined"&&CINE.L&&!cineEl.hidden)&&!(INN6&&INN6.st)){if(Math.hypot(P.x-DLG.n.x,P.y-DLG.n.y)>130)dlgClose(true)}}),300);
 
-// ออร่าชุดเกราะระดับสูง: วงแหวนสวรรค์ด้านหลังตัวละคร (แทนปีก/รัศมีเดิม)
-{const _af=armorFx;armorFx=function(){const a=_af();if(window.AURACAP7&&a&&a.L>35)a.L=35;return a}}
-{const _da=drawArmorAura;drawArmorAura=function(back){let A=null;try{A=_af7()}catch(e){}
- if(back&&A&&A.n>0&&A.L>=21){window.AURACAP7=1;try{_da(back)}finally{window.AURACAP7=0}safe7('ring',()=>{const t=performance.now()/1000,x=P.x,y=P.y-30,rgb=A.rgb,lv=A.L,R=19+Math.min(9,(lv-21)*.25),al=Math.min(.85,.35+(lv-21)*.015);
-   ctx.save();ctx.globalCompositeOperation='lighter';ctx.translate(x,y);
-   const gl=ctx.createRadialGradient(0,0,R*.4,0,0,R*1.5);gl.addColorStop(0,'rgba('+rgb+',0)');gl.addColorStop(.6,'rgba('+rgb+','+(al*.35)+')');gl.addColorStop(1,'rgba('+rgb+',0)');ctx.fillStyle=gl;ctx.beginPath();ctx.arc(0,0,R*1.5,0,7);ctx.fill();
-   ctx.strokeStyle='rgba(255,245,210,'+al+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,R,0,7);ctx.stroke();ctx.strokeStyle='rgba('+rgb+','+al*.8+')';ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,0,R-4,0,7);ctx.stroke();
-   ctx.save();ctx.rotate(t*.6);ctx.fillStyle='rgba(255,250,230,'+al+')';for(let i=0;i<12;i++){ctx.rotate(Math.PI/6);ctx.fillRect(R-2.5,-.8,5,1.6)}ctx.restore();
-   ctx.save();ctx.rotate(-t*.9);for(let i=0;i<(lv>=40?6:4);i++){const a=i/(lv>=40?6:4)*6.283;ctx.fillStyle='rgba(255,255,255,'+al+')';ctx.beginPath();ctx.arc(Math.cos(a)*(R+4),Math.sin(a)*(R+4),1.8,0,7);ctx.fill()}ctx.restore();
-   if(lv>=52){ctx.strokeStyle='rgba(255,230,150,'+(al*.7)+')';ctx.setLineDash([3,4]);ctx.lineDashOffset=-t*20;ctx.beginPath();ctx.arc(0,0,R+9,0,7);ctx.stroke();ctx.setLineDash([])}
-   ctx.restore()});return}
- return _da(back)}}
-function _af7(){return armorFx()}
 
 // แท่นคริสตัลอรุณ (ท้องพระโรง): แสดงความคืบหน้าเศษผลึกอรุณ (STORY.shards/5)
 const ALT7={x:OX+4.6*T,y:9.3*T,open:false};
@@ -7153,7 +7120,7 @@ function pvpTargets8(){if(!NET.on||!pvpOn8())return [];const arena=inArena8(),ou
   const dmg=Math.max(1,Math.round(clsAtk()*(isFinite(mult)?mult:1)*(.9+Math.random()*.2)*(cr?1.5:1)*PVP8.dmgK));netSend({t:'pvp',to:e.id,dmg,crit:cr});PVP8.hitT=Math.min(PVP8.hitT,n);/* ตีเขาเมื่อไหร่ ช่วงกันเกิดของเราหมดทันที */PVP29NUM.show(e,dmg,cr);return dmg})||0}}
 function pvpHurt8(d){}/* ตัวจริงอยู่ที่ 060 */
 // ป้าย PvP เหนือหัวผู้เล่นอื่น
-if(typeof drawOther==='function'){const _do=drawOther;drawOther=function(o){_do(o);try{if(o.pvp&&!inArena8()){/* ในสังเวียนทุกคนเป็นคู่ต่อสู้อยู่แล้ว ไม่ต้องติดป้าย */ctx.save();ctx.font='900 9px system-ui';ctx.textAlign='center';ctx.fillStyle='#ff4a4a';ctx.strokeStyle='#2a0000';ctx.lineWidth=3;ctx.strokeText('⚔️ PvP',o.x,o.y-84);ctx.fillText('⚔️ PvP',o.x,o.y-84);ctx.restore()}}catch(e){}}}
+if(typeof drawOther==='function'){const _do=drawOther;drawOther=function(o){_do(o);if(window.OPART7==='body')return;try{if(o.pvp&&!inArena8()){/* ในสังเวียนทุกคนเป็นคู่ต่อสู้อยู่แล้ว ไม่ต้องติดป้าย */ctx.save();ctx.font='900 9px system-ui';ctx.textAlign='center';ctx.fillStyle='#ff4a4a';ctx.strokeStyle='#2a0000';ctx.lineWidth=3;ctx.strokeText('⚔️ PvP',o.x,o.y-84);ctx.fillText('⚔️ PvP',o.x,o.y-84);ctx.restore()}}catch(e){}}}
 // สนามประลอง
 const AR8={W:ARENART.ARENA.W,H:ARENART.ARENA.H,Zm:null};/* ภาพและรูปพื้นอยู่ที่ 012-arena-art */
 function buildArena8(){const W=AR8.W,H=AR8.H,m=[];for(let y=0;y<H;y++){m[y]=[];for(let x=0;x<W;x++)m[y][x]=ARENART.floorA(x,y)?FL:WL}

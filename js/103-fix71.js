@@ -10,7 +10,7 @@ try{
 {const _send=WebSocket.prototype.send;WebSocket.prototype.send=function(s){try{if(typeof NET!=='undefined'&&this===NET.ws&&typeof s==='string'&&s.startsWith('{"t":"st"')&&MIN.length&&!(D&&(D.town||D.shop))){const o=JSON.parse(s);
   o.mn=MIN.filter(m=>m&&!m.dead&&MSPEC[m.k]).slice(0,8).map(m=>({k:m.k,x:Math.round(m.x-P.x),y:Math.round(m.y-P.y),f:m.fx<0?-1:1,m:m.mv?1:0,s:m.st==='strike'?1:0,c:+(m.sc||1).toFixed(2)}));s=JSON.stringify(o)}}catch(e){}return _send.call(this,s)}}
 {const _nv=window.NETV8;window.NETV8=function(o,s){try{o.mn=Array.isArray(s.mn)?s.mn:null}catch(e){}return _nv?_nv.apply(this,arguments):undefined}}
-{const _do=drawOther;drawOther=function(o){const r=_do.apply(this,arguments);try{if(o&&Array.isArray(o.mn)&&o.mn.length&&!o.dead){const t=performance.now()/1000;o.mn.forEach((q,i)=>{const S=MSPEC[q.k];if(!S)return;
+{const _do=drawOther;drawOther=function(o){const r=_do.apply(this,arguments);try{if(window.OPART7!=='tag'&&o&&Array.isArray(o.mn)&&o.mn.length&&!o.dead){const t=performance.now()/1000;o.mn.forEach((q,i)=>{const S=MSPEC[q.k];if(!S)return;
   minDraw({k:q.k,S,x:o.x+q.x,y:o.y+q.y,t:3,l:999,born:0,sc:q.c||1,fx:q.f||1,mv:!!q.m,st:q.s?'strike':'idle',stt:0,hurt:0,ph:i*1.7,mhp:0,hp:0},t)})}}catch(e){}return r};window.drawOther=drawOther}
 // ---------- B) ไอริส ----------
 {const _ot=ownerTalk;ownerTalk=function(id){const r=_ot.apply(this,arguments);try{if(id==='guild'&&DLG.open&&Array.isArray(DLG.ch)){const n=DLG.ch.length;DLG.ch=DLG.ch.filter(c=>!/กิลด์ของผู้เล่น/.test(c&&c.t||''));if(DLG.ch.length!==n&&!DLG.typing)try{dlgShowChoices()}catch(e){}}}catch(e){}return r};window.ownerTalk=ownerTalk}

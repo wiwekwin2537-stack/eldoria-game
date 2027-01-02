@@ -44,7 +44,7 @@ setInterval(()=>{if(!pbox.hidden)ptyRender35()},1000);
    const b=document.createElement('button');b.className='mini pt35';b.style.cssText='display:block;width:100%;margin-top:4px;background:#1f3a28;color:#d8ffe0;border:1px solid #7dffa0';b.textContent='👥 ชวนเข้าปาร์ตี้';
    b.onclick=()=>{const o=NET.others.get(+id)||NET.others.get(id);ptyInvite35(o&&o.name);PM9CLOSE()};b0.parentNode.insertBefore(b,b0)}catch(e){}}).observe(pm,{childList:true,attributes:true,attributeFilter:['hidden']})}}
 // ป้าย 👥 เหนือหัวเพื่อนร่วมปาร์ตี้
-{const _do=drawOther;drawOther=function(o){_do(o);try{if(PTY35.id&&PTY35.mem.some(m=>m.id===o.id)){ctx.save();ctx.font='900 11px system-ui';ctx.textAlign='center';ctx.fillStyle='#7dffa0';ctx.strokeStyle='#0a2010';ctx.lineWidth=3;ctx.strokeText('👥',o.x,o.y-84);ctx.fillText('👥',o.x,o.y-84);ctx.restore()}}catch(e){}}}
+{const _do=drawOther;drawOther=function(o){_do(o);if(window.OPART7==='body')return;try{if(PTY35.id&&PTY35.mem.some(m=>m.id===o.id)){ctx.save();ctx.font='900 11px system-ui';ctx.textAlign='center';ctx.fillStyle='#7dffa0';ctx.strokeStyle='#0a2010';ctx.lineWidth=3;ctx.strokeText('👥',o.x,o.y-84);ctx.fillText('👥',o.x,o.y-84);ctx.restore()}}catch(e){}}}
 // ---------- 📲 ติดตั้งเกมลงเครื่อง (PWA) ----------
 const INST35={ev:null};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST35.ev=e;try{instBtn35()}catch(_){}});

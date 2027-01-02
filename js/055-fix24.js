@@ -42,7 +42,6 @@ const NEWPAL24=[{k:'heav',hi:'#ffffff',mid:'#cfe4f4',lo:'#7a9ab8',dk:'#2a3a52',g
 SWATK.push(34,42);ADEF.helm.push(16,20);ADEF.chest.push(26,32);ADEF.pants.push(16,20);ADEF.arm.push(15,18);NECKHP.push(250,330);RINGATK.push(20,26);
 MATKEY.push('ingDm','ingDm');MATN.push('แท่งเพชร','แท่งเพชร');
 for(let i=0;i<2;i++){TIERS.push(NEWPAL24[i]);TNAMES.push(NEWSET24[i][0]);SETN12.push(NEWSET24[i][0]);RARE12.push([NEWSET24[i][1],NEWSET24[i][2]]);PARTS12.push(['scale','core']);ING12.push('ingDm')}
-ARMC.push('255,250,200','255,150,230');
 SETB.push([{st:{vit:12,int:8}},{st:{str:20,vit:20,agi:14,int:14},x:'ผู้ได้รับพรสวรรค์'}],[{st:{str:14,int:14}},{st:{str:26,vit:24,agi:18,int:22},x:'ทายาททวยเทพ'}]);
 for(let t=9;t<11;t++)for(const k in KINDS){if(k==='axe'||k==='pick')continue;const id=k+t;if(ITEMS[id])continue;
  ITEMS[id]={id,kind:k,tier:t,tool:k==='sword'||k==='staff'||k==='bow',name:KINDS[k]+TNAMES[t],

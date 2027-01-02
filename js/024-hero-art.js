@@ -10,14 +10,21 @@ const {lg,rg,P:PL,S:P2,at,add,glow,sh,ln,dot}=SKICO.kit,{SET,G,CH,MT,PUMP,raw,ki
 const OUT='rgba(26,14,24,.88)',PI=Math.PI,TAU=PI*2,SKIN='#f1d2b0',shc=(c,a)=>shadeC(c,a);
 /* ---------- คลังแผ่นภาพ ----------
    ความละเอียดตามที่จะแปะ (จอเกม หน้าตัวละคร รูปตัวอย่าง) · ชิ้นชุดเกราะสร้างได้ไม่เกิน 2 ชิ้นต่อเฟรมในจอเกม ระหว่างรอใช้ชิ้นตัวเปล่าแทน จอไม่สะดุดตอนเปลี่ยนชุดหรือมีคนเดินเข้ามา */
-const M=new Map(),MAX=520;let CX=null,ZR=-1,B=4,fr=-1,left=2;
+const M=new Map(),MAX=520;let CX=null,ZR=-1,B=4,fr=-1,left=2,miss=0;
 const live=()=>ctx.canvas===cv||SPR.busy;
 function res(){const z=live()?Z*RES:0;if(ctx===CX&&z===ZR)return;CX=ctx;ZR=z;let s=z;if(!z){const m=ctx.getTransform();s=Math.hypot(m.a,m.b)}B=s<=2.4?3:s<=3.3?4:s<=5?6:s<=7?8:12}
 function get(key,x,y,w,h,paint,heavy){res();const q=B+key;let s=M.get(q);if(s){s.u=last;return s}
- if(heavy&&live()){if(fr!==last){fr=last;left=2}if(left<=0)return null;left--}
+ if(heavy&&live()){if(fr!==last){fr=last;left=2}if(left<=0){for(const b of [3,4,6,8,12]){const o=M.get(b+key);if(o){o.u=last;return o}}/* ซูมจอ: ใช้แผ่นความละเอียดเดิมไปก่อน */miss++;return null}left--}
  const c=document.createElement('canvas');c.width=Math.ceil(w*B);c.height=Math.ceil(h*B);const k=c.getContext('2d'),sv=ctx;k.setTransform(B,0,0,B,-x*B,-y*B);k.lineJoin=k.lineCap='round';ctx=k;try{paint(k)}finally{ctx=sv}
  if(M.size>=MAX){for(const [i,v] of M)if(last-v.u>8000)M.delete(i);if(M.size>=MAX)M.delete(M.keys().next().value)}
  M.set(q,s={c,x,y,w:c.width/B,h:c.height/B,u:last});return s}
+/* v5.123 หันไปทิศใหม่ครั้งแรกต้องไม่เห็นตัวเปล่าแวบหนึ่ง: เฟรมที่ว่าง ทำชิ้นส่วนของทิศที่ยังไม่ได้หันไว้ก่อน (ยืนและก้าวขา) · เริ่มใหม่เมื่อเปลี่ยนชุด คอสตูม หรือความละเอียด */
+const WM={k:'',d:[],x:null};
+function warm(){const A=P.armor,L=P.look8||0,k=[A.helm,A.chest,A.pants,A.arm,A.neck,FASH.body,L.g,L.hair,B].join();if(k!==WM.k){WM.k=k;WM.d=['r','u','d']}
+ if(!WM.d.length||P.dead||fr===last&&left<2)return;if(!WM.x){const c=document.createElement('canvas');c.width=c.height=2;WM.x=c.getContext('2d')}
+ const sv={dir:P.dir,mv:P.mv,t:P.t,at:P.at,dash:P.dash,draw:P.draw,tip:P.tip},c=ctx,n=RFX.length,lb=window.__lbav65,b=SPR.busy;miss=0;
+ try{ctx=WM.x;SPR.busy=1;window.__lbav65=1;Object.assign(P,{dir:WM.d[0],mv:true,t:.7,at:-1,dash:0,draw:false});HERO_PIPE.body()}catch(e){miss=0}finally{ctx=c;SPR.busy=b;window.__lbav65=lb;Object.assign(P,sv);RFX.length=Math.min(RFX.length,n)}
+ if(!miss)WM.d.shift()}
 const put=(s,x,y,f)=>{if(f<0){ctx.save();ctx.translate(x,y);ctx.scale(-1,1);ctx.drawImage(s.c,s.x,s.y,s.w,s.h);ctx.restore()}else ctx.drawImage(s.c,x+s.x,y+s.y,s.w,s.h)};
 /* ---------- เครื่องมือวาด ---------- */
 /* ผ้า หนัง ผิว: ขอบเข้มแบบชาวเมือง แสงบนซ้าย เงาล่างขวา */
@@ -162,6 +169,7 @@ const TC=new Map();function tool(w,t){t|=0;const key=w+t+(w==='sword'?isP():'');
  if(w==='bow'){k.translate(0,-13);k.scale(.72,.72);bow('bow',t,0,false,null,k)}else weapon(w,t,k);TC.set(key,c);return c}
 /* อาวุธที่สวมอยู่ = ชนิดรูปไหน (อาวุธอาชีพใช้รูปของอาชีพ) */
 function kindOf(it){return !it?'sword':it.cls?'cw_'+it.cls:it.kind}
-return{torso,hairBack,head,legF,thigh,shin,arm,hand,ring,weapon,bow,arrowAt,quiver,rifle,tool,kindOf,size:()=>M.size,clear:()=>{M.clear();TC.clear()},OUT,SKIN};
+return{torso,hairBack,head,legF,thigh,shin,arm,hand,ring,weapon,bow,arrowAt,quiver,rifle,tool,kindOf,size:()=>M.size,warm,missed:()=>miss,clear:()=>{M.clear();TC.clear();WM.k=''},OUT,SKIN};
 })();
 window.HEROART=HEROART;
+HERO_PIPE.add('hero_warm',{when:()=>ctx.canvas===cv&&!window.__IN_OTHER8,after(){HEROART.warm()}});

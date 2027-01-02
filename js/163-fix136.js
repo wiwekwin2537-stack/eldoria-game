@@ -103,10 +103,10 @@ REG136.push(['แผงตลาด: หลังคาเว้นพื้น�
 /* REG136 (v5.68): ออร่าชุดต้องหันตามทิศผู้เล่น — ปีกติดด้านหลัง (หันขวา → ปีกอยู่ซ้ายตัว · หันซ้าย → ขวา) · หันหลัง (ขึ้น) → ปีกวาดทับด้านหน้าตัว */
 REG136.push(['ออร่าชุดหันตามทิศผู้เล่น (ปีกอยู่ด้านหลังตัว)',async()=>{
  const sv={armor:Object.assign({},P.armor),enh:{},dir:P.dir,dead:P.dead};const sl=['helm','chest','pants','arm'];for(const s of sl)sv.enh[s+'2']=ENH[s+'2'];
- const tr=ctx.translate;let rec=null,bad=null;
+ const di=ctx.drawImage;let rec=null,bad=null;/* จับเฉพาะแผ่นภาพปีก (กุญแจขึ้นต้น w ในคลังของ AURAART) ของที่โคจรรอบตัวไม่นับ · x = กลางปีก */
  try{for(const s of sl){P.armor[s]=s+'2';ENH[s+'2']=14}P.dead=false;
-  ctx.translate=function(x,y){if(rec&&Math.abs(y-(P.y-31))<2.5)rec.push({x:x-P.x,front:!!window.AURA60PH});return tr.apply(this,arguments)};
-  const run=d=>{P.dir=d;rec=[];ctx.save();try{heroBody()}finally{ctx.restore()}const r=rec;rec=null;return r};
+  let b0=null;ctx.drawImage=function(im){if(rec)for(const [k,v] of AURAART.C)if(v.c===im&&k[0]==='w'){const m=ctx.getTransform();rec.push({x:(m.e+m.a*40-b0.e)/b0.a-P.x,front:!!window.AURA60PH});break}return di.apply(this,arguments)};
+  const run=d=>{P.dir=d;rec=[];ctx.save();b0=ctx.getTransform();try{HERO_PIPE.body()}finally{ctx.restore()}const r=rec;rec=null;return r};
   const R=run('r'),L=run('l'),U=run('u'),Dn=run('d');
   if(!R.length||!L.length||!U.length||!Dn.length)bad='ไม่พบการวาดปีกออร่า';
   else if(!R.every(w=>w.x<0))bad='หันขวาแต่ปีกยังอยู่ทั้งสองข้างตัว';
@@ -114,7 +114,7 @@ REG136.push(['ออร่าชุดหันตามทิศผู้เล
   else if(!U.every(w=>w.front))bad='หันหลังแต่ปีกถูกตัวบัง (ควรอยู่ด้านหน้า)';
   else if(Dn.some(w=>w.front))bad='หันหน้าแต่ปีกวาดทับตัว'}
  catch(e){bad='error '+e.message}
- finally{ctx.translate=tr;Object.assign(P.armor,sv.armor);for(const k in sv.enh){if(sv.enh[k]==null)delete ENH[k];else ENH[k]=sv.enh[k]}P.dir=sv.dir;P.dead=sv.dead}
+ finally{delete ctx.drawImage;Object.assign(P.armor,sv.armor);for(const k in sv.enh){if(sv.enh[k]==null)delete ENH[k];else ENH[k]=sv.enh[k]}P.dir=sv.dir;P.dead=sv.dead}
  return bad}]);
 
 /* v5.68: แมพป่า (ตัวสร้าง nat16/42) — ขอบเป็นหน้าผาหุบเขา (K=4) ไม่ใช่ป่า · ในแมพโล่งพอฟาร์มไม้ · ไม่มีกอสิ่งกีดขวางเล็ก ๆ ที่ทำให้เดินติด */

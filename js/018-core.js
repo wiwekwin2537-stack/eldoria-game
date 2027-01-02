@@ -23,6 +23,7 @@ function heroBody(){/* v5.117 ภาพทุกชิ้นมาจาก HERO
  const bowIdle=!posed&&!at&&!DPOSE&&window.Grip145&&Grip145.canIdle(),rng=at&&window.RNGARM7&&RNGARM7(),fist=P.draw&&P.tool==='sword'&&holdsKnuckles(),staff=!at&&!posed&&P.draw&&P.tool==='sword'&&wKind()==='staff'&&!!P.armor.sword;
  const EC=EQCOL(),LGA=EC.BLK,LGB=EC.LEG2,TOP=EC.TOP,COL=EC.COLLAR,H=HEROART,fash=window._fashOn,ninja=R>.02&&P.cls==='ninja'&&!staff&&!bowIdle;
  const held=(hx,hy,ang)=>{if(posed||bowIdle)return;const on=P.draw&&(P.tool!=='sword'||P.armor.sword);if(fist)H.hand(hx,hy);if(on)toolSpr(hx,hy,ang);if(!fist)H.hand(hx,hy)};
+ const fistB=(hx,hy)=>{H.weapon('cw_monk',weaponTier(),0,hx,hy);fist151(hx,hy)};/* สนับมือข้างที่ไม่ได้ถือผ่าน toolSpr */
  const slash=()=>{if(!posed)slashFx(x,by,d,side,f,TOP,held)};
  ctx.fillStyle='rgba(0,0,0,'+(.27-.1*A*R*Math.abs(Math.sin(G.t)))+')';ctx.beginPath();ctx.ellipse(x,y+1,11-2*A*R*Math.abs(Math.sin(G.t)),4,0,0,7);ctx.fill();
  if(DP){ctx.save();ctx.translate(x,y);if(side)ctx.rotate(f*.42);else ctx.scale(1,.9);ctx.translate(-x,-y)}
@@ -41,7 +42,7 @@ function heroBody(){/* v5.117 ภาพทุกชิ้นมาจาก HERO
    if(ninja||(drag&&!o)){const k=Math.sin(G.t*2+o*1.7)*.07,u1=f*((ninja?1.28:.95)+k),u2=f*((ninja?1.44:.72)+k*1.6);t1=mix(t1,u1,R);t2=mix(t2,u2,R)}
    if(staff&&!o){t1=mix(-.42*f,-.62*f,R)+s*.08;t2=t1-f*.95}
    const ex=sx-6.4*Math.sin(t1),ey=sy+6.4*Math.cos(t1),hx=ex-7*Math.sin(t2),hy=ey+7*Math.cos(t2);H.arm(sx,sy,ex,ey,hx,hy,TOP,d,o?{far:1}:null);return[hx,hy,t2]};
-  if(!posed&&!bowIdle&&!at&&!DP)up(()=>{const h=swing(1);H.hand(h[0],h[1]);if(fist)H.weapon('cw_monk',weaponTier(),0,h[0],h[1])});
+  if(!posed&&!bowIdle&&!at&&!DP)up(()=>{const h=swing(1);H.hand(h[0],h[1]);if(fist)fistB(h[0],h[1])});
   if(DP){const leg=(a,col,far)=>{ctx.save();ctx.translate(x,by-12);ctx.rotate(a);H.thigh(col,far);ctx.translate(0,6);H.shin(col,far,f);ctx.restore()};leg(f*.95,LGB,1);leg(-f*.7,LGA,0)}else sideLegs(x,hip,f,LGA,LGB,G);
   up(()=>{H.torso(x,by,d,TOP,COL);if(fash)fashBody(x,by,side,f,d);face();
    if(DP){H.arm(x,by-25,x-f*6,by-23,x-f*10,by-19,TOP,d);held(x-f*10,by-19,-f*1.35)}
@@ -57,7 +58,7 @@ function heroBody(){/* v5.117 ภาพทุกชิ้นมาจาก HERO
    const fw=Math.max(0,w),bk=Math.max(0,-w);let hx=x+q*(11-fw*mix(1.6,4,R)+bk*mix(.6,1.8,R)),hy=by-13-fw*mix(4.4,7.4,R)-bk*mix(1.4,3.4,R)-R*2.2*A,ex=x+q*(11.9+mix(0,1.9,R)*A),ey=by-19.4-fw*1.2-R*A*.6;
    if(ninja){hx=mix(hx,x+q*14.5,R);hy=mix(hy,by-19+Math.sin(G.t*2+q)*.7,R);ex=mix(ex,x+q*13.6,R);ey=mix(ey,by-22,R)}
    H.arm(x+q*11,by-25.8,ex,ey,hx,hy,TOP,d);return[hx,hy]};
-  const fin=(q,h)=>{H.hand(h[0],h[1]);if(fist&&!(q===-dn&&!at))H.weapon('cw_monk',weaponTier(),0,h[0],h[1]);if(fash)fashCuff(h[0]-3,h[1]-8);if(q>0)H.ring(h[0],h[1])};
+  const fin=(q,h)=>{H.hand(h[0],h[1]);if(fist&&!(q===-dn&&!at))fistB(h[0],h[1]);if(fash)fashCuff(h[0]-3,h[1]-8);if(q>0)H.ring(h[0],h[1])};
   const on=q=>!posed&&!bowIdle&&!(at&&(q<0?d==='d'||rng:d==='u'||(d==='d'&&window.CHOP6&&CHOP6())||rng));
   const wl=Math.sin(G.t)*A*dn,Wq=q=>q*wl,main=-dn;/* มือที่ถืออาวุธ: หันหน้า=ซ้ายจอ หันหลัง=ขวาจอ */
   let mh=null;

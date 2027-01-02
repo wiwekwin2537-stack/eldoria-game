@@ -7,20 +7,20 @@
 try{
 const B101=[
  {n:'ราชินีหิมะ',r:['ตำนาน','#ffb03a'],lv:150,dg:'dg96a',pal:{k:'ice101',hi:'#ffffff',mid:'#9ad8f0',lo:'#3a6a90',dk:'#10203a',gl:'#c8f4ff',gd:'#e8f8ff',gr:'#1a2a40',pm:'#bfeaff',cloth:'#dceefa',pants:'#4a6a8a',tr:'rgba(190,240,255,.8)'},
-  st:[55,26,41,26,23,430,33],arm:'170,235,255',sb:[{st:{vit:12,int:8}},{st:{vit:22,int:16,str:12},x:'ใจราชินีน้ำแข็ง'}],fx:{dr:.06,hp:.08},fxd:'ลดดาเมจที่โดน +6% · เลือด +8%'},
+  st:[55,26,41,26,23,430,33],sb:[{st:{vit:12,int:8}},{st:{vit:22,int:16,str:12},x:'ใจราชินีน้ำแข็ง'}],fx:{dr:.06,hp:.08},fxd:'ลดดาเมจที่โดน +6% · เลือด +8%'},
  {n:'ราชันเห็ดพิษ',r:['ตำนาน','#ffb03a'],lv:160,dg:'dg96b',pal:{k:'mush101',hi:'#f0c8ff',mid:'#8a3ab8',lo:'#3a1050',dk:'#1a0624',gl:'#b0ff6a',gd:'#f4ead0',gr:'#2a1a10',pm:'#c86aff',cloth:'#5a2a6a',pants:'#2a3a14',tr:'rgba(176,255,106,.7)'},
-  st:[62,29,46,29,26,480,37],arm:'176,255,106',sb:[{st:{agi:12,vit:8}},{st:{agi:22,vit:14,str:12},x:'สปอร์มรณะ'}],fx:{dmg:.05,hpr:.004,crit:.02},fxd:'ดาเมจ +5% · คริ +2% · ฟื้นเลือดต่อเนื่อง'},
+  st:[62,29,46,29,26,480,37],sb:[{st:{agi:12,vit:8}},{st:{agi:22,vit:14,str:12},x:'สปอร์มรณะ'}],fx:{dmg:.05,hpr:.004,crit:.02},fxd:'ดาเมจ +5% · คริ +2% · ฟื้นเลือดต่อเนื่อง'},
  {n:'แม่ทัพอสูรเพลิง',r:['เทพนิยาย','#ff6ad8'],lv:170,dg:'dg96c',pal:{k:'fire101',hi:'#ffb070',mid:'#4a2420',lo:'#140808',dk:'#060202',gl:'#ff5a1a',gd:'#ffcc40',gr:'#0a0404',pm:'#ff3a1a',cloth:'#4a0a08',pants:'#1a0606',tr:'rgba(255,90,30,.85)'},
-  st:[70,32,51,32,29,540,41],arm:'255,90,30',sb:[{st:{str:14,vit:8}},{st:{str:26,vit:16,agi:12},x:'โลหิตอสูรเดือด'}],fx:{dmg:.08,crit:.03},fxd:'ดาเมจ +8% · คริ +3%'},
+  st:[70,32,51,32,29,540,41],sb:[{st:{str:14,vit:8}},{st:{str:26,vit:16,agi:12},x:'โลหิตอสูรเดือด'}],fx:{dmg:.08,crit:.03},fxd:'ดาเมจ +8% · คริ +3%'},
  {n:'ผู้พิทักษ์สมุทร',r:['เทพนิยาย','#ff6ad8'],lv:180,dg:'dg96d',pal:{k:'sea101',hi:'#c8fff4',mid:'#1a8a8a',lo:'#0a3a4a',dk:'#04161e',gl:'#6affe0',gd:'#ffd86a',gr:'#0a2028',pm:'#3ad8c8',cloth:'#e8e0c8',pants:'#0e4a5a',tr:'rgba(90,255,220,.75)'},
-  st:[78,36,57,36,32,600,46],arm:'90,255,220',sb:[{st:{vit:14,int:12}},{st:{vit:26,int:20,str:14},x:'สายเลือดสมุทร'}],fx:{hp:.10,mpr:.3,dr:.04},fxd:'เลือด +10% · ลดดาเมจ +4% · ฟื้นมานาเร็ว'},
+  st:[78,36,57,36,32,600,46],sb:[{st:{vit:14,int:12}},{st:{vit:26,int:20,str:14},x:'สายเลือดสมุทร'}],fx:{hp:.10,mpr:.3,dr:.04},fxd:'เลือด +10% · ลดดาเมจ +4% · ฟื้นมานาเร็ว'},
  {n:'เทพดาราร่วง',r:['อมตะ','#6affff'],lv:190,dg:'dg96e',pal:{k:'star101',hi:'#ffffff',mid:'#f0e0a0',lo:'#3a3a8a',dk:'#0a0a2a',gl:'#ffe88a',gd:'#9ad8ff',gr:'#14143a',pm:'#c8b0ff',cloth:'#1a1a4a',pants:'#14143a',tr:'rgba(255,240,170,.9)'},
-  st:[88,40,64,40,36,680,52],arm:'255,240,170',sb:[{st:{str:16,int:16}},{st:{str:28,int:28,agi:18,vit:18},x:'ผู้ร่วงจากดารา'}],fx:{dmg:.07,crit:.04,cdr:.06},fxd:'ดาเมจ +7% · คริ +4% · คูลดาวน์ -6%'}];
+  st:[88,40,64,40,36,680,52],sb:[{st:{str:16,int:16}},{st:{str:28,int:28,agi:18,vit:18},x:'ผู้ร่วงจากดารา'}],fx:{dmg:.07,crit:.04,cdr:.06},fxd:'ดาเมจ +7% · คริ +4% · คูลดาวน์ -6%'}];
 const T0_101=TIERS.length;window.T0_101=T0_101;window.B101=B101;
 B101.forEach((S,i)=>{const t=T0_101+i;S.t=t;
  TIERS.push(S.pal);TNAMES.push(S.n);SETN12.push(S.n);RARE12.push(S.r);PARTS12.push(['scale','core']);ING12.push('ingDm');MATKEY.push('ingDm');MATN.push('แท่งเพชร');
  SWATK.push(S.st[0]);ADEF.helm.push(S.st[1]);ADEF.chest.push(S.st[2]);ADEF.pants.push(S.st[3]);ADEF.arm.push(S.st[4]);NECKHP.push(S.st[5]);RINGATK.push(S.st[6]);
- ARMC.push(S.arm);SETB.push(S.sb);GWT[t]=1;
+ SETB.push(S.sb);GWT[t]=1;
  for(const k in KINDS){if(k==='axe'||k==='pick')continue;const id=k+t;if(ITEMS[id])continue;
   ITEMS[id]={id,kind:k,tier:t,tool:k==='sword'||k==='staff'||k==='bow',boss59:1,c2101:1,name:KINDS[k]+S.n,
    stat:(k==='sword'?'โจมตี +'+SWATK[t]:k==='staff'?'โจมตีเวท +'+SWATK[t]+' · ยิงลูกเวท (INT)':k==='bow'?'โจมตีธนู +'+SWATK[t]+' · ยิงธนู (AGI)':k==='neck'?'เลือดสูงสุด +'+NECKHP[t]:k==='ring'?'โจมตี +'+RINGATK[t]:'ป้องกัน +'+ADEF[k][t])+' · 🌀 ดรอปในดันเจี้ยนนครวารี · ต้อง Lv.'+S.lv+' · ครบ 4 ชิ้น: '+S.fxd}}

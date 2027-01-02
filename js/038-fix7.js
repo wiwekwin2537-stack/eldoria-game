@@ -1,24 +1,5 @@
 // fix7.js (v4.16) — ออร่าอาวุธไกล/ตีบวก, แยกสายสเตตัส, สมดุลสัตว์ขี่ + สัตว์ขี่บิน, ว่ายน้ำ + จระเข้, เพื่อนบนเซิร์ฟเวอร์
 // =====================================================================
-// ---------- ออร่าธนู/คทา (51/94) ----------
-{const _ts=toolSpr;toolSpr=function(hx,hy,ang){_ts(hx,hy,ang);
-  try{if(P.tool!=='sword'||!isRng()||window.FRG7on)return;const W=wAura();if(!W)return;const kd=wKind(),t=performance.now()/1000,L=W.L;
-   const pul=.75+.25*Math.sin(t*(4+L*.3)),a=Math.min(.8,(.2+L*.04+(W.r?.12+.06*W.r.g:0))*pul);
-   ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
-   if(kd==='bow'&&P.cls!=='sniper'){/* v5.61 ปืนสไนเก็บชนิดเป็น bow → เคยได้ออร่าโค้งรูปคันธนูค้างที่พานท้ายปืน · ปืนมีออร่าตามลำกล้องของตัวเองแล้ว (bowGlow145/aura151) */const at=P.at>=0&&P.at<.5;let bx=hx,by=hy;if(at){const sd=P.dir==='l'?-1:P.dir==='r'?1:0;bx+=sd*7;if(P.dir==='u')by-=6}
-    const aim=at?AIM[P.dir]:(P.dir==='d'?Math.PI/2+.75:P.dir==='u'?-Math.PI/2-.6:AIM[P.dir]),sc=at?1:.85,HL=15*sc,px=-Math.sin(aim),py=Math.cos(aim),fx=Math.cos(aim),fy=Math.sin(aim);
-    const x1=bx+px*HL,y1=by+py*HL,x2=bx-px*HL,y2=by-py*HL,cx=bx+fx*9*sc,cy=by+fy*9*sc;
-    ctx.strokeStyle='rgba('+W.rgb+','+a*.5+')';ctx.lineWidth=7+L*.45;ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo(cx*2-bx,cy*2-by,x2,y2);ctx.stroke();
-    ctx.strokeStyle='rgba('+W.rgb2+','+a*.75+')';ctx.lineWidth=2.4;ctx.stroke();
-    if(L>=7||W.r){for(const [gx,gy] of [[x1,y1],[x2,y2]]){const g=ctx.createRadialGradient(gx,gy,0,gx,gy,8+L*.5);g.addColorStop(0,'rgba('+W.rgb2+','+a+')');g.addColorStop(1,'rgba('+W.rgb+',0)');ctx.fillStyle=g;ctx.fillRect(gx-18,gy-18,36,36)}}
-    ctx.restore();auraEmit(x1,y1,x2,y2,W,DT,1)}
-   else{const tp=P.tip&&performance.now()-P.tip.t<120?P.tip:null;const tx=tp?tp.x:hx+Math.sin(ang)*28,ty=tp?tp.y:hy-Math.cos(ang)*28;
-    ctx.strokeStyle='rgba('+W.rgb+','+a*.45+')';ctx.lineWidth=6+L*.45;ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(tx,ty);ctx.stroke();
-    ctx.strokeStyle='rgba('+W.rgb2+','+a*.7+')';ctx.lineWidth=2.2;ctx.stroke();
-    const g=ctx.createRadialGradient(tx,ty,0,tx,ty,10+L*.7);g.addColorStop(0,'rgba('+W.rgb2+','+a+')');g.addColorStop(1,'rgba('+W.rgb+',0)');ctx.fillStyle=g;ctx.fillRect(tx-26,ty-26,52,52);
-    if(L>=10){const n=L>=15?4:2;for(let i=0;i<n;i++){const q=t*3+i*Math.PI*2/n,mx=(hx+tx)/2+Math.cos(q)*8,my=(hy+ty)/2+Math.sin(q)*6;const gg=ctx.createRadialGradient(mx,my,0,mx,my,5);gg.addColorStop(0,'rgba(255,255,255,.95)');gg.addColorStop(1,'rgba('+W.rgb+',0)');ctx.fillStyle=gg;ctx.fillRect(mx-5,my-5,10,10)}}
-    ctx.restore();auraEmit(hx,hy,tx,ty,W,DT,1)}
-  }catch(e){try{ctx.restore()}catch(_){}}}}
 // ออร่าค้างตอนตีบวก: โลกหยุดนิ่งระหว่างเปิดหน้าตีบวก → ล้างเอฟเฟกต์ที่ค้างอยู่
 setInterval(()=>{try{if(typeof ENHS!=='undefined'&&ENHS.open&&!ENHS.busy&&!FRG.on)RFX.length=0}catch(e){}},120);
 {const _fs=forgeStart7;forgeStart7=function(id,ok){try{RFX.length=0}catch(e){}return _fs(id,ok)}}

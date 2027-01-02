@@ -233,11 +233,11 @@ if(typeof drawOther==='function'){const _do=drawOther;drawOther=function(o){cons
   try{for(const s in (o.armor||{})){const id=o.armor[s];if(!id||id in svE)continue;svE[id]=ENH[id];ENH[id]=(fx.e&&fx.e[s])|0;if(s==='sword'){svR[id]=RUNES[id];if(fx.rn&&fx.rn.el)RUNES[id]='r_'+fx.rn.el+(fx.rn.g|0);else delete RUNES[id]}}
    FASH.wpn=fx.fw&&FWPN[fx.fw]?fx.fw:null;FASH.body=fx.fb||null;window.CUROTH10=o;_do(o)}
   finally{window.CUROTH10=null;FASH.wpn=sw;FASH.body=sb;for(const id in svE){if(svE[id]===undefined)delete ENH[id];else ENH[id]=svE[id]}for(const id in svR){if(svR[id]===undefined)delete RUNES[id];else RUNES[id]=svR[id]}}
-  if(o.stl&&inMk10())drawStall10(o.x,o.y,o.stl.ti,o.stl.n)}}
+  if(o.stl&&inMk10()&&window.OPART7!=='tag')drawStall10(o.x,o.y,o.stl.ti,o.stl.n)}}
 {const _hb=heroBody;heroBody=function(){const o=window.CUROTH10;if(!(o&&window.__IN_OTHER8&&o.fx))return _hb();const fx=o.fx;
   const mk=fx.mo&&fx.m&&MOUNTS[fx.m]&&!o.dead,A=P.mv?1:0;
-  if(mk){RIDE.mount(fx.m,P.dir==='l'?-1:1,A,0,()=>{try{drawArmorAura(true)}catch(e){}_hb();try{drawArmorAura(false)}catch(e){}});return}
-  try{drawArmorAura(true)}catch(e){}_hb();try{drawArmorAura(false)}catch(e){}}}
+  if(mk){RIDE.mount(fx.m,P.dir==='l'?-1:1,A,0,_hb);return}
+  _hb()}}
 
 // ---------- เมนูโปรไฟล์ ----------
 try{const at=PM7.findIndex(m=>m[1]==='ตั้งค่า');PM7.splice(at<0?PM7.length-1:at,0,['🐉','บอสโลก',()=>openWb10()],['🏪','ตลาด',()=>{if(inMk10())leaveMk10();else enterMk10()}],['🔨','ประมูล',()=>openAuc10()]);pmRender7()}catch(e){console.warn('[net10] pm',e)}

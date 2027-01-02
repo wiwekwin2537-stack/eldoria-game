@@ -29,7 +29,9 @@ window.fwMine145=fwMine145;
 /* staffAt7 (031) ใช้ fwMine145 กับ scytheFlip145 */
 /* The back uses the same live weapon renderer as the hand, without thumbnail cropping. */
 function glow145(hx,hy,ang,sc=1){try{const W=wAura(),ac=window.activeWeaponCls?activeWeaponCls():P.cls,len={dragoon:50,ninja:32,paladin:34,monk:9,cleric:40,necro:40,summoner:40}[ac]||30;if(W&&typeof aura151==='function')aura151(hx,hy,ang,len*sc,W)}catch(e){}}
-function bowGlow145(x,y,aim,sc=1){try{const W=wAura();if(!W)return;if(holdsRifle()){aura151(x,y,aim+Math.PI/2,29*sc,W);return}ctx.save();try{ctx.translate(x,y);ctx.rotate(aim);ctx.scale(sc,sc);ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba('+W.rgb+',.26)';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(1,-18);ctx.quadraticCurveTo(16,0,1,18);ctx.stroke();ctx.strokeStyle='rgba('+W.rgb2+',.55)';ctx.lineWidth=1.4;ctx.stroke()}finally{ctx.restore()}const px=-Math.sin(aim)*18*sc,py=Math.cos(aim)*18*sc;auraEmit(x+px,y+py,x-px,y-py,W,DT||0,1)}catch(e){}}
+/* เปลวบนคันธนู: สองแขนคันจากมือจับไปปลาย */
+function bowFire145(x,y,aim,sc,W){const c=Math.cos(aim),s=Math.sin(aim),L=W.L+(W.r?W.r.g*2:0);for(const q of [-1,1])AURAART.blade(x+c*5*sc-s*q*3*sc,y+s*5*sc+c*q*3*sc,x+c*1.5*sc-s*q*18*sc,y+s*1.5*sc+c*q*18*sc,W.D,L,.78*sc);auraEmit(x-s*18*sc,y+c*18*sc,x+s*18*sc,y-c*18*sc,W,DT||0,1)}
+function bowGlow145(x,y,aim,sc=1){try{const W=wAura();if(!W)return;if(holdsRifle())aura151(x,y,aim+Math.PI/2,29*sc,W);else bowFire145(x,y,aim,sc,W)}catch(e){}}
 function back145(x,by,side,f,d){if(!P.armor.sword)return false;const kd=wKind(),ac=window.activeWeaponCls?activeWeaponCls():P.cls,drawn=!!window.SKPOSE57||(P.draw&&P.tool==='sword');
  if(kd==='bow'&&!holdsRifle()){const q=quiverOffset7[d];drawQuiver7(x+q.x,by+q.y,q.r,3)}
  if(drawn||holdsKnuckles())return true;
@@ -51,7 +53,7 @@ function back145(x,by,side,f,d){if(!P.armor.sword)return false;const kd=wKind(),
 function idlePose145(d,s=0){const f=d==='l'?-1:1,side=d==='l'||d==='r';return{g:side?[f*(10+s*.7),-23+s*.4]:d==='d'?[12,-23+s*.5]:[-12,-25+s*.5],h:side?[-f*3,-13-s]:d==='d'?[-11,-13+s*2]:[11,-13-s*2],a:side?(f>0?.12:Math.PI-.12):d==='d'?.12:Math.PI-.12}}
 function canIdle145(){return P.cls==='archer'&&wKind()==='bow'&&P.draw&&P.tool==='sword'&&!!P.armor.sword&&!P.dead}
 function idle145(x,by,d,top){const q=idlePose145(d,P.mv?Math.sin(P.t):0),S=bowSh7(x,by,d,d==='l'?-1:1),gx=x+q.g[0],gy=by+q.g[1];drawBow6(gx,gy,q.a,weaponTier(),0,false,.78);bowGlow145(gx,gy,q.a,.78);for(const [shoulder,hand,bend] of [[S.bow,q.g,d==='d'?1:-1],[S.dr,q.h,d==='d'?-1:1]]){swArm6(shoulder[0],shoulder[1],x+hand[0],by+hand[1],top,bend);HEROART.hand(x+hand[0],by+hand[1])}P.tip={x:gx,y:gy,t:performance.now()}}
-window.Grip145={back:back145,glow:glow145,bowGlow:bowGlow145,idlePose:idlePose145,canIdle:canIdle145,idle:idle145};
+window.Grip145={back:back145,glow:glow145,bowGlow:bowGlow145,bowFire:bowFire145,idlePose:idlePose145,canIdle:canIdle145,idle:idle145};
 function transferWeaponMeta145(oldId,newId){
  if(!oldId||!newId||oldId===newId)return;
  try{if((ENH[oldId]|0)>(ENH[newId]|0))ENH[newId]=ENH[oldId]|0}catch(e){}
