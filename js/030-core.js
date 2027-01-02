@@ -79,7 +79,7 @@ SIGN_ICONS.store=k=>{k.fillStyle='#c79a52';k.beginPath();k.ellipse(0,6,15,14,0,0
 SD.store={name:'ร้านชำป้าแดง',emoji:'🧺',icon:'store',img:'house1',b:[17,23,5,4],door:{x:62,w:36,t:74,bt:126},sign:{x:128,y:84,arm:24},
  owner:{name:'ป้าแดง',c:'#c0392b',h:'#d8d4c8',greet:['มาจ้ะลูก ร้านชำป้ามีของใช้ครบ','เอาอะไรดีจ๊ะ ม้วนวาป ขวดเปล่า มีหมด'],lines:['ของฟาร์มเอามาขายป้าได้เลย ไม้ แร่ เจล ป้ารับหมด','ม้วนวาปพกไว้สักม้วนนะลูก','ขวดเปล่าเอาไปให้หมอยาปรุงยานะจ๊ะ','ป้าให้ราคายุติธรรมเสมอ']},
  solid:SD.potion.solid.slice(),sell:[['wood','ไม้',4],['ore','เพชร',30],['gel','เจลสไลม์',4],['ingot','แท่งเหล็ก',45]],
- buy:[{id:'scroll',name:'ม้วนวาปกลับเมือง',emoji:'📜',price:25,note:'ใช้ตอนอยู่นอกเมือง'},{id:'bottle',give:'bottle',name:'ขวดเปล่า',emoji:'🍶',price:3,note:'ไว้ปรุงยาที่ร้านหมอยา'}]};
+ buy:[{id:'scroll',mat:'scroll',name:'ม้วนวาปกลับเมือง',emoji:'📜',price:25,note:'ใช้ตอนอยู่นอกเมือง'},{id:'bottle',give:'bottle',mat:'bottle',name:'ขวดเปล่า',emoji:'🍶',price:3,note:'ไว้ปรุงยาที่ร้านหมอยา'}]};
 SHOP_ORDER.push('store');SHOP_ART.store=SHOP_ART.potion;SHOP_ANIM.store=SHOP_ANIM.potion;SHOP_TINT.store='rgba(255,210,120,.08)';
 function shopName(k,S){const [bx,by,bw]=S.b;k.save();k.font='bold 12px system-ui,"Noto Sans Thai",sans-serif';const w=k.measureText(S.name).width+20,cx=bx*T+bw*T/2,y=by*T-4;
  rr(k,cx-w/2,y,w,21,5);k.fillStyle='#4a2e16';k.fill();k.strokeStyle='#e8c14a';k.lineWidth=2;k.stroke();k.fillStyle='#fff3c8';k.textAlign='center';k.fillText(S.name,cx,y+15);k.restore()}

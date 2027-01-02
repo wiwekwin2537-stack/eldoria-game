@@ -1,5 +1,5 @@
 // ลูปหลักของเกม: พุ่ง · เดิน · เสียงฝีเท้า · อัปเดตฉาก
-const FPSEL=document.getElementById('fpsb');let last=performance.now(),fpsN=0;
+const FPSEL=document.getElementById('fpsb');let last=performance.now(),fpsN=0,bgT=0;
 function doDash(){if(PAUSED||DOORA.k||P.dash>0||P.dcd>0||P.at>=0||P.stun>0)return;if(P.fa<DASH.fa){if(window.tiredMsg)tiredMsg();return}let ix=(keys.r?1:0)-(keys.l?1:0),iy=(keys.d?1:0)-(keys.u?1:0);if(JOY.on&&(JOY.x||JOY.y)){ix=JOY.x;iy=JOY.y}if(!ix&&!iy){[ix,iy]=DIRV[P.dir]}const n=Math.hypot(ix,iy);P.dv=[ix/n,iy/n];
  if(Math.abs(ix)>Math.abs(iy))P.dir=ix<0?'l':'r';else if(iy)P.dir=iy<0?'u':'d';P.dash=DASH.time;P.dcd=DASH.cd;P.fa=Math.max(0,P.fa-DASH.fa);sfx('dash');
  for(let i=0;i<8;i++)fx.push({x:P.x,y:P.y-4,vx:-P.dv[0]*80+(Math.random()-.5)*60,vy:-10-Math.random()*30,l:.4,c:'220,210,180'})}
@@ -27,6 +27,8 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
   else if(map[qy]&&map[qy][qx]===TOWNGATE)enterTown(true)}
  for(let i=ghosts.length-1;i>=0;i--){ghosts[i].l-=dt;if(ghosts[i].l<=0)ghosts.splice(i,1)}
  updSlimes(dt);updWorld(dt);if(D&&D.town){updNPCs(dt);updCarts(dt)}else if(D&&D.shop)updShop(dt);
+ /* v5.121 บนมือถือ หน้าสกิล/ชีวิต/ร้าน บังเกือบเต็มจอ (ออนไลน์โลกเดินต่อ ไม่หยุด): วาดฉากข้างหลังวิละ 5 ครั้งพอ แรงที่เหลือให้หน้าต่างลื่น */
+ if(COARSE&&(!skwEl.hidden||!lifeEl.hidden||!shopEl.hidden)&&!ULT.cast&&!VFX.length&&now-bgT<200)return;bgT=now;
  draw();
  if(FADE.a>0){ui();ctx.fillStyle=FADE.c;ctx.globalAlpha=FADE.a;ctx.fillRect(0,0,VW,VH);ctx.globalAlpha=1;FADE.a-=dt*1.8}
  (window.MMF=(window.MMF|0)+1)%(window.MMQ||3)||drawMini()}

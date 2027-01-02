@@ -173,7 +173,9 @@ SD2.store.sell=[['wood','ไม้',4],['gel','เจลสไลม์',4],['ap
 SD2.store.buy.push({id:'bread',give:'bread',mat:'bread',emoji:'🍞',name:'ขนมปังอุ่น ๆ',price:8,note:'ความอิ่ม +25'},{id:'apple',give:'apple',mat:'apple',emoji:'🍎',name:'แอปเปิ้ลสด',price:5,note:'ความอิ่ม +12 เลือด +5'});
 SD2.inn.buy.splice(1,0,{id:'soup',emoji:'🍲',mat:'soup',name:'ซุปเห็ดกับขนมปังอุ่น',price:12,note:'ความอิ่ม +45 เลือด +10'});
 SD2.inn.buy.find(b=>b.id==='rest').note='เลือด มานา แรงเต็ม + อิ่ม +20';
-const bIcon=b=>b.item?imgT('item:'+b.item):b.mat?imgT('mat:'+b.mat):(b.emoji||'')+' ';
+/* v5.121 รูปของในร้าน = รูปเดียวกับในกระเป๋าเสมอ (เดิมม้วนวาปกับขวดเปล่าในร้านเป็นอีโมจิ คนละรูปกับในกระเป๋า) · pic = ของที่ใช้ทันที ไม่เข้ากระเป๋า */
+const bPic=b=>b.item?iconURL('item:'+b.item):b.mat||b.give||b.pic?iconURL('mat:'+(b.mat||b.give||b.pic)):null;
+const bIcon=b=>{const u=bPic(b);return u?'<img class="si painted-item" src="'+u+'">':(b.emoji||'')+' '};
 const sIcon=k=>imgT('mat:'+k);
 function sellRows(S,sl){if(!S.sell.length)return '';const a=S.sell.filter(x=>inv[x[0]]>0);return a.length?a.map(sl).join(''):'<small>ยังไม่มีของให้ขาย — ไปเก็บของก่อนนะ</small>'}
 const GP=[8,24,50,100,200,420],GK={sword:1,axe:.8,pick:.8,helm:.8,chest:1.4,pants:1,arm:.7,neck:1.1,ring:.9};
@@ -2696,7 +2698,7 @@ function applyGQ(l,quiet){const q=GQ[l];if(!q)return;GQC.lvl=l;GQC.fx=q.fx;GQC.d
 const GQA={fr:0,t:0,lowT:0,last:0};
 applyGQ(SET.gq==='auto'?(SET.gqAuto&&GQ[SET.gqAuto]?SET.gqAuto:gqGuess()):SET.gq,true);
 // วัด FPS จริง ถ้าอัตโนมัติและช้า → ลดคุณภาพลงทีละขั้น
-(function gqMon(now){requestAnimationFrame(gqMon);if(!GQA.last){GQA.last=now;return}const dt=now-GQA.last;GQA.last=now;if(PAUSED||document.hidden||dt>250)return;
+(function gqMon(now){requestAnimationFrame(gqMon);if(!GQA.last){GQA.last=now;return}const dt=now-GQA.last;GQA.last=now;if(PAUSED||document.hidden||dt>250||!skwEl.hidden||!lifeEl.hidden)return;/* เปิดหน้าต่างใหญ่อยู่ ไม่เอาไปตัดสินว่าเครื่องช้า */
  GQA.fr++;GQA.t+=dt;if(GQA.t<3000)return;const fps=GQA.fr*1000/GQA.t;GQA.fr=0;GQA.t=0;GQC.fps=fps;
  if(SET.gq!=='auto')return;const i=GQL.indexOf(GQC.lvl);if(fps<42&&i>0){if(++GQA.lowT>=2){GQA.lowT=0;SET.gqAuto=GQL[i-1];applyGQ(GQL[i-1])}}else GQA.lowT=0})(0);
 
@@ -2821,7 +2823,9 @@ setInterval(()=>{if(NET.on&&NET.nm!==P.name){NET.nm=P.name;netSend({t:'hi',name:
 #skw .sh button.on{color:#2a1a06;background:linear-gradient(#ffe9a0,#e8c14a);border-color:#e8c14a}
 #skw .sb{flex:1;min-height:0;display:flex;gap:8px;padding:8px}
 #skw .tree{flex:1;min-width:0;position:relative;border-radius:12px;background:radial-gradient(circle at 50% 50%,rgba(80,70,140,.25),rgba(0,0,0,.2));overflow:hidden;touch-action:none}
-#skw .tree svg{width:100%;height:100%;display:block}
+#skw .tree .ptcv{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block;border:0;border-radius:0;background:none;image-rendering:auto}
+#skw .ptz{position:absolute;right:6px;bottom:6px;display:flex;gap:6px}#skw .ptz button{width:40px;height:40px;min-height:0;padding:0;font-size:17px}
+#skw .ptn{font-style:normal}#skw .pth{position:absolute;left:8px;top:6px;padding:2px 8px;border-radius:8px;background:rgba(10,8,18,.72);font-size:11px;pointer-events:none;animation:pth 6s forwards}@keyframes pth{0%,75%{opacity:.9}100%{opacity:0}}
 #skw .side{flex:0 0 250px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;font-size:12.5px}
 #skw .card{padding:8px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
 #skw .card.on{border-color:#e8c14a;background:rgba(232,193,74,.08)}
@@ -2833,11 +2837,8 @@ setInterval(()=>{if(NET.on&&NET.nm!==P.name){NET.nm=P.name;netSend({t:'hi',name:
 #skw .list{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;align-content:start}
 #skw .sk{display:flex;gap:8px;align-items:flex-start}#skw .sk .e{font-size:26px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:rgba(0,0,0,.35);flex:0 0 auto}
 #skw .lock{opacity:.5;filter:grayscale(.6)}
-.pnode{cursor:pointer;transition:r .15s}
-@keyframes pnPulse{0%,100%{opacity:.35}50%{opacity:1}}
-.pnav{animation:pnPulse 1.2s infinite}
 #pasb{position:relative}#pasb i{position:absolute;right:-5px;top:-5px;font-style:normal;font-size:10px;font-weight:800;background:#e04a3a;color:#fff;border-radius:8px;padding:0 4px;line-height:15px}
-@media (max-height:520px){#skw .side{flex-basis:200px;font-size:11.5px}#skw .sh button{padding:4px 8px;font-size:12px}}
+@media (max-height:520px){#skw .side{flex-basis:200px;font-size:11.5px}#skw .sh{padding:5px 8px}#skw .sh button{height:40px;padding:4px 10px;font-size:12px}#skw .sb{padding:6px}#skw .side .bt{height:42px}}
 @media (max-width:620px){#skw .sb{flex-direction:column}#skw .side{flex:0 0 150px}}
 `;document.head.appendChild(st)}
 
@@ -3084,42 +3085,30 @@ addEventListener('keydown',e=>{if((e.key==='k'||e.key==='K')&&document.activeEle
 
 // ---------- หน้าต่าง สกิล / พาสซีฟ ----------
 const skwEl=document.createElement('div');skwEl.id='skw';skwEl.hidden=true;gid('wrap').appendChild(skwEl);
-const SKW={tab:'pas',zoom:1.25,cx:0,cy:0,drag:null,moved:false};
-function skwView(){const svg=skwEl.querySelector('.tree svg');if(!svg)return;const hw=430/SKW.zoom;svg.setAttribute('viewBox',(SKW.cx-hw)+' '+(SKW.cy-hw)+' '+hw*2+' '+hw*2)}
-function skwZoom(f){SKW.zoom=Math.max(.8,Math.min(3,SKW.zoom*f));skwView()}
+const SKW={tab:'pas',zoom:1.25,cx:0,cy:0};
+/* ผังพาสซีฟวาดและรับนิ้วที่ PTREE (057) */function skwView(){PTREE.view()}
+function skwZoom(f){PTREE.zoom(f)}
 function openSkw(tab){if(tab)SKW.tab=tab;skwEl.hidden=false;PAUSED=true;sfx('ui');renderSkw()}
 function closeSkw(){skwEl.hidden=true;PAUSED=false;sfx('ui')}
 skwEl.addEventListener('click',e=>{if(e.target===skwEl)closeSkw()});
 function skwTab(t){SKW.tab=t;sfx('ui');renderSkw()}
 function renderSkw(){if(skwEl.hidden)return;const C=CLS[P.cls]||{e:'🧑',n:'ไม่มีอาชีพ'};
- let h='<div class="sw"><div class="sh"><b>'+C.e+' '+C.n+' · Lv.'+P.lv+'</b><button class="'+(SKW.tab==='sk'?'on':'')+'" onclick="skwTab(\'sk\')">⚔️ สกิล</button><button class="'+(SKW.tab==='pas'?'on':'')+'" onclick="skwTab(\'pas\')">🌟 พาสซีฟ'+(ptFree()?' ('+ptFree()+')':'')+'</button><button onclick="closeSkw()">✕</button></div><div class="sb">';
+ let h='<div class="sw"><div class="sh"><b>'+C.e+' '+C.n+' · Lv.'+P.lv+'</b><button class="'+(SKW.tab==='sk'?'on':'')+'" onclick="skwTab(\'sk\')">⚔️ สกิล</button><button class="'+(SKW.tab==='pas'?'on':'')+'" onclick="skwTab(\'pas\')">🌟 พาสซีฟ<i class="ptn">'+(ptFree()?' ('+ptFree()+')':'')+'</i></button><button onclick="closeSkw()">✕</button></div><div class="sb">';
  if(SKW.tab==='sk'){h+='<div class="list">'+(window.COMBO205?COMBO205.card():'');const L=CSKILLS[P.cls]||[];
   if(L.length)h+=L.map((s,i)=>{const own=skOwned(i),mp=Array.isArray(s.mp)?s.mp.join('/'):s.mp;return '<div class="card sk'+(own?' on':' lock')+'"><div class="e">'+s.e+'</div><div><b>'+s.n+'</b> '+(own?'<span style="color:#8fe08a">✓ ใช้ได้</span>':'<span style="color:#ff9a7a">🔒 '+(P.cls==='none'?'ซื้อที่ร้านสกิล':'Lv.'+s.lv)+'</span>')+'<small>มานา '+mp+' · คูลดาวน์ '+s.cd+' วิ'+(s.steps?' · กด '+s.steps+' จังหวะ':'')+'</small><small>'+s.d+'</small></div></div>'}).join('');
   h+=SKILLS.map((s,i)=>'<div class="card sk'+(SK.own[i]?' on':' lock')+'"><div class="e">'+s.emoji+'</div><div><b>'+s.name+'</b> <span style="font-size:11px;opacity:.7">สกิลพื้นฐาน</span> '+(SK.own[i]?'<span style="color:#8fe08a">✓</span>':'<span style="color:#ff9a7a">🔒 '+s.price+'🪙 ร้านสกิล</span>')+'<small>มานา '+s.mp+' · คูลดาวน์ '+s.cd+' วิ</small><small>'+s.note+'</small></div></div>').join('');
   h+='<div class="card"><b>💡 วิธีใช้</b><small>กดปุ่มสกิลบนจอ (หรือคีย์ตัวเลขสกิล) · สกิลอาชีพปลดล็อกเองตามเลเวล · สกิลพื้นฐานซื้อที่ร้านสกิลในเมือง</small></div></div>'}
  else{const s=PT.sel&&PNODES[PT.sel],x=PTX();
-  h+='<div class="tree">'+ptSVG()+'<div style="position:absolute;right:6px;bottom:6px;display:flex;gap:4px"><button class="bt gr" style="width:34px;padding:4px" onclick="skwZoom(1.25)">＋</button><button class="bt gr" style="width:34px;padding:4px" onclick="skwZoom(.8)">－</button><button class="bt gr" style="width:34px;padding:4px" onclick="SKW.zoom=1.25;SKW.cx=SKW.cy=0;skwView()">⟲</button></div><div style="position:absolute;left:8px;top:6px;font-size:11px;opacity:.6;pointer-events:none">ลากเพื่อเลื่อน · ＋/－ ซูม</div></div><div class="side"><div class="card"><span class="pts">🌟 แต้มพาสซีฟ '+ptFree()+'</span><small>ใช้ไป '+ptUsed()+' / ได้ทั้งหมด '+ptTotal()+' (ได้เพิ่มทุกเลเวล)</small><small>แตะจุดที่เรืองแสงติดกับเส้นทางของคุณเพื่ออัพ</small></div>';
+  h+='<div class="tree"><div class="ptz"><button class="bt gr" onclick="skwZoom(1.3)">＋</button><button class="bt gr" onclick="skwZoom(.77)">－</button><button class="bt gr" onclick="SKW.zoom=1;SKW.cx=SKW.cy=0;skwView()">⟲</button></div><div class="pth">ลากเลื่อน · ถ่างนิ้วซูม · แตะซ้ำที่จุดเพื่ออัพ</div></div>';const sd=h.length;h+='<div class="side"><div class="card"><span class="pts">🌟 แต้มพาสซีฟ '+ptFree()+'</span><small>ใช้ไป '+ptUsed()+' / ได้ทั้งหมด '+ptTotal()+' (ได้เพิ่มทุกเลเวล)</small><small>แตะจุดที่เรืองแสงติดกับเส้นทางของคุณเพื่ออัพ</small></div>';
   if(s){const can=ptCan(s.id),own=PT.a.has(s.id);h+='<div class="card on"><b style="color:'+(s.sp&&s.sp.c||'#fff')+'">'+(s.ks?'👑 ':s.big?'⭐ ':'')+s.n+'</b><small>'+s.d+'</small>'+(own?'<small style="color:#8fe08a">✓ อัพแล้ว</small>':can?'<button class="bt'+(ptFree()?'':' no')+'" style="margin-top:6px" onclick="ptAlloc(\''+s.id+'\')">✚ อัพ (ใช้ 1 แต้ม)</button>':'<small style="color:#ff9a7a">ต้องอัพจุดที่เชื่อมอยู่ก่อน</small>')+'</div>'}
   const sum=Object.entries(x.st).map(([k,v])=>STN_TH[k]+' +'+v).join(' · '),ex=[x.dmg&&'ดาเมจ +'+Math.round(x.dmg*100)+'%',x.crit&&'คริ +'+Math.round(x.crit*100)+'%',x.spd&&'ความเร็ว +'+Math.round(x.spd*100)+'%',x.skill&&'สกิล +'+Math.round(x.skill*100)+'%',x.hp&&'เลือด +'+Math.round(x.hp*100)+'%',x.dr&&'รับดาเมจ -'+Math.round(x.dr*100)+'%',x.hpr&&'ฟื้นเลือด '+(x.hpr*100).toFixed(1)+'%/วิ',x.mpr&&'มานาฟื้น +'+Math.round(x.mpr*100)+'%',x.far&&'แรงฟื้น +'+Math.round(x.far*100)+'%',x.fac&&'ใช้แรง -'+Math.round(x.fac*100)+'%'].filter(Boolean).join(' · ');
   h+='<div class="card"><b>📊 รวมจากต้นไม้</b><small>'+(sum||'ยังไม่ได้อัพ')+(ex?'<br>'+ex:'')+'</small></div>';
   const PL=PASSIVE[P.cls]||[];h+='<div class="card"><b>'+C.e+' พาสซีฟอาชีพ (ปลดล็อกตามเลเวล)</b>'+PL.map(p=>'<small style="'+(P.lv>=p.lv?'color:#ffe9a0':'opacity:.5')+'">'+(P.lv>=p.lv?'🌟':'🔒')+' '+p.n+' (Lv.'+p.lv+') — '+p.d+'</small>').join('')+'</div>';
-  h+='<button class="bt gr" onclick="ptReset()">🔄 รีเซ็ตต้นไม้ ('+(100+P.lv*20)+'🪙)</button></div>'}
+  h+='<button class="bt gr" onclick="ptReset()">🔄 รีเซ็ตต้นไม้ ('+(100+P.lv*20)+'🪙)</button></div>';
+  /* หน้านี้เปิดอยู่แล้ว (แตะเลือก/อัปแต้ม): เปลี่ยนเฉพาะแผงขวากับจำนวนแต้ม ไม่สร้างหน้าต่างใหม่ */
+  const tr=skwEl.querySelector('.tree');if(tr&&tr._k===P.cls+P.lv){skwEl.querySelector('.side').outerHTML=h.slice(sd);skwEl.querySelector('.ptn').textContent=ptFree()?' ('+ptFree()+')':'';PTREE.mount(tr);return}}
  skwEl.innerHTML=h+'</div></div>';
- if(SKW.tab==='pas'){const svg=skwEl.querySelector('svg'),tr=skwEl.querySelector('.tree');
-  tr.onpointerdown=e=>{if(e.target.closest('button'))return;SKW.drag={x:e.clientX,y:e.clientY,cx:SKW.cx,cy:SKW.cy};SKW.moved=false};
-  tr.onpointermove=e=>{const d=SKW.drag;if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.hypot(dx,dy)>6)SKW.moved=true;if(!SKW.moved)return;const r=svg.getBoundingClientRect(),k=(860/SKW.zoom)/Math.min(r.width,r.height);SKW.cx=Math.max(-420,Math.min(420,d.cx-dx*k));SKW.cy=Math.max(-420,Math.min(420,d.cy-dy*k));skwView()};
-  tr.onpointerup=tr.onpointercancel=()=>{SKW.drag=null};tr.onwheel=e=>{e.preventDefault();skwZoom(e.deltaY<0?1.15:.87)};
-  for(const c of svg.querySelectorAll('[data-n]'))c.addEventListener('click',e=>{e.stopPropagation();if(SKW.moved){SKW.moved=false;return}const id=c.dataset.n;if(PT.sel===id&&ptCan(id)&&ptFree()>0){ptAlloc(id);return}PT.sel=id;sfx('ui');renderSkw()})}}
-function ptSVG(){const W=430,N=PNODES,t=performance.now();let e='',n='';const fl=PT.flash&&t-PT.flash.t<900?PT.flash.id:null;
- const done=new Set();for(const id in N)for(const b of N[id].adj){const k=[id,b].sort().join('|');if(done.has(k))continue;done.add(k);const A=N[id],B=N[b],on=PT.a.has(id)&&PT.a.has(b),half=PT.a.has(id)||PT.a.has(b);
-  e+='<line x1="'+A.x.toFixed(1)+'" y1="'+A.y.toFixed(1)+'" x2="'+B.x.toFixed(1)+'" y2="'+B.y.toFixed(1)+'" stroke="'+(on?'#ffd84a':half?'#8a7a50':'#3a3a52')+'" stroke-width="'+(on?3.4:2)+'"'+(on?' filter="url(#gl)"':'')+'/>'}
- for(const id in N){const d=N[id],own=PT.a.has(id),can=!own&&ptCan(id),r=d.ks?15:d.big?12:d.start?12:8,col=d.sp&&d.sp.c||'#ffd84a',sel=PT.sel===id;
-  if(can)n+='<circle class="pnav" cx="'+d.x.toFixed(1)+'" cy="'+d.y.toFixed(1)+'" r="'+(r+5)+'" fill="none" stroke="'+col+'" stroke-width="2"/>';
-  if(fl===id)n+='<circle cx="'+d.x+'" cy="'+d.y+'" r="'+(r+4)+'" fill="none" stroke="#fff" stroke-width="3"><animate attributeName="r" from="'+r+'" to="'+(r+26)+'" dur=".7s" fill="freeze"/><animate attributeName="opacity" from="1" to="0" dur=".7s" fill="freeze"/></circle>';
-  n+='<g class="pnode" data-n="'+id+'"><circle cx="'+d.x.toFixed(1)+'" cy="'+d.y.toFixed(1)+'" r="'+(r+9)+'" fill="transparent"/><circle cx="'+d.x.toFixed(1)+'" cy="'+d.y.toFixed(1)+'" r="'+r+'" fill="'+(own?col:'#1a1a28')+'" stroke="'+(sel?'#fff':own?'#fff6c0':can?col:'#4a4a62')+'" stroke-width="'+(sel?3:d.big?2.5:1.6)+'"'+(own?' filter="url(#gl)"':'')+'/>'+
-   (d.big||d.start?'<text x="'+d.x.toFixed(1)+'" y="'+(d.y+(d.ks?5:4.2)).toFixed(1)+'" text-anchor="middle" font-size="'+(d.ks?15:12)+'" style="pointer-events:none">'+(d.start?'✦':d.ks?'👑':d.sp.e)+'</text>':'')+'</g>'}
- let lab='';PSPK.forEach((s,i)=>{const a=-Math.PI/2+i*2*Math.PI/5;lab+='<text x="'+(Math.cos(a)*400).toFixed(0)+'" y="'+(Math.sin(a)*400+4).toFixed(0)+'" text-anchor="middle" font-size="17" font-weight="800" fill="'+s.c+'" style="pointer-events:none">'+s.e+' '+s.n+'</text>'});
- const hw=W/SKW.zoom;return '<svg viewBox="'+(SKW.cx-hw)+' '+(SKW.cy-hw)+' '+hw*2+' '+hw*2+'" preserveAspectRatio="xMidYMid meet"><defs><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="bgc"><stop offset="0" stop-color="rgba(255,220,120,.12)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient></defs><circle r="'+W+'" fill="url(#bgc)"/>'+e+n+lab+'</svg>'}
+ if(SKW.tab==='pas'){const tr=skwEl.querySelector('.tree');tr._k=P.cls+P.lv;PTREE.mount(tr)}}
 // เลเวลอัป → แจ้งแต้มพาสซีฟ
 function announcePassivePoints(before){
   if(ptTotal()<=before)return;
@@ -3478,7 +3467,7 @@ function accLogout(){const leave=()=>{try{sessionStorage.removeItem('fm_acct')}c
 
 // ---------------- 2) หน้าเริ่มเกม ----------------
 const titleEl=document.createElement('div');titleEl.id='title';document.body.appendChild(titleEl);
-titleEl.innerHTML='<canvas class="bg"></canvas><div class="tw"><div class="logo"><svg viewBox="0 0 96 96" aria-hidden="true"><defs><radialGradient id="tg0" cx="50%" cy="42%" r="58%"><stop offset="0%" stop-color="#1b2d56"/><stop offset="100%" stop-color="#070a18"/></radialGradient><linearGradient id="tg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff4b8"/><stop offset="50%" stop-color="#e8b83a"/><stop offset="100%" stop-color="#8c5412"/></linearGradient><linearGradient id="tg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c6f4ff"/><stop offset="45%" stop-color="#3ca4ff"/><stop offset="100%" stop-color="#10368c"/></linearGradient></defs><rect width="96" height="96" rx="22" fill="url(#tg0)" stroke="url(#tg1)" stroke-width="3"/><path d="M16 54 L26 26 L38 40 L48 18 L58 40 L70 26 L80 54 L68 74 L48 80 L28 74 Z" fill="none" stroke="url(#tg1)" stroke-width="4" stroke-linejoin="round"/><polygon points="48,22 64,48 48,76 32,48" fill="url(#tg2)" stroke="#fff6d0" stroke-width="2"/><polygon points="48,26 57,48 48,68 48,26" fill="rgba(255,255,255,.32)"/></svg><h1>ตำนานเอลโดเรีย</h1><p>ELDORIA CHRONICLES</p></div><div class="panel" id="tpan"></div></div><div class="ver">v5.120</div>';
+titleEl.innerHTML='<canvas class="bg"></canvas><div class="tw"><div class="logo"><svg viewBox="0 0 96 96" aria-hidden="true"><defs><radialGradient id="tg0" cx="50%" cy="42%" r="58%"><stop offset="0%" stop-color="#1b2d56"/><stop offset="100%" stop-color="#070a18"/></radialGradient><linearGradient id="tg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff4b8"/><stop offset="50%" stop-color="#e8b83a"/><stop offset="100%" stop-color="#8c5412"/></linearGradient><linearGradient id="tg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c6f4ff"/><stop offset="45%" stop-color="#3ca4ff"/><stop offset="100%" stop-color="#10368c"/></linearGradient></defs><rect width="96" height="96" rx="22" fill="url(#tg0)" stroke="url(#tg1)" stroke-width="3"/><path d="M16 54 L26 26 L38 40 L48 18 L58 40 L70 26 L80 54 L68 74 L48 80 L28 74 Z" fill="none" stroke="url(#tg1)" stroke-width="4" stroke-linejoin="round"/><polygon points="48,22 64,48 48,76 32,48" fill="url(#tg2)" stroke="#fff6d0" stroke-width="2"/><polygon points="48,26 57,48 48,68 48,26" fill="rgba(255,255,255,.32)"/></svg><h1>ตำนานเอลโดเรีย</h1><p>ELDORIA CHRONICLES</p></div><div class="panel" id="tpan"></div></div><div class="ver">v5.121</div>';
 const tCv=titleEl.querySelector('canvas'),tK=tCv.getContext('2d');
 const TST=Array.from({length:110},()=>({x:Math.random(),y:Math.random()*.65,s:Math.random()*1.6+.3,p:Math.random()*6})),TMOTE=Array.from({length:40},()=>({x:Math.random(),y:Math.random(),v:.02+Math.random()*.05,s:Math.random()*2+1,p:Math.random()*6}));
 function titleDraw(now){if(titleEl.hidden)return;requestAnimationFrame(titleDraw);const W=tCv.width=tCv.clientWidth,H=tCv.height=tCv.clientHeight,t=now/1000,k=tK;
@@ -3849,7 +3838,7 @@ PACE.step=function(el){const v=this.v,cap=SET.fpsCap===30?33.3:16.6,lo=Math.max(
 addEventListener(window.FM_LOADING?'eldoria:ready':'DOMContentLoaded',()=>{if(typeof window.frame!=='function')return;const _f=window.frame;let lastT=0,pr=0,rn=0,rt=0,rw=0;window.frame=function(now){
   if(pr){const d=now-pr;if(d>4&&d<40){PACE.iv.push(d);if(PACE.iv.length>=120){PACE.iv.sort((a,b)=>a-b);PACE.v=Math.max(6.5,PACE.iv[24]);PACE.iv.length=0}}}pr=now;
   const el=now-lastT,k=PACE.off?1:Math.max(1,PACE.k),lim=PACE.off?(SET.fpsCap===30?29:11.5):Math.max(PACE.v*k-PACE.v*.45,SET.fpsCap===30?29:11.5);
-  if(el<lim){requestAnimationFrame(window.frame);return}lastT=now;PACE.step(el);
+  if(el<lim){requestAnimationFrame(window.frame);return}lastT=now;if(skwEl.hidden&&lifeEl.hidden)PACE.step(el);
   rn++;if(el<250)rw=Math.max(rw,el);if(now-rt>=1000){PACE.fps=Math.round(rn*1000/(now-rt));PACE.worst=Math.round(rw);rt=now;rn=0;rw=0}
   return _f(now)}});
 // โหมดต่ำ/กลาง: ความละเอียดและเอฟเฟกต์เหมาะกับมือถือ
@@ -5847,12 +5836,14 @@ const srcBtn7=key=>'<button class="srcb7" onclick="event.stopPropagation();srcTo
 #shop .bg7.sel{border-color:#fff;box-shadow:0 0 0 2px #ffe9a0,0 0 10px #ffe9a0}
 #shop .bdet7{display:flex;flex-direction:column;gap:5px;padding:8px;border-radius:12px;background:rgba(255,233,160,.08);border:1.5px solid #e8c14a;margin-bottom:6px}
 #shop .bdet7 .h{display:flex;gap:8px;align-items:center}#shop .bdet7 .h .ic{width:44px;height:44px;flex:none;border-radius:10px;background:radial-gradient(circle,#5a4a7a,#1a1428);display:flex;align-items:center;justify-content:center;font-size:24px}#shop .bdet7 .h .ic img{width:38px;height:38px}
-#shop .bdet7 b{color:#fff}#shop .bdet7 small{opacity:.85}#shop .bdet7{text-align:left;padding:6px 8px;gap:4px}#shop .bdet7 .h>div:last-child{font-size:12px;line-height:1.35}#shop .bdet7 .rw{display:flex;gap:5px;align-items:center}#shop .bdet7 .rw button{width:auto!important;min-width:34px;padding:4px 10px!important;margin:0!important}#shop .bdet7 .mini.ok{padding:6px!important;margin:0!important}#shop .srcb7,#icard .srcb7{align-self:flex-start;height:auto!important;line-height:1.3!important;width:auto!important;display:inline-block!important;padding:4px 9px!important;margin:4px 0 0!important;font-size:11.5px!important;background:#13304a!important;color:#bfe4ff!important;border:1px solid #6ab0e8!important;min-height:0!important}#shop .srcb7.on{background:#bfe4ff!important;color:#13304a!important}#shop .src7{max-height:120px;overflow-y:auto}`;document.head.appendChild(st)}
+#shop .bdet7 b{color:#fff}#shop .bdet7 small{opacity:.85}#shop .bdet7{text-align:left;padding:6px 8px;gap:4px}#shop .bdet7 .h>div:last-child{font-size:12px;line-height:1.35}#shop .bdet7 .rw{display:flex;gap:5px;align-items:center}#shop .bdet7 .rw button{width:auto!important;min-width:34px;padding:4px 10px!important;margin:0!important}#shop .bdet7 .mini.ok{padding:6px!important;margin:0!important;color:#fff;font-weight:800;text-align:center}#shop .srcb7,#icard .srcb7{align-self:flex-start;height:auto!important;line-height:1.3!important;width:auto!important;display:inline-block!important;padding:4px 9px!important;margin:4px 0 0!important;font-size:11.5px!important;background:#13304a!important;color:#bfe4ff!important;border:1px solid #6ab0e8!important;min-height:0!important}#shop .srcb7.on{background:#bfe4ff!important;color:#13304a!important}#shop .src7{max-height:120px;overflow-y:auto}`;document.head.appendChild(st)}
 const SHOP7={sel:null,q:1};
-function bImg7(b){const u=b.item?iconURL('item:'+b.item):b.mat?iconURL('mat:'+b.mat):null;return u?'<img src="'+u+'">':(b.emoji||'📦')}
+/* รูปในช่องสินค้า: ตำราสกิล = หนังสือ + รูปท่านั้น (พื้นฐาน bsk ใช้ CSKILLS.none · อาชีพ csk) นอกนั้น = bPic */
+function bImg7(b){const m=/^([bc])sk(\d)$/.exec(b.id||'');if(m){const i=+m[2],S=(CSKILLS[m[1]==='b'?'none':P.cls]||[])[i]||{},u=S.n&&skillIcon(S.n);return '<span class="bk7"><img src="'+bookURL7(i%3)+'">'+(u?'<img class="ov" src="'+u+'">':'<i class="ov">'+(S.e||'📖')+'</i>')+'</span>'}
+ const u=bPic(b);return u?'<img src="'+u+'">':(b.emoji||'📦')}
 buyList=function(S){if(!S.buy.length)return '<small>ร้านนี้ไม่มีของขาย</small>';if(SHOP7.sel&&!S.buy.some(b=>b.id===SHOP7.sel))SHOP7.sel=null;let h='';
  const b=SHOP7.sel&&S.buy.find(q=>q.id===SHOP7.sel);
- if(b){const key=b.item?'item:'+b.item:b.mat?'mat:'+b.mat:null,have=b.item?(GEAR[b.item]|0):b.mat?(inv[b.mat]|0):b.id==='scroll'?(inv.scroll|0):null;
+ if(b){const key=b.item?'item:'+b.item:b.mat?'mat:'+b.mat:null,have=b.item?(GEAR[b.item]|0):b.mat?(inv[b.mat]|0):null;
   h+='<div class="bdet7"><div class="h"><div class="ic">'+bImg7(b)+'</div><div><b>'+b.name+'</b><br><small>'+b.note+'</small>'+(have!=null?'<br><small>มีอยู่ ×'+have+'</small>':'')+'</div></div>'
    +'<div class="rw"><button class="mini sm" onclick="shopQ7(-1)">−</button><b class="q">'+SHOP7.q+'</b><button class="mini sm" onclick="shopQ7(1)">+</button><button class="mini sm" onclick="shopQ7(5)">+5</button></div>'
    +'<button class="mini ok" onclick="shopBuy7()">🛒 ซื้อ ×'+SHOP7.q+' · 🪙 '+(b.price*SHOP7.q).toLocaleString()+'</button>'+(key?srcBtn7(key):'')+'</div>'}
@@ -5989,10 +5980,6 @@ const PASIC7={str:'💪',vit:'❤️',int:'🔮',agi:'🏹',end:'🛡️'};
     cd.innerHTML='<b>'+(C.e||'')+' พาสซีฟอาชีพ (ปลดล็อกตามเลเวล)</b><div class="pas7">'+PL.map((p,i)=>{const on=P.lv>=p.lv,sk=L[i%Math.max(1,L.length)],ic=sk&&typeof skillIcon==='function'?skillIcon(sk.n):null,k=p.st?Object.keys(p.st)[0]:null;
       return '<div class="pc'+(on?'':' lk')+'"><div class="pi" style="--c:'+(on?C.col:'#555')+';'+(ic?'background-image:url('+ic+')':'')+'"></div><div><b>'+(k?PASIC7[k]||'🌟':'🌟')+' '+p.n+'</b><small>'+p.d+' · Lv.'+p.lv+(on?' ✓':' 🔒')+'</small></div></div>'}).join('')+'</div>'}}}catch(e){}}}
 {const _st=skwTab;skwTab=function(t){SKW.tab=t;sfx('ui');renderSkw()}}
-// ต้นไม้พาสซีฟ: จุดที่ยังไม่อัพเป็นอัญมณีมีมิติ (ไล่สี+ขอบเรือง) แทนวงกลมดำเรียบ
-{const _ps=ptSVG;ptSVG=function(){let s=_ps();s=s.replace('<defs>','<defs><radialGradient id="ndk7" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#5a4e7e"/><stop offset=".6" stop-color="#262036"/><stop offset="1" stop-color="#0e0c16"/></radialGradient><radialGradient id="nsh7" cx=".35" cy=".3" r=".6"><stop offset="0" stop-color="rgba(255,255,255,.75)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/></radialGradient>');
-  s=s.split('fill="#1a1a28"').join('fill="url(#ndk7)"');return s}}
-
 // ---------- 11) "หาได้จาก" แสดงต่อท้ายรายละเอียดของทุกที่ (ไม่ต้องกดปุ่ม) · แตะของ = เห็นรายละเอียดเต็ม ----------
 {const st=document.createElement('style');st.textContent=`
 .isrc7{margin-top:7px;border-top:1px dashed rgba(127,200,255,.35);padding-top:6px;text-align:left}
@@ -6123,8 +6110,6 @@ let BOOK7=null;function bookURL7(i){try{if(!BOOK7)BOOK7={};if(BOOK7[i])return BO
   q.fillStyle=col;q.strokeStyle='#1a0f06';q.lineWidth=2;q.beginPath();q.moveTo(10,8);q.lineTo(50,8);q.lineTo(50,52);q.lineTo(10,52);q.closePath();q.fill();q.stroke();
   q.fillStyle='rgba(0,0,0,.3)';q.fillRect(10,8,6,44);q.strokeStyle='#e8c14a';q.lineWidth=1.6;q.strokeRect(19,12,27,36);for(const [x,y] of [[10,8],[50,8],[10,52],[50,52]]){q.fillStyle='#e8c14a';q.beginPath();q.arc(x,y,3,0,7);q.fill()}
   q.fillStyle='rgba(255,255,255,.18)';q.fillRect(17,9,4,42);return BOOK7[i]=c.toDataURL()}catch(e){return ''}}
-{const _bimg=bImg7;bImg7=function(b){const m=b&&/^bsk(\d)$/.exec(b.id||'');if(!m)return _bimg(b);const i=+m[1],S=(CSKILLS.none||[])[i]||{};let u=null;try{u=skillIcon(S.n)}catch(e){}
-  return '<span class="bk7"><img src="'+bookURL7(i)+'">'+(u?'<img class="ov" src="'+u+'">':'<i class="ov">'+(S.e||'📖')+'</i>')+'</span>'}}
 
 // เควสกิลด์ (เควสรอง) แสดงใต้เควสหลักแบบเรียลไทม์
 function gqHTML7(){try{if(!QST||!QST.act||!QST.act.length)return '';return '<div class="gq7"><b>📜 เควสกิลด์</b>'+QST.act.map(q=>{const pr=q.t==='item'?Math.min(inv[q.k]|0,q.n):Math.min(q.c|0,q.n),ok=pr>=q.n;return '<div class="'+(ok?'ok':'')+'"><span>'+(ok?'✅ ':'• ')+q.d+'</span><span>'+pr+'/'+q.n+'</span></div>'}).join('')+'</div>'}catch(e){return ''}}
