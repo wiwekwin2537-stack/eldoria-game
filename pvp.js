@@ -32,12 +32,13 @@ function endDuel(D, w, why) { if (D.st === 'end') return; D.st0 = D.st; D.st = '
   const short = why !== 'ko' && why !== 'time' && (D.st0 !== 'fight' || now - D.fight < 20000);
   const key = [D.a.acct || D.a.name, D.b.acct || D.b.name].sort().join('|'), recent = short || now - (pairT.get(key) || 0) < 10 * 60e3; if (!short) pairT.set(key, now);
   const ranked = !!(D.a.acct && D.b.acct && D.a.acct !== D.b.acct && !recent);
+  const nr = ranked ? '' : !(D.a.acct && D.b.acct && D.a.acct !== D.b.acct) ? 'guest' : short ? 'short' : 'again'; // v5.120 บอกเหตุผลจริงที่ไม่คิดแต้ม
   let dw = 0; const ra = rec(D.a), rb = rec(D.b);
   if (ranked) { const ea = 1 / (1 + Math.pow(10, (rb.r - ra.r) / 400)), sa = !w ? .5 : w === D.a ? 1 : 0, K = 32; dw = K * (sa - ea);
     ra.r = Math.max(0, ra.r + dw); rb.r = Math.max(0, rb.r - dw); for (const [x, p] of [[ra, D.a], [rb, D.b]]) { x.n = p.name; x.cls = p.st ? p.st.cls : ''; x.lv = p.st ? p.st.lv : 1; x.best = Math.max(x.best || 0, x.r); }
     if (!w) { ra.d = (ra.d || 0) + 1; rb.d = (rb.d || 0) + 1; } else { (w === D.a ? ra : rb).w++; (w === D.a ? rb : ra).l++; } RT.dirty = true; }
   for (const p of [D.a, D.b]) { const me = p === D.a ? ra : rb, d = p === D.a ? dw : -dw;
-    H.send(p, { t: 'duelend', did: D.id, win: w === p, draw: !w, why, ranked, dr: Math.round(d), me: pub(me), opp: other(D, p).name, honor: recent ? 0 : (!w ? 5 : w === p ? 12 : 4) }); p.duel = 0; }
+    H.send(p, { t: 'duelend', did: D.id, win: w === p, draw: !w, why, ranked, nr, dr: Math.round(d), me: pub(me), opp: other(D, p).name, honor: recent ? 0 : (!w ? 5 : w === p ? 12 : 4) }); p.duel = 0; }
   H.broadcast({ t: 'sys', txt: !w ? '🤝 ศึกดวล ' + D.a.name + ' VS ' + D.b.name + ' — เสมอ!' : '🏆 ' + w.name + ' ชนะดวล ' + l.name + (why === 'ko' ? ' (น็อก!)' : why === 'time' ? ' (หมดเวลา · เลือดเหลือมากกว่า)' : ' (คู่ต่อสู้หนี)') + (ranked ? ' · เรต ' + Math.round(rec(w).r) + ' (+' + Math.round(Math.abs(dw)) + ')' : '') });
   setTimeout(() => DUELS.delete(D.id), 5000); }
 // ---------- สนามประลอง ----------

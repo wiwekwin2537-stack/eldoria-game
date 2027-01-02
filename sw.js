@@ -1,5 +1,5 @@
 /* Code checks for updates; artwork is reused locally without delaying display. */
-const C='eldoria-v5119';
+const C='eldoria-v5120';
 const IMAGES='eldoria-images-v1';
 const SOUNDS='eldoria-sound-v1'; /* Thai voice packs: the URL carries a content hash, so a stored pack is never downloaded twice. */
 const CORE=['./','index.html','manifest.webmanifest'];

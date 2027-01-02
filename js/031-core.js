@@ -3345,8 +3345,8 @@ function minTick(dt){if(!MIN.length&&!MPROJ.length)return;if(D&&(D.town||D.shop)
   let gx,gy,want;if(o.tg){const e=o.tg,d=Math.hypot(e.x-o.x,e.y-o.y);want=S.keep?(d>S.keep+30||d<S.keep-40):d>S.rng*.8;const k=S.keep&&d<S.keep-40?-1:1;gx=o.x+(e.x-o.x)/d*k;gy=o.y+(e.y-o.y)/d*k;
    if(d<=S.rng+eR(e)*.6&&o.cd<=0){o.cd=S.cd*aspdMul();o.fx=e.x<o.x?-1:1;o.st='strike';o.stt=.3;
     if(o.k==='spirit'){MPROJ.push({x:o.x,y:o.y-26,vx:(e.x-o.x)/d*330,vy:(e.y-14-(o.y-26))/d*330,l:1,tg:e});tone(500,200,.12,'sawtooth',.02)}
-    else if(o.k==='golem'){eachIn(o.x+o.fx*14,o.y,58,q=>hurtE(q,S.mult*mm,{kb:180,stun:.45,fx:o.x,fy:o.y,col:'#cfe4ff'}));RFX.push({k:'ring',x:o.x+o.fx*14,y:o.y,t:0,l:.4,rgb:'200,220,255',s:60});shake(1.6,.1);sfx('thud')}
-    else{hurtE(e,S.mult*mm,{kb:70,fx:o.x,fy:o.y,col:o.k==='hawk'?'#ffe9a0':'#bff0e4'});if(o.k==='hawk')o.dive=.3}}}
+    else if(o.k==='golem'){eachIn(o.x+o.fx*14,o.y,58,q=>hurtE(q,S.mult*mm,{mn:1,kb:180,stun:.45,fx:o.x,fy:o.y,col:'#cfe4ff'}));RFX.push({k:'ring',x:o.x+o.fx*14,y:o.y,t:0,l:.4,rgb:'200,220,255',s:60});shake(1.6,.1);sfx('thud')}
+    else{hurtE(e,S.mult*mm,{mn:1,kb:70,fx:o.x,fy:o.y,col:o.k==='hawk'?'#ffe9a0':'#bff0e4'});if(o.k==='hawk')o.dive=.3}}}
   else{const idx=MIN.indexOf(o),a=idx*1.3+performance.now()/3000;gx=P.x+Math.cos(a)*(40+idx*6);gy=P.y+Math.sin(a)*24;want=Math.hypot(gx-o.x,gy-o.y)>14}
   if(Math.hypot(P.x-o.x,P.y-o.y)>460){o.x=P.x;o.y=P.y}
   o.mv=false;if(want&&o.st!=='strike'){const dx=gx-o.x,dy=gy-o.y,d=Math.hypot(dx,dy)||1,s=S.sp*dt*(o.tg?1:Math.min(1.6,d/60+.5));const nx=o.x+dx/d*s,ny=o.y+dy/d*s;
@@ -3354,7 +3354,7 @@ function minTick(dt){if(!MIN.length&&!MPROJ.length)return;if(D&&(D.town||D.shop)
   if(o.st==='strike'&&(o.stt-=dt)<=0)o.st='chase'}
  for(let i=MPROJ.length-1;i>=0;i--){const p=MPROJ[i];p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(Math.random()<.6)rfxP(p.x,p.y,(Math.random()-.5)*20,-10,.3,'255,170,60',2.2,'ember');
   let hit=null;for(const e of ens)if(Math.hypot(e.x-p.x,e.y-14-p.y)<14+eR(e)*.6){hit=e;break}
-  if(hit){hurtE(hit,MSPEC.spirit.mult*mm,{kb:60,fx:p.x,fy:p.y,col:'#ffb46a',burn:2});rfxP(p.x,p.y,0,0,.3,'255,170,60',22,'ring');MPROJ.splice(i,1)}else if(p.l<=0)MPROJ.splice(i,1)}}
+  if(hit){hurtE(hit,MSPEC.spirit.mult*mm,{mn:1,kb:60,fx:p.x,fy:p.y,col:'#ffb46a',burn:2});rfxP(p.x,p.y,0,0,.3,'255,170,60',22,'ring');MPROJ.splice(i,1)}else if(p.l<=0)MPROJ.splice(i,1)}}
 function drawHawk(o,t){if(WORLDART.ready('world')&&window.MOBART578){const S=window.WORLDART_HAWK;if(S?.naturalWidth){ctx.drawImage(S,Math.floor(t*6)%8*64,0,64,80,-19,-58,38,45);return}}const fl=Math.sin(t*18)*(o.dive>0?.2:1),z=o.dive>0?-6:-30+Math.sin(t*3)*4;ctx.fillStyle='rgba(0,0,0,.2)';ctx.beginPath();ctx.ellipse(0,0,8,3,0,0,7);ctx.fill();ctx.translate(0,z);
  ctx.fillStyle='#6a4422';ctx.beginPath();ctx.ellipse(0,0,6,4,0,0,7);ctx.fill();for(const s of [-1,1]){ctx.fillStyle='#8a5a2e';ctx.beginPath();ctx.moveTo(s*3,-1);ctx.quadraticCurveTo(s*12,-10*fl-2,s*18,-2*fl);ctx.lineTo(s*6,3);ctx.closePath();ctx.fill()}
  ctx.fillStyle='#f4ead8';ctx.beginPath();ctx.arc(5,-2,3,0,7);ctx.fill();ctx.fillStyle='#ffc23a';ctx.fillRect(7,-2,3,1.6);ctx.fillStyle='#111';ctx.fillRect(5,-3,1,1)}
@@ -3478,7 +3478,7 @@ function accLogout(){const leave=()=>{try{sessionStorage.removeItem('fm_acct')}c
 
 // ---------------- 2) หน้าเริ่มเกม ----------------
 const titleEl=document.createElement('div');titleEl.id='title';document.body.appendChild(titleEl);
-titleEl.innerHTML='<canvas class="bg"></canvas><div class="tw"><div class="logo"><svg viewBox="0 0 96 96" aria-hidden="true"><defs><radialGradient id="tg0" cx="50%" cy="42%" r="58%"><stop offset="0%" stop-color="#1b2d56"/><stop offset="100%" stop-color="#070a18"/></radialGradient><linearGradient id="tg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff4b8"/><stop offset="50%" stop-color="#e8b83a"/><stop offset="100%" stop-color="#8c5412"/></linearGradient><linearGradient id="tg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c6f4ff"/><stop offset="45%" stop-color="#3ca4ff"/><stop offset="100%" stop-color="#10368c"/></linearGradient></defs><rect width="96" height="96" rx="22" fill="url(#tg0)" stroke="url(#tg1)" stroke-width="3"/><path d="M16 54 L26 26 L38 40 L48 18 L58 40 L70 26 L80 54 L68 74 L48 80 L28 74 Z" fill="none" stroke="url(#tg1)" stroke-width="4" stroke-linejoin="round"/><polygon points="48,22 64,48 48,76 32,48" fill="url(#tg2)" stroke="#fff6d0" stroke-width="2"/><polygon points="48,26 57,48 48,68 48,26" fill="rgba(255,255,255,.32)"/></svg><h1>ตำนานเอลโดเรีย</h1><p>ELDORIA CHRONICLES</p></div><div class="panel" id="tpan"></div></div><div class="ver">v5.119</div>';
+titleEl.innerHTML='<canvas class="bg"></canvas><div class="tw"><div class="logo"><svg viewBox="0 0 96 96" aria-hidden="true"><defs><radialGradient id="tg0" cx="50%" cy="42%" r="58%"><stop offset="0%" stop-color="#1b2d56"/><stop offset="100%" stop-color="#070a18"/></radialGradient><linearGradient id="tg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff4b8"/><stop offset="50%" stop-color="#e8b83a"/><stop offset="100%" stop-color="#8c5412"/></linearGradient><linearGradient id="tg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c6f4ff"/><stop offset="45%" stop-color="#3ca4ff"/><stop offset="100%" stop-color="#10368c"/></linearGradient></defs><rect width="96" height="96" rx="22" fill="url(#tg0)" stroke="url(#tg1)" stroke-width="3"/><path d="M16 54 L26 26 L38 40 L48 18 L58 40 L70 26 L80 54 L68 74 L48 80 L28 74 Z" fill="none" stroke="url(#tg1)" stroke-width="4" stroke-linejoin="round"/><polygon points="48,22 64,48 48,76 32,48" fill="url(#tg2)" stroke="#fff6d0" stroke-width="2"/><polygon points="48,26 57,48 48,68 48,26" fill="rgba(255,255,255,.32)"/></svg><h1>ตำนานเอลโดเรีย</h1><p>ELDORIA CHRONICLES</p></div><div class="panel" id="tpan"></div></div><div class="ver">v5.120</div>';
 const tCv=titleEl.querySelector('canvas'),tK=tCv.getContext('2d');
 const TST=Array.from({length:110},()=>({x:Math.random(),y:Math.random()*.65,s:Math.random()*1.6+.3,p:Math.random()*6})),TMOTE=Array.from({length:40},()=>({x:Math.random(),y:Math.random(),v:.02+Math.random()*.05,s:Math.random()*2+1,p:Math.random()*6}));
 function titleDraw(now){if(titleEl.hidden)return;requestAnimationFrame(titleDraw);const W=tCv.width=tCv.clientWidth,H=tCv.height=tCv.clientHeight,t=now/1000,k=tK;
@@ -4248,7 +4248,7 @@ function petTick(dt){if(!HOME.pet||!D&&false)return;if(D&&(D.shop))return;const 
 // สัตว์ขี่
 const MOUNT={on:false};
 {const _sm=spdMul;spdMul=function(){return _sm()*(MOUNT.on?(HOME.mount==='wolf'?1.9:1.6):1)}}
-function toggleMount(){if(!HOME.mount){say('ยังไม่มีสัตว์ขี่ — ซื้อได้ที่ร้านสัตว์ (ลุงขายผักในเมือง / ลุงบุญมี)');return}if(D&&D.shop){say('ขี่ในอาคารไม่ได้');return}MOUNT.on=!MOUNT.on;sfx(MOUNT.on?'hoof':'ui');if(MOUNT.on){tone(300,500,.3,'triangle',.05)}mountB.classList.toggle('on',MOUNT.on)}
+function toggleMount(){if(!HOME.mount){say('ยังไม่มีสัตว์ขี่ — ซื้อได้ที่ร้านสัตว์ (ลุงขายผักในเมือง / ลุงบุญมี)');return}if(D&&D.shop){say('ขี่ในอาคารไม่ได้');return}if(D&&D.arena8){say('ในสังเวียนต้องเดินเท้า ขี่สัตว์ไม่ได้');return}MOUNT.on=!MOUNT.on;sfx(MOUNT.on?'hoof':'ui');if(MOUNT.on){tone(300,500,.3,'triangle',.05)}mountB.classList.toggle('on',MOUNT.on)}
 const mountB=document.createElement('button');mountB.id='mountb';mountB.textContent='🐎';mountB.title='ขี่/ลง (R)';mountB.hidden=!HOME.mount;gid('zb').appendChild(mountB);mountB.onclick=toggleMount;
 {const st=document.createElement('style');st.textContent='#mountb.on{background:#7a4a22!important;box-shadow:0 0 10px #ffd84a}';document.head.appendChild(st)}
 addEventListener('keydown',e=>{if((e.key==='r'||e.key==='R')&&!e.repeat&&document.activeElement.tagName!=='INPUT'&&!DLG.open)toggleMount()});
@@ -7136,34 +7136,29 @@ window.togglePvp8=togglePvp8;
 setInterval(()=>{if(PVP8.on&&D&&(D.town||D.shop||D.home)){PVP8.on=false;sysSay('🛡️ เข้าเขตปลอดภัย — ปิด PvP อัตโนมัติ')}},600);
 // ผู้เล่นฝ่ายตรงข้าม = เป้าหมายในระบบต่อสู้ (สกิล/ฟัน/ธนู/อัญเชิญ ใช้กับผู้เล่นได้ทันที)
 const PSE8=new Map();
-function pvpTargets8(){if(!NET.on||!pvpOn8())return [];const arena=inArena8(),out=[];for(const o of NET.others.values()){if(o.dead||!(arena||o.pvp))continue;let e=PSE8.get(o.id);
+function pvpTargets8(){if(!NET.on||!pvpOn8())return [];const arena=inArena8(),out=[],pm=!arena&&window.PTY35&&PTY35.mem||[];for(const o of NET.others.values()){if(o.dead||!(arena||o.pvp)||pm.some(m=>m&&m.id===o.id))continue;/* v5.120 นอกสนาม คนในปาร์ตี้เดียวกันไม่โดนกันเอง */let e=PSE8.get(o.id);
   if(!e){e={pvp7:1,id:o.id,f:'skeleton',F:Object.assign({},FAM.skeleton,{spd:0}),sc:1,hp:1e9,max:1e9,L:1,nm:'',dead:false,elite:false,boss:false,col:['#999','#444','#fff'],st:'idle',stt:0,hurt:0,kx:0,ky:0,vx:0,vy:0,cd:9,t:0,z:0,aggro:0};PSE8.set(o.id,e)}
   e.x=o.x;e.y=o.y;e.nm=o.name;e.L=o.lv|0;e.hp=1e9;e.dead=false;out.push(e)}return out}
 {const _en=enemies;enemies=function(){const L=_en(),pt=pvpTargets8();return pt.length?L.concat(pt):L}}
 {const _h=hurtE;hurtE=function(e,mult,o){if(!(e&&e.pvp7))return _h(e,mult,o);return Guard.run('pvpHit',()=>{const n=performance.now();if(n-(PVP8.last[e.id]||0)<140)return 0;PVP8.last[e.id]=n;
   if(D&&D.zone&&!D.home&&typeof wallBetween7==='function'&&wallBetween7(P.x,P.y-6,e.x,e.y-6))return 0;const cr=Math.random()<critCh();
-  const dmg=Math.max(1,Math.round(clsAtk()*(isFinite(mult)?mult:1)*(.9+Math.random()*.2)*(cr?1.5:1)*PVP8.dmgK));netSend({t:'pvp',to:e.id,dmg,crit:cr});dmgTxt(e.x,e.y-40,String(dmg),cr?'#ffd84a':'#ff9a9a');return dmg})||0}}
-function pvpHurt8(d){if(!pvpOn8()||P.dead)return;const n=performance.now();if(n<PVP8.hitT)return;const dmg=Math.max(1,Math.round((d.dmg|0)-DEF()*.5));P.hp=Math.max(0,P.hp-dmg);P.red=.25;sfx('hurt');dmgTxt(P.x,P.y-44,'-'+dmg,'#ff5a5a');
- if(P.hp<=0){P.hp=Math.round(BAL.hp*.6);P.mp=Math.max(P.mp,Math.round(BAL.mp*.4));PVP8.hitT=n+3000;P.iframe=Math.max(P.iframe||0,3);netSend({t:'pvpko',by:d.from});flash('#ff3a3a',.35);
-  if(inArena8()){const Z=D.zone;P.x=Z.ent.x*T+16;P.y=(Z.ent.y-1)*T+16;say('💥 แพ้ให้ '+d.name+' — กลับจุดเริ่มสนามประลอง (ไม่เสียของ/XP)')}else{PVP8.on=false;say('💥 แพ้ให้ '+d.name+' — ปิด PvP ให้อัตโนมัติ (ไม่เสียของ/XP)')}}}
+  const dmg=Math.max(1,Math.round(clsAtk()*(isFinite(mult)?mult:1)*(.9+Math.random()*.2)*(cr?1.5:1)*PVP8.dmgK));netSend({t:'pvp',to:e.id,dmg,crit:cr});PVP8.hitT=Math.min(PVP8.hitT,n);/* ตีเขาเมื่อไหร่ ช่วงกันเกิดของเราหมดทันที */PVP29NUM.show(e,dmg,cr);return dmg})||0}}
+function pvpHurt8(d){}/* ตัวจริงอยู่ที่ 060 */
 // ป้าย PvP เหนือหัวผู้เล่นอื่น
-if(typeof drawOther==='function'){const _do=drawOther;drawOther=function(o){_do(o);try{if(o.pvp||inArena8()){ctx.save();ctx.font='900 9px system-ui';ctx.textAlign='center';ctx.fillStyle='#ff4a4a';ctx.strokeStyle='#2a0000';ctx.lineWidth=3;ctx.strokeText('⚔️ PvP',o.x,o.y-84);ctx.fillText('⚔️ PvP',o.x,o.y-84);ctx.restore()}}catch(e){}}}
+if(typeof drawOther==='function'){const _do=drawOther;drawOther=function(o){_do(o);try{if(o.pvp&&!inArena8()){/* ในสังเวียนทุกคนเป็นคู่ต่อสู้อยู่แล้ว ไม่ต้องติดป้าย */ctx.save();ctx.font='900 9px system-ui';ctx.textAlign='center';ctx.fillStyle='#ff4a4a';ctx.strokeStyle='#2a0000';ctx.lineWidth=3;ctx.strokeText('⚔️ PvP',o.x,o.y-84);ctx.fillText('⚔️ PvP',o.x,o.y-84);ctx.restore()}}catch(e){}}}
 // สนามประลอง
-const AR8={W:36,H:26,Zm:null};
-function buildArena8(){const W=AR8.W,H=AR8.H,m=[];for(let y=0;y<H;y++){m[y]=[];for(let x=0;x<W;x++)m[y][x]=(x<1||y<1||x>=W-1||y>=H-1)?WL:FL}
- for(const [x,y] of [[8,7],[27,7],[8,18],[27,18]]){m[y][x]=WL}
- const c=MAPCV.make(W*T,H*T),k=c.getContext('2d');
- for(let y=0;y<H;y++)for(let x=0;x<W;x++){const px=x*T,py=y*T,h=hash(x*1.3,y*2.1);k.fillStyle=m[y][x]===WL?'#4a3a2a':(h>.5?'#d8b878':'#cfae6e');k.fillRect(px,py,T,T);if(m[y][x]===FL&&h>.85){k.fillStyle='rgba(120,90,50,.25)';k.fillRect(px+8,py+12,6,3)}
-  if(m[y][x]===WL){k.fillStyle='#6a5640';k.fillRect(px+2,py+2,T-4,T-4);k.fillStyle='rgba(0,0,0,.25)';k.fillRect(px,py+T-6,T,6)}}
- const cx=W*T/2,cy=H*T/2;k.strokeStyle='rgba(120,40,20,.55)';k.lineWidth=6;k.beginPath();k.ellipse(cx,cy,W*T*.36,H*T*.34,0,0,7);k.stroke();k.strokeStyle='rgba(255,230,160,.35)';k.lineWidth=2;k.beginPath();k.ellipse(cx,cy,W*T*.12,H*T*.11,0,0,7);k.stroke();
- for(const [x,y] of [[8,7],[27,7],[8,18],[27,18]]){const px=x*T+16,py=y*T+16;k.fillStyle='#5a4a3a';k.fillRect(px-6,py-30,12,40);k.fillStyle='#a82a22';k.beginPath();k.moveTo(px,py-30);k.lineTo(px+18,py-24);k.lineTo(px,py-18);k.closePath();k.fill();k.fillStyle='#ffb04a';k.beginPath();k.arc(px,py-34,4,0,7);k.fill()}
- k.font='900 22px Georgia,serif';k.textAlign='center';k.fillStyle='rgba(90,30,10,.55)';k.fillText('⚔ ARENA ⚔',cx,cy+8);
+const AR8={W:ARENART.ARENA.W,H:ARENART.ARENA.H,Zm:null};/* ภาพและรูปพื้นอยู่ที่ 012-arena-art */
+function buildArena8(){const W=AR8.W,H=AR8.H,m=[];for(let y=0;y<H;y++){m[y]=[];for(let x=0;x<W;x++)m[y][x]=ARENART.floorA(x,y)?FL:WL}
+ const c=MAPCV.make(W*T,H*T);ARENART.arena(c.getContext('2d'));
  const floor=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(m[y][x]===FL)floor.push([x,y]);
  return AR8.Zm={zi:400,Zd:{id:'arena',n:'สนามประลอง',e:'⚔️',lv:[1,1],dark:0,amb:'dust',pal:{vd:'#3a2a1a'},mobs:[],boss:null,ores:[],raw:'stone',ing:'ingSt'},m,ores:[],oreAt:{},floor,ent:{x:Math.floor(W/2),y:H-3},arena:{x:Math.floor(W/2),y:Math.floor(H/2)},seen:new Uint8Array(W*H).fill(1),W,H,cv:MAPCV.up(c)}}
+/* v5.120 จุดเกิดในสนาม = จุดที่ไกลจากทุกคนที่สุด เดิมเกิดจุดเดียวกันหมด ยืนดักตีตรงนั้นได้เรื่อยๆ */
+const AR8SP=[[18,22],[18,5],[4,13],[31,13],[9,21],[26,21],[9,5],[26,5]];
+function arSpot8(){const L=[...NET.others.values()].filter(o=>!o.dead);let b=AR8SP[0],bd=-1;for(const c of AR8SP){const x=c[0]*T+16,y=c[1]*T+16,d=L.length?Math.min(...L.map(o=>Math.hypot(o.x-x,o.y-y))):c===AR8SP[0]?1:0;if(d>bd){bd=d;b=c}}P.x=b[0]*T+16;P.y=b[1]*T+16;P.kx=P.ky=0;PVP8.hitT=performance.now()+3000;P.iframe=Math.max(P.iframe||0,3)}window.arSpot8=arSpot8;
 function enterArena8(){return Guard.run('enterArena',()=>{if(D&&(D.zone||D.shop)){say('เข้าสนามประลองได้จากเมืองหรือทุ่งหญ้า');sfx('thud');return}const Zm=AR8.Zm||buildArena8();
   LoadingScreenManager.cover({icon:'⚔️',title:'สนามประลอง',tip:'PvP เปิดตลอด · แพ้ไม่เสียของ/XP'},()=>{if(D&&D.town){try{exitD()}catch(e){}}
    try{closeZMenu()}catch(e){}ZW=Zm.W;ZH=Zm.H;sfx('warp');setScene('town');flushDrops();if(!(dsav&&dsav.length))dsav=slimes.splice(0);else slimes.length=0;ZPROJ.length=0;
-   D={zone:Zm,mobs:[],spT:1e9,bossT:1e9,boss:null,ret:[ZG.x,ZG.y+40],ban:0,arena8:1};dm=Zm.m;dcv=Zm.cv;mkMini(Zm.cv,ZW,ZH,4);P.x=Zm.ent.x*T+16;P.y=(Zm.ent.y-1)*T+16;P.dir='u';P.kx=P.ky=0;MOUNT.on=false});
+   D={zone:Zm,mobs:[],spT:1e9,bossT:1e9,boss:null,ret:[ZG.x,ZG.y+40],ban:0,arena8:1};dm=Zm.m;dcv=Zm.cv;mkMini(Zm.cv,ZW,ZH,4);arSpot8();P.dir='u';MOUNT.on=false;PVPHEAL52.full(BAL.hp);P.mp=BAL.mp});
   say('⚔️ สนามประลอง — PvP เปิดตลอด · '+(NET.on?'ผู้เล่นในสนาม '+[...NET.others.values()].length+' คน':'ยังไม่ได้ต่อออนไลน์ (ต้องต่อเซิร์ฟเวอร์จึงจะเจอผู้เล่นอื่น)'))})}
 function leaveArena8(){if(!inArena8())return;LoadingScreenManager.cover({icon:'🏰',title:'กลับเมือง'},()=>{exitD();enterTown(1)})}
 window.enterArena8=enterArena8;window.leaveArena8=leaveArena8;
@@ -7174,7 +7169,7 @@ function openPvp8(){const on=pvpOn8(),ar=inArena8();talk({name:'ผู้คุ�
  (ar?[{t:'🏰 ออกจากสนาม',c:'go',f:()=>leaveArena8()}]:[{t:on?'🛡️ ปิด PvP':'⚔️ เปิด PvP',c:'go',f:()=>togglePvp8()},{t:'🏟️ ไปสนามประลอง',f:()=>enterArena8()}]).concat([{t:'❓ คำสั่งแชท',stay:true,f:()=>talk({name:'แชท',c:'#3a6a9a'},HELP8,[BYE])},BYE]),'⚔️ PvP')}
 window.openPvp8=openPvp8;
 // ป้าย PvP ของเราบน HUD
-{const b=document.createElement('div');b.id='pvpb8';b.textContent='⚔️ PvP';b.style.cssText='position:absolute;left:8px;top:calc(98px + var(--st,0px));z-index:4;font:900 11px system-ui;color:#fff;background:#a82a22;border:1.5px solid #ffb0a0;border-radius:9px;padding:2px 7px;pointer-events:none;display:none';gid('wrap').appendChild(b);setInterval(()=>{b.style.display=pvpOn8()?'':'none';b.textContent=inArena8()?'⚔️ สนามประลอง':'⚔️ PvP'},400)}
+{const b=document.createElement('div');b.id='pvpb8';b.textContent='⚔️ PvP';b.style.cssText='position:absolute;left:208px;top:calc(8px + var(--st,0px));z-index:4;font:900 11px system-ui;color:#fff;background:#a82a22;border:1.5px solid #ffb0a0;border-radius:9px;padding:2px 7px;pointer-events:none;display:none';gid('wrap').appendChild(b);setInterval(()=>{b.style.display=pvpOn8()&&!inArena8()?'':'none'},400)}
 // GM อมตะใช้ไม่ได้ระหว่าง PvP (กันโกง)
 setInterval(()=>{try{if(pvpOn8()&&typeof GM7!=='undefined'&&GM7.god){GM7.god=false;say('ปิดอมตะ GM ระหว่าง PvP')}}catch(e){}},500);
 

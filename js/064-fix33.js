@@ -44,7 +44,7 @@ function reqFull33(){const now=performance.now();if(now-W33.reqT<2500||!W33.host
   if(d&&d.t==='snap'){try{const sc=netScene();scSeen33(sc);if(!stale33(d,sc)){W33.host=d.h|0;
     if(!NET.on||!syncSc33()||!W33.host||!D||!D.zone)setMode33('solo');
     else if(W33.host===NET.id||!(d.ps&&d.ps.length))setMode33('host');else setMode33('mirror');quiet33()}}catch(e){}}
-  if(d&&d.t==='sx'){try{onSx33(d)}catch(e){console.warn('sx',e)}return}
+  if(d&&d.t==='sx'){try{if(d.k==='pa')PVP29NUM.got(d);/* เกราะของคนที่เราตี (060) ใช้ได้ทุกฉาก */else onSx33(d)}catch(e){console.warn('sx',e)}return}
   return _nm(d)}}
 /* คนคุมมอนรับดาเมจจากเพื่อนหนึ่งตัว */
 function hostHit33(d){const m=mobByUid33(d.uid);if(!m||m.dead)return;const dmg=Math.max(0,Math.min(5e7,+d.dmg||0));m.hp-=dmg;if(dmg>0)noteBossFight(m);m.hurt=.2;m.aggro=1;m.tgt33=d.from;if(m.st==='idle')m.st='chase';

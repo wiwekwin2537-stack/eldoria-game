@@ -2,7 +2,7 @@
 let H = null; // { players, send, clean, num, filt }
 const PARTY_MAX = 5;
 const parties = new Map(); let nextParty = 1;
-const RELAY_K = new Set(['ms', 'mn', 'mf', 'mall', 'mk', 'md', 'mh', 'mreq', 'zp', 'fx', 'pj', 'pe', 'sk', 'rg', 'gsp']); // v4.80 rg = เกจคลั่งทุ่งสังหาร (fix93) · v5.118 gsp = เพื่อนตัดไม้เจอผี (210)
+const RELAY_K = new Set(['ms', 'mn', 'mf', 'mall', 'mk', 'md', 'mh', 'mreq', 'zp', 'fx', 'pj', 'pe', 'sk', 'rg', 'gsp', 'pa']); // v4.80 rg = เกจคลั่งทุ่งสังหาร (fix93) · v5.118 gsp = เพื่อนตัดไม้เจอผี (210) · v5.120 pa = เกราะของคนโดนตี ให้คนตีเห็นเลขจริง (060)
 function init(h) { H = h; const iv = setInterval(tick, 1000); if (iv.unref) iv.unref(); }
 const byId = id => H.players.get(+id);
 function info(pt) { const mem = []; for (const id of pt.mem) { const p = byId(id); if (!p) continue; const s = p.st || {};
