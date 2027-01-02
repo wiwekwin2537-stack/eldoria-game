@@ -38,7 +38,7 @@ const FARMOLD90=new Set(['wool','hay','degg','rfur','gmilk','truffle','fapple','
  if(!S.length)S.push(['❔','ยังไม่มีข้อมูลแหล่งที่มา']);return S};window.src7=src7}
 
 // ---------- B) แตะดูรายละเอียดในโต๊ะคราฟ ----------
-window.info90=function(t,k){try{icShow(t,k,true);if(!icEl.querySelector('.ix')){const x=document.createElement('button');x.className='ix';x.textContent='✕';x.onclick=()=>icClose();icEl.insertBefore(x,icEl.firstChild)}}catch(e){}};
+window.info90=(t,k)=>icShow(t,k,true);
 // การ์ดไอเท็ม: อาวุธประจำอาชีพบอกชนิดเป็นอาวุธของอาชีพ (เดิมขึ้น "ดาบ · ระดับ …" ทั้งที่เป็นสนับมือ/ทวน/เคียว)
 {const _ic=icShow;icShow=function(t,k){const r=_ic.apply(this,arguments);try{const it=t==='gear'&&ITEMS[k];if(it&&it.cls&&CLS[it.cls]){const ik=icEl.querySelector('.ik');if(ik)ik.textContent='อาวุธประจำ'+CLS[it.cls].n+' · เซ็ต'+(SETN12[it.tier|0]||'')}}catch(e){}return r};window.icShow=icShow}
 {const _ah=anvilHTML;anvilHTML=function(){const h=_ah.apply(this,arguments);try{if(FUI.tab!=='craft')return h;const T=document.createElement('template');T.innerHTML=h;let ch=false;

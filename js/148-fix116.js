@@ -14,6 +14,5 @@ const st=document.createElement('style');st.textContent=
 document.head.appendChild(st);
 // เติมปุ่ม ✕ ให้หน้าต่างที่ไม่มี
 setInterval(()=>{try{for(const w of document.querySelectorAll('.p6w')){if(w.hidden)continue;const hd=w.querySelector('.hd');if(hd&&!hd.querySelector('button')){const b=document.createElement('button');b.textContent='✕';b.onclick=()=>p6close(w);hd.appendChild(b)}}
- if(!shopEl.hidden&&!shopEl.querySelector('.x116,.xclose,.x')){const b=document.createElement('button');b.className='x116';b.textContent='✕';b.onclick=()=>{shopEl.hidden=true;try{if(typeof GM!=='undefined')GM.open=false}catch(e){}try{SHOPK=null}catch(e){}PAUSED=false};shopEl.insertBefore(b,shopEl.firstChild)}
- if(!icEl.hidden&&!icEl.querySelector('.ix')){const b=document.createElement('button');b.className='ix';b.textContent='✕';b.onclick=()=>icClose();icEl.insertBefore(b,icEl.firstChild)}}catch(e){}},400);
+ if(!shopEl.hidden&&!shopEl.querySelector('.x116,.xclose,.x')){const b=document.createElement('button');b.className='x116';b.textContent='✕';b.onclick=()=>{shopEl.hidden=true;try{if(typeof GM!=='undefined')GM.open=false}catch(e){}try{SHOPK=null}catch(e){}PAUSED=false};shopEl.insertBefore(b,shopEl.firstChild)}}catch(e){}},400);
 }catch(e){console.warn('fix116',e)}

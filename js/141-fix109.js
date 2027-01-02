@@ -9,14 +9,21 @@ const key109=(k,up)=>{try{dispatchEvent(new KeyboardEvent(up?'keyup':'keydown',{
 const tap109=k=>{key109(k);key109(k,1)};
 const GP={on:false,prev:[],axP:{},atkT:0,moved:false,sel:0,id:''};window.GP109=GP;
 const vis109=el=>el&&!el.hidden&&el.offsetParent!==null;
-function back109(){// ปิดหน้าต่างบนสุด
- try{if(typeof DLG!=='undefined'&&DLG.open){tap109('Escape');return true}}catch(e){}
- const ws=[...document.querySelectorAll('.p6w')].filter(vis109);if(ws.length){p6close(ws[ws.length-1]);return true}
- try{if(vis109(bagEl)){toggleBag();return true}}catch(e){}
- try{if(vis109(shopEl)){const x=shopEl.querySelector('.xclose,.x');if(x){x.click();return true}}}catch(e){}
- try{if(!menuEl.hidden){toggleMenu();return true}}catch(e){}
- try{const pm=document.getElementById('pm7');if(vis109(pm)){pm.hidden=true;return true}}catch(e){}
- return false}
+/* หน้าต่างบนสุดที่เปิดอยู่ → คืนฟังก์ชันปิดของมัน (ไม่มี = null) · ใช้ร่วมกัน: ปุ่ม B ของจอย · ปุ่มย้อนกลับของมือถือ · คำแนะนำที่ต้องรอหน้าต่างปิดก่อน */
+function winTop109(){const t=f=>{try{return f()}catch(e){return null}};
+ return t(()=>DLG.open&&(()=>tap109('Escape')))||t(()=>!icEl.hidden&&!icEl.classList.contains('tip')&&icClose)||t(()=>vis109(qp)&&closeQPick)||t(()=>ENHS.open&&(()=>closeEnh7()))
+  ||t(()=>{const ws=[...document.querySelectorAll('.p6w')].filter(vis109);return ws.length&&(()=>p6close(ws[ws.length-1]))})
+  ||t(()=>vis109(pm7)&&(()=>{pm7.hidden=true}))||t(()=>vis109(pm9)&&(()=>{pm9.hidden=true}))
+  ||t(()=>vis109(skwEl)&&(()=>closeSkw()))||t(()=>vis109(lifeEl)&&(()=>closeLife()))||t(()=>vis109(menuEl)&&(()=>toggleMenu()))||t(()=>vis109(chp)&&(()=>toggleChar()))||t(()=>vis109(bagEl)&&(()=>toggleBag()))
+  ||t(()=>{const x=vis109(shopEl)&&shopEl.querySelector('.xclose,.x116,.x');return x&&(()=>x.click())})||null}
+window.winTop109=winTop109;
+function back109(){const f=winTop109();if(!f)return false;try{f()}catch(e){}return true}
+/* ปุ่ม/ปาดย้อนกลับของมือถือ: มีหน้าต่างเปิดอยู่ = ปิดหน้าต่าง · ไม่มี = ต้องกดซ้ำถึงจะออกจากเกม (เดิมกดทีเดียวเด้งออกจากเกมเลย)
+   เก็บประวัติเผื่อไว้ 4 ชั้นทุกครั้งที่แตะจอ เพราะ Chrome ข้ามชั้นที่เพิ่มโดยไม่ได้แตะจอ */
+{const DEPTH=4;let n=0,skip=false;try{n=(history.state&&history.state.eld)|0}catch(e){}
+ addEventListener('click',()=>{try{while(n<DEPTH){history.pushState({eld:n+1},'');n++}}catch(e){n=DEPTH}},{capture:true,passive:true});
+ addEventListener('popstate',e=>{n=(e.state&&e.state.eld)|0;if(skip){skip=false;return}if(back109())return;
+  try{say('กดย้อนกลับอีกครั้งเพื่อออกจากเกม')}catch(x){}if(n>0){skip=true;history.go(-n)}})}
 const BTN={0:'A',1:'B',2:'X',3:'Y',4:'L1',5:'R1',6:'L2',7:'R2',8:'SEL',9:'START',10:'L3',11:'R3',12:'UP',13:'DOWN',14:'LEFT',15:'RIGHT'};
 function press109(b){const dlg=typeof DLG!=='undefined'&&DLG.open;
  if(dlg){if(b==='A'||b==='X')tap109('Enter');else if(b==='B')tap109('Escape');else if(b==='UP'||b==='DOWN'){const n=(DLG.ch||[]).length;if(n){GP.sel=(GP.sel+(b==='UP'?n-1:1))%n;try{const bs=document.querySelectorAll('#dlg button, .dlg button');bs.forEach((x,i)=>x.style.outline=i===GP.sel?'3px solid #ffd86a':'')}catch(e){}}}else if(b==='Y'){const n=(DLG.ch||[]).length;if(n)tap109(String(GP.sel+1))}return}

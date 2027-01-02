@@ -32,7 +32,7 @@ const TIP66=[[3,'📖 เคล็ดลับ: เปิด "📖 คู่ม�
  [15,'🗝️ ลองดันเจี้ยน: รูปปั้นในท้องพระโรง (ในปราสาท) · ฆ่าบอส → กุญแจ → ลงชั้นต่อ'],[20,'🐲 บอสตำนานตัวแรกเปิดแล้ว! ไปที่ประตูหอคอย → แท่นผนึกอสูร (ดรอปชุดบอส)'],[30,'🗼 หอคอยบอส: ประตูมุมขวาบนของเมือง · ชั้นที่เคลียร์แล้วไม่ต้องสู้ซ้ำ'],
  [50,'📘 Lv.50: ซื้อสกิลช่อง 4 ได้ที่ร้านสกิล (5,000 🪙)'],[75,'📘 Lv.75: สกิลช่อง 5 ที่ร้านสกิล (12,000 🪙)'],[100,'📘 Lv.100: สกิลช่อง 6 ที่ร้านสกิล (30,000 🪙)']];
 const TS66={get(){try{return JSON.parse(localStorage.getItem('fm_tip66')||'[]')}catch(e){return[]}},set(a){try{localStorage.setItem('fm_tip66',JSON.stringify(a))}catch(e){}}};
-setInterval(()=>{try{if(PAUSED||!titleEl.hidden||pvpOn8())return;const seen=TS66.get();for(const [lv,txt] of TIP66){if(P.lv>=lv&&!seen.includes(lv)){seen.push(lv);TS66.set(seen);sysSay(txt);try{banner('📖 คำแนะนำ',txt.replace(/^\S+ /,''),'')}catch(e){}break}}}catch(e){}},5000);
+setInterval(()=>{try{if(PAUSED||!titleEl.hidden||pvpOn8()||window.winTop109?.())return;/* รอหน้าต่างปิดก่อน ไม่งั้นตัวหนังสือซ้อนกัน */const seen=TS66.get();for(const [lv,txt] of TIP66){if(P.lv>=lv&&!seen.includes(lv)){seen.push(lv);TS66.set(seen);sysSay(txt);try{banner('📖 คำแนะนำ',txt.replace(/^\S+ /,''),'')}catch(e){}break}}}catch(e){}},5000);
 // ปุ่มคู่มือในสมุดเควส
 {const _oj=openJournal;openJournal=function(){const r=_oj.apply(this,arguments);try{setTimeout(()=>{const el=document.querySelector('#jn,#journal,.journal');if(el&&!el.querySelector('.gb66b'))el.insertAdjacentHTML('afterbegin','<button class="mini gb66b" style="margin:4px" onclick="openGuide66()">📖 คู่มือผู้กล้า</button>')},50)}catch(e){}return r};window.openJournal=openJournal}
 }catch(e){console.warn('fix66',e)}

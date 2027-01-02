@@ -9,10 +9,10 @@ try{
 const GROUPS=[['👤 ตัวละคร',['สถานะ','กระเป๋า','สกิล','พาสซีฟ','ชำนาญ','เควส','รายวัน','จดหมาย']],
  ['⚔️ พัฒนา & ผจญภัย',['แนะนำ','หอระฆัง','อัปดาว','อัญมณี','ตำนาน','PvP','ฉายา','อันดับ']],
  ['🤝 สังคม & ค้าขาย',['ตลาดกลาง','เทรด','ประมูลบอส','กิลด์','ปาร์ตี้','ผู้คน','เหรียญ/โดเนท']],
- ['⚙️ ระบบ',['คู่มือ','ตั้งค่า','เสียง','ติดตั้งเกม','ออกเกม']]];
+ ['⚙️ ระบบ',['คู่มือ','สมุดมอน','ตั้งค่า','เสียง','ติดตั้งเกม','ออกเกม']]];
 try{const j=PM7.findIndex(m=>m[1]==='จอย');if(j>=0)PM7.splice(j,1);const a=PM7.find(m=>m[1]==='ประมูล');if(a)a[1]='ประมูลบอส'}catch(e){}
 const base=l=>String(l||'').replace(/\s+\d+$/,'').replace(/^(เปิดเสียง|ปิดเสียง)$/,'เสียง');
-const st=document.createElement('style');st.textContent='#pm7 .gh139{grid-column:1/-1;font:800 11px system-ui,"Noto Sans Thai",sans-serif;color:#ffd86a;letter-spacing:.3px;padding:2px 2px 0;border-bottom:1px solid rgba(232,193,74,.3);margin-top:2px}#pm7 .gh139:first-child{margin-top:0}';document.head.appendChild(st);
+const st=document.createElement('style');st.textContent='#pm7 .gh139{grid-column:1/-1;font:800 11px system-ui,"Noto Sans Thai",sans-serif;color:#ffd86a;letter-spacing:.3px;padding:2px 2px 0;border-bottom:1px solid rgba(232,193,74,.3);margin-top:2px}#pm7 .gh139:first-child{margin-top:0}#pm7 button small{white-space:nowrap}#pm7 button small.ln{font-size:7.6px!important;letter-spacing:-.2px}@media (max-height:520px){#pm7 .gh139{margin-top:0;padding:0 2px;line-height:15px}}';document.head.appendChild(st);
 {const _r=pmRender7;pmRender7=function(){const r=_r.apply(this,arguments);try{const btns=[...pm7.querySelectorAll('button[data-i]')],used=new Set(),frag=document.createDocumentFragment();
   for(const [gn,L] of GROUPS){const mine=btns.filter(b=>{const m=PM7[+b.dataset.i];return m&&L.includes(base(m[1]))&&!used.has(b)}).sort((a,b)=>L.indexOf(base(PM7[+a.dataset.i][1]))-L.indexOf(base(PM7[+b.dataset.i][1])));
    if(!mine.length)continue;const h=document.createElement('div');h.className='gh139';h.textContent=gn;frag.appendChild(h);for(const b of mine){used.add(b);frag.appendChild(b)}}

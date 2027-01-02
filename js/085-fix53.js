@@ -39,6 +39,7 @@ try{
 .cf56 .card .own{font:700 10px system-ui;color:#ffd86a}
 .cf56 .tip{font:600 10px system-ui,"Noto Sans Thai";color:#a99f88;text-align:center}
 #shop .trade .tp.tbuy{background:rgba(14,10,8,.55);border-radius:12px;padding:6px}
+@media (max-height:520px){.cf56{gap:5px}.cf56 .hd{display:none}.cf56 .mats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.cf56 .mats span{flex:none}.cf56 .step .nm{padding:2px 6px}}
 `;document.head.appendChild(st)}
 const esc53=s=>String(s==null?'':s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 const go53=(k,v)=>'FUI.'+k+'='+v+';openForge(\'anvil\')';

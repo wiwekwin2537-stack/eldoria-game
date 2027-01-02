@@ -41,9 +41,10 @@ const qName0=null;
    else say('🌱 เลือกเมล็ด'+CROPS[k].n+' แล้ว — ใช้ในที่ดินผู้กล้า');return}
   return _q(id)}}
 {const _sp=seedPicker;seedPicker=function(tx,ty){const k=SEEDSEL9;if(k&&CROPS[k]&&inv['sd_'+k]>0){plant(tx,ty,k);return}return _sp(tx,ty)}}
-// ปุ่ม ✎ มุมช่อง → เปิดตัวเลือกของทันที (แตะที่ช่องยังใช้ของเหมือนเดิม)
-for(let i=0;i<4;i++){const el=document.getElementById('q'+i);if(!el||el.querySelector('.qe9'))continue;const b=document.createElement('span');b.className='qe9';b.textContent='✎';
- b.style.cssText='position:absolute;right:-2px;top:-6px;width:20px;height:20px;border-radius:50%;background:#1A1A24;border:1.5px solid #D4AF37;color:#D4AF37;font-size:12px;line-height:17px;text-align:center;z-index:3;cursor:pointer;touch-action:manipulation';
+// ปุ่มดินสอมุมช่อง → เปิดตัวเลือกของทันที (แตะที่ช่องยังใช้ของเหมือนเดิม) · วาดดินสอเอง ไม่พึ่งฟอนต์ของเครื่อง · พื้นที่แตะใหญ่กว่าวงที่เห็น
+{const st=document.createElement('style');st.textContent='#wrap #bar .qe9{position:absolute;right:-5px;top:-8px;width:24px;height:24px;z-index:3;cursor:pointer;touch-action:manipulation}#wrap #bar .qe9::before{content:"";position:absolute;inset:3px;border-radius:50%;border:1.5px solid #d4af37;background:#1a1626 url("data:image/svg+xml,'
+ +encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M4 12l.6-2.6L10 4l2 2-5.4 5.4z" fill="#ffd86a"/><path d="M4 12l.6-2.6 2 2z" fill="#fff2c8"/></svg>')+'") center/12px no-repeat}';document.head.appendChild(st)}
+for(let i=0;i<4;i++){const el=document.getElementById('q'+i);if(!el||el.querySelector('.qe9'))continue;const b=document.createElement('span');b.className='qe9';b.title='เลือกของใส่ช่องนี้';
  b.onpointerdown=e=>{e.stopPropagation();e.preventDefault();clearTimeout(QS.lp);QS.lp=null;openQPick(i)};b.onpointerup=e=>{e.stopPropagation()};el.style.position=el.style.position||'relative';el.appendChild(b)}
 
 // =====================================================================

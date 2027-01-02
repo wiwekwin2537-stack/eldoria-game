@@ -135,7 +135,7 @@ function renderBag(){const el=gid('bag');if(!el)return;
   if(!c){h+='<div class="slot empty"></div>';continue}
   if(c.t==='gear'){const it=ITEMS[c.k];h+='<div class="slot'+(it.tier>=3?' rare r'+it.tier:'')+(c.eq?' worn':'')+'" title="'+it.name+' — '+it.stat+(c.eq?' (สวมอยู่)':'')+'" onclick="bagTap(\'gear\',\''+c.k+'\')"><img src="'+iconURL('item:'+c.k)+'">'+(c.eq?'<b class="wm">✋</b>':'')+'</div>'}
   else h+='<div class="slot" title="'+MN(c.k)+'" onclick="bagTap(\'mat\',\''+c.k+'\')"><img src="'+iconURL('mat:'+c.k)+'"><em>'+c.n+'</em></div>'}
- el.innerHTML='<div class="bh"><span class="'+(w>cp?'ov':'')+'">⚖️ '+w+'/'+cp+'</span><span>🎒 '+Math.min(cells.length,mx)+'/'+mx+'</span><button class="mini x" onclick="toggleBag()">✕</button></div><div class="slots">'+h+'</div>'}
+ el.innerHTML='<div class="bh"><span class="'+(w>cp?'ov':'')+'">⚖️ '+w+'/'+cp+'</span><span>🎒 '+Math.min(cells.length,mx)+'/'+mx+'</span><button class="mini x xclose" onclick="toggleBag()">✕</button></div><div class="slots">'+h+'</div>'}
 
 // ---------- กินอาหาร ----------
 function useItem(k){if(!inv[k]){say('ไม่มี'+MN(k)+'ในกระเป๋า');return}
@@ -387,7 +387,7 @@ function statMul(m){window.STEPMUL=m;sfx('ui');renderChar()}
  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#chl .stadd'))e.preventDefault()})}
 function applyLevelStats(l0){if(P.lv>l0){const g=3*(P.lv-l0);P.sp+=g;recalcStats();P.hp=BAL.hp;P.mp=BAL.mp;say('⭐ เลเวลอัป! Lv.'+P.lv+' ได้แต้มสเตตัส +'+g+' (กดรูปโปรไฟล์เพื่ออัพ)');updBadge();lvHud()}}
 const chp=document.createElement('div');chp.id='chp';chp.hidden=true;
-chp.innerHTML='<div class="bh"><b>👤 สถานะตัวละคร</b><button class="mini x" onclick="toggleChar()">✕</button></div><div class="chbody"><div class="chl" id="chl"></div><div class="chr"><div class="doll"><canvas id="figc" width="450" height="580" style="width:180px;height:232px" title="แตะเพื่อหมุนตัวละคร"></canvas><div id="che"></div></div></div></div><div id="chpick"></div>';
+chp.innerHTML='<div class="bh"><b>👤 สถานะตัวละคร</b><button class="mini x xclose" onclick="toggleChar()">✕</button></div><div class="chbody"><div class="chl" id="chl"></div><div class="chr"><div class="doll"><canvas id="figc" width="450" height="580" style="width:180px;height:232px" title="แตะเพื่อหมุนตัวละคร"></canvas><div id="che"></div></div></div></div><div id="chpick"></div>';
 gid('wrap').appendChild(chp);
 faceEl.insertAdjacentHTML('afterend','<span id="spb" hidden>+0</span>');
 const spb=gid('spb');function updBadge(){spb.hidden=P.sp<=0;spb.textContent='+'+P.sp}
@@ -462,7 +462,7 @@ for(let i=0;i<4;i++){const d=document.createElement('div');d.className='ts q';d.
  d.onpointerleave=d.onpointercancel=()=>{clearTimeout(QS.lp);QS.lp=null};
  d.oncontextmenu=e=>{e.preventDefault();openQPick(i)};barQ.appendChild(d)}
 function qActive(id){return !!id&&P.draw&&QS.cur===id}
-function updQuick(){for(let i=0;i<4;i++){const id=QS.slots[i],el=gid('q'+i),im=el.firstChild,em=el.lastChild;
+function updQuick(){for(let i=0;i<4;i++){const id=QS.slots[i],el=gid('q'+i),im=el.firstChild,em=el.querySelector('em');
   if(id&&ITEMS[id]&&ITEMS[id].kind!=='sword'&&!(GEAR[id]>0)){QS.slots[i]=null;continue}
   const src=id?qIcon(id):'';if(im.dataset.s!==src){im.dataset.s=src;if(src)im.src=src;else im.removeAttribute('src')}
   uiSty(im,'display',src?'':'none');
@@ -494,7 +494,7 @@ function qCands(){const L=P.armor.sword?[{id:'weapon',name:(window.wName9?wName9
 function openQPick(i){clearTimeout(QS.lp);QS.pick=i;qp.hidden=false;renderQPick();sfx('ui')}
 function closeQPick(){qp.hidden=true;QS.pick=null}
 function renderQPick(){const i=QS.pick;if(i==null)return;
- qp.innerHTML='<div class="bh"><span>เลือกของใส่ช่องลัด '+(i+1)+'</span><button class="mini x" onclick="closeQPick()">✕</button></div><div class="slots">'
+ qp.innerHTML='<div class="bh"><span>เลือกของใส่ช่องลัด '+(i+1)+'</span><button class="mini x xclose" onclick="closeQPick()">✕</button></div><div class="slots">'
   +qCands().map(c=>'<div class="slot'+(QS.slots[i]===c.id?' sel':'')+(ITEMS[c.id]&&ITEMS[c.id].tier>=3?' rare r'+ITEMS[c.id].tier:'')+'" title="'+c.name+'" onclick="qAssign(\''+c.id+'\')"><img src="'+qIcon(c.id)+'">'+(c.n?'<em>'+c.n+'</em>':'')+'</div>').join('')
   +(qCands().length?'':'<div style="font-size:12px;opacity:.7;padding:6px 2px">ยังไม่มีของให้ใส่ — เก็บ/ซื้อ/คราฟของก่อน</div>')+'</div>'+(QS.slots[i]?'<button class="mini" style="margin-top:6px;height:32px" onclick="qAssign(null)">ล้างช่องนี้</button>':'')}
 function qAssign(id){const i=QS.pick;if(i==null)return;if(id)for(let j=0;j<4;j++)if(QS.slots[j]===id)QS.slots[j]=null;QS.slots[i]=id;sfx('ui');say(id?'ใส่ '+qName(id)+' ในช่อง '+(i+1):'ล้างช่อง '+(i+1));closeQPick();updQuick()}
@@ -661,7 +661,13 @@ function openForge(k){if(STN.open!==k)STN.tab='st';FORGEK=k;STN.open=k;SHOPK=nul
  #shop .trade .tp{flex:none;width:100%;max-height:34vh}
  #shop .slots{grid-template-columns:repeat(auto-fill,minmax(40px,1fr))!important}
 }
-@media (max-height:520px){#shop .trade .tp{max-height:58vh}}
+/* จอเตี้ย (มือถือแนวนอน): เดิมจำกัด 58% ของจอ รายการของโผล่แค่ครึ่งแถว → ใช้ความสูงที่เหลือทั้งหมด เลื่อนแยกฝั่ง */
+@media (max-height:520px){
+ #wrap #shop:has(.trade){padding:8px 10px}
+ #shop .trade{width:100%!important;flex:0 1 auto;min-height:0;align-items:stretch}
+ #shop .trade .tp{max-height:none;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+ #shop .tsell>.tt{padding-right:44px}
+}
 `;document.head.appendChild(st)})();
 
 const B2={sel:null};// เลือกของในกระเป๋าตอนอยู่ที่สถานี
@@ -669,11 +675,15 @@ const selCls=(c,t,k)=>c.t===t&&c.k===k&&!c.eq;
 function selIcon(t,k){return '<img src="'+iconURL((t==='gear'?'item:':'mat:')+k)+'">'}
 function hideBag(){if(bagEl&&!bagEl.hidden)bagEl.hidden=true}
 
+/* วาดหน้าต่างร้าน/สถานี/กิลด์ใหม่โดยรายการไม่เด้งกลับบน (เดิมคราฟหรือขายหนึ่งชิ้น รายการเด้งขึ้นบนสุดทุกครั้ง)
+   sel = ส่วนที่เลื่อนได้ · sig = ลายเซ็นของแต่ละส่วน เหมือนเดิมค่อยคืนตำแหน่ง */
+const SKEEP={s:[]};
+function shopHTML(sel,sig,html){const old=shopEl.hidden?[]:[...shopEl.querySelectorAll(sel)].map((e,i)=>SKEEP.s[i]===sig[i]?e.scrollTop:0);shopEl.innerHTML=html;SKEEP.s=sig;if(old.some(Boolean))shopEl.querySelectorAll(sel).forEach((e,i)=>{if(old[i])e.scrollTop=old[i]})}
 // ===== ร้านค้า =====
 renderShop=function(){const S=SD2[SHOPK];if(!S)return;hideBag();
- shopEl.innerHTML='<button class="mini x xclose" onclick="closeShop()">✕</button><b>'+S.emoji+' '+S.name+'</b><small>'+S.owner.name+' · เหรียญของคุณ 🪙 '+inv.coin+'</small>'
+ shopHTML('.tp',['s'+SHOPK+'|'+(SHOP7.sel||''),'s'+SHOPK],'<button class="mini x xclose" onclick="closeShop()">✕</button><b>'+S.emoji+' '+S.name+'</b><small>'+S.owner.name+' · เหรียญของคุณ 🪙 '+inv.coin+'</small>'
   +'<div class="trade"><div class="tp tbuy"><div class="tt">🏪 ของในร้าน (แตะเพื่อซื้อ)</div>'+buyList(S)+'</div>'
-  +'<div class="tp tsell"><div class="tt">🎒 กระเป๋าของคุณ (แตะของเพื่อขาย)</div>'+sellBar()+sellGrid()+'</div></div>'};
+  +'<div class="tp tsell"><div class="tt">🎒 กระเป๋าของคุณ (แตะของเพื่อขาย)</div>'+sellBar()+sellGrid()+'</div></div>')};
 function sellBar(){const e=curEntry();if(!e){SHOPUI.sel=null;return ''}
  SHOPUI.qty=Math.max(1,Math.min(e.have,SHOPUI.qty));
  return '<div class="sbar"><div class="sh">'+selIcon(e.t,e.k)+'<div><b>'+e.name+'</b><small>มี ×'+e.have+' · '+e.price+' 🪙/ชิ้น</small></div><button class="mini sm x2" onclick="sellCancel()">✕</button></div>'
@@ -729,8 +739,8 @@ openForge=function(k){if(STN.open!==k)B2.sel=null;hideBag();
  FORGEK=k;STN.open=k;SHOPK=null;sfx('ui');
  let left=k==='furnace'?furnaceHTML():k==='cauldron'?cauldronHTML():anvilHTML();
  left=left.replace(/<button class="mini" onclick="closeForge\(\)">ปิด<\/button>$/,'');
- shopEl.innerHTML='<button class="mini x xclose" onclick="closeForge()">✕</button>'
-  +'<div class="trade"><div class="tp tbuy">'+left+'</div><div class="tp tsell"><div class="tt">🎒 กระเป๋าของคุณ</div>'+stnBagPane(k)+'</div></div>';
+ shopHTML('.tp',[k+'|'+[FUI.tab,FUI.cat,FUI.tier,FUI.ttier].join(),k],'<button class="mini x xclose" onclick="closeForge()">✕</button>'
+  +'<div class="trade"><div class="tp tbuy">'+left+'</div><div class="tp tsell"><div class="tt">🎒 กระเป๋าของคุณ</div>'+stnBagPane(k)+'</div></div>');
  shopEl.hidden=false};
 {const _cf=closeForge;closeForge=function(){B2.sel=null;_cf()}}
 // ระหว่างเปิดร้าน/สถานี ปุ่ม 🎒 จะไม่เปิดกระเป๋าซ้อน เพราะกระเป๋าแสดงอยู่ในหน้าต่างแล้ว
@@ -2589,7 +2599,7 @@ delete SHOPCV.guild;
 
 // ---------- 5) หน้าต่างกิลด์แบบใหม่ ----------
 {const st=document.createElement('style');st.textContent=`
-#shop .gwrap{width:min(92vw,560px);display:flex;flex-direction:column;gap:8px;text-align:left}
+#shop .gwrap{width:100%;min-width:min(88vw,560px);box-sizing:border-box;padding-right:46px;display:flex;flex-direction:column;gap:8px;text-align:left}
 #shop .ghd{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:linear-gradient(#5a2418,#3a140c);border:1px solid #e8c14a;box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
 #shop .ghd .crest{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a0,#c8901a 60%,#6a4a08);display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid #2a1808;flex:none}
 #shop .ghd b{font-size:15px;color:#ffe9a8;display:block}#shop .ghd small{opacity:.8;font-size:11px}
@@ -2614,9 +2624,9 @@ openGuild=function(tab){if(tab)GT.tab=tab;qRefresh();SHOPK=null;STN.open=null;hi
   +(mine?'<div class="bar"><i style="width:'+pc+'%"></i></div><small>'+pr+' / '+q.n+(ok?' — สำเร็จ!':'')+'</small>':'<small>แตะเพื่อรับเควส</small>')+'</div>'
   +(mine?'<div class="qa">'+(ok?'<button class="go" onclick="event.stopPropagation();qClaim('+i+')">รับรางวัล</button>':'')+'<button class="no2" onclick="event.stopPropagation();qDrop('+i+')">ยกเลิก</button></div>':'')+'</div>'};
  let body='';if(GT.tab==='board')body=QST.offer.map((q,i)=>card(q,i,false)).join('')||'<div class="gempty">ไม่มีเควสบนบอร์ด</div>';else body=QST.act.length?QST.act.map((q,i)=>card(q,i,true)).join(''):'<div class="gempty">ยังไม่ได้รับเควส — ไปเลือกที่บอร์ดเควสได้เลย</div>';
- shopEl.innerHTML='<button class="mini x xclose" onclick="closeGuild()">✕</button><div class="gwrap"><div class="ghd"><div class="crest">⚔️</div><div><b>กิลด์นักผจญภัยเอลโดเรีย</b><small>เควสสำเร็จแล้ว '+QST.done+' · รับได้พร้อมกัน 3 เควส · เควสใหม่ทุก 1 ชั่วโมง</small></div></div>'
+ shopHTML('.glist',['g'+GT.tab],'<button class="mini x xclose" onclick="closeGuild()">✕</button><div class="gwrap"><div class="ghd"><div class="crest">⚔️</div><div><b>กิลด์นักผจญภัยเอลโดเรีย</b><small>เควสสำเร็จแล้ว '+QST.done+' · รับได้พร้อมกัน 3 เควส · เควสใหม่ทุก 1 ชั่วโมง</small></div></div>'
   +'<div class="gtabs"><button class="'+(GT.tab==='board'?'on':'')+'" onclick="openGuild(\'board\')">📋 บอร์ดเควส</button><button class="'+(GT.tab==='mine'?'on':'')+'" onclick="openGuild(\'mine\')">🗂️ เควสของฉัน ('+QST.act.length+'/3)</button></div>'
-  +'<div class="glist">'+body+'</div><div class="gfoot"><button class="mini" onclick="if(inv.coin>=20){inv.coin-=20;refreshInv();qRefresh(1);openGuild(\'board\')}else say(\'เหรียญไม่พอ\')">🔄 รีเฟรชบอร์ด (20🪙)</button>'+(D&&D.shop==='guild'?'<button class="mini" onclick="openShop(\'guild\')">💰 ขายของดรอป / แลกของ</button>':'')+'</div></div>';
+  +'<div class="glist">'+body+'</div><div class="gfoot"><button class="mini" onclick="if(inv.coin>=20){inv.coin-=20;refreshInv();qRefresh(1);openGuild(\'board\')}else say(\'เหรียญไม่พอ\')">🔄 รีเฟรชบอร์ด (20🪙)</button>'+(D&&D.shop==='guild'?'<button class="mini" onclick="openShop(\'guild\')">💰 ขายของดรอป / แลกของ</button>':'')+'</div></div>');
  shopEl.hidden=false;GM.open=true};
 {const _qt=qTake;qTake=function(i){_qt(i);openGuild('mine')}}
 
@@ -2771,7 +2781,7 @@ setInterval(()=>{if(NET.on&&NET.nm!==P.name){NET.nm=P.name;netSend({t:'hi',name:
 #dlg{position:absolute;left:0;right:0;bottom:0;top:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;pointer-events:auto;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 55%);animation:dlgBg .25s ease-out}
 #dlg[hidden]{display:none}
 @keyframes dlgBg{from{opacity:0}to{opacity:1}}
-#dlg .dbox{position:relative;width:min(760px,96%);margin-bottom:calc(10px + var(--sb,0px));display:flex;gap:12px;padding:12px 14px 12px 12px;border-radius:16px;background:linear-gradient(180deg,rgba(38,30,22,.97),rgba(20,16,12,.97));border:2px solid #e8c14a;box-shadow:0 0 0 2px #3a2a10,0 10px 30px rgba(0,0,0,.6),inset 0 0 24px rgba(232,193,74,.15);animation:dlgUp .32s cubic-bezier(.2,1.3,.4,1)}
+#dlg .dbox{position:relative;width:min(760px,96%);margin-bottom:calc(10px + var(--sb,0px));display:flex;gap:12px;padding:12px 14px 12px 12px;border-radius:16px;background:linear-gradient(180deg,#261e16,#14100c);border:2px solid #e8c14a;box-shadow:0 0 0 2px #3a2a10,0 10px 30px rgba(0,0,0,.6),inset 0 0 24px rgba(232,193,74,.15);animation:dlgUp .32s cubic-bezier(.2,1.3,.4,1)}
 @keyframes dlgUp{from{transform:translateY(60px) scale(.96);opacity:0}to{transform:none;opacity:1}}
 #dlg .dpor{position:relative;flex:0 0 auto;width:112px;height:112px;border-radius:14px;overflow:hidden;border:2px solid #e8c14a;box-shadow:0 0 14px rgba(255,210,90,.45);animation:dlgPop .45s cubic-bezier(.2,1.6,.4,1)}
 @keyframes dlgPop{0%{transform:scale(.3) rotate(-12deg)}100%{transform:none}}
@@ -2791,11 +2801,11 @@ setInterval(()=>{if(NET.on&&NET.nm!==P.name){NET.nm=P.name;netSend({t:'hi',name:
 @keyframes dlgCh{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
 #dlg .dnext{position:absolute;right:14px;bottom:8px;color:#ffd84a;font-size:12px;animation:dlgBl .7s infinite alternate}
 @keyframes dlgBl{from{opacity:.2;transform:translateY(0)}to{opacity:1;transform:translateY(3px)}}
-#dlg .dx{position:absolute;right:8px;top:6px;background:none;border:0;color:#c9b080;font-size:16px;cursor:pointer}
+#dlg .dx{position:absolute;right:6px;top:6px;z-index:2}
 #dlg .spk{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff6c0;box-shadow:0 0 8px #ffd84a;pointer-events:none;animation:dlgSpk .8s ease-out forwards}
 @keyframes dlgSpk{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
 @media (max-height:520px){#dlg .dpor{width:84px;height:84px}#dlg .dtxt{font-size:13px;min-height:38px}#dlg .dch button{font-size:12px;padding:5px 9px}#dlg .dbox{padding:9px 10px;margin-bottom:6px}}
-#icard{position:absolute;z-index:40;width:min(300px,92%);left:50%;top:50%;transform:translate(-50%,-50%);border-radius:14px;padding:12px;background:linear-gradient(180deg,rgba(30,26,40,.98),rgba(16,14,22,.98));border:2px solid var(--rc,#8a8aa0);box-shadow:0 0 18px var(--rg,rgba(0,0,0,.4)),0 10px 30px rgba(0,0,0,.6);color:#eee;font-size:13px;animation:icIn .18s ease-out}
+#icard{position:absolute;z-index:40;width:min(300px,92%);left:50%;top:50%;transform:translate(-50%,-50%);border-radius:14px;padding:12px;background:linear-gradient(180deg,#1e1a28,#100e16);border:2px solid var(--rc,#8a8aa0);box-shadow:0 0 18px var(--rg,rgba(0,0,0,.4)),0 10px 30px rgba(0,0,0,.6);color:#eee;font-size:13px;animation:icIn .18s ease-out}
 #icard[hidden]{display:none}
 #icard.tip{pointer-events:none;transform:none;width:250px;animation:none}
 @keyframes icIn{from{opacity:0;transform:translate(-50%,-46%) scale(.95)}to{opacity:1}}
@@ -2847,7 +2857,7 @@ setInterval(()=>{if(NET.on&&NET.nm!==P.name){NET.nm=P.name;netSend({t:'hi',name:
 // =====================================================================
 const DLG={open:false,n:null,txt:'',shown:0,acc:0,ch:[],typing:false,pitch:300,blipN:0,mouth:0,t:0};
 const dlgEl=document.createElement('div');dlgEl.id='dlg';dlgEl.hidden=true;gid('wrap').appendChild(dlgEl);
-dlgEl.innerHTML='<div class="dbox"><div class="dpor"><canvas width="120" height="120"></canvas></div><div class="dmain"><div class="dname"></div><div class="dtxt"></div><div class="dch"></div></div><div class="dnext" hidden>▼</div><button class="dx" title="ปิด (Esc)">✕</button></div>';
+dlgEl.innerHTML='<div class="dbox"><div class="dpor"><canvas width="120" height="120"></canvas></div><div class="dmain"><div class="dname"></div><div class="dtxt"></div><div class="dch"></div></div><div class="dnext" hidden>▼</div><button class="dx xclose" title="ปิด (Esc)">✕</button></div>';
 const dlgCv=dlgEl.querySelector('canvas'),dlgK=dlgCv.getContext('2d');
 dlgEl.querySelector('.dx').onclick=e=>{e.stopPropagation();dlgClose()};
 dlgEl.querySelector('.dbox').onclick=e=>{if(e.target.closest('button'))return;dlgAdvance()};
@@ -3122,7 +3132,14 @@ function announcePassivePoints(before){
 // =====================================================================
 // E) การ์ดรายละเอียดไอเทม (กระเป๋า + กดค้าง/ชี้ที่ไอคอนทุกที่)
 // =====================================================================
-const icEl=document.createElement('div');icEl.id='icard';icEl.hidden=true;gid('wrap').appendChild(icEl);const IC={t:null,k:null};
+/* การ์ดดูของ เปิด/ปิดที่นี่ที่เดียว มี 3 แบบ
+   icShow(t,k)             การ์ดเต็ม มีปุ่มใช้/สวม/ทิ้ง
+   icShow(t,k,true)        ดูอย่างเดียว (โต๊ะคราฟ) อยู่กลางจอ มีกากบาทเหมือนการ์ดเต็ม
+   icShow(t,k,true,[x,y])  ป้ายลอยตอนกดค้าง/ชี้เมาส์ นิ้วแตะทะลุได้ แตะจอครั้งต่อไปก็หาย
+   การ์ดเป็นของหน้าต่างที่เปิดมัน: หน้าต่างนั้นปิดทางไหนก็ตาม การ์ดปิดตามเสมอ */
+const icEl=document.createElement('div');icEl.id='icard';icEl.hidden=true;gid('wrap').appendChild(icEl);const IC={t:null,k:null,host:[]};
+const icMO=new MutationObserver(()=>{if(!icEl.hidden&&IC.host.some(w=>w.hidden))icClose()});
+function icPlace(at){const w=gid('wrap').getBoundingClientRect(),r=icEl.getBoundingClientRect();let x=at[0]-w.left+16,y=at[1]-w.top+12;if(x+r.width>w.width-6)x=at[0]-w.left-r.width-12;if(y+r.height>w.height-6)y=w.height-r.height-6;icEl.style.left=Math.max(6,x)+'px';icEl.style.top=Math.max(6,y)+'px'}
 const TCOL=['#c8c8c8','#d8dde6','#ffa86a','#e6eef8','#ffd84a','#7fd0ff'],TGLOW=['rgba(0,0,0,.3)','rgba(160,170,190,.3)','rgba(255,140,60,.35)','rgba(220,235,255,.4)','rgba(255,210,60,.45)','rgba(90,180,255,.55)'];
 const GKIND={...KINDS,staff:'คทา',bow:'ธนู'};
 function gearLines(id){const it=ITEMS[id],L=ENH[id]||0,k=it.kind,o=[];
@@ -3138,8 +3155,10 @@ function matLines(k){const o=[],m=INVMETA[k],r=runeOf(k);
  if(typeof FOOD!=='undefined'&&FOOD[k]){const f=FOOD[k];o.push('<div class="g">'+(f.st?Object.entries(f.st).map(([a,b])=>(STN_TH[a]||a.toUpperCase())+' +'+b).join(' · '):'')+(f.dur?' · '+Math.round(f.dur/60)+' นาที':'')+'</div>')}
  if(r){const R=RUNE_EL[r.el];o.push('<div style="color:'+R.c+'">⚔️ อาวุธ: '+R.d+' (ขั้น '+RGR[r.g]+')</div><div style="color:'+R.c+'">🛡️ ชุดเกราะ: '+STN_TH[R.st]+' +'+r.g*2+'</div>')}
  o.push('<div class="m">⚖️ '+(WT[k]||0)+' กก./ชิ้น · มี '+(inv[k]|0)+' ชิ้น (รวม '+Math.round((WT[k]||0)*(inv[k]|0)*10)/10+' กก.)</div>');return o.join('')}
-function icShow(t,k,ro,at){if(!k)return;IC.t=t;IC.k=k;let name,kind,tier=0,img,lines,btn='',rs='';
- if(t==='gear'){const it=ITEMS[k];if(!it)return;const L=ENH[k]||0;tier=it.tier;name=it.name+(L?' <span style="color:'+enhCol(L)+'">+'+L+'</span>':'');kind=(GKIND[it.kind]||it.kind)+' · ระดับ '+TNAMES[it.tier];img=iconURL('item:'+k);lines=gearLines(k);
+/* บรรทัดชนิดของ: ชุด/อาวุธบอกเซ็ตกับระดับ เหมือนหัวโต๊ะคราฟ · ขวาน/ที่ขุดบอกชื่อแร่ */
+const icKind=it=>(GKIND[it.kind]||it.kind)+(TOOL12.includes(it.kind)?' · ระดับ'+(OREN12[it.tier]||''):' · เซ็ต'+TNAMES[it.tier]+(RARE12[it.tier]?' · '+RARE12[it.tier][0]:''));
+function icShow(t,k,ro,at){if(!k)return;const tip=!!(ro&&at),again=!icEl.hidden&&IC.t===t&&IC.k===k;IC.t=t;IC.k=k;let name,kind,tier=0,img,lines,btn='',rs='';
+ if(t==='gear'){const it=ITEMS[k];if(!it)return;const L=ENH[k]||0;tier=it.tier;name=it.name+(L?' <span style="color:'+enhCol(L)+'">+'+L+'</span>':'');kind=icKind(it);img=iconURL('item:'+k);lines=gearLines(k);
   if(RUNES[k])rs='<img class="rs" src="'+iconURL('mat:'+RUNES[k])+'">';
   if(!ro){const worn=P.armor[it.kind]===k||(P.armor.sword===k),own=(GEAR[k]|0)>0;
    if(it.kind==='axe'||it.kind==='pick')btn+='<button class="ok" onclick="icClose();toggleBag();setTimeout(()=>openQPick(0),50)">⚡ ใส่ช่องลัด</button>';
@@ -3152,22 +3171,26 @@ function icShow(t,k,ro,at){if(!k)return;IC.t=t;IC.k=k;let name,kind,tier=0,img,l
    if(k==='scroll')btn+='<button class="ok" onclick="icClose();toggleBag();useScroll()">🌀 ใช้ม้วนวาป</button>';
    if(QCONS.includes(k)||RODS.includes(k))btn+='<button onclick="icClose();setTimeout(()=>openQPick(QS.slots.indexOf(null)>=0?QS.slots.indexOf(null):3),50)">⚡ ใส่ช่องลัด</button>';
    if(r&&r.g<3)btn+='<button class="'+((inv[k]|0)>=3?'ok':'no')+'" onclick="fuseRune(\''+k+'\')">💠 หลอม 3 → '+RGR[r.g+1]+' ('+150*r.g+'🪙)</button>'}}
- icEl.style.setProperty('--rc',TCOL[tier]);icEl.style.setProperty('--rg',TGLOW[tier]);
- icEl.innerHTML=(ro?'':'<button class="ix" onclick="icClose()">✕</button>')+'<div class="ih"><div class="ii"><img src="'+img+'">'+rs+'</div><div><div class="in">'+name+'</div><div class="ik">'+kind+'</div></div></div><div class="il">'+lines+'</div>'+(btn?'<div class="ib">'+btn+'</div>':'');
- icEl.classList.toggle('tip',!!ro);icEl.hidden=false;
- if(ro&&at){const w=gid('wrap').getBoundingClientRect(),r=icEl.getBoundingClientRect();let x=at[0]-w.left+16,y=at[1]-w.top+12;if(x+r.width>w.width-6)x=at[0]-w.left-r.width-12;if(y+r.height>w.height-6)y=w.height-r.height-6;icEl.style.left=Math.max(6,x)+'px';icEl.style.top=Math.max(6,y)+'px'}else{icEl.style.left='';icEl.style.top=''}
+ {const c=t==='gear'&&!TOOL12.includes(ITEMS[k].kind)&&RARE12[tier]?RARE12[tier][1]:null;icEl.style.setProperty('--rc',c||TCOL[tier]||TCOL[0]);icEl.style.setProperty('--rg',c?c+'55':TGLOW[tier]||TGLOW[0])}
+ icEl.innerHTML=(tip?'':'<button class="ix" onclick="icClose()">✕</button>')+'<div class="ih"><div class="ii"><img src="'+img+'">'+rs+'</div><div><div class="in">'+name+'</div><div class="ik">'+kind+'</div></div></div><div class="il">'+lines+'</div>'+(btn?'<div class="ib">'+btn+'</div>':'');
+ icEl.classList.toggle('tip',tip);icEl.classList.toggle('ro',!!ro&&!tip);icEl.hidden=false;if(!again)icEl.scrollTop=0;icEl.style.left='';icEl.style.top='';
+ icMO.disconnect();IC.host=tip?[]:[shopEl,bagEl,chp].filter(w=>!w.hidden);for(const w of IC.host)icMO.observe(w,{attributes:true,attributeFilter:['hidden']});
+ if(tip)queueMicrotask(()=>{if(!icEl.hidden)icPlace(at)}); // วัดขนาดหลังทุกชั้นเติมเนื้อหาครบ
  if(!ro)sfx('ui')}
-function icClose(){icEl.hidden=true;IC.k=null}
+function icClose(){icEl.hidden=true;IC.k=null;IC.host=[];icMO.disconnect()}
 // แตะของในกระเป๋า → การ์ด
 {const _bt=bagTap;bagTap=function(t,id){if(IC.k===id&&!icEl.hidden&&!icEl.classList.contains('tip')){icClose();return}icShow(t,id)}}
-{const _tb=toggleBag;toggleBag=function(){_tb();if(bagEl.hidden)icClose()}}
 // ไอคอนทุกที่: ชี้ค้าง (เมาส์) หรือกดค้าง (มือถือ) = ดูรายละเอียด
 function imgKey(el){let n=el,im=null;for(let i=0;i<3&&n&&n!==document.body&&n.id!=='wrap';i++){if(n.tagName==='IMG'){im=n;break}if(n.tagName==='CANVAS')return null;const q=n.querySelectorAll&&n.querySelectorAll('img');if(q&&q.length===1){im=q[0];break}if(q&&q.length>1)return null;n=n.parentElement}if(!im)return null;const key=IREV[im.getAttribute('src')];if(!key)return null;return key.startsWith('item:')?['gear',key.slice(5)]:['mat',key.slice(4)]}
-let _icT=0,_icLP=false,_icHov=null;
-gid('wrap').addEventListener('pointerdown',e=>{if(e.target.closest('#icard'))return;if(!icEl.hidden&&!icEl.classList.contains('tip')&&!e.target.closest('#bag'))icClose();const k=imgKey(e.target);clearTimeout(_icT);_icLP=false;if(!k||e.target.closest('#bag')||[...(e.composedPath?e.composedPath():[])].some(n=>n.id&&/^q[0-9hm]$/.test(n.id)))return;
+let _icT=0,_icLP=false,_icHov=null,_icEat=false;
+gid('wrap').addEventListener('pointerdown',e=>{_icEat=false;if(e.target.closest('#icard'))return;
+ if(!icEl.hidden){const tip=icEl.classList.contains('tip');if(tip||!e.target.closest('#bag'))icClose();
+  /* แตะนอกการ์ดเพื่อปิด ต้องไม่ไปโดนปุ่มซื้อ/คราฟข้างใต้ ยกเว้นแตะดูของชิ้นอื่นหรือกากบาทของหน้าต่าง */
+  if(!tip&&e.target.closest('#shop')&&!e.target.closest('.i90,.xclose,.x116,.mats span'))_icEat=true}
+ const k=imgKey(e.target);clearTimeout(_icT);_icLP=false;if(!k||e.target.closest('#bag')||[...(e.composedPath?e.composedPath():[])].some(n=>n.id&&/^q[0-9hm]$/.test(n.id)))return;
  const at=[e.clientX,e.clientY];_icT=setTimeout(()=>{_icLP=true;icShow(k[0],k[1],true,at);if(navigator.vibrate)try{navigator.vibrate(15)}catch(x){}},480)},true);
 for(const ev of ['pointerup','pointercancel','pointerleave'])gid('wrap').addEventListener(ev,()=>{clearTimeout(_icT);if(_icLP&&icEl.classList.contains('tip'))setTimeout(()=>{if(icEl.classList.contains('tip'))icClose()},1400)},true);
-gid('wrap').addEventListener('click',e=>{if(_icLP){_icLP=false;e.stopPropagation();e.preventDefault()}},true);
+gid('wrap').addEventListener('click',e=>{if(_icLP||_icEat){_icLP=_icEat=false;e.stopPropagation();e.preventDefault()}},true);
 gid('wrap').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const k=imgKey(e.target);if(!k||e.target.closest('#icard')){if(_icHov){_icHov=null;if(icEl.classList.contains('tip'))icClose()}return}
  const id=k.join(':');if(_icHov===id){if(icEl.classList.contains('tip'))icShow(k[0],k[1],true,[e.clientX,e.clientY]);return}_icHov=id;if(!icEl.hidden&&!icEl.classList.contains('tip'))return;icShow(k[0],k[1],true,[e.clientX,e.clientY])});
 // ชื่อในหน้าสถานะ/อื่น ๆ แสดง +ระดับ
@@ -3467,7 +3490,7 @@ function accLogout(){const leave=()=>{try{sessionStorage.removeItem('fm_acct')}c
 
 // ---------------- 2) หน้าเริ่มเกม ----------------
 const titleEl=document.createElement('div');titleEl.id='title';document.body.appendChild(titleEl);
-titleEl.innerHTML='<canvas class="bg"></canvas><div class="tw"><div class="logo"><svg viewBox="0 0 96 96" aria-hidden="true"><defs><radialGradient id="tg0" cx="50%" cy="42%" r="58%"><stop offset="0%" stop-color="#1b2d56"/><stop offset="100%" stop-color="#070a18"/></radialGradient><linearGradient id="tg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff4b8"/><stop offset="50%" stop-color="#e8b83a"/><stop offset="100%" stop-color="#8c5412"/></linearGradient><linearGradient id="tg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c6f4ff"/><stop offset="45%" stop-color="#3ca4ff"/><stop offset="100%" stop-color="#10368c"/></linearGradient></defs><rect width="96" height="96" rx="22" fill="url(#tg0)" stroke="url(#tg1)" stroke-width="3"/><path d="M16 54 L26 26 L38 40 L48 18 L58 40 L70 26 L80 54 L68 74 L48 80 L28 74 Z" fill="none" stroke="url(#tg1)" stroke-width="4" stroke-linejoin="round"/><polygon points="48,22 64,48 48,76 32,48" fill="url(#tg2)" stroke="#fff6d0" stroke-width="2"/><polygon points="48,26 57,48 48,68 48,26" fill="rgba(255,255,255,.32)"/></svg><h1>ตำนานเอลโดเรีย</h1><p>ELDORIA CHRONICLES</p></div><div class="panel" id="tpan"></div></div><div class="ver">v5.121</div>';
+titleEl.innerHTML='<canvas class="bg"></canvas><div class="tw"><div class="logo"><svg viewBox="0 0 96 96" aria-hidden="true"><defs><radialGradient id="tg0" cx="50%" cy="42%" r="58%"><stop offset="0%" stop-color="#1b2d56"/><stop offset="100%" stop-color="#070a18"/></radialGradient><linearGradient id="tg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff4b8"/><stop offset="50%" stop-color="#e8b83a"/><stop offset="100%" stop-color="#8c5412"/></linearGradient><linearGradient id="tg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c6f4ff"/><stop offset="45%" stop-color="#3ca4ff"/><stop offset="100%" stop-color="#10368c"/></linearGradient></defs><rect width="96" height="96" rx="22" fill="url(#tg0)" stroke="url(#tg1)" stroke-width="3"/><path d="M16 54 L26 26 L38 40 L48 18 L58 40 L70 26 L80 54 L68 74 L48 80 L28 74 Z" fill="none" stroke="url(#tg1)" stroke-width="4" stroke-linejoin="round"/><polygon points="48,22 64,48 48,76 32,48" fill="url(#tg2)" stroke="#fff6d0" stroke-width="2"/><polygon points="48,26 57,48 48,68 48,26" fill="rgba(255,255,255,.32)"/></svg><h1>ตำนานเอลโดเรีย</h1><p>ELDORIA CHRONICLES</p></div><div class="panel" id="tpan"></div></div><div class="ver">v5.122</div>';
 const tCv=titleEl.querySelector('canvas'),tK=tCv.getContext('2d');
 const TST=Array.from({length:110},()=>({x:Math.random(),y:Math.random()*.65,s:Math.random()*1.6+.3,p:Math.random()*6})),TMOTE=Array.from({length:40},()=>({x:Math.random(),y:Math.random(),v:.02+Math.random()*.05,s:Math.random()*2+1,p:Math.random()*6}));
 function titleDraw(now){if(titleEl.hidden)return;requestAnimationFrame(titleDraw);const W=tCv.width=tCv.clientWidth,H=tCv.height=tCv.clientHeight,t=now/1000,k=tK;
@@ -5780,7 +5803,7 @@ addEventListener('resize',()=>setTimeout(rcol7,100));setTimeout(rcol7,600);setIn
 
 // ---------- 4) กดรูปโปรไฟล์ → เมนูไอคอน (สถานะ · สกิล · พาสซีฟ · กระเป๋า · เควส · ตั้งค่า · ออกเกม) ----------
 {const st=document.createElement('style');st.textContent=`
-#pm7{position:absolute;z-index:28;left:calc(8px + var(--sl,0px));top:calc(64px + var(--st,0px));display:grid;grid-template-columns:repeat(4,58px);gap:6px;padding:8px;border-radius:14px;background:linear-gradient(180deg,rgba(40,30,60,.96),rgba(18,14,28,.96));border:2px solid #e8c14a;box-shadow:0 8px 24px rgba(0,0,0,.6);animation:pm7in .14s ease-out}
+#pm7{position:absolute;z-index:28;left:calc(8px + var(--sl,0px));top:calc(64px + var(--st,0px));display:grid;grid-template-columns:repeat(4,58px);gap:6px;padding:8px;border-radius:14px;background:linear-gradient(180deg,#281e3c,#120e1c);border:2px solid #e8c14a;box-shadow:0 8px 24px rgba(0,0,0,.6);animation:pm7in .14s ease-out}
 #pm7[hidden]{display:none}@keyframes pm7in{from{transform:translateY(-6px);opacity:0}to{transform:none;opacity:1}}
 #pm7 button{width:58px!important;height:58px!important;min-width:0!important;padding:4px 0 0!important;border-radius:12px;border:1.5px solid rgba(232,193,74,.55);background:radial-gradient(circle at 50% 35%,#4a3a6a,#1e1830);color:#fff;font-size:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer}
 #pm7 button small{font:700 9.5px system-ui,"Noto Sans Thai",sans-serif;opacity:.95}
@@ -6009,7 +6032,7 @@ const lines7=key=>{try{return '<div class="il7">'+(key.startsWith('item:')?gearL
 PM7.splice(PM7.length-1,0,['🔊','เสียง',()=>{toggleMute();pmRender7()}],['🌐','ออนไลน์',()=>{const b=gid('netb');if(b&&b.onclick)b.onclick();else toggleMenu()}]);
 function pmRender7(){pm7.innerHTML=PM7.map((m,i)=>{let ic=m[0],lb=m[1],badge='';if(lb==='เสียง'){ic=SET.mute?'🔇':'🔊';lb=SET.mute?'เปิดเสียง':'ปิดเสียง'}if(lb==='ออนไลน์'&&typeof NET!=='undefined'&&NET.on)lb='ออนไลน์ '+NET.n;
   if(lb==='พาสซีฟ'){const n=typeof ptFree==='function'?ptFree():0;if(n)badge='<i style="position:absolute;right:3px;top:2px;font:900 9px system-ui;font-style:normal;background:#e04a3a;border-radius:7px;padding:0 4px">'+n+'</i>'}
-  return '<button data-i="'+i+'" class="'+(m[3]||'')+'" style="position:relative">'+ic+'<small>'+lb+'</small>'+badge+'</button>'}).join('')}
+  return '<button data-i="'+i+'" class="'+(m[3]||'')+'" style="position:relative">'+ic+'<small'+(lb.length>10?' class="ln"':'')+'>'+lb+'</small>'+badge+'</button>'}).join('')}
 pmRender7();
 {const _f=faceEl.onclick;faceEl.onclick=e=>{pmRender7();_f(e)}}
 // จุดแจ้งเตือนบนรูปโปรไฟล์ (แทนตัวเลขบนปุ่ม 🌟 ที่เอาออก)
@@ -6041,7 +6064,7 @@ window.wHit7=wHit7;
  box-shadow:0 0 0 2px #5a3a14,0 0 0 5px #1a0f06,inset 0 0 0 1px rgba(255,233,160,.35),inset 0 0 26px rgba(0,0,0,.55),0 10px 30px rgba(0,0,0,.6)!important;padding-top:6px!important}
 #menu .smh7{margin:-2px -6px 4px;padding:8px 10px 7px;text-align:center;font:900 15px/1 Georgia,'Times New Roman',serif;letter-spacing:3px;color:#ffe9a0;
  background:linear-gradient(180deg,#7a4a1c,#4a2a0e);border:2px solid #e8c14a;border-radius:10px;text-shadow:0 2px 0 #2a1406,0 0 8px rgba(255,200,80,.5);box-shadow:inset 0 1px 0 rgba(255,240,200,.4),0 2px 0 #1a0f06}
-#menu .smh7 small{display:block;font:700 10px system-ui;letter-spacing:1px;color:#e8c890;opacity:.85;margin-top:3px}
+#menu .smh7{position:sticky;top:-6px;z-index:3}#menu .smh7 .xclose{position:absolute;right:5px;top:50%;transform:translateY(-50%)}#menu .smh7 small{display:block;font:700 10px system-ui;letter-spacing:1px;color:#e8c890;opacity:.85;margin-top:3px}
 #menu button{background:linear-gradient(180deg,#8a5a2a,#5a3414)!important;color:#ffe9c0!important;border:1.5px solid #e8c14a!important;border-radius:9px!important;
  box-shadow:0 3px 0 #2a1406,inset 0 1px 0 rgba(255,240,200,.45)!important;text-shadow:0 1px 0 #2a1406;transition:transform .06s}
 #menu button:active{transform:translateY(2px);box-shadow:0 1px 0 #2a1406,inset 0 1px 0 rgba(255,240,200,.3)!important}
@@ -6082,7 +6105,7 @@ window.wHit7=wHit7;
 setInterval(()=>safe7('ult6',()=>{const u=gid('ult6');if(u)u.classList.toggle('nocls7',P.cls==='none')}),300);
 
 // หัวเมนูตั้งค่า "SYSTEM MENU"
-function menuHead7(){safe7('menuHead',()=>{if(!menuEl||menuEl.querySelector('.smh7'))return;const h=document.createElement('div');h.className='smh7';h.innerHTML='⚜ SYSTEM MENU ⚜<small>ตั้งค่าเกม · ELDORIA</small>';menuEl.insertBefore(h,menuEl.firstChild);
+function menuHead7(){safe7('menuHead',()=>{if(!menuEl||menuEl.querySelector('.smh7'))return;const h=document.createElement('div');h.className='smh7';h.innerHTML='⚜ ตั้งค่าเกม ⚜<small>ELDORIA</small><button class="xclose" onclick="toggleMenu()">✕</button>';menuEl.insertBefore(h,menuEl.firstChild);
  const b=menuEl.querySelector(':scope > b');if(b&&/ตั้งค่าเกม/.test(b.textContent))b.style.display='none'})}
 menuHead7();setInterval(()=>{if(menuEl&&!menuEl.hidden)menuHead7()},400);
 

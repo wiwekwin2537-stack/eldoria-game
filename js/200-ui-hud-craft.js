@@ -213,7 +213,7 @@ window.UI200=UI200;
 
 /* Modals Dark Fantasy Consistency */
 #bag,#shop,#chp,#menu,#qpick{
- background:linear-gradient(180deg,rgba(24,19,36,.96),rgba(13,10,22,.97))!important;
+ background:linear-gradient(180deg,#181324,#0d0a16)!important;/* ทึบ ตัวหนังสือข้างหลังไม่ซ้อนขึ้นมา */
  border:2px solid #e8c14a!important;
  box-shadow:0 10px 28px rgba(0,0,0,.75)!important;
 }
@@ -221,6 +221,18 @@ window.UI200=UI200;
  background:linear-gradient(180deg,#2b243c,#171324)!important;
  border-color:rgba(176,144,74,.48)!important;
 }
+/* v5.122 ปุ่ม .mini ในหน้าต่าง: เดิมเป็นปุ่มขาวของเบราว์เซอร์ · :where น้ำหนักต่ำสุด ปุ่มที่ตั้งสีเองไว้ (เขียว/แดง/ทอง) ยังชนะ */
+:where(#shop,#bag,#chp,#qpick) .mini{background:linear-gradient(180deg,#3d3256,#231b36);color:#ffecc4;border:1.5px solid rgba(232,193,74,.62);border-radius:9px;font-weight:700}
+:where(#shop,#bag,#chp,#qpick) .mini:active{filter:brightness(1.25)}
+/* กากบาทปิดหน้าต่าง: หน้าตาเดียวกันทุกหน้า ใหญ่พอนิ้วโป้ง */
+#wrap .xclose{
+ box-sizing:border-box!important;flex:none!important;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;
+ display:grid!important;place-items:center;text-align:center!important;border-radius:11px!important;border:1.5px solid #e8c14a!important;
+ background:rgba(20,16,30,.94)!important;color:#ffd86a!important;font:900 18px/1 system-ui,sans-serif!important;text-shadow:none!important;box-shadow:0 2px 6px rgba(0,0,0,.5)!important;cursor:pointer;touch-action:manipulation;
+}
+#wrap .xclose:active{background:#4a3a14!important}
+#wrap #chp .xclose{width:48px!important;height:48px!important;font-size:22px!important}
+#chp>.bh{position:sticky;top:-10px;z-index:4;margin:-10px -10px 2px;padding:7px 10px 5px;background:#181324}
 `;document.head.appendChild(st)}
 
 /* ---------- 2. Delayed Damage Ghost Bar (Zero Layout Reflow, Throttled Skill Sweep) ---------- */
