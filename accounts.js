@@ -304,7 +304,7 @@ async function handle(path_, d, ip, attempt=0) {
   if(path_==='/api/save'&&rec.document&&d.document!==rec.document)return {err:'session-replaced'};
   if (path_ === '/api/save') {
     const save = String(d.save || ''); if (!save || save.length > MAX_SAVE) return { err: 'size' };
-    try{const next=JSON.parse(save);if(!next||Array.isArray(next)||typeof next!=='object'||Object.entries(next).some(([k,v])=>!/^fm_/.test(k)||typeof v!=='string'))return {err:'invalid-save'};
+    let next;try{next=JSON.parse(save);if(!next||Array.isArray(next)||typeof next!=='object'||Object.entries(next).some(([k,v])=>!/^fm_/.test(k)||typeof v!=='string'))return {err:'invalid-save'};
      const main=next.fm_save_v1?JSON.parse(next.fm_save_v1):null;if(next.fm_save_v1&&(!main||typeof main!=='object'||Array.isArray(main)))return {err:'invalid-save'};
      const previous=rec.save?JSON.parse(rec.save):null,prior=previous&&previous.fm_save_v1?JSON.parse(previous.fm_save_v1):null;
      if(prior&&prior.v===1&&(!main||main.v!==1||['armor','inv','gear','enh'].some(k=>prior[k]&&(!main[k]||typeof main[k]!=='object'||Array.isArray(main[k])))))return {err:'invalid-save'};
@@ -316,7 +316,7 @@ async function handle(path_, d, ip, attempt=0) {
     if (!ordered && Number.isSafeInteger(d.base) && d.base < rec.rev && rec.save === save) return {ok:true,rev:rec.rev,upd:rec.upd,b150:b150can(rec),replayed:true};
     if (!Number.isSafeInteger(d.base) || (d.base !== rec.rev&&!(ordered&&rec.writerRev===rec.rev&&d.base>=rec.writerBase&&d.base<rec.rev))) return { err: 'conflict', rev: rec.rev, lv: rec.lv, upd: rec.upd };
     if (rec.save && rec.save !== save) rec.bak = rec.save;
-    const lv0 = rec.lv | 0, t0 = rec.upd || 0; rec.save = save; rec.rev++;if(ordered){rec.saveSeq=d.seq;rec.writerRev=rec.rev;} rec.upd = Date.now(); rec.lv = Math.max(0, Math.min(200, d.lv | 0));
+    const lv0 = rec.lv | 0, t0 = rec.upd || 0; rec.save = save; rec.rev++;if(ordered){rec.saveSeq=d.seq;rec.writerRev=rec.rev;} rec.upd = Date.now(); rec.lv = Math.max(0, Math.min(200, d.lv | 0)); giftMark(rec, next);
     const up = rec.lv - lv0, fast = rec.upd - (t0 || rec.created || 0) < 30 * 60e3; /* v5.08: บัญชีใหม่ (ยังไม่เคยเซฟ upd=0) ใช้เวลาสมัครแทน */
     const b150 = !rec.b150 && lv0 < 150 && /* v5.15: ไม่บังคับ lv0>=7 แล้ว — เซิร์ฟเวอร์เห็นเลเวลต่ำเพราะซิงค์ไม่ทัน แล้วเซฟเสก 150 มาทีเดียวต้องไม่ติดธงโกง */ rec.lv >= 140 && rec.lv <= 155 && b150ok(rec); if (b150) rec.b150 = 1; /* v5.09: เจ้าของสั่งเสกเลเวล 150 ให้ไอดีเทส (ครั้งเดียว) — ไม่นับเป็นโกง */
     if (UNFLAG_IDS.includes(lid)) rec.flag = 0;
@@ -343,7 +343,7 @@ async function handle(path_, d, ip, attempt=0) {
    if(d.op==='get')return {ok:true,...chosen};
    if(d.op!=='restore')return {err:'unknown'};
    if(d.base!==tr.rev)return {err:'conflict',rev:tr.rev};
-   tr.bak=tr.save;tr.save=chosen.save;tr.rev++;tr.upd=Date.now();tr.lv=chosen.lv;
+   tr.bak=tr.save;tr.save=chosen.save;tr.rev++;tr.upd=Date.now();tr.lv=chosen.lv;delete tr.gset;giftMark(tr,JSON.parse(chosen.save)); /* ย้อนเซฟไปก่อนกดรับ = ได้จดหมายของขวัญคืน */
    tr.recovery={by:lid,from:chosen.rev,at:tr.upd,rev:tr.rev};
    if(!await dbSet(target,tr))return {err:'store'};
    return {ok:true,rev:tr.rev,upd:tr.upd};
@@ -390,7 +390,13 @@ async function verify(id, token, document) { try { const lid = clean(id, 16).toL
 const mid71 = () => Date.now().toString(36) + crypto.randomBytes(3).toString('hex');
 const mailFix = rec => { let ch = false; for (const m of rec.mail || []) if (!m.id) { m.id = mid71(); ch = true; } return ch; };
 async function mailAdd(lid, item) { const m=Object.assign({ts:Date.now()},item,{id:mid71()});for(let i=0;i<3;i++){const rec=await dbGet(lid);if(!rec)return false;if((rec.mail||[]).some(x=>x.id===m.id))return m;rec.mail=(rec.mail||[]).slice(-99);rec.mail.push(m);if(await dbSet(lid,rec))return m;await new Promise(r=>setTimeout(r,400));}return false; }
-async function mailList(lid) { const rec = await dbGet(lid); if (!rec || !rec.mail) return []; if(mailFix(rec)&&!await dbSet(lid,rec))throw Error('mail migration not committed'); return rec.mail; }
+async function mailList(lid) { const rec = await dbGet(lid); if (!rec) return []; if(mailFix(rec)&&!await dbSet(lid,rec))throw Error('mail migration not committed'); return (rec.mail||[]).concat(giftList(rec)); }
+/* v5.124 🎁 ของขวัญให้ทุกไอดีที่มีอยู่ตอนเจ้าของสั่ง (2027-01-02): ชุดเต็ม +15 ของเวล 100 / 150 / 200 คนละครั้ง · ของจริงใส่ให้ที่ js/214-gift-set.js
+   · จดหมายคิดจากเวลาสมัครกับเครื่องหมายรับแล้ว (rec.gset) ไม่ฝากใน rec.mail จึงไม่ถูกจดหมายใหม่ดันตก และ mclaim แตะไม่ได้
+   · เครื่องผู้เล่นใส่ของพร้อมเครื่องหมาย (fm_gift214.got) ในเซฟก้อนเดียว เซฟนั้นมาถึงถึงลงเครื่องหมายที่นี่ → หลุดตอนกดรับ ของไม่หายและไม่ได้ซ้ำ */
+const GIFT_BEFORE = Date.parse('2027-01-02T19:53:00+07:00'), GIFT_SETS = [{ lv: 100, t: 15 }, { lv: 150, t: 17 }, { lv: 200, t: 21 }];
+const giftList = rec => (rec.created || 0) < GIFT_BEFORE ? GIFT_SETS.filter(g => !(rec.gset && rec.gset[g.lv])).map(g => ({ id: 'gift' + g.lv, ts: GIFT_BEFORE, k: 'gift', lv: g.lv, t: g.t, e: 15 })) : [];
+function giftMark(rec, save) { let got; try { got = JSON.parse(save.fm_gift214).got; } catch (e) {} if (got) for (const g of GIFT_SETS) if (got[g.lv] && !(rec.gset && rec.gset[g.lv])) (rec.gset || (rec.gset = {}))[g.lv] = Date.now(); }
 async function mailClaim(lid, ids) { const rec = await dbGet(lid); if (!rec || !rec.mail || !rec.mail.length) return []; mailFix(rec);
   const all = ids === 'all', set = new Set(Array.isArray(ids) ? ids.map(String) : []), got = [], keep = [];
   for (const m of rec.mail) (all || set.has(m.id) ? got : keep).push(m); if (!got.length) return [];

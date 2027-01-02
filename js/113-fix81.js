@@ -65,18 +65,22 @@ function mailDesc81(m){try{
  if(m.k==='auc'){const it=m.item||{};return {ic:prevIcon81(it,44),t:'🔨 ชนะประมูล: '+(m.nm||itName81(it)),s:'จ่ายไป 🪙 '+fmt81(m.paid)}}
  if(m.k==='coin')return {ic:'🪙',t:'🪙 '+fmt81(m.n)+' เหรียญ',s:m.why||'เงินคืน'};
  if(m.k==='wbwin')return {ic:'🐉',t:'🐉 รางวัลบอสโลก อันดับ '+(m.rank|0)+'/'+(m.n|0),s:fmt81(m.d)+' ดาเมจ'+(m.gem?' · 💠 +'+m.gem+' (เข้าบัญชีแล้ว)':'')};
+ if(m.k==='gift')return GIFT214.desc(m);
  return {ic:'📦',t:'📦 ของจากระบบ',s:m.why||''}}catch(e){return {ic:'📦',t:'📦 จดหมาย',s:''}}}
 function openMail81(){p6open(mbW81);renderMail81();if(typeof ON10!=='undefined'&&ON10.auth)send81({t:'mlist'})}W81.openMail81=openMail81;
 function renderMail81(){const L=MB81.list||[],auth=!!(typeof ON10!=='undefined'&&ON10.auth);
  let h='<div class="w" style="width:min(460px,96%);height:auto;max-height:92%"><div class="hd"><b>📬 กล่องจดหมาย'+(L.length?' ('+L.length+')':'')+'</b><button onclick="p6close(mbW81)">✕</button></div><div class="bd" style="flex-direction:column;overflow-y:auto;padding:9px">';
- h+='<div class="top"><small>ของจาก 🔨 โรงประมูล · 🐉 บอสโลก · 🪙 เงินคืน จะรออยู่ที่นี่จนกว่าจะกดรับ (ไม่หายแม้หลุดเกม)</small>'+(L.length>1?'<button class="mini" onclick="claim81(\'all\')">📥 รับทั้งหมด</button>':'')+'</div>';
+ h+='<div class="top"><small>ของขวัญ 🎁 · ของจาก 🔨 โรงประมูล · 🐉 บอสโลก · 🪙 เงินคืน จะรออยู่ที่นี่จนกว่าจะกดรับ (ไม่หายแม้หลุดเกม)</small>'+(L.length>1?'<button class="mini" onclick="claim81(\'all\')">📥 รับทั้งหมด</button>':'')+'</div>';
  if(!ok81()||!auth)h+='<div class="em">⚠️ ต้องเชื่อมต่อออนไลน์และเข้าสู่ระบบบัญชีก่อน จึงจะเปิดกล่องจดหมายได้</div>';
  else if(!L.length)h+='<div class="em">📭 ยังไม่มีจดหมาย<br><small>ชนะประมูล/ปราบบอสโลกแล้ว ของจะถูกส่งมาที่นี่</small></div>';
  else for(const m of L.slice().reverse()){const d=mailDesc81(m),dt=new Date(m.ts||Date.now());
-  h+='<div class="it"><div class="ic">'+(typeof d.ic==='string'&&d.ic.length<4?d.ic:'<span data-mi="'+esc81(m.id)+'"></span>')+'</div><div class="tx"><b>'+esc81(d.t)+'</b><small>'+esc81(d.s)+' · '+dt.toLocaleDateString('th-TH')+' '+dt.toTimeString().slice(0,5)+'</small></div><button class="mini" '+(MB81.busy?'disabled':'')+' onclick="claim81(\''+esc81(m.id)+'\')">รับ</button></div>'}
+  h+='<div class="it"><div class="ic">'+(typeof d.ic==='string'&&d.ic.length<4?d.ic:'<span data-mi="'+esc81(m.id)+'"></span>')+'</div><div class="tx"><b>'+esc81(d.t)+'</b><small>'+esc81(d.s)+' · '+dt.toLocaleDateString('th-TH')+' '+dt.toTimeString().slice(0,5)+'</small>'+(d.x||'')+'</div><button class="mini" '+(MB81.busy?'disabled':'')+' onclick="claim81(\''+esc81(m.id)+'\')">รับ</button></div>'}
  mbW81.innerHTML=h+'</div></div>';
  for(const m of L){const sp=mbW81.querySelector('[data-mi="'+m.id+'"]');if(!sp)continue;const d=mailDesc81(m);if(d.ic&&d.ic.nodeType)sp.replaceWith(d.ic);else sp.textContent='📦'}}
-W81.claim81=function(id){if(MB81.busy)return;if(!ok81()){say('📬 ต้องเชื่อมต่อออนไลน์ก่อน');return}MB81.busy=1;setTimeout(()=>{MB81.busy=0;if(!mbW81.hidden)renderMail81()},2500);
+W81.claim81=function(id){if(MB81.busy)return;if(!ok81()){say('📬 ต้องเชื่อมต่อออนไลน์ก่อน');return}
+ /* ของขวัญ (214) ใส่ของเองพร้อมเครื่องหมายรับแล้วในเซฟเดียว · จดหมายที่เหลือขอจากเซิร์ฟเวอร์ตามเดิม */
+ const pick=(MB81.list||[]).filter(m=>id==='all'||m.id===id),gift=pick.filter(m=>m.k==='gift');if(gift.length)GIFT214.claim(gift);if(gift.length===pick.length){if(!mbW81.hidden)renderMail81();mbBadge81();return}
+ MB81.busy=1;setTimeout(()=>{MB81.busy=0;if(!mbW81.hidden)renderMail81()},2500);
  send81(id==='all'?{t:'mclaim',all:1}:{t:'mclaim',ids:[id]});if(!mbW81.hidden)renderMail81()};
 function mbBadge81(){try{const n=(MB81.list||[]).length,ix=PM7.findIndex(m=>m[3]==='mb81');if(ix<0)return;PM7[ix][1]='จดหมาย';const b=pm7.querySelector('button[data-i="'+ix+'"]');if(!b)return;
  let i=b.querySelector('.bd81');if(!n){if(i)i.remove();return}if(!i){i=document.createElement('i');i.className='bd81';i.style.cssText='position:absolute;right:3px;top:2px;font:900 9px system-ui;font-style:normal;background:#e04a3a;border-radius:7px;padding:0 4px;color:#fff';b.appendChild(i)}i.textContent=n}catch(e){}}
@@ -88,7 +92,7 @@ mbF81.addEventListener('pointerdown',e=>e.stopPropagation());gid('wrap').appendC
 setInterval(()=>{const n=(MB81.list||[]).length;mbF81.style.display=n&&titleEl.hidden&&!(typeof inTower10==='function'&&inTower10())?'block':'none';mbF81.textContent='📬 '+n;mbBadge81()},1000);
 // รับข้อความ
 {const _nm=netMsg;netMsg=function(d){const r=_nm(d);try{
-  if(d.t==='mbox'){const was=(MB81.list||[]).length;MB81.list=Array.isArray(d.list)?d.list:[];if(!mbW81.hidden)renderMail81();mbBadge81();
+  if(d.t==='mbox'){const was=(MB81.list||[]).length;MB81.list=(Array.isArray(d.list)?d.list:[]).filter(m=>!(W81.GIFT214&&GIFT214.done(m)));if(!mbW81.hidden)renderMail81();mbBadge81();
    if(d.fresh||(MB81.list.length>was&&was===0&&MB81.list.length)){try{sfx('chest');banner('📬 มีจดหมายใหม่',(MB81.list.length)+' ฉบับ · เปิดเมนู 📬 จดหมาย เพื่อรับของ')}catch(e){}try{sysSay('📬 มีของรอรับในกล่องจดหมาย '+MB81.list.length+' ชิ้น (เมนูตัวละคร → 📬 จดหมาย)')}catch(e){}}}
   else if(d.t==='mgot'){MB81.busy=0;if(d.list&&d.list.length){mail10(d.list)}if(!mbW81.hidden)renderMail81()}
   else if(d.t==='gmtop'){try{sfx('gem');banner('💝 มีคำขอโดเนทรออนุมัติ',(d.n|0)+' รายการ'+(d.who?' · ล่าสุด: '+d.who+' '+(d.baht|0)+' บาท':''));sysSay('💝 [GM] คำขอโดเนทรออนุมัติ '+(d.n|0)+' รายการ — เปิด 💠 เหรียญแฟชั่น → แท็บ GM แล้วกดอนุมัติหลังตรวจสลิป')}catch(e){}}

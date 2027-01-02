@@ -14,7 +14,6 @@ const tx=o=>{try{ws10(o)}catch(e){}};
 const sync=async()=>{try{return await safeSync123()}catch(e){return false}};
 const OPT=()=>window.OPT111||{o:{},p:{}};
 function svOpt(){const S=OPT();S.v=(S.v|0)+1;try{localStorage.setItem('fm_opt111',JSON.stringify({o:S.o,p:S.p,v:S.v}))}catch(e){}try{ptDirty()}catch(e){}try{applyBonus();recalcStats()}catch(e){}}
-const equipped=id=>{try{return Object.values(P.armor||{}).includes(id)}catch(e){return false}};
 // ---------- ทะเบียนชนิดของ ----------
 const MAT_NO=new Set(['coin','pendant','rod','rod2']);
 const SPECIAL=/^(estone|bless|opt|r_|gem$|pshard|ps\d|mshard|ms\d|scroll|phoenix|lock130|polish130)/;
@@ -31,12 +30,12 @@ const MKK130={
   stat:it=>String((INVMETA[it.id]&&INVMETA[it.id][1])||'').slice(0,70),
   cat:it=>SPECIAL.test(it.id)?'sp':/อิ่ม|ฟื้น|เลือด|มานา/.test(String((INVMETA[it.id]||[])[1]||''))?'food':'mat'},
  gear:{
-  list(){const L=[];for(const id in GEAR){if((GEAR[id]|0)<=0||!ITEMS[id])continue;const k=ITEMS[id].kind;if(k==='axe'||k==='pick')continue;L.push({k:'gear',id,n:GEAR[id]|0})}return L},
-  have:it=>(GEAR[it.id]|0)>=1,
-  last:id=>(GEAR[id]|0)<=1&&!equipped(id),
+  list(){const L=[];for(const id in GEAR){const n=GIFT214.free(id);if(n<=0||!ITEMS[id])continue;const k=ITEMS[id].kind;if(k==='axe'||k==='pick')continue;L.push({k:'gear',id,n})}return L},
+  have:it=>GIFT214.free(it.id)>=1, /* ของขวัญ +15 ปล่อยให้คนอื่นไม่ได้ (v5.124) */
+  last:id=>GIFT214.total(id)<=1, /* นับที่สวมอยู่กับในคลังด้วย ไม่งั้นขายชิ้นในกระเป๋าแล้วบวกของชิ้นในคลังหายตาม */
   peek(it){const last=this.last(it.id),o=OPT().o[it.id];return {k:'gear',id:it.id,n:1,e:last?(ENH[it.id]|0):0,o:last&&o&&o.length?o.map(x=>[x[0],x[1]]):null}},
   take(it){if(!this.have(it))return null;const r=this.peek(it);GEAR[it.id]--;if(GEAR[it.id]<=0)delete GEAR[it.id];
-   if(this.last(it.id)&&!(GEAR[it.id]>0)){delete ENH[it.id];const S=OPT();delete S.o[it.id];delete S.p[it.id];svOpt()}return r},
+   if(!GIFT214.total(it.id)){delete ENH[it.id];const S=OPT();delete S.o[it.id];delete S.p[it.id];svOpt()}return r},
   give(it){if(!ITEMS[it.id])return;GEAR[it.id]=(GEAR[it.id]|0)+1;if(it.e)ENH[it.id]=Math.max(ENH[it.id]|0,it.e|0);
    if(it.o&&it.o.length){const S=OPT();if(!S.o[it.id]||!S.o[it.id].length)S.o[it.id]=it.o;else S.p[it.id]=it.o;svOpt()}},
   restore(it){if(!ITEMS[it.id])return;GEAR[it.id]=(GEAR[it.id]|0)+1;if(it.e)ENH[it.id]=Math.max(ENH[it.id]|0,it.e|0);if(it.o&&it.o.length){const S=OPT();if(!S.o[it.id]||!S.o[it.id].length){S.o[it.id]=it.o;svOpt()}}},

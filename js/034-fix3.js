@@ -21,7 +21,7 @@ window.wName9=()=>{const id=P.armor&&P.armor.sword,it=id&&ITEMS[id];return it?it
 // ---------- ทิ้งไอเท็ม ----------
 window.DROP9=function(t,k,all,sure){const n=t==='gear'?(GEAR[k]|0):(inv[k]|0);if(n<=0||k==='coin'){icClose();return}
   if(!sure){const b=document.getElementById(all?'drpA9':'drp19');if(b){b.textContent='⚠️ แตะอีกครั้งเพื่อยืนยัน';b.setAttribute('onclick',"DROP9('"+t+"','"+k+"',"+(all?1:0)+",1)");b.style.background='#7a1a1a'}return}
-  const q=all?n:1;let nm;if(t==='gear'){nm=ITEMS[k].name;GEAR[k]-=q;if(GEAR[k]<=0)delete GEAR[k];try{updQuick()}catch(e){}}else{nm=MN(k);inv[k]-=q}
+  const q=all?n:1;let nm;if(t==='gear'){nm=ITEMS[k].name;GEAR[k]-=q;if(GEAR[k]<=0)delete GEAR[k];GIFT214.trim(k);try{updQuick()}catch(e){}}else{nm=MN(k);inv[k]-=q}
   sfx('thud');say('🗑️ ทิ้ง'+nm+(q>1?' ×'+q:'')+' แล้ว');icClose();try{refreshInv()}catch(e){}try{renderBag()}catch(e){}};
 {const _ic=icShow;icShow=function(t,k,ro,at){_ic(t,k,ro,at);try{if(ro||icEl.hidden||!k||k==='coin'||icEl.querySelector('.drp9'))return;
   const n=t==='gear'?(GEAR[k]|0):(inv[k]|0);if(n<=0)return;

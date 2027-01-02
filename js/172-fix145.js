@@ -57,7 +57,7 @@ window.Grip145={back:back145,glow:glow145,bowGlow:bowGlow145,bowFire:bowFire145,
 function transferWeaponMeta145(oldId,newId){
  if(!oldId||!newId||oldId===newId)return;
  try{if((ENH[oldId]|0)>(ENH[newId]|0))ENH[newId]=ENH[oldId]|0}catch(e){}
- try{for(const pf of ['c68_','b68_'])if(ENH[pf+oldId]!=null&&ENH[pf+newId]==null)ENH[pf+newId]=ENH[pf+oldId]}catch(e){}
+ try{for(const pf of ['aw_','c68_','b68_'])if(ENH[pf+oldId]!=null&&ENH[pf+newId]==null)ENH[pf+newId]=ENH[pf+oldId]}catch(e){}
  try{if(typeof RUNES!=='undefined'&&RUNES[oldId]&&!RUNES[newId]){RUNES[newId]=RUNES[oldId];if(typeof saveRunes==='function')saveRunes()}}catch(e){}
  try{if(window.OPT111){let ch=0;if(OPT111.o&&OPT111.o[oldId]&&!OPT111.o[newId]){OPT111.o[newId]=OPT111.o[oldId];ch=1}if(OPT111.p&&OPT111.p[oldId]&&!OPT111.p[newId]){OPT111.p[newId]=OPT111.p[oldId];ch=1}if(ch)localStorage.setItem('fm_opt111',JSON.stringify({o:OPT111.o,p:OPT111.p,v:(OPT111.v|0)+1}))}}catch(e){}
  try{if(typeof QS!=='undefined'&&QS&&Array.isArray(QS.slots))for(let i=0;i<QS.slots.length;i++)if(QS.slots[i]===oldId)QS.slots[i]=newId}catch(e){}
@@ -86,6 +86,7 @@ window.migrateClassWeapons145=migrateClassWeapons145;
 function onClassPicked145(newCls){
  try{
   if(!newCls||newCls==='none'||typeof CW27==='undefined'||!CW27[newCls]||typeof cwId27!=='function')return;
+  try{GIFT214.toClass(newCls)}catch(e){console.warn('gift214',e)} /* อาวุธของขวัญเปลี่ยนตามอาชีพก่อน แล้วค่อยเลือกอาวุธ */
   const curId=P.armor&&P.armor.sword,curIt=curId&&ITEMS[curId];
   if(curIt&&!curIt.cls&&(curIt.kind==='sword'||curIt.kind==='staff'||curIt.kind==='bow')){
    const nid=cwId27(newCls,curIt.tier|0);
